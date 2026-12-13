@@ -1,15 +1,16 @@
-# Weekly update pull requests; each one runs through CI.
+# Weekly update pull requests.
 version: 2
 updates:
   # Moves the submodule pins to the newest commit of the branch named in .gitmodules.
-  # Known limit: Dependabot cannot read a private repo of a personal account, so while bonzai-backend is private
-  # its pin is not updated and the weekly run is reported as failed for it. The two public apps are updated
-  # normally. This ends when bonzai-backend is public, or with a `registries` entry of type `git` whose password
-  # is a Dependabot secret holding a read-only token for that repo.
+  # bonzai-backend is left out: Dependabot cannot read a private repo of a personal account, and every run would
+  # be reported as failed. Its pin is moved by hand (`git submodule update --remote bonzai-backend`). Remove the
+  # ignore entry once bonzai-backend is public.
   - package-ecosystem: gitsubmodule
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      - dependency-name: bonzai-backend
     commit-message:
       prefix: 'chore(submodules)'
 
