@@ -84,8 +84,8 @@ on which its branch is based).
 
 | Step | What | Who |
 | --- | --- | --- |
-| 0 | Both bilingual conversions are on `main` | agents in the two repos, owner merges |
-| 1 | Branch `feat/inventory-merge` in printing-queue-app: AP-51 to AP-55, all checks green, pull request | this session |
+| 0 | Both bilingual conversions are on `main` | agents in the two repos; this session merges |
+| 1 | Branch `feat/inventory-merge` in printing-queue-app: AP-51 to AP-55, all checks green, pull request, merge | this session |
 | 2 | Release of the merged app. The old app keeps running and stays authoritative | owner tags |
 | 3 | Switch-over: export from the old app, import into the merged app, compare counts, check photos and a few spools by hand. The flag flips | owner present |
 | 4 | Last release of inventory-app: redirect and self-removing service worker | owner tags |
@@ -111,8 +111,9 @@ To be confirmed at the first deployment: the API token stored in the printing-qu
 use the bucket `inventory-images`. If that token is limited to single buckets, the deployment fails with a clear
 message and the token needs that bucket added.
 
-Owner actions: merge the pull requests, push the release tags, be there for the switch-over (or hand over an admin
-API token for it), later delete the old database and the old secrets.
+Pull requests are merged by this session once their checks are green (the owner's go-ahead of 2026-12-13).
+Release tags deploy to production and stay with the owner. Further owner actions: be there for the switch-over (or
+hand over an admin API token for it), later delete the old database and the old secrets.
 
 ## What changes for scripts and agents
 
