@@ -59,7 +59,8 @@ node scripts/check-links.mjs           # relative links in the Markdown files re
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) – repo layout, data ownership, connections
 - [docs/OPEN_SOURCE.md](docs/OPEN_SOURCE.md) – work packages and what already exists as open source
 - [Original scope](https://github.com/CaptainUnbrauchbar/bonzai-backend/blob/main/docs/PROJECT_SCOPE.md) (German)
-- [Issues](https://github.com/CaptainUnbrauchbar/bye-bye-bambu/issues) – the work packages, grouped into
+- [Project board](https://github.com/users/CaptainUnbrauchbar/projects/1) and
+  [issues](https://github.com/CaptainUnbrauchbar/bye-bye-bambu/issues) – the work packages, grouped into
   milestones by phase
 
 ## License
