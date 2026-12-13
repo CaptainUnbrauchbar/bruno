@@ -4,9 +4,9 @@ node_modules
 .env.*
 *.local
 
-# Persönliche Claude-Code-Einstellungen
+# Personal Claude Code settings
 .claude/settings.local.json
 
-# Betriebssystem
+# Operating system
 .DS_Store
 Thumbs.db

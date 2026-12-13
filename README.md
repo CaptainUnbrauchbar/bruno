@@ -1,25 +1,25 @@
 # bye-bye-bambu
 
-Eigene, cloudfreie Steuerung für einen Bambu Lab P2S mit AMS: Druckwarteschlange, Live-Status, Kamera und
-Filamentverwaltung per NFC – ohne Bambu Cloud und ohne die Bambu-Handy-App.
+Our own cloud-free control for a Bambu Lab P2S with AMS: print queue, live status, camera and filament management
+over NFC – without Bambu Cloud and without the Bambu phone app.
 
-Dieses Repository ist die Klammer des Projekts. Es enthält keinen Laufzeitcode, sondern bindet die drei Teile als
-Git-Submodule ein und hält alles, was mehr als einen Teil betrifft.
+This repository is the umbrella of the project. It contains no runtime code; it includes the parts as Git
+submodules and holds everything that concerns more than one of them.
 
-> **Status:** Planung. Die beiden Apps laufen (v1.0.0), das Backend ist noch nicht begonnen. Der Scope ist geprüft,
-> vor dem ersten Code stehen sechs Entscheidungen aus: [docs/SCOPE_REVIEW.md](docs/SCOPE_REVIEW.md).
+> **Status:** planning. The two apps are live (v1.0.0), the backend is a toolchain skeleton. The scope has been
+> reviewed and all decisions but one are taken: [docs/DECISIONS.md](docs/DECISIONS.md).
 
-## Teile
+## Parts
 
-| Ordner | Repo | Rolle |
+| Folder | Repo | Role |
 | --- | --- | --- |
-| [`bonzai-backend/`](https://github.com/CaptainUnbrauchbar/bonzai-backend) | Backend | Bridge auf einem Raspberry Pi: MQTT/FTPS zum Drucker, NFC-Leser, API für die Apps |
-| [`printing-queue-app/`](https://github.com/CaptainUnbrauchbar/printing-queue-app) | Frontend | Druckaufträge von Freunden, künftig auch die Druckeransicht |
-| [`inventory-app/`](https://github.com/CaptainUnbrauchbar/inventory-app) | Frontend | Werkstatt-Inventar mit den Filamentspulen |
+| [`bonzai-backend/`](https://github.com/CaptainUnbrauchbar/bonzai-backend) | Backend | Bridge on a Raspberry Pi: MQTT/FTPS to the printer, NFC reader, API for the apps |
+| [`printing-queue-app/`](https://github.com/CaptainUnbrauchbar/printing-queue-app) | Frontend | Print requests from friends, later also the printer view |
+| [`inventory-app/`](https://github.com/CaptainUnbrauchbar/inventory-app) | Frontend | Workshop inventory with the filament spools |
 
-Was genau in welches Repo gehört und wer welche Daten besitzt: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+What belongs in which repo and who owns which data: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## Klonen
+## Clone
 
 ```bash
 git clone https://github.com/CaptainUnbrauchbar/bye-bye-bambu.git
@@ -27,31 +27,41 @@ cd bye-bye-bambu
 git submodule update --init
 ```
 
-Ohne `--recursive`: Die Druckwarteschlange bindet die Inventar-App selbst noch einmal ein, das braucht es hier
-nicht.
+Without `--recursive`: the printing queue includes the inventory app once more as a submodule of its own, which is
+not needed here.
 
-## Mit Submodulen arbeiten
+## Working with the submodules
 
-Jeder Teil bleibt ein eigenes Repo mit eigener CI und eigenen Releases. Geändert und committet wird im jeweiligen
-Unterordner. Das Hauptrepo merkt sich nur, welche Stände zusammenpassen:
+Every part stays a repo of its own with its own CI and releases. Changes are made and committed in the respective
+subfolder. The main repo only records which commits belong together:
 
 ```bash
-git submodule update --remote          # alle drei auf den neuesten Stand ihres main holen
+git submodule update --remote          # move all three to the newest commit of their main
 git add bonzai-backend inventory-app printing-queue-app
-git commit -m "chore: Submodule aktualisiert"
+git commit -m "chore: update submodules"
 ```
 
-## Dokumentation
+Dependabot opens the same kind of update as a pull request once a week.
 
-- [docs/SCOPE_REVIEW.md](docs/SCOPE_REVIEW.md) – Prüfung des Scopes: Korrekturen, Lücken, Empfehlungen, offene
-  Entscheidungen, Phasen
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) – Repo-Zuschnitt, Datenhoheit, Verbindungen
-- [docs/OPEN_SOURCE.md](docs/OPEN_SOURCE.md) – Arbeitspakete und was davon schon öffentlich existiert
-- [bonzai-backend/docs/PROJECT_SCOPE.md](https://github.com/CaptainUnbrauchbar/bonzai-backend/blob/main/docs/PROJECT_SCOPE.md)
-  – ursprünglicher Scope
-- [Issues](https://github.com/CaptainUnbrauchbar/bye-bye-bambu/issues) – Arbeitspakete, nach Phasen in
-  Meilensteinen
+## Checks
 
-## Lizenz
+CI runs two scripts without dependencies; both also run locally with Node 24 or newer:
+
+```bash
+node scripts/check-submodules.mjs      # .gitmodules and pins are consistent, pinned commits exist on GitHub
+node scripts/check-links.mjs           # relative links in the Markdown files resolve
+```
+
+## Documentation
+
+- [docs/DECISIONS.md](docs/DECISIONS.md) – decisions taken and the one still open
+- [docs/SCOPE_REVIEW.md](docs/SCOPE_REVIEW.md) – review of the scope: corrections, gaps, recommendations, phases
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) – repo layout, data ownership, connections
+- [docs/OPEN_SOURCE.md](docs/OPEN_SOURCE.md) – work packages and what already exists as open source
+- [Original scope](https://github.com/CaptainUnbrauchbar/bonzai-backend/blob/main/docs/PROJECT_SCOPE.md) (German)
+- [Issues](https://github.com/CaptainUnbrauchbar/bye-bye-bambu/issues) – the work packages, grouped into
+  milestones by phase
+
+## License
 
 [MIT](LICENSE) © 2026 Florian Frankreiter

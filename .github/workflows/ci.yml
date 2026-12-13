@@ -1,0 +1,34 @@
+# Checks every push to main and every pull request: submodule pins and Markdown links.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Without submodules: the checks only need .gitmodules and the pinned commits, and the default token
+      # could not fetch a private submodule anyway.
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Submodule pins
+        run: node scripts/check-submodules.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          # Optional: a token that may read the private submodules. Without it they are skipped with a warning.
+          SUBMODULES_TOKEN: ${{ secrets.SUBMODULES_TOKEN }}
+      - name: Markdown links
+        run: node scripts/check-links.mjs

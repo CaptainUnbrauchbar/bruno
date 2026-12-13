@@ -1,138 +1,138 @@
-# Arbeitspakete und vorhandene Open-Source-Bausteine
+# Work packages and existing open-source building blocks
 
-Stand: 2026-12-13. Lizenzen und Aktivität stammen von GitHub an diesem Tag. Die Nummern (AP-xx) entsprechen den
-Issues im Hauptrepo.
+As of 2026-12-13. Licences and activity are taken from GitHub on that day. The numbers (AP-xx) match the issues in
+the main repo.
 
-## Ergebnis in einem Satz
+## The result in one sentence
 
-Es gibt ein Projekt, das fast den ganzen Scope abdeckt (Bambuddy), und für jedes einzelne Arbeitspaket eine
-Bibliothek, ein fertiges Programm oder eine Vorlage – aber kaum etwas, das sich als **Fork** lohnt. Forken heißt,
-fremden Code selbst zu pflegen; das ist nur nötig, wo er geändert werden muss.
+One project covers almost the whole scope (Bambuddy, rejected as too large – see [DECISIONS.md](DECISIONS.md)),
+and for every single work package there is a library, a finished program or a template – but hardly anything that
+is worth a **fork**. Forking means maintaining someone else's code; that is only necessary where it has to be
+changed.
 
-## Wie ein Baustein eingebunden wird
+## How a building block is used
 
-| Art | Bedeutung | Pflege |
+| Kind | Meaning | Upkeep |
 | --- | --- | --- |
-| **Programm** | Fertig installieren und konfigurieren | Version festhalten, Updates einspielen |
-| **Bibliothek** | Als Abhängigkeit in `package.json` | Dependabot |
-| **Vorlage** | Verhalten oder Code nachlesen und selbst schreiben | keine; Lizenz beachten |
-| **Fork** | Eigene Kopie mit Änderungen | selbst, laufend mit dem Original abgleichen |
-| **Eigenbau** | Nichts Passendes vorhanden oder Einbindung umständlicher als Schreiben | selbst |
+| **Program** | Install and configure as it is | Pin the version, apply updates |
+| **Library** | A dependency in `package.json` | Dependabot |
+| **Template** | Read the behaviour or the code, write our own | None; mind the licence |
+| **Fork** | Our own copy with changes | Ours, kept in step with the original |
+| **Own code** | Nothing suitable exists, or integrating is more work than writing | Ours |
 
-## Lizenzregel
+## Licence rule
 
-Die Bridge soll wie die Apps unter MIT stehen (Entscheidung E5). Daraus folgt:
+The bridge is MIT, like the apps. From that follows:
 
-- **Code übernehmen erlaubt** (mit Quellenangabe): MIT, Apache-2.0.
-- **Nur als Vorlage für das Verhalten, kein Code:** AGPL, GPL (Bambuddy, OctoPrint-BambuPrinter, bambu-printer-mcp,
-  open-bamboo-networking), Apache mit Commons Clause (SpoolEase), ohne Lizenz (bambu-sprout).
-- **Als Programm nutzen** geht unabhängig von der Lizenz.
+- **Copying code is allowed** (with attribution): MIT, Apache-2.0.
+- **Behaviour only, no code:** AGPL, GPL (Bambuddy, OctoPrint-BambuPrinter, bambu-printer-mcp,
+  open-bamboo-networking), Apache with Commons Clause (SpoolEase), no licence (bambu-sprout).
+- **Using something as a program** works regardless of its licence.
 
-## Arbeitspakete
+## Work packages
 
-### Phase 0 – Klärung
+### Phase 0 – clarify
 
-| AP | Inhalt | Baustein | Art |
+| AP | Content | Building block | Kind |
 | --- | --- | --- | --- |
-| AP-00 | Entscheidungen E1–E6, Scope v2 | – | – |
-| AP-01 | Spike Drucker: Status lesen, Datei hochladen, Druck starten, Meldungen aufzeichnen | `curl`, `mosquitto_pub/sub`; Ablauf aus BambuLab-P2S-Automation (MIT) | Vorlage |
-| AP-02 | Spike NFC: ACR1552U am Pi, UID lesen, NDEF schreiben | `pcscd`, `pcsc-tools`, ACS-Treiber `acsccid` | Programm |
-| AP-03 | Spike OrcaSlicer: Upload als `.gcode.3mf` an einen Test-Endpunkt | OrcaSlicer-Optionen `bbl_use_printhost`, `use_3mf` | Programm |
-| AP-04 | Bambuddy einen Abend auf dem Pi 3 ausprobieren | Bambuddy (AGPL-3.0) | Programm |
+| AP-00 | Remaining decision (E4), scope v2 | – | – |
+| AP-01 | Printer spike: read status, upload a file, start a print, record messages | `curl`, `mosquitto_pub/sub`; procedure from BambuLab-P2S-Automation (MIT) | Template |
+| AP-02 | NFC spike: ACR1552U on the Pi, read a UID, write NDEF | `pcscd`, `pcsc-tools`, ACS driver `acsccid` | Program |
+| AP-03 | OrcaSlicer spike: upload a `.gcode.3mf` to a test endpoint | OrcaSlicer options `bbl_use_printhost`, `use_3mf` | Program |
+| AP-04 | ~~Try Bambuddy on the Pi 3~~ – dropped, E1 is decided | – | – |
 
-### Phase 1 – Lesen
+### Phase 1 – read
 
-| AP | Inhalt | Baustein | Art |
+| AP | Content | Building block | Kind |
 | --- | --- | --- | --- |
-| AP-10 | Bridge-Gerüst: Server, Konfiguration, Token-Prüfung, Datenbank, CI | Hono, zod, SQLite – wie in den Apps | Bibliothek |
-| AP-11 | Druckerverbindung und Zustandsmodell, Wiederverbinden, Mock | `mqtt` (MIT); Feldbedeutungen aus ha-bambulab (MIT) und OpenBambuAPI | Bibliothek + Vorlage |
-| AP-12 | Live-API (WebSocket, Momentaufnahme per REST) | Hono | Bibliothek |
-| AP-13 | Erreichbarkeit und Betrieb: HTTPS über VPN, Dienst auf dem Pi, Sicherung | Tailscale Serve, systemd | Programm |
-| AP-14 | Druckeransicht in der Druckwarteschlange | – | Eigenbau |
-| AP-15 | Kamera | go2rtc (MIT): RTSPS durchreichen als WebRTC/MSE, ohne Umkodieren | Programm |
+| AP-10 | Bridge skeleton: server, configuration, token check, database, CI | Hono, zod, SQLite – as in the apps | Library |
+| AP-11 | Printer connection and state model, reconnect, mock | `mqtt` (MIT); field meanings from ha-bambulab (MIT) and OpenBambuAPI | Library + template |
+| AP-12 | Live API (WebSocket, snapshot over REST) | Hono | Library |
+| AP-13 | Connectivity and operation: HTTPS over the VPN, service on the Pi, backup | Tailscale Serve, systemd | Program |
+| AP-14 | Printer view in the printing queue | – | Own code |
+| AP-15 | Camera | go2rtc (MIT): pass RTSPS through as WebRTC/MSE without re-encoding | Program |
 
-### Phase 2 – Drucken
+### Phase 2 – print
 
-| AP | Inhalt | Baustein | Art |
+| AP | Content | Building block | Kind |
 | --- | --- | --- | --- |
-| AP-20 | `.gcode.3mf` auswerten: Platten, Vorschaubild, Zeit, Filamente, Objekte, Düse, Plattentyp | ZIP-Leser, `fast-xml-parser` | Bibliothek + Eigenbau |
-| AP-21 | FTPS-Upload mit Session Reuse, gestreamt, mit Prüfung und Aufräumen | `basic-ftp` (MIT) | Bibliothek |
-| AP-22 | Maschinen-Warteschlange, Zustandsautomat, Plattenfreigabe | – (sicherheitskritische Kernlogik) | Eigenbau |
-| AP-23 | Pre-Flight und AMS-Zuordnung | Regeln aus OpenBambuAPI | Eigenbau |
-| AP-24 | Druckstart und Grundsteuerung (Pause, Fortsetzen, Abbruch, Tempo, Licht) | Befehle aus OpenBambuAPI | Eigenbau |
-| AP-25 | Upload-Endpunkt für OrcaSlicer (Teilmenge der OctoPrint-API) | – | Eigenbau |
-| AP-26 | Oberfläche: Warteschlange, Zuordnung, Plattenfreigabe, Verknüpfung mit Aufträgen | – | Eigenbau |
-| AP-27 | Druckhistorie und Statusmeldung an die Druckwarteschlange | vorhandene API der App | Eigenbau |
+| AP-20 | Parse `.gcode.3mf`: plates, thumbnail, time, filaments, objects, nozzle, plate type | ZIP reader, `fast-xml-parser` | Library + own code |
+| AP-21 | FTPS upload with session reuse, streamed, verified, with cleanup | `basic-ftp` (MIT) | Library |
+| AP-22 | Machine queue, state machine, plate clearance | – (safety-critical core logic) | Own code |
+| AP-23 | Pre-flight and AMS mapping | Rules from OpenBambuAPI | Own code |
+| AP-24 | Print start and basic control (pause, resume, cancel, speed, light) | Commands from OpenBambuAPI | Own code |
+| AP-25 | Upload endpoint for OrcaSlicer (subset of the OctoPrint API) | – | Own code |
+| AP-26 | UI: queue, mapping, plate clearance, link to requests | – | Own code |
+| AP-27 | Print history and status reports to the printing queue | The app's existing API | Own code |
 
-### Phase 3 – Filament
+### Phase 3 – filament
 
-| AP | Inhalt | Baustein | Art |
+| AP | Content | Building block | Kind |
 | --- | --- | --- | --- |
-| AP-30 | NFC-Dienst für PC/SC-Leser, Mock | `nfc-pcsc` (MIT, seit 2024 ohne Commit) oder kleiner Python-Dienst mit `pyscard` | Bibliothek, evtl. Fork |
-| AP-31 | OpenSpool-Tag lesen und schreiben | OpenSpool-Format (Spezifikation) | Eigenbau |
-| AP-32 | Spulenfelder im Inventar: NFC-UID, Filament-ID, K-Profil | vorhandene `attributes` | Eigenbau |
-| AP-33 | Slot-Zuweisung, `ams_filament_setting`, K-Profil, automatische Slot-Erkennung | Ablauf aus OpenSpoolMan (MIT); Idee aus SpoolEase | Vorlage |
-| AP-34 | Verbrauch je Spule abziehen, auch bei Abbruch, mit Zwischenspeicher | Rechenweg aus OpenSpoolMan (MIT) | Vorlage |
-| AP-35 | Oberfläche im Inventar: Tag verknüpfen, in Slot laden, AMS-Ansicht | – | Eigenbau |
-| AP-36 | Optional: Web NFC auf Android | Browser-API | Eigenbau |
+| AP-30 | NFC service for PC/SC readers, mock | `nfc-pcsc` (MIT, no commit since 2024) or a small Python service with `pyscard` | Library, possibly fork |
+| AP-31 | Read and write OpenSpool tags | OpenSpool format (specification) | Own code |
+| AP-32 | Spool fields in the inventory: NFC UID, filament ID, K profile | The existing `attributes` | Own code |
+| AP-33 | Slot assignment, `ams_filament_setting`, K profile, automatic slot detection | Procedure from OpenSpoolMan (MIT); idea from SpoolEase | Template |
+| AP-34 | Deduct usage per spool, also after a cancelled print, with a buffer | Calculation from OpenSpoolMan (MIT) | Template |
+| AP-35 | UI in the inventory: link a tag, load into a slot, AMS view | – | Own code |
+| AP-36 | Optional: Web NFC on Android | Browser API | Own code |
 
-### Phase 4 – Komfort
+### Phase 4 – comfort
 
-| AP | Inhalt | Baustein | Art |
+| AP | Content | Building block | Kind |
 | --- | --- | --- | --- |
-| AP-40 | Ereignisse → Web Push | Web Push der Druckwarteschlange (vorhanden) | Eigenbau, klein |
-| AP-41 | Objekte überspringen | Befehl aus OpenBambuAPI | Eigenbau |
-| AP-42 | Erweiterte Steuerung: Temperaturen, Lüfter, Achsen, `gcode_line` | Befehle aus OpenBambuAPI | Eigenbau |
-| AP-43 | HMS-Meldungen im Klartext | Fehlerkatalog aus ha-bambulab (MIT) | Vorlage (Daten) |
+| AP-40 | Events → Web Push | Web Push of the printing queue (exists) | Own code, small |
+| AP-41 | Skip objects | Command from OpenBambuAPI | Own code |
+| AP-42 | Extended control: temperatures, fans, axes, `gcode_line` | Commands from OpenBambuAPI | Own code |
+| AP-43 | HMS messages in plain text, English and German | Error catalogue from ha-bambulab (MIT) | Template (data) |
 
-## Fork-Kandidaten
+## Fork candidates
 
-- **`nfc-pcsc`** (AP-30): einziger wahrscheinlicher Fork. Das Paket hängt an einem nativen Modul und wurde seit Ende
-  2024 nicht mehr angefasst. Baut es auf aktuellem Node und dem Pi nicht, ist ein kleiner Python-Dienst mit
-  `pyscard` der einfachere Ausweg als ein Fork.
-- **Bambuddy**: nur in Variante A (Entscheidung E1) und auch dann besser unverändert als Docker-Image. Ein Fork
-  mit eigenen Änderungen müsste gegen tägliche Commits nachgezogen werden und stünde unter AGPL.
-- Alles andere läuft unverändert als Programm oder Bibliothek.
+- **`nfc-pcsc`** (AP-30): the only likely fork. The package depends on a native module and has not been touched
+  since the end of 2024. If it does not build on current Node and the Pi, a small Python service with `pyscard` is
+  an easier way out than a fork.
+- **Bambuddy:** not forked. The reasoning with figures is in [DECISIONS.md](DECISIONS.md) (E1).
+- Everything else runs unchanged as a program or a library.
 
-Sollte doch ein Fork nötig werden: als eigenes Repo unter dem eigenen GitHub-Konto, eingebunden als Abhängigkeit
-des Backends (Git-URL in `package.json`), nicht als weiteres Submodul im Hauptordner.
+If a fork does become necessary: as a repo of its own under the owner's GitHub account, used as a dependency of
+the backend (Git URL in `package.json`), not as another submodule in the main folder.
 
-## Projekte im Überblick
+## Projects at a glance
 
-### Gesamtlösungen
+### Complete solutions
 
-| Projekt | Lizenz | Stand | Für uns |
+| Project | Licence | State | For us |
 | --- | --- | --- | --- |
-| [Bambuddy](https://github.com/maziggy/bambuddy) | AGPL-3.0 | 3.500 Sterne, täglich Commits | Deckt Module 1, 2, 4 fast ganz ab. Python/FastAPI + React, Images für Pi 4/5. Kandidat für Variante A, sonst Vergleich. |
-| [bambu-sprout](https://github.com/joberthel/bambu-sprout) | keine | neu, 0 Sterne | Gleiche Idee wie unser Projekt für den P2S (TypeScript, go2rtc, Mock). Ohne Lizenz – nur ansehen. |
-| [BambuLab-P2S-Automation](https://github.com/sowmiksudo/BambuLab-P2S-Automation) | MIT | klein | Python. Dokumentiert die FTPS- und JSON-Eigenheiten des P2S. Code darf übernommen werden. |
-| [OctoPrint-BambuPrinter](https://github.com/jneilliii/OctoPrint-BambuPrinter) | AGPL-3.0 | aktiv | Bringt OctoPrint mit, zu schwer für den Zweck. |
-| [bambu-farm](https://github.com/TFyre/bambu-farm) | Apache-2.0 | aktiv | Java, für mehrere Drucker. Nicht passend. |
+| [Bambuddy](https://github.com/maziggy/bambuddy) | AGPL-3.0 | 3,500 stars, commits daily | Covers modules 1, 2 and 4 almost completely, built for print farms. Python/FastAPI + React. Reference for behaviour only. |
+| [bambu-sprout](https://github.com/joberthel/bambu-sprout) | none | new, 0 stars | The same idea as this project for the P2S (TypeScript, go2rtc, mock). No licence – look, do not copy. |
+| [BambuLab-P2S-Automation](https://github.com/sowmiksudo/BambuLab-P2S-Automation) | MIT | small | Python. Documents the FTPS and JSON quirks of the P2S. Code may be reused. |
+| [OctoPrint-BambuPrinter](https://github.com/jneilliii/OctoPrint-BambuPrinter) | AGPL-3.0 | active | Brings OctoPrint along, too heavy for the purpose. |
+| [bambu-farm](https://github.com/TFyre/bambu-farm) | Apache-2.0 | active | Java, for several printers. Not a fit. |
 
-### Protokoll
+### Protocol
 
-| Projekt | Lizenz | Für uns |
+| Project | Licence | For us |
 | --- | --- | --- |
-| [OpenBambuAPI](https://github.com/Doridian/OpenBambuAPI) | GFDL-1.3 | Beste Befehlsreferenz (`mqtt.md`). |
-| [ha-bambulab](https://github.com/greghesp/ha-bambulab) | MIT | Am besten gepflegtes Zustandsmodell (Python), dazu HMS-Katalog. Vorlage für AP-11 und AP-43. |
-| [open-bamboo-networking](https://github.com/ClusterM/open-bamboo-networking) | AGPL-3.0 | Vom Autor auf einem P2S getestet; dokumentiert auch Port 6000. Nur lesen. |
-| [bambu-printer-mcp](https://github.com/DMontgomery40/bambu-printer-mcp) | GPL-2.0 | TypeScript, FTPS und Druckstart. Nur lesen. |
+| [OpenBambuAPI](https://github.com/Doridian/OpenBambuAPI) | GFDL-1.3 | Best command reference (`mqtt.md`). |
+| [ha-bambulab](https://github.com/greghesp/ha-bambulab) | MIT | Best-maintained state model (Python), plus the HMS catalogue. Template for AP-11 and AP-43. |
+| [open-bamboo-networking](https://github.com/ClusterM/open-bamboo-networking) | AGPL-3.0 | Tested by its author on a P2S; also documents port 6000. Read only. |
+| [bambu-printer-mcp](https://github.com/DMontgomery40/bambu-printer-mcp) | GPL-2.0 | TypeScript, FTPS and print start. Read only. |
 
-### Filament und NFC
+### Filament and NFC
 
-| Projekt | Lizenz | Für uns |
+| Project | Licence | For us |
 | --- | --- | --- |
-| [OpenSpool](https://github.com/spuder/OpenSpool) | eigene (siehe Repo) | Liefert das Tag-Format. Die Firmware ist für ESP32 und hier nicht brauchbar. |
-| [OpenSpoolMan](https://github.com/drndos/openspoolman) | MIT | Python. Slot-Zuweisung und Verbrauchsabzug am Bambu-Drucker; setzt Spoolman voraus. Vorlage für AP-33/34. |
-| [SpoolEase](https://github.com/yanshay/SpoolEase) | Apache-2.0 + Commons Clause | ESP32/Rust. Vorbild für automatische Slot-Erkennung und K-Profil-Sicherung. Kein Code. |
-| [Spoolman](https://github.com/Donkie/Spoolman) | MIT | Verbreitetes Spuleninventar. Nicht nötig, weil die Inventar-App das schon ist. |
-| [OpenPrintTag](https://github.com/OpenPrintTag/openprinttag-specification) | MIT | Prusas Tag-Standard (ISO 15693). Der ACR1552U kann ihn lesen – später möglich. |
+| [OpenSpool](https://github.com/spuder/OpenSpool) | its own (see repo) | Provides the tag format. The firmware is for the ESP32 and of no use here. |
+| [OpenSpoolMan](https://github.com/drndos/openspoolman) | MIT | Python. Slot assignment and usage deduction on a Bambu printer; requires Spoolman. Template for AP-33/34. |
+| [SpoolEase](https://github.com/yanshay/SpoolEase) | Apache-2.0 + Commons Clause | ESP32/Rust. Model for automatic slot detection and for backing up K profiles. No code. |
+| [Spoolman](https://github.com/Donkie/Spoolman) | MIT | Widely used spool inventory. Not needed, the inventory app already is one. |
+| [OpenPrintTag](https://github.com/OpenPrintTag/openprinttag-specification) | MIT | Prusa's tag standard (ISO 15693). The ACR1552U can read it – possible later. |
 
-### Bausteine
+### Building blocks
 
-| Projekt | Lizenz | Für uns |
+| Project | Licence | For us |
 | --- | --- | --- |
-| [go2rtc](https://github.com/AlexxIT/go2rtc) | MIT | Kamera-Proxy, fertiges Programm (AP-15). |
-| [MQTT.js](https://github.com/mqttjs/MQTT.js) | MIT | MQTT-Client (AP-11). |
-| [basic-ftp](https://github.com/patrickjuchli/basic-ftp) | MIT | FTPS-Client (AP-21). |
-| [nfc-pcsc](https://github.com/pokusew/nfc-pcsc) | MIT | NFC über PC/SC (AP-30), wenig gepflegt. |
+| [go2rtc](https://github.com/AlexxIT/go2rtc) | MIT | Camera proxy, finished program (AP-15). |
+| [MQTT.js](https://github.com/mqttjs/MQTT.js) | MIT | MQTT client (AP-11). |
+| [basic-ftp](https://github.com/patrickjuchli/basic-ftp) | MIT | FTPS client (AP-21). |
+| [nfc-pcsc](https://github.com/pokusew/nfc-pcsc) | MIT | NFC over PC/SC (AP-30), barely maintained. |
