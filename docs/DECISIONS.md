@@ -1,15 +1,15 @@
 # Decisions
 
-As of 2026-12-13. The numbers (E1–E6) come from the scope review. One decision is still open: E4.
+As of 2026-12-13. The numbers (E1–E6) come from the scope review. All six are decided.
 
-| # | Question | Decision | Status |
-| --- | --- | --- | --- |
-| E1 | Build the core ourselves or use Bambuddy? | Our own lightweight bridge. Bambuddy is neither used as the engine nor forked. | decided |
-| E2 | Stack of the bridge | Node.js (LTS), TypeScript, Hono, zod, SQLite, Vitest – the conventions of the two apps | decided |
-| E3 | How do the apps reach the bridge? | The browser talks to the bridge directly over the VPN; the bridge reports status outbound to the app. Interim until everything is self-hosted. | decided |
-| E4 | Who owns which data – and should the two apps be merged? | Recommendation: merge. Waiting for the owner. | **open** |
-| E5 | Licence and visibility | MIT. The two new repos stay private for now. | decided |
-| E6 | NFC reader | ACR1552U over PC/SC, nothing else | decided |
+| # | Question | Decision |
+| --- | --- | --- |
+| E1 | Build the core ourselves or use Bambuddy? | Our own lightweight bridge. Bambuddy is neither used as the engine nor forked. |
+| E2 | Stack of the bridge | Node.js (LTS), TypeScript, Hono, zod, SQLite, Vitest – the conventions of the apps |
+| E3 | How does the app reach the bridge? | The browser talks to the bridge directly over the VPN; the bridge reports status outbound to the app. |
+| E4 | Who owns which data – and should the two apps be merged? | Merge `inventory-app` into `printing-queue-app` as an admin-only section. Plan: [MIGRATION.md](MIGRATION.md) |
+| E5 | Licence and visibility | MIT. The two new repos stay private for now. |
+| E6 | NFC reader | ACR1552U over PC/SC, nothing else |
 
 ## Constraints set by the owner
 
@@ -17,9 +17,11 @@ As of 2026-12-13. The numbers (E1–E6) come from the scope review. One decision
   English and German.
 - **Scale:** one printer today, two at most. No print-farm features: no printer groups, billing, batch orders or
   dispatch across printers.
-- **Hosting:** Cloudflare hosts the apps only until a home server exists; that is not planned for the near future.
-  So: keep the service layer free of Cloudflare APIs (they stay behind the thin D1/R2 adapters the apps already
-  have), and add nothing that only exists on Cloudflare.
+- **Hosting:** the PWA stays on Cloudflare. The backend runs on a Raspberry Pi 3 today and moves to a small
+  silent home server soon (Dell Wyse 5070 class, x86-64). See "Home server" below.
+- **CI:** the CI workflows of the two private repos are switched off on GitHub (no Actions minutes for private
+  repos on this account). The checks are run locally before every push. Re-enable with
+  `gh workflow enable ci.yml` once that changes or the repos are public.
 
 ## E1 – why not Bambuddy
 
@@ -37,7 +39,6 @@ depth.
   alone, without the upstream fixes that were the reason to fork.
 - **Licence.** A fork stays AGPL-3.0. That is fine for private use, but the backend could then never share a
   process or code with the MIT apps.
-- **Hardware.** Images are built for the Pi 4/5, not the Pi 3.
 - **Unmodified, as engine only.** Technically possible and the fastest way to a printing setup. It brings its own
   queue, spool inventory and user model next to ours, and an API that follows its own UI at a dozen commits a
   day. For one printer we would use a small fraction of it.
@@ -46,55 +47,49 @@ What Bambuddy stays good for: a reference for behaviour, and a comparison on the
 and look at what it sends). If its code should ever be reused piece by piece, the bridge would have to be licensed
 AGPL – that is the one decision that would unlock it.
 
-## E3 – connectivity until everything is self-hosted
+## E3 – connectivity
 
 - **Control and live view:** the admin's browser calls the bridge directly. The bridge is published inside the VPN
   with Tailscale Serve, which gives it an HTTPS address with a valid certificate. Only devices in the tailnet
   reach it.
 - **Status outward:** the bridge reports events (started, finished, failed, progress) to the app with an API
-  token. Web Push and the request status run over this channel. The connection always starts at the Pi.
+  token. Web Push and the request status run over this channel. The connection always starts at the bridge.
 - **Slicer:** OrcaSlicer uploads to the bridge inside the home network.
-- **Router:** no port forwarding and no open ports. Only two fixed addresses (DHCP reservations): the printer and
-  the Pi.
+- **Router:** no port forwarding and no open ports. Only fixed addresses (DHCP reservations) for the printer and
+  for the machine the bridge runs on.
 - **Without internet:** a running print and the queue on the bridge continue. The user interface is not reachable,
-  because it is served by Cloudflare. That limitation ends with self-hosting.
+  because it is served by Cloudflare.
 
-## E4 – data ownership and merging the two apps (open)
+## E4 – one app, and who owns which data
 
-**Recommendation: merge `inventory-app` into `printing-queue-app`, as a section only admins can see.**
+The inventory becomes a section of the printing queue that only admins can see. Reasons, costs and the plan are in
+[MIGRATION.md](MIGRATION.md). After the merge there are two owners of data:
 
-Why:
+- **The app** owns requests, users, push subscriptions and the spools (material, colour, remaining weight, NFC
+  UID, filament ID, K profile).
+- **The bridge** owns machine jobs, the plate state, the AMS assignment and the print history of the machine. It
+  keeps a copy of the spools so that scanning and printing work without internet.
 
-1. **The coupling grows with the bridge.** Mapping the filaments of a job to AMS slots needs requests, spools and
-   slot assignments together. Today spool data already crosses the boundary through a service binding, an API
-   token, a cache and an image proxy; cost and deduction too.
-2. **Everything exists twice:** login and session handling, login throttling, API tokens, backups, app
-   configuration, PWA setup, dialogs, CI and release – and right now the bilingual conversion, done once per app.
-3. **Hosting is interim.** One app has to move off Cloudflare later, not two. The bridge then trusts one origin,
-   holds one token and reports to one endpoint.
-4. **One app to install and sign in to.** Friends see the same app with fewer tabs.
-5. **The repo layout becomes what was asked for:** one backend and one frontend submodule. The nested submodule
-   disappears.
+Only the bridge deducts filament.
 
-What it costs:
+## Home server
 
-1. **A one-time migration:** inventory tables and rows into the queue database with their IDs unchanged, images
-   from one R2 bucket to the other, the shared inventory password replaced by the admin account, one kind of API
-   token instead of two.
-2. **A larger blast radius.** Inventory data would sit behind the login that friends use. Mitigation: all inventory
-   routes under one admin-only router that denies by default, plus a test that calls every inventory route as a
-   non-admin. Admin accounts should get a longer secret than a short PIN.
-3. **Printed QR labels** carry the old inventory address. The in-app scanner only reads the path and keeps working
-   if the routes `/item/:id` and `/location/:id` stay. Scans with the phone camera need a small redirect from the
-   old address, or new labels.
-4. **The inventory stops being a project of its own** that others could use alone.
+The backend is planned to move from the Pi 3 to a small x86-64 machine. What follows for the project:
 
-Restricting visibility to admins is feasible: enforced on the server, with the client only hiding the navigation.
-The narrow endpoint friends already use to pick a filament (materials, colours, photos in stock) stays as it is.
+- **Linux on both.** Debian or Ubuntu Server on the home server, as on the Pi. The bridge has one target
+  platform in two architectures (arm64, amd64); everything it needs – `pcscd` for the NFC reader, BlueZ for
+  Bluetooth, Tailscale, go2rtc, systemd – is at home there.
+- **Nothing may depend on the Pi.** No GPIO, no Pi-only packages. Native modules must build on both
+  architectures.
+- **Two devices need to be near the printer:** the NFC reader (USB, where the spools are handled) and Bluetooth
+  for the smart plug (a few metres). If the server does not stand next to the printer, the Pi stays as a small
+  satellite for those two and the bridge runs on the server. Hardware access therefore goes behind interfaces
+  that can also be served over the network. Where the server will stand is an open question to the owner.
+- **The Pi 3 limits stop being the design limit** (RAM, CPU), but passing the camera stream through without
+  re-encoding stays the right choice.
 
-**Timing:** after both bilingual branches have landed, and before any printer UI is built, so that UI is built
-once. Both conversions should use the same i18n core, otherwise the merge has to reconcile two. Backend work
-(phase 0 and 1) is independent and can run in parallel.
+## Smart plug (Voltcraft SEM6000)
 
-**If the apps stay separate,** the data ownership from [ARCHITECTURE.md](ARCHITECTURE.md) applies unchanged, and
-the nested submodule in `printing-queue-app` should be removed there.
+The printer is plugged into a Voltcraft SEM6000, a Bluetooth LE plug with an energy meter. Planned as work package
+AP-44: switch the printer on and off from the app, and record the energy of each print next to its filament
+cost. Switching off is never automatic while a print is running or the nozzle is hot.

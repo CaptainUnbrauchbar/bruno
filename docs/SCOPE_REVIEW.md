@@ -131,7 +131,7 @@ also applies to everything the bridge produces for people to read: error message
 
 | Phase | Content | Acceptance (short form) |
 | --- | --- | --- |
-| 0 Clarify | Remaining decision, three hardware spikes, scope v2 | A print started by script; a tag read and written; a file received from OrcaSlicer |
+| 0 Clarify | Three hardware spikes, scope v2 | A print started by script; a tag read and written; a file received from OrcaSlicer |
 | 1 Read | Bridge skeleton, MQTT state, live view in the PWA, camera, connectivity and operation | Status, AMS and camera live in the PWA; the mock runs without a printer; in sync again after a Wi-Fi dropout |
 | 2 Print | File parsing, FTPS, machine queue with plate clearance, pre-flight, slicer upload, link to requests | Two jobs in a row, the second starts only after confirmation, also after a restart of the bridge |
 | 3 Filament | NFC service, OpenSpool, spool data, slot assignment with K profile, deduction of usage | Scan a spool, insert it, the AMS shows material and colour; after the print the remaining weight is right |

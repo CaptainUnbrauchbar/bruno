@@ -1,105 +1,102 @@
 # Architecture and repo layout
 
 As of 2026-12-13. This follows the decisions in [DECISIONS.md](DECISIONS.md): our own bridge, direct access over
-the VPN, an outbound status channel. One decision is open (E4, merging the two apps). If the apps are merged, the
-two frontend columns below become one and the connection between them disappears; nothing else changes.
+the VPN, an outbound status channel, and one app instead of two.
 
-## The four repos
+**Transition:** today there are still two apps. `inventory-app` is being merged into `printing-queue-app`
+([MIGRATION.md](MIGRATION.md)); until the switch-over it stays a submodule here and keeps running. This document
+describes the target and marks what is different until then.
+
+## The repos
 
 | Repo | Role | Runs on | Visibility |
 | --- | --- | --- | --- |
-| `bye-bye-bambu` (this folder) | Umbrella: includes the three others as submodules, holds everything shared | – | private |
-| `bonzai-backend` | Bridge to the printer | Raspberry Pi in the home network | private |
-| `printing-queue-app` | UI for print requests and the printer | Cloudflare Worker (interim) | public |
-| `inventory-app` | UI for inventory and spools | Cloudflare Worker (interim) | public |
-
-Cloudflare is an interim host until a home server exists. New code must not depend on it: services stay free of
-Cloudflare APIs, and nothing is added that only exists there.
+| `bye-bye-bambu` (this folder) | Umbrella: includes the others as submodules, holds everything shared | – | private |
+| `bonzai-backend` | Bridge to the printer | Raspberry Pi 3 today, a small x86-64 home server soon | private |
+| `printing-queue-app` | The app: print requests, inventory (admins), printer view (admins) | Cloudflare Worker | public |
+| `inventory-app` | *Until the merge:* inventory and spools | Cloudflare Worker | public, archived afterwards |
 
 ## What belongs where
 
 ### `bye-bye-bambu` – shared, no runtime code
 
-- Scope, architecture, decisions, open-source overview (`docs/`)
-- Hardware setup: printer settings, Pi, NFC reader, VPN
+- Scope, architecture, decisions, migration plan, open-source overview (`docs/`)
+- Hardware setup: printer settings, server, NFC reader, smart plug, VPN
 - Work packages (issues, milestones, project board) for all repos
 - Rules for work across repo boundaries (`CLAUDE.md`)
 - Later: a script that starts everything locally
 
-### `bonzai-backend` – everything that touches the printer or the NFC reader
+### `bonzai-backend` – everything that touches the printer or other hardware
 
 - `PrinterService`: MQTT connection, state model, control commands, FTPS upload; mock fed with recorded messages
 - `QueueService`: machine queue, state machine, plate clearance
 - Parsing of `.gcode.3mf`, pre-flight, AMS mapping
 - `NfcService`: PC/SC reader, reading and writing OpenSpool; mock
+- `PowerService`: Bluetooth smart plug – switching and energy readings; mock
 - Slot assignment: `ams_filament_setting`, K profile, automatic slot detection
-- Computing usage per spool and reporting it to the inventory (with a buffer in case the internet is down)
+- Computing usage per spool and reporting it to the app (with a buffer in case the internet is down)
 - Upload endpoint for OrcaSlicer
-- Reporting events to the printing queue
-- Configuration for go2rtc, installation and operation on the Pi
-- REST and WebSocket API with an OpenAPI description – the contract for the apps
+- Reporting events to the app
+- Configuration for go2rtc, installation and operation on the server
+- REST and WebSocket API with an OpenAPI description – the contract for the app
 
-### `printing-queue-app` – requests and printer view
+It runs on Debian-family Linux on arm64 and amd64 and must not depend on Pi-specific hardware. The NFC reader and
+Bluetooth have to be near the printer; if the server is not, they are served by a small process on the Pi, which
+is why hardware access sits behind interfaces.
 
-Stays what it is (requests from friends). New, for the admin only:
+### `printing-queue-app` – the app
 
-- Section "Printer": live status, AMS, camera, control, HMS messages
-- Machine queue: assign a sliced file to a request, map filaments, start, plate clearance, skip objects
-- Endpoint for events from the bridge → request status and Web Push (push already exists there)
-- Settings: address and token of the bridge
+Three sections with one login:
 
-### `inventory-app` – spools
+- **Requests** (friends and admins): unchanged.
+- **Inventory** (admins only): everything from today's inventory app. New: fields on the spool for NFC UID, Bambu
+  filament ID, K profile and temperatures; "link / write tag" through the reader of the bridge, optionally Web NFC
+  on Android; "load into AMS slot"; a view of which spool is in which slot.
+- **Printer** (admins only): live status, AMS, camera, control, HMS messages; the machine queue with file upload,
+  filament mapping, start, plate clearance, skip objects; power switch and energy.
 
-Stays the only source for spools. New:
-
-- Fields on the spool: NFC UID, Bambu filament ID, K profile, temperatures (as `attributes`, possible without a
-  schema change)
-- "Link / write tag" through the reader on the Pi, optionally Web NFC on Android
-- "Load into AMS slot" and a view of which spool is in which slot
-- Usage bookings from the bridge through the existing endpoint `POST /api/items/:id/adjust`
-
-Every new screen is bilingual (English and German), like the rest of both apps.
+Also: an endpoint for events from the bridge (request status and Web Push, which already exists), and settings
+for the address and token of the bridge. Every screen is bilingual (English and German).
 
 ## Data ownership
 
-Every kind of data has exactly one owner. The others query it or hold at most a copy for lookups.
+Every kind of data has exactly one owner. The other side queries it or holds at most a copy for lookups.
 
 | Data | Owner | Note |
 | --- | --- | --- |
-| Spool: material, colour, remaining weight, NFC UID, filament ID, K profile | `inventory-app` | The bridge keeps a copy so that scanning and printing work without internet. |
-| A friend's request, its history, users, push subscriptions | `printing-queue-app` | Unchanged. |
-| Machine job (one plate of a `.gcode.3mf`), order, plate state | `bonzai-backend` | Can point to a request; a request can have several jobs. |
-| AMS assignment (slot → spool), print history of the machine | `bonzai-backend` | |
+| A friend's request, its history, users, push subscriptions | the app | Unchanged. |
+| Spool: material, colour, remaining weight, NFC UID, filament ID, K profile | the app | The bridge keeps a copy so that scanning and printing work without internet. Until the merge: `inventory-app`. |
+| Machine job (one plate of a `.gcode.3mf`), order, plate state | the bridge | Can point to a request; a request can have several jobs. |
+| AMS assignment (slot → spool), print history of the machine, energy per print | the bridge | |
 | Printer state | the printer | The bridge only holds it in memory. |
-| Printer credentials | `.env` on the Pi | Never in a database, never in a repo. |
+| Printer credentials | `.env` on the server | Never in a database, never in a repo. |
 
-**Terms:** a "request" is a friend's wish in the printing queue. A "job" is one run on the machine, in the bridge.
-The scope calls both "queue", which invites confusion.
+**Terms:** a "request" is a friend's wish in the app. A "job" is one run on the machine, in the bridge. The scope
+calls both "queue", which invites confusion.
 
-**Filament deduction:** only the bridge deducts, per spool and also after a cancelled print. The printing queue
-then marks a request as done with `deduct: false` and only shows grams and cost.
+**Filament deduction:** only the bridge deducts, per spool and also after a cancelled print. The app then marks a
+request as done without a deduction of its own and only shows grams and cost.
 
 ## Connections
 
 ```text
                           Internet
    ┌───────────────────────────┴───────────────────────────┐
-   │  Cloudflare (interim)                                 │
-   │  [printing-queue-app]  ──(service binding)──►  [inventory-app]
-   └────▲──────────────────────────▲───────────────────────┘
-        │ (3) events,              │ (4) book usage,
-        │     request status       │     fetch spools
-        │     HTTPS + API token    │     HTTPS + API token
-        │                          │
-   ┌────┴──────────────────────────┴────┐         home network
-   │  Raspberry Pi                      │
+   │  Cloudflare                                           │
+   │  [printing-queue-app]   requests · inventory · printer view
+   └────▲──────────────────────────────────────────────────┘
+        │ (3) events, request status, usage per spool;
+        │     fetch spools – HTTPS + API token, always started by the bridge
+        │
+   ┌────┴───────────────────────────────┐         home network
+   │  Server (Pi 3, later home server)  │
    │  [bonzai-backend]   [go2rtc]       │◄──(1) HTTPS + token over the VPN──  admin's browser
-   │       │  ▲              │          │        (REST, WebSocket, camera)       (PWA from Cloudflare)
-   │   USB │  │              │          │
-   │  [NFC reader]           │          │◄──(2) HTTP in the LAN──  OrcaSlicer (upload)
-   └───────┼─────────────────┼──────────┘
-           │ MQTTS 8883      │ RTSPS 322
-           │ FTPS 990        │
+   │    │ USB    │ Bluetooth  │         │        (REST, WebSocket, camera)       (PWA from Cloudflare)
+   │ [NFC reader] [smart plug]│         │
+   │                          │         │◄──(2) HTTP in the LAN──  OrcaSlicer (upload)
+   └───────┬──────────────────┼─────────┘
+           │ MQTTS 8883       │ RTSPS 322
+           │ FTPS 990         │
        [Bambu Lab P2S + AMS]
 ```
 
@@ -107,26 +104,26 @@ then marks a request as done with `deduct: false` and only shows grams and cost.
    there. Friends never see the printer.
 2. **Slicer:** OrcaSlicer uploads to the bridge inside the home network; the file becomes a job in the queue and
    never starts by itself.
-3. **Status outward:** the bridge reports events to the printing queue. The connection always starts at the Pi;
-   nothing is open from outside.
-4. **Inventory:** the bridge fetches spools and books usage. Without internet the booking waits in the bridge.
+3. **Status and inventory:** the bridge reports events and books usage in the app, and fetches the spools from
+   it. The connection always starts at the bridge; nothing is open from outside. Without internet the bookings
+   wait in the bridge.
 
-No router configuration is needed beyond fixed addresses (DHCP reservations) for the printer and the Pi.
+No router configuration is needed beyond fixed addresses (DHCP reservations) for the printer and the server.
 
 ## Working folder
 
 ```text
 bye-bye-bambu/            main repo
 ├─ README.md  CLAUDE.md  LICENSE
-├─ docs/                  DECISIONS.md, SCOPE_REVIEW.md, ARCHITECTURE.md, OPEN_SOURCE.md
-├─ scripts/               checks that CI runs
+├─ docs/                  DECISIONS.md, MIGRATION.md, SCOPE_REVIEW.md, ARCHITECTURE.md, OPEN_SOURCE.md
+├─ scripts/               checks (run locally; the CI workflow is switched off while the repo is private)
 ├─ bonzai-backend/        submodule
-├─ inventory-app/         submodule
-└─ printing-queue-app/    submodule (itself still contains an empty submodule inventory-app/)
+├─ printing-queue-app/    submodule (itself still contains an empty submodule inventory-app/)
+└─ inventory-app/         submodule, removed after the merge
 ```
 
-Every submodule stays a repo of its own with its own CI and releases. The main repo only records which commits of
-the three belong together.
+Every submodule stays a repo of its own with its own releases. The main repo only records which commits belong
+together.
 
 ### The nested submodule
 
@@ -138,5 +135,4 @@ and it can cause trouble:
 - There are two pins for the same repo, one here and one in the printing queue, and they drift apart.
 
 It does not break anything as long as submodules are initialised without `--recursive`, which is what the README
-and CI of this repo do. The clean fix is to remove the nested submodule from `printing-queue-app`; merging the two
-apps (E4) removes it as a side effect.
+of this repo says. The merge removes the nested submodule (AP-57).

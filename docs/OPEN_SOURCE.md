@@ -35,7 +35,7 @@ The bridge is MIT, like the apps. From that follows:
 
 | AP | Content | Building block | Kind |
 | --- | --- | --- | --- |
-| AP-00 | Remaining decision (E4), scope v2 | – | – |
+| AP-00 | Scope v2 (all decisions are taken) | – | – |
 | AP-01 | Printer spike: read status, upload a file, start a print, record messages | `curl`, `mosquitto_pub/sub`; procedure from BambuLab-P2S-Automation (MIT) | Template |
 | AP-02 | NFC spike: ACR1552U on the Pi, read a UID, write NDEF | `pcscd`, `pcsc-tools`, ACS driver `acsccid` | Program |
 | AP-03 | OrcaSlicer spike: upload a `.gcode.3mf` to a test endpoint | OrcaSlicer options `bbl_use_printhost`, `use_3mf` | Program |
@@ -48,8 +48,8 @@ The bridge is MIT, like the apps. From that follows:
 | AP-10 | Bridge skeleton: server, configuration, token check, database, CI | Hono, zod, SQLite – as in the apps | Library |
 | AP-11 | Printer connection and state model, reconnect, mock | `mqtt` (MIT); field meanings from ha-bambulab (MIT) and OpenBambuAPI | Library + template |
 | AP-12 | Live API (WebSocket, snapshot over REST) | Hono | Library |
-| AP-13 | Connectivity and operation: HTTPS over the VPN, service on the Pi, backup | Tailscale Serve, systemd | Program |
-| AP-14 | Printer view in the printing queue | – | Own code |
+| AP-13 | Connectivity and operation: HTTPS over the VPN, service on the Pi and on the home server, backup | Tailscale Serve, systemd | Program |
+| AP-14 | Printer view in the app | – | Own code |
 | AP-15 | Camera | go2rtc (MIT): pass RTSPS through as WebRTC/MSE without re-encoding | Program |
 
 ### Phase 2 – print
@@ -63,7 +63,7 @@ The bridge is MIT, like the apps. From that follows:
 | AP-24 | Print start and basic control (pause, resume, cancel, speed, light) | Commands from OpenBambuAPI | Own code |
 | AP-25 | Upload endpoint for OrcaSlicer (subset of the OctoPrint API) | – | Own code |
 | AP-26 | UI: queue, mapping, plate clearance, link to requests | – | Own code |
-| AP-27 | Print history and status reports to the printing queue | The app's existing API | Own code |
+| AP-27 | Print history and status reports to the app | The app's existing API | Own code |
 
 ### Phase 3 – filament
 
@@ -74,7 +74,7 @@ The bridge is MIT, like the apps. From that follows:
 | AP-32 | Spool fields in the inventory: NFC UID, filament ID, K profile | The existing `attributes` | Own code |
 | AP-33 | Slot assignment, `ams_filament_setting`, K profile, automatic slot detection | Procedure from OpenSpoolMan (MIT); idea from SpoolEase | Template |
 | AP-34 | Deduct usage per spool, also after a cancelled print, with a buffer | Calculation from OpenSpoolMan (MIT) | Template |
-| AP-35 | UI in the inventory: link a tag, load into a slot, AMS view | – | Own code |
+| AP-35 | UI in the inventory section: link a tag, load into a slot, AMS view | – | Own code |
 | AP-36 | Optional: Web NFC on Android | Browser API | Own code |
 
 ### Phase 4 – comfort
@@ -85,6 +85,23 @@ The bridge is MIT, like the apps. From that follows:
 | AP-41 | Skip objects | Command from OpenBambuAPI | Own code |
 | AP-42 | Extended control: temperatures, fans, axes, `gcode_line` | Commands from OpenBambuAPI | Own code |
 | AP-43 | HMS messages in plain text, English and German | Error catalogue from ha-bambulab (MIT) | Template (data) |
+| AP-44 | Smart plug Voltcraft SEM6000: switch the printer, energy per print | Protocol from Heckie75/voltcraft-sem-6000 (MIT); `trimm-b/sem6000` (MIT, Python) as a ready service or as the model for our own client | Template, possibly program |
+
+### App merge
+
+Bringing `inventory-app` into `printing-queue-app` ([MIGRATION.md](MIGRATION.md)). All of it is our own code moving
+between our own repos; nothing to reuse from outside.
+
+| AP | Content |
+| --- | --- |
+| AP-50 | Preconditions: both bilingual conversions on `main`, same core, same dependency versions |
+| AP-51 | Bring the inventory code in with its history, move it into place, build green |
+| AP-52 | Database: inventory tables as a migration, import that keeps IDs, seed data |
+| AP-53 | Access: inventory API under the admin prefix, refusal test for every route, longer secret for admins, one kind of API token |
+| AP-54 | Replace the HTTP integration by direct calls (filament picker, deduction, photos), switch-over flag |
+| AP-55 | UI: inventory as an admin section, navigation, page addresses, languages, offline cache |
+| AP-56 | Switch-over: release, export and import, verification, redirect release of the old app |
+| AP-57 | Clean-up: remove the old integration and the nested submodule, archive inventory-app, update this repo |
 
 ## Fork candidates
 
@@ -127,6 +144,17 @@ the backend (Git URL in `package.json`), not as another submodule in the main fo
 | [SpoolEase](https://github.com/yanshay/SpoolEase) | Apache-2.0 + Commons Clause | ESP32/Rust. Model for automatic slot detection and for backing up K profiles. No code. |
 | [Spoolman](https://github.com/Donkie/Spoolman) | MIT | Widely used spool inventory. Not needed, the inventory app already is one. |
 | [OpenPrintTag](https://github.com/OpenPrintTag/openprinttag-specification) | MIT | Prusa's tag standard (ISO 15693). The ACR1552U can read it – possible later. |
+
+### Smart plug
+
+| Project | Licence | For us |
+| --- | --- | --- |
+| [voltcraft-sem-6000](https://github.com/Heckie75/voltcraft-sem-6000) | MIT | Shell tool; its README is the protocol reference everyone else builds on. |
+| [sem6000](https://github.com/trimm-b/sem6000) | MIT | Async Python API: switch, live power, energy. Candidate if a Python hardware service is used anyway (see AP-30). |
+| [HA integration](https://github.com/Anty0/homeassistant-voltcraft_sem6000_spb012ble-integration) | MIT | Python, also covers the newer SEM6000 SE. Second reference. |
+| [sem6000-mqtt](https://github.com/magcode/sem6000-mqtt) | GPL-3.0 | Java bridge to MQTT. Read only. |
+
+No Node.js library exists for this plug.
 
 ### Building blocks
 

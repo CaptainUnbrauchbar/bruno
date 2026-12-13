@@ -10,13 +10,14 @@ shared, and includes three repos as submodules:
 Every submodule has its own `CLAUDE.md` with architecture and conventions. **It applies there and takes precedence
 over this file.**
 
-> **Status (2026-12-13):** planning. Scope reviewed; decisions E1–E3, E5, E6 taken, E4 (merge the two apps?) open
-> – see `docs/DECISIONS.md`. Do not start work that depends on E4 (any frontend work package) before it is
-> decided.
+> **Status (2026-12-13):** planning. Scope reviewed, all decisions taken (`docs/DECISIONS.md`). `inventory-app` is
+> being merged into `printing-queue-app`; that migration is coordinated from this repo (`docs/MIGRATION.md`). No
+> other frontend work package starts before the merge is done.
 
 ## Where things are
 
-- `docs/DECISIONS.md` – decisions and the owner's constraints (language, scale, hosting)
+- `docs/DECISIONS.md` – decisions and the owner's constraints (language, scale, hosting, home server)
+- `docs/MIGRATION.md` – plan for merging inventory-app into printing-queue-app
 - `docs/SCOPE_REVIEW.md` – review of the scope: corrections, gaps, phases
 - `docs/ARCHITECTURE.md` – what belongs in which repo, data ownership, connections
 - `docs/OPEN_SOURCE.md` – work packages (AP-xx) with existing open-source building blocks, licence rule
@@ -36,8 +37,8 @@ over this file.**
 - **Licence:** no code from AGPL/GPL projects or from projects without a licence (details in
   `docs/OPEN_SOURCE.md`).
 - **Scale:** one printer, two at most. No print-farm features.
-- **Hosting is interim:** Cloudflare only until a home server exists. Keep services free of Cloudflare APIs and add
-  nothing that only exists there.
+- **Hosting:** the PWA stays on Cloudflare. The backend runs on a Pi 3 today and on a small x86-64 home server
+  soon: Debian-family Linux, arm64 and amd64, nothing Pi-specific.
 - **Changes across repo boundaries:** commit in the respective submodule, by its rules. In the two apps `main` is
   protected: branch, push and pull request only after asking. Other agents may be working in a submodule's folder
   at the same time – do not change files there without checking its state first. Afterwards move the submodule
@@ -45,4 +46,5 @@ over this file.**
 - Shared documents belong here, not in a submodule.
 - No credentials, personal names or local paths in the repo.
 - The two new repos (`bye-bye-bambu`, `bonzai-backend`) are private. Do not make them public without asking.
-- Before finishing a change here: `node scripts/check-submodules.mjs` and `node scripts/check-links.mjs`.
+- Before finishing a change here: `node scripts/check-submodules.mjs` and `node scripts/check-links.mjs`. The CI
+  workflow that would run them is switched off on GitHub while the repo is private, so the local run is the check.

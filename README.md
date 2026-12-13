@@ -6,8 +6,9 @@ over NFC – without Bambu Cloud and without the Bambu phone app.
 This repository is the umbrella of the project. It contains no runtime code; it includes the parts as Git
 submodules and holds everything that concerns more than one of them.
 
-> **Status:** planning. The two apps are live (v1.0.0), the backend is a toolchain skeleton. The scope has been
-> reviewed and all decisions but one are taken: [docs/DECISIONS.md](docs/DECISIONS.md).
+> **Status:** planning. The two apps are live (v1.0.0) and are being merged into one
+> ([docs/MIGRATION.md](docs/MIGRATION.md)); the backend is a toolchain skeleton. The scope has been reviewed and
+> the decisions are taken: [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Parts
 
@@ -15,7 +16,7 @@ submodules and holds everything that concerns more than one of them.
 | --- | --- | --- |
 | [`bonzai-backend/`](https://github.com/CaptainUnbrauchbar/bonzai-backend) | Backend | Bridge on a Raspberry Pi: MQTT/FTPS to the printer, NFC reader, API for the apps |
 | [`printing-queue-app/`](https://github.com/CaptainUnbrauchbar/printing-queue-app) | Frontend | Print requests from friends, later also the printer view |
-| [`inventory-app/`](https://github.com/CaptainUnbrauchbar/inventory-app) | Frontend | Workshop inventory with the filament spools |
+| [`inventory-app/`](https://github.com/CaptainUnbrauchbar/inventory-app) | Frontend | Workshop inventory with the filament spools – being merged into the printing queue |
 
 What belongs in which repo and who owns which data: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -41,11 +42,13 @@ git add bonzai-backend inventory-app printing-queue-app
 git commit -m "chore: update submodules"
 ```
 
-Dependabot opens the same kind of update as a pull request once a week.
+Dependabot opens the same kind of update as a pull request once a week for the public apps. The pin of the private
+`bonzai-backend` is moved by hand.
 
 ## Checks
 
-CI runs two scripts without dependencies; both also run locally with Node 24 or newer:
+Two scripts without dependencies, run with Node 24 or newer. The CI workflow that runs them is switched off on
+GitHub while the repo is private (`gh workflow enable ci.yml` turns it on again):
 
 ```bash
 node scripts/check-submodules.mjs      # .gitmodules and pins are consistent, pinned commits exist on GitHub
@@ -54,7 +57,8 @@ node scripts/check-links.mjs           # relative links in the Markdown files re
 
 ## Documentation
 
-- [docs/DECISIONS.md](docs/DECISIONS.md) – decisions taken and the one still open
+- [docs/DECISIONS.md](docs/DECISIONS.md) – decisions and constraints
+- [docs/MIGRATION.md](docs/MIGRATION.md) – plan for merging the inventory app into the printing queue
 - [docs/SCOPE_REVIEW.md](docs/SCOPE_REVIEW.md) – review of the scope: corrections, gaps, recommendations, phases
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) – repo layout, data ownership, connections
 - [docs/OPEN_SOURCE.md](docs/OPEN_SOURCE.md) – work packages and what already exists as open source
