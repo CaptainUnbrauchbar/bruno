@@ -48,7 +48,7 @@ The bridge is MIT, like the apps. From that follows:
 | AP-10 | Bridge skeleton: server, configuration, token check, database, CI | Hono, zod, SQLite – as in the apps | Library |
 | AP-11 | Printer connection and state model, reconnect, mock | `mqtt` (MIT); field meanings from ha-bambulab (MIT) and OpenBambuAPI | Library + template |
 | AP-12 | Live API (WebSocket, snapshot over REST) | Hono | Library |
-| AP-13 | Connectivity and operation: HTTPS over the VPN, service on the Pi and on the home server, backup | Tailscale Serve, systemd | Program |
+| AP-13 | Connectivity and operation: HTTPS over the VPN, roles `core` / `satellite` / `all`, services on the server and the Pi, backup | Tailscale Serve, systemd | Program |
 | AP-14 | Printer view in the app | – | Own code |
 | AP-15 | Camera | go2rtc (MIT): pass RTSPS through as WebRTC/MSE without re-encoding | Program |
 
@@ -64,6 +64,7 @@ The bridge is MIT, like the apps. From that follows:
 | AP-25 | Upload endpoint for OrcaSlicer (subset of the OctoPrint API) | – | Own code |
 | AP-26 | UI: queue, mapping, plate clearance, link to requests | – | Own code |
 | AP-27 | Print history and status reports to the app | The app's existing API | Own code |
+| AP-45 | Touch panel at the printer: kiosk page on the Pi's display for plate clearance, pause, spool loading, AMS, power | Chromium in kiosk mode under `labwc` or `cage` (programs); the page itself is ours | Program + own code |
 
 ### Phase 3 – filament
 

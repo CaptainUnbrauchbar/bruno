@@ -17,8 +17,8 @@ As of 2026-12-13. The numbers (E1–E6) come from the scope review. All six are 
   English and German.
 - **Scale:** one printer today, two at most. No print-farm features: no printer groups, billing, batch orders or
   dispatch across printers.
-- **Hosting:** the PWA stays on Cloudflare. The backend runs on a Raspberry Pi 3 today and moves to a small
-  silent home server soon (Dell Wyse 5070 class, x86-64). See "Home server" below.
+- **Hosting:** the PWA stays on Cloudflare. The backend runs on a Raspberry Pi 3 today and moves to a fanless
+  x86-64 home server; the Pi stays at the printer. See "Hardware" below.
 - **CI:** the CI workflows of the two private repos are switched off on GitHub (no Actions minutes for private
   repos on this account). The checks are run locally before every push. Re-enable with
   `gh workflow enable ci.yml` once that changes or the repos are public.
@@ -72,24 +72,41 @@ The inventory becomes a section of the printing queue that only admins can see. 
 
 Only the bridge deducts filament.
 
-## Home server
+## Hardware: home server and the Pi at the printer
 
-The backend is planned to move from the Pi 3 to a small x86-64 machine. What follows for the project:
+Decided by the owner on 2026-12-13.
 
-- **Linux on both.** Debian or Ubuntu Server on the home server, as on the Pi. The bridge has one target
-  platform in two architectures (arm64, amd64); everything it needs – `pcscd` for the NFC reader, BlueZ for
-  Bluetooth, Tailscale, go2rtc, systemd – is at home there.
-- **Nothing may depend on the Pi.** No GPIO, no Pi-only packages. Native modules must build on both
-  architectures.
-- **Two devices need to be near the printer:** the NFC reader (USB, where the spools are handled) and Bluetooth
-  for the smart plug (a few metres). If the server does not stand next to the printer, the Pi stays as a small
-  satellite for those two and the bridge runs on the server. Hardware access therefore goes behind interfaces
-  that can also be served over the network. Where the server will stand is an open question to the owner.
-- **The Pi 3 limits stop being the design limit** (RAM, CPU), but passing the camera stream through without
+| Device | Hardware | Role |
+| --- | --- | --- |
+| Home server | MINIX Z150-0dB, fanless: Intel N150, 16 GB RAM, 512 GB NVMe | Runs the bridge: printer connection, queue, database, API, camera proxy, VPN endpoint |
+| Pi at the printer | Raspberry Pi 3 with a Waveshare 7-inch DSI touch display (1280 × 800) | Satellite: NFC reader, Bluetooth to the smart plug, touch panel |
+
+What follows for the project:
+
+- **Linux on both.** Debian or Ubuntu Server on the home server (it ships with Windows 11 Pro, which is
+  replaced), Raspberry Pi OS (64-bit) on the Pi. Everything the bridge needs – `pcscd` for the NFC reader, BlueZ
+  for Bluetooth, Tailscale, go2rtc, systemd – is at home there.
+- **One codebase, three roles.** `bonzai-backend` is started with a role: `all` (everything on the Pi, as long as
+  there is no server), `core` (the server) or `satellite` (the Pi next to a server). The satellite only serves
+  its hardware – NFC events, plug switching and readings – to the core over the home network, with a token.
+  Nothing may depend on Pi-specific hardware such as GPIO; native modules must build on arm64 and amd64.
+- **A touch panel at the printer** (work package AP-45). The Pi shows a small page in kiosk mode for what is done
+  standing at the machine: confirming that the plate is clear, pause and cancel, loading a scanned spool into a
+  slot, the AMS, light and power. It is served by the bridge inside the home network, so it works without
+  internet and without the app on Cloudflare. It gets its own token with few rights: no file upload, no G-code,
+  no settings. English and German like every other screen.
+- **Keep the Pi light.** It has 1 GB of RAM and will run a browser. No live camera on the panel (the printer is
+  right there), no bridge core once the server exists.
+- **The Pi 3 limits stop being the design limit** for the bridge, but passing the camera stream through without
   re-encoding stays the right choice.
+
+Checked for the display: Waveshare's wiki for the 7inch DSI LCD (E) lists the Pi 3B and 3B+ as compatible. It
+connects with the included 15-pin cable, is powered from the Pi's 5 V pins through spring contacts and uses the
+KMS driver on Raspberry Pi OS Bookworm or newer. Its power draw is not documented; the Pi, the display and the USB
+NFC reader together need a strong 5 V supply.
 
 ## Smart plug (Voltcraft SEM6000)
 
-The printer is plugged into a Voltcraft SEM6000, a Bluetooth LE plug with an energy meter. Planned as work package
-AP-44: switch the printer on and off from the app, and record the energy of each print next to its filament
+The printer is plugged into a Voltcraft SEM6000, a Bluetooth LE plug with an energy meter. It is reached from the Pi
+at the printer. Planned as work package AP-44: switch the printer on and off from the app, and record the energy of each print next to its filament
 cost. Switching off is never automatic while a print is running or the nozzle is hot.
