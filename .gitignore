@@ -10,3 +10,6 @@ node_modules
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Separate clones for work that must not disturb agents in the submodule folders
+.work/
