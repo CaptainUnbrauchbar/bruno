@@ -49,6 +49,20 @@ on which its branch is based).
    `printqueue` by a new migration, in their final form. The rows come over through the inventory app's own JSON
    export and a new import endpoint for admins that keeps IDs and timestamps. IDs must not change: printed QR
    labels and `jobs.spool_id` point to them. The import stays in the app as "restore from backup".
+
+   What the import has to get right (checked against the export by the agent working in inventory-app):
+
+   - **IDs are never reused.** The export carries every column of the three tables but not the AUTOINCREMENT
+     high-water mark. If the newest items were deleted before the export, a plain insert would hand their IDs out
+     again and an old label would open the wrong item. So after inserting, the import raises the counter of each
+     table to at least 1,000 above the highest imported ID. If the file carries explicit counters (`sequences`),
+     the higher value wins. The export is not changed for this.
+   - **It replaces, it does not merge.** An import overwrites the three inventory tables as a whole, in one
+     transaction, and asks for an explicit confirmation when they are not empty.
+   - **Categories are linked by name**, case-insensitively. The built-in categories "Filament" and "Sonstiges" must
+     exist afterwards; "Sonstiges" stays the stored value in both languages.
+   - **Locations form a tree:** parents are inserted before their children.
+   - Derived fields in the export (`path`, `depth`, counts, `location_path`, `is_low`) are ignored.
 6. **Images stay where they are.** The existing R2 bucket `inventory-images` is bound to the merged Worker as a
    second bucket. No object is copied and the stored keys stay valid.
 7. **Page addresses.** The inventory list moves from `/` to `/inventory`. All other inventory pages keep their
