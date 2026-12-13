@@ -1,0 +1,2 @@
+# Einheitlich LF im Repo und im Arbeitsverzeichnis, unabhängig von core.autocrlf.
+* text=auto eol=lf

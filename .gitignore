@@ -1,0 +1,12 @@
+node_modules
+*.log
+.env
+.env.*
+*.local
+
+# Persönliche Claude-Code-Einstellungen
+.claude/settings.local.json
+
+# Betriebssystem
+.DS_Store
+Thumbs.db

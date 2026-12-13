@@ -1,0 +1,12 @@
+[submodule "bonzai-backend"]
+	path = bonzai-backend
+	url = https://github.com/CaptainUnbrauchbar/bonzai-backend.git
+	branch = main
+[submodule "inventory-app"]
+	path = inventory-app
+	url = https://github.com/CaptainUnbrauchbar/inventory-app.git
+	branch = main
+[submodule "printing-queue-app"]
+	path = printing-queue-app
+	url = https://github.com/CaptainUnbrauchbar/printing-queue-app.git
+	branch = main
