@@ -1,25 +1,20 @@
 # bye-bye-bambu
 
-Our own cloud-free control for a Bambu Lab P2S with AMS: print queue, live status, camera and filament management
-over NFC – without Bambu Cloud and without the Bambu phone app.
+Your own cloud-free control for a Bambu Lab Printer with AMS: print queue, live status, camera and filament management
+over NFC – without Bambu Cloud and without the Bambu phone app (currently being developed for P2S and AMS 2 Pro, different printers planned).
 
 This repository is the umbrella of the project. It contains no runtime code; it includes the parts as Git
 submodules and holds everything that concerns more than one of them.
 
-> **Status:** planning. The app is live (v1.2.5): print requests and, for admins, the workshop inventory – the
-> former separate inventory app is merged into it ([docs/MIGRATION.md](docs/MIGRATION.md)). The backend is a
-> toolchain skeleton. The scope has been reviewed and rewritten ([docs/PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md)),
-> and the decisions are taken: [docs/DECISIONS.md](docs/DECISIONS.md).
+> **Status:** planning. 
+> The app is live (v1.2.5): print requests for friends/guests and workshop inventory access for admins. Backend is a skeleton and work in progress.
 
 ## Parts
 
 | Folder | Repo | Role |
 | --- | --- | --- |
 | [`bonzai-backend/`](https://github.com/CaptainUnbrauchbar/bonzai-backend) | Backend | Bridge on the home server at the printer: MQTT/FTPS to the printer, NFC reader, smart plug, touch panel, API for the app |
-| [`printing-queue-app/`](https://github.com/CaptainUnbrauchbar/printing-queue-app) | Frontend | The app: print requests from friends; for admins the workshop inventory with the filament spools, later the printer view |
-
-The former [`inventory-app`](https://github.com/CaptainUnbrauchbar/inventory-app) is merged into the app and
-archived; its address redirects there.
+| [`printing-queue-app/`](https://github.com/CaptainUnbrauchbar/printing-queue-app) | Frontend | The app: print requests from API, admins, friends. For admins access to workshop inventory with filament spools, parts, later printer view |
 
 What belongs in which repo and who owns which data: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
