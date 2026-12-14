@@ -1,25 +1,25 @@
 # bye-bye-bambu (main project)
 
 Umbrella repo for the cloud-free control of a Bambu Lab P2S with AMS. It contains no runtime code, only what is
-shared, and includes three repos as submodules:
+shared, and includes two repos as submodules:
 
 - `bonzai-backend/` – bridge on the home server at the printer (toolchain skeleton, no printer code yet)
-- `printing-queue-app/` – printing queue (PWA on Cloudflare, v1.0.0)
-- `inventory-app/` – workshop inventory with filament spools (PWA on Cloudflare, v1.0.0)
+- `printing-queue-app/` – the app: print requests, and for admins the workshop inventory with the filament spools
+  (PWA on Cloudflare, v2.0.0)
 
 Every submodule has its own `CLAUDE.md` with architecture and conventions. **It applies there and takes precedence
 over this file.**
 
-> **Status (2026-12-13):** planning. Scope reviewed, all decisions taken (`docs/DECISIONS.md`). `inventory-app` is
-> being merged into `printing-queue-app`; that migration is coordinated from this repo (`docs/MIGRATION.md`). No
-> other frontend work package starts before the merge is done.
+> **Status (2026-12-14):** planning. Scope reviewed, all decisions taken (`docs/DECISIONS.md`). The former
+> `inventory-app` is merged into `printing-queue-app` and archived (`docs/MIGRATION.md`). Next: phase 0, the
+> spikes at the printer.
 
 ## Where things are
 
 - `docs/PROJECT_SCOPE.md` – the project scope (version 2): goals, binding hardware and protocol constraints
   (section 4), modules, phases with acceptance criteria
 - `docs/DECISIONS.md` – decisions and the owner's constraints (language, scale, hosting, home server)
-- `docs/MIGRATION.md` – plan for merging inventory-app into printing-queue-app
+- `docs/MIGRATION.md` – how inventory-app was merged into printing-queue-app (done 2026-12-14)
 - `docs/SCOPE_REVIEW.md` – review of the original scope (history; its corrections are applied in the scope)
 - `docs/ARCHITECTURE.md` – what belongs in which repo, data ownership, connections
 - `docs/OPEN_SOURCE.md` – work packages (AP-xx) with existing open-source building blocks, licence rule

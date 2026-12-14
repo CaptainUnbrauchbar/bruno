@@ -36,8 +36,8 @@ call an unencrypted address in it (mixed content). So a **bridge** in the home n
 the printer, and the admin's browser reaches it through the VPN at an HTTPS address with a valid certificate.
 
 **Repos:** `bonzai-backend` is the bridge, including the touch-panel page. `printing-queue-app` is the one app on
-Cloudflare: requests (friends and admins), inventory and printer view (admins only). `inventory-app` is merged
-into it and then archived. The umbrella `bye-bye-bambu` holds the shared documents and the work packages.
+Cloudflare: requests (friends and admins), inventory and printer view (admins only). The former `inventory-app`
+is merged into it (version 2.0.0) and archived. The umbrella `bye-bye-bambu` holds the shared documents and the work packages.
 
 | Device | Hardware | Role |
 | --- | --- | --- |
@@ -321,7 +321,7 @@ Every kind of data has exactly one owner; the other side queries it or keeps at 
 | Entity | Owner | Core fields / note |
 | --- | --- | --- |
 | **Request** | App | Unchanged, `queued → printing → done → picked_up`; follows the reports of its jobs. Users and push subscriptions stay in the app too |
-| **Spool** | App | Inventory item of type filament: material, colour, remaining weight (`quantity`). New in its `attributes` (AP-32): `nfc_uid` (unique), filament ID (`tray_info_idx`), K profile, nozzle temperature from/to. Until the merge in `inventory-app` |
+| **Spool** | App | Inventory item of type filament: material, colour, remaining weight (`quantity`). New in its `attributes` (AP-32): `nfc_uid` (unique), filament ID (`tray_info_idx`), K profile, nozzle temperature from/to |
 | **`Job`** | Bridge | `id`, `request_id` (nullable), `filename`, `file_path`, `plate`, `thumbnail_path`, `queue_position`, `status` (`QUEUED`, `UPLOADING`, `PRINTING`, `PAUSED`, `COMPLETED`, `FAILED`, `CANCELLED`; the full state machine is AP-22's), `estimated_time_s`, `required_filaments_json`, `ams_mapping_json`, `bed_leveling`, `flow_cali`, `timelapse`, `created_at`, `started_at`, `finished_at` |
 | **`PlateState`** | Bridge | `state` (`clear`, `occupied`, `unknown`), `since`; one per printer, `unknown` after every start of the bridge |
 | **`AmsAssignment`** | Bridge | `ams_id`, `tray_id` (external spool `255` / `254`), `spool_id` (→ spool in the app) |
@@ -343,7 +343,7 @@ alongside the print phase.
 | Phase (milestone) | Work packages | Depends on |
 | --- | --- | --- |
 | 0 – Clarify | AP-00 to AP-03 (AP-04 dropped) | – |
-| App merge | AP-50 to AP-57 | Both apps bilingual on `main`; runs alongside phase 0 |
+| App merge | AP-50 to AP-57 – done on 2026-12-14 | Both apps bilingual on `main`; runs alongside phase 0 |
 | 1 – Read | AP-10 to AP-15 | Phase 0 |
 | 2 – Print | AP-20 to AP-27, AP-45 | Phase 1; AP-25 also on AP-03 |
 | 3 – Filament | AP-30 to AP-36 | Phase 1; the deduction (AP-34) needs the jobs of phase 2 |
@@ -363,7 +363,7 @@ a phase is done when the following holds.
 - OrcaSlicer uploads a `.gcode.3mf` to a test endpoint.
 - This scope exists (AP-00), and deviations found above are written back into it.
 
-**App merge**
+**App merge** – met on 2026-12-14 ([MIGRATION.md](MIGRATION.md))
 
 - The inventory is an admin-only section of `printing-queue-app`; a test calls every inventory route as a
   non-admin and gets a refusal.

@@ -3,9 +3,8 @@
 As of 2026-12-14. This follows the decisions in [DECISIONS.md](DECISIONS.md): our own bridge on one home server,
 direct access over the VPN, an outbound status channel, and one app instead of two.
 
-**Transition:** today there are still two apps. `inventory-app` is being merged into `printing-queue-app`
-([MIGRATION.md](MIGRATION.md)); until the switch-over it stays a submodule here and keeps running. This document
-describes the target and marks what is different until then.
+The two former apps are one since printing-queue-app 2.0.0 (2026-12-14). The former `inventory-app` is archived
+and its address redirects to the app ([MIGRATION.md](MIGRATION.md)).
 
 ## The repos
 
@@ -14,7 +13,7 @@ describes the target and marks what is different until then.
 | `bye-bye-bambu` (this folder) | Umbrella: includes the others as submodules, holds everything shared | – | private |
 | `bonzai-backend` | Bridge to the printer | Home server (MINIX Z150-0dB) at the printer | private |
 | `printing-queue-app` | The app: print requests, inventory (admins), printer view (admins) | Cloudflare Worker | public |
-| `inventory-app` | *Until the merge:* inventory and spools | Cloudflare Worker | public, archived afterwards |
+| `inventory-app` | *Retired:* only a redirect to the app | Cloudflare Worker | archived, no longer a submodule |
 
 ## What belongs where
 
@@ -52,7 +51,7 @@ or in containers is still open ([DECISIONS.md](DECISIONS.md)).
 Three sections with one login:
 
 - **Requests** (friends and admins): unchanged.
-- **Inventory** (admins only): everything from today's inventory app. New: fields on the spool for NFC UID, Bambu
+- **Inventory** (admins only): everything from the former inventory app. New: fields on the spool for NFC UID, Bambu
   filament ID, K profile and temperatures; "link / write tag" through the reader of the bridge, optionally Web NFC
   on Android; "load into AMS slot"; a view of which spool is in which slot.
 - **Printer** (admins only): live status, AMS, camera, control, HMS messages; the machine queue with file upload,
@@ -68,7 +67,7 @@ Every kind of data has exactly one owner. The other side queries it or holds at 
 | Data | Owner | Note |
 | --- | --- | --- |
 | A friend's request, its history, users, push subscriptions | the app | Unchanged. |
-| Spool: material, colour, remaining weight, NFC UID, filament ID, K profile | the app | The bridge keeps a copy so that scanning and printing work without internet. Until the merge: `inventory-app`. |
+| Spool: material, colour, remaining weight, NFC UID, filament ID, K profile | the app | The bridge keeps a copy so that scanning and printing work without internet. |
 | Machine job (one plate of a `.gcode.3mf`), order, plate state | the bridge | Can point to a request; a request can have several jobs. |
 | AMS assignment (slot → spool), print history of the machine, energy per print | the bridge | |
 | Printer state | the printer | The bridge only holds it in memory. |
@@ -127,21 +126,9 @@ bye-bye-bambu/            main repo
 │                         OPEN_SOURCE.md
 ├─ scripts/               checks (run locally; the CI workflow is switched off while the repo is private)
 ├─ bonzai-backend/        submodule
-├─ printing-queue-app/    submodule (itself still contains an empty submodule inventory-app/)
-└─ inventory-app/         submodule, removed after the merge
+└─ printing-queue-app/    submodule
 ```
 
 Every submodule stays a repo of its own with its own releases. The main repo only records which commits belong
-together.
-
-### The nested submodule
-
-`printing-queue-app` includes `inventory-app` as a submodule of its own. Next to the main repo that is redundant,
-and it can cause trouble:
-
-- A recursive clone or `git submodule update --init --recursive` fetches the inventory app twice. Two copies in
-  one working folder invite edits in the wrong one.
-- There are two pins for the same repo, one here and one in the printing queue, and they drift apart.
-
-It does not break anything as long as submodules are initialised without `--recursive`, which is what the README
-of this repo says. The merge removes the nested submodule (AP-57).
+together. Until version 2.0.0 the printing queue included `inventory-app` as a nested submodule of its own; the
+merge removed it, so there are no nested submodules any more.

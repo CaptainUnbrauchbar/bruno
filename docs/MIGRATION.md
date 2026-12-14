@@ -3,6 +3,11 @@
 Decided by the owner on 2026-12-13. The migration is coordinated from this repo; the detail decisions below are
 taken here. Work packages: AP-50 to AP-57 (milestone "App merge").
 
+> **Done on 2026-12-14.** printing-queue-app 2.0.0 is live with the inventory as an admin section, the data is
+> imported (1 location, 10 categories, 32 items; IDs, photos and spools checked), the old address redirects
+> (inventory-app 1.1.0) and the inventory-app repo is archived. The rest of this document is kept as the record of
+> how it was done; [What happened](#what-happened) has the actual sequence.
+
 ## Target
 
 One app instead of two: the repo and the Worker `printing-queue-app`, at the address it has today. The inventory
@@ -71,33 +76,39 @@ on which its branch is based).
 8. **Languages.** The inventory catalogs move in under their own namespaces. Where both apps have the same
    namespace (`common`, `nav`, `login`, `more`, `tokens`), the printing queue's entries stay and missing ones are
    added.
-9. **Switch-over by flag.** After the merged app is deployed it still reads spools from the old app, as today.
-   A successful import sets `inventory_migrated` in `app_settings`; from then on it uses its own tables. The old
-   integration (service binding, `INVENTORY_URL`, token) is removed one release later.
+9. **No switch-over flag.** *Superseded on 2026-12-14.* The first plan kept reading spools from the old app
+   over HTTP until a flag was set by the import, and removed that integration one release later. The owner
+   decided that the old app must become completely obsolete, so the switch and the whole HTTP integration were
+   removed before the release: the merged app always uses its own tables. The JSON import stays as "Import &
+   restore" – it brought the old data in and doubles as "restore from backup".
 10. **The old address.** The last release of inventory-app is a redirect to the merged app, together with a
     service worker that unregisters itself and clears its caches – otherwise installed copies of the old PWA keep
     showing the old app from cache. After that the repo is archived.
 11. **Backups and cron.** One weekly backup covers requests and inventory. The inventory's own cron entry is
     dropped; the printing queue already runs daily.
 
-## Sequence
+## What happened
 
-| Step | What | Who |
-| --- | --- | --- |
-| 0 | Both bilingual conversions are on `main` | agents in the two repos; this session merges |
-| 1 | Branch `feat/inventory-merge` in printing-queue-app: AP-51 to AP-55, all checks green, pull request, merge | this session |
-| 2 | Release of the merged app (version 2.0.0). The old app keeps running and stays authoritative | this session tags |
-| 3 | Switch-over: export from the old app, import into the merged app, compare counts, check photos and a few spools by hand. The flag flips | owner present |
-| 4 | Last release of inventory-app: redirect and self-removing service worker – only after step 3 is confirmed | this session |
-| 5 | Clean-up release of the merged app, archive inventory-app, remove its submodule here, update the docs | this session |
+All on 2026-12-14:
 
-Between steps 2 and 3 nothing changes for friends. Between 3 and 4 the old inventory must not be edited any more.
+| Step | What |
+| --- | --- |
+| 0 | Both bilingual conversions on `main` (printing-queue-app #4, inventory-app #4 and #6) |
+| 1 | Branch `feat/inventory-merge`: inventory code with its history (subtree), backend, UI, docs; then the HTTP integration and the switch removed (decision 9) and the remaining repo texts switched to English |
+| 2 | printing-queue-app #5 merged as a merge commit; tag `v2.0.0` – the release workflow applied migration `0005_inventory` and deployed. `APP_CONFIG_JSON` got `"language": "de"` first, so the instance stays German |
+| 3 | Data moved with the owner's admin API tokens: export from the old app, `POST /api/admin/inventory/import` into the merged one. Checked: counts 1/10/32 equal, all 32 items equal in ID, name, quantity and photo key, all 32 photos served, the filament picker lists the 32 spools with photos |
+| 4 | inventory-app #8 merged, tag `v1.1.0`: pages redirect with 308 to the same path, the API answers 410, installed copies remove their service worker. Repo archived |
+| 5 | Here: submodule `inventory-app` removed, docs updated, AP-51 to AP-57 closed |
+
+Untouched and kept: the old D1 database `inventory` and the bucket `inventory-images`, which the merged app now
+serves the photos from. The owner can delete the old database by hand once sure, and should revoke the two admin
+API tokens that were handed over for the move.
 
 ## Way back
 
-Until step 4 the old app is untouched. Clearing the flag makes the merged app read from it again. The migration
-never deletes the old database `inventory` or the bucket `inventory-images`; the owner removes the old database
-later by hand.
+The old database is untouched. To go back, the old app's code (tag `v1.0.0` of inventory-app) can be deployed
+again after un-archiving the repo; the merged app's inventory can be restored from any export or backup with the
+import.
 
 ## Cloudflare: what is needed
 
@@ -111,10 +122,12 @@ To be confirmed at the first deployment: the API token stored in the printing-qu
 use the bucket `inventory-images`. If that token is limited to single buckets, the deployment fails with a clear
 message and the token needs that bucket added.
 
-Pull requests are merged by this session once their checks are green (the owner's go-ahead of 2026-12-13), and it
-also pushes and releases once the work is finished and verified (go-ahead of 2026-12-14). What stays with the
-owner: the switch-over of the data in step 3, which needs an admin login in both apps (or admin API tokens handed
-over for it), and later deleting the old database and the old secrets.
+Confirmed at the release: the token may use the bucket; the deployment bound it without complaint.
+
+Pull requests were merged by the umbrella session once their checks were green (the owner's go-ahead of
+2026-12-13), and it pushed and released once the work was finished and verified (go-ahead of 2026-12-14). The
+data move used admin API tokens the owner handed over. What stays with the owner: deleting the old database and
+the old secrets and tokens.
 
 ## What changes for scripts and agents
 

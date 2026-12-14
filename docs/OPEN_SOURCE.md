@@ -90,8 +90,8 @@ The bridge is MIT, like the apps. From that follows:
 
 ### App merge
 
-Bringing `inventory-app` into `printing-queue-app` ([MIGRATION.md](MIGRATION.md)). All of it is our own code moving
-between our own repos; nothing to reuse from outside.
+Bringing `inventory-app` into `printing-queue-app` ([MIGRATION.md](MIGRATION.md)) – done on 2026-12-14. All of it
+was our own code moving between our own repos; nothing to reuse from outside.
 
 | AP | Content |
 | --- | --- |
@@ -99,7 +99,7 @@ between our own repos; nothing to reuse from outside.
 | AP-51 | Bring the inventory code in with its history, move it into place, build green |
 | AP-52 | Database: inventory tables as a migration, import that keeps IDs, seed data |
 | AP-53 | Access: inventory API under the admin prefix, refusal test for every route, longer secret for admins, one kind of API token |
-| AP-54 | Replace the HTTP integration by direct calls (filament picker, deduction, photos), switch-over flag |
+| AP-54 | Replace the HTTP integration by direct calls (filament picker, deduction, photos); the planned switch-over flag was dropped |
 | AP-55 | UI: inventory as an admin section, navigation, page addresses, languages, offline cache |
 | AP-56 | Switch-over: release, export and import, verification, redirect release of the old app |
 | AP-57 | Clean-up: remove the old integration and the nested submodule, archive inventory-app, update this repo |
@@ -143,7 +143,7 @@ the backend (Git URL in `package.json`), not as another submodule in the main fo
 | [OpenSpool](https://github.com/spuder/OpenSpool) | its own (see repo) | Provides the tag format. The firmware is for the ESP32 and of no use here. |
 | [OpenSpoolMan](https://github.com/drndos/openspoolman) | MIT | Python. Slot assignment and usage deduction on a Bambu printer; requires Spoolman. Template for AP-33/34. |
 | [SpoolEase](https://github.com/yanshay/SpoolEase) | Apache-2.0 + Commons Clause | ESP32/Rust. Model for automatic slot detection and for backing up K profiles. No code. |
-| [Spoolman](https://github.com/Donkie/Spoolman) | MIT | Widely used spool inventory. Not needed, the inventory app already is one. |
+| [Spoolman](https://github.com/Donkie/Spoolman) | MIT | Widely used spool inventory. Not needed, the app's inventory already is one. |
 | [OpenPrintTag](https://github.com/OpenPrintTag/openprinttag-specification) | MIT | Prusa's tag standard (ISO 15693). The ACR1552U can read it – possible later. |
 
 ### Smart plug
