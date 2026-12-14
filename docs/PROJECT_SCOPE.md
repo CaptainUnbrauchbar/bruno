@@ -2,11 +2,11 @@
 
 Cloud-free print queue, printer control and filament management for one Bambu Lab P2S with AMS.
 
-Version 2, as of 2026-12-14. It replaces the German original (version 1, kept in the Git history of
-`bonzai-backend`) and applies the corrections and gaps of [SCOPE_REVIEW.md](SCOPE_REVIEW.md) with the decisions in
-[DECISIONS.md](DECISIONS.md). In more detail: repos, data ownership and connections in
-[ARCHITECTURE.md](ARCHITECTURE.md); work packages (AP-xx, the issues of this repo) and their building blocks in
-[OPEN_SOURCE.md](OPEN_SOURCE.md); the app merge in [MIGRATION.md](MIGRATION.md).
+Version 2, as of 2026-12-14; slicing on the server (module 8) added on 2026-12-15. It replaces the German original
+(version 1, kept in the Git history of `bonzai-backend`) and applies the corrections and gaps of
+[SCOPE_REVIEW.md](SCOPE_REVIEW.md) with the decisions in [DECISIONS.md](DECISIONS.md). In more detail: repos, data
+ownership and connections in [ARCHITECTURE.md](ARCHITECTURE.md); work packages (AP-xx, the issues of this repo) and
+their building blocks in [OPEN_SOURCE.md](OPEN_SOURCE.md); the app merge in [MIGRATION.md](MIGRATION.md).
 
 **Not yet tested on the owner's hardware.** The hardware and protocol statements are backed by public
 documentation and by other people's projects, several of them tested on a P2S. Section 4 names the work package
@@ -43,7 +43,7 @@ work packages.
 | Device | Hardware | Role |
 | --- | --- | --- |
 | Printer | Bambu Lab P2S with an AMS 2 Pro | Wi-Fi only (no Ethernet port), fixed address, a USB stick inserted. The AMS 2 Pro has its own power supply |
-| Home server, at the printer | MINIX Z150-0dB, fanless: Intel N150, 16 GB RAM, 512 GB NVMe; minimal Debian without a desktop (section 3) | Runs everything: the bridge (printer connection, queue, database, API, slicer upload), go2rtc, Tailscale, the kiosk for the touch panel |
+| Home server, at the printer | MINIX Z150-0dB, fanless: Intel N150, 16 GB RAM, 512 GB NVMe; minimal Debian without a desktop (section 3) | Runs everything: the bridge (printer connection, queue, database, API, slicer upload, slicing), go2rtc, Tailscale, the kiosk for the touch panel |
 | Touch display | Waveshare 8DP-CAPLCD, an 8-inch capacitive touch display: 1280 × 800, IPS, 10-point, toughened glass; HDMI for the picture, USB-C for touch and power | The touch panel at the printer, attached to the server |
 | NFC | ACR1552U-M1 reader (USB, PC/SC) on the server; writable NTAG215 stickers on third-party spools | Tag UID → spool; OpenSpool data on the tag |
 | Smart plug | Voltcraft SEM6000, Bluetooth LE with energy meter, reached over the server's Bluetooth | The printer is plugged into it |
@@ -76,7 +76,8 @@ heat without giving up Chromium.
 2. **OrcaSlicer → bridge:** upload inside the home network with an upload key. A file becomes a job and never
    starts by itself.
 3. **Bridge → app:** events (started, finished, failed, progress), request status and usage per spool, with an API
-   token of the app; the bridge also fetches the spools from there. The connection always starts at the bridge.
+   token of the app; the bridge also fetches the spools from there, and the model files it slices (module 8). The
+   connection always starts at the bridge.
 4. **Bridge → printer:** MQTTS, FTPS and RTSPS (section 4).
 
 On the machine itself, the kiosk shows the panel page that the bridge serves over loopback; the reader is on USB,
@@ -103,7 +104,7 @@ available.
 | Provisioning | Ansible; the playbook lives in `bonzai-backend` and is run on the server itself (the development machine runs Windows, which cannot be an Ansible control node) |
 | Operation | systemd, Tailscale Serve |
 | Containers | None for the bridge: bridge and go2rtc are plain systemd services ([DECISIONS.md](DECISIONS.md)) |
-| Slicer | OrcaSlicer |
+| Slicer | OrcaSlicer on the desktop; its command line, unmodified, on the server for the slicing view (module 8) |
 
 Licence: MIT. No code from AGPL/GPL projects or from projects without a licence ([OPEN_SOURCE.md](OPEN_SOURCE.md)).
 
@@ -178,6 +179,8 @@ found in a check is written back here.
    - When `print.gcode_state` turns `FINISH` or `FAILED` the plate stays `occupied`; the queue **never** starts the
      next job by itself. Only a person's explicit, deliberate confirmation (in the app or on the touch panel, not a
      single accidental tap) sets `clear`.
+   - In the app the admin can confirm from afar: the confirmation dialog shows the live camera image (decided on
+     2026-12-15). The bridge still refuses a confirmation while it cannot see the printer.
    - After a restart of the bridge the plate is `unknown` and the queue is locked until someone confirms.
    - The next job starts only if the plate is `clear`, the printer is ready and the pre-flight check passed. A
      failed print is never repeated automatically. Nothing bypasses this, not even a slicer upload asking for
@@ -325,6 +328,33 @@ AP-44.
 - The energy of each print goes into the print history, next to its filament cost.
 - Switching off is refused while printing or with a hot nozzle (section 4, item 9).
 
+### Module 8: Slicing on the server (new, 2026-12-15)
+
+AP-05 (spike), AP-60, AP-61, AP-62. Decided by the owner on 2026-12-15
+([DECISIONS.md](DECISIONS.md#slicing-on-the-server-2026-12-15)).
+
+- **The flow:** on a request with an STL the admin presses "Print now" – also from a phone, over the VPN. The
+  printer is switched on through the plug at once (module 7). The app opens a slicing view in two steps:
+  1. *Set up:* a 3D view of the model, turned in steps of 15°, 30°, 45° or 90° about each axis, laid on a face
+     that is tapped, or oriented by the slicer; a spool from the AMS or the external spool; one of the owner's
+     process profiles, for example one with tree supports. The plate type is the plate on the bed (module 6).
+  2. *Check:* the sliced result as model and supports, not every layer; print time and grams, with a warning when
+     the spool's remaining weight is too low; the plate confirmation with the live camera image; the start.
+- **Slicing:** the bridge fetches the model file from the app, slices it with OrcaSlicer's command line and makes a
+  job of the result. From there it is an ordinary job – queue, pre-flight, upload, start (modules 1 and 2);
+  nothing is bypassed.
+- **Limits:** one STL, one filament, one plate, the existing profiles, turning only. No painting, no editing of
+  supports, no modifiers, no 3MF projects with their own settings, no STEP.
+- **Profiles:** the owner's OrcaSlicer profiles (the desktop runs in stealth mode, without a cloud) are kept in a
+  git repository on the server; the bridge slices with a copy and never edits them. Server and desktop run the
+  same OrcaSlicer version.
+- **OrcaSlicer on the server:** unmodified, at a pinned version, as a separate process (AGPL-3.0, used as a
+  program). Its own user, no network, writes only to a temporary folder, limits on memory and CPU, one slicing at
+  a time.
+- **Cancelling** the flow switches the printer off again – never while printing or with a hot nozzle.
+- *Check: AP-05 – the command line without a display on Debian 13, the time on the N150, profiles that inherit
+  from system presets, and that the printer starts the result.*
+
 ### Additions decided on 2026-12-14
 
 The owner set the feature target – a level comparable to Bambuddy for one printer – and took the additions
@@ -350,7 +380,7 @@ Every kind of data has exactly one owner; the other side queries it or keeps at 
 
 | Entity | Owner | Core fields / note |
 | --- | --- | --- |
-| **Request** | App | Unchanged, `queued → printing → done → picked_up`; follows the reports of its jobs and keeps the latest progress snapshot of its running job. Users and push subscriptions stay in the app too |
+| **Request** | App | Unchanged, `queued → printing → done → picked_up`; follows the reports of its jobs and keeps the latest progress snapshot of its running job. Users and push subscriptions stay in the app too. Its model files stay in the app; the bridge fetches a copy to slice one (module 8) |
 | **Spool** | App | Inventory item of type filament: material, colour, remaining weight (`quantity`). New in its `attributes` (AP-32): `nfc_uid` (unique), filament ID (`tray_info_idx`), K profile, nozzle temperature from/to |
 | **`Job`** | Bridge | `id`, `request_id` (nullable), `filename`, `file_path`, `plate`, `thumbnail_path`, `queue_position`, `status` (`QUEUED`, `UPLOADING`, `PRINTING`, `PAUSED`, `COMPLETED`, `FAILED`, `CANCELLED`; the full state machine is AP-22's), `estimated_time_s`, `required_filaments_json`, `ams_mapping_json`, `bed_leveling`, `flow_cali`, `timelapse`, `created_at`, `started_at`, `finished_at` |
 | **`PlateState`** | Bridge | `state` (`clear`, `occupied`, `unknown`), `since`; one per printer, `unknown` after every start of the bridge. Next to it the plate on the bed (`plate_type`, unset until set on the touch panel), which a start of the bridge keeps |
@@ -358,6 +388,7 @@ Every kind of data has exactly one owner; the other side queries it or keeps at 
 | **`PrintRecord`** | Bridge | `job_id`, `started_at`, `finished_at`, `result`, grams per spool, energy |
 | **`SpoolCopy`** | Bridge (copy) | What scanning and printing need from the app's spools; refreshed from the app, never edited in the bridge |
 | **Outbox** | Bridge | Events and usage bookings waiting for the app; each delivered exactly once |
+| Slicing profiles | The owner's OrcaSlicer | Machine, process and filament presets, kept in a git repository on the server; the bridge slices with a copy and never edits them (module 8) |
 | Printer state | Printer | In the bridge's memory only, including what the printer reports for each slot |
 | Credentials, tokens | `.env` | Never in a database or a repo |
 
@@ -372,12 +403,13 @@ alongside the print phase.
 
 | Phase (milestone) | Work packages | Depends on |
 | --- | --- | --- |
-| 0 – Clarify | AP-00 to AP-03 (AP-04 dropped) | – |
+| 0 – Clarify | AP-00 to AP-03 (AP-04 dropped), AP-05 | – |
 | App merge | AP-50 to AP-57 – done on 2026-12-14 | Both apps bilingual on `main`; runs alongside phase 0 |
-| 1 – Read | AP-10 to AP-15 | Phase 0 |
+| 1 – Read | AP-10 to AP-15 | Phase 0, except AP-05 |
 | 2 – Print | AP-20 to AP-27, AP-45, AP-47 | Phase 1; AP-25 also on AP-03 |
 | 3 – Filament | AP-30 to AP-36 | Phase 1; the deduction (AP-34) needs the jobs of phase 2 |
 | 4 – Comfort | AP-40 to AP-44, AP-46 | Phase 2 |
+| 5 – Slice | AP-60 to AP-62 | Phase 4, and of phase 3 the spools in the slots (AP-33); AP-05 |
 
 **No frontend work starts before the app merge is done:** the app parts of AP-14, AP-15, AP-26, AP-27, AP-32,
 AP-35, AP-36, AP-40, AP-41, AP-42 and AP-44 wait for it. Each package has its own acceptance criteria in its issue;
@@ -392,6 +424,8 @@ a phase is done when the following holds.
   library is chosen.
 - OrcaSlicer uploads a `.gcode.3mf` to a test endpoint.
 - This scope exists (AP-00), and deviations found above are written back into it.
+- For phase 5, not holding up phase 1 (AP-05): OrcaSlicer's command line slices an STL with the owner's profiles
+  on Debian 13 without a display, its time on the server is known, and the printer starts the result.
 
 **App merge** – met on 2026-12-14 ([MIGRATION.md](MIGRATION.md))
 
@@ -434,11 +468,21 @@ a phase is done when the following holds.
 - An object is skipped in a running print; HMS codes appear as English and German text.
 - The plug switches the printer and records the energy per print; switching off is refused while printing.
 
+**Phase 5 – Slice**
+
+- From a phone over the VPN: an STL on a request is turned, given a spool and a profile with tree supports,
+  sliced on the server, checked as model and supports, and started. The printer was switched on by the plug when
+  the slicing view opened.
+- The start needs the plate confirmed clear; the confirmation dialog shows the live camera image.
+- OrcaSlicer runs without network and within its limits; a model it cannot slice ends with a message, not a hang.
+- Cancelling the slicing view switches the printer off again.
+
 ## 8. Out of scope
 
 - No Bambu Cloud APIs, no Bambu Connect, no MakerWorld.
 - No attempt to break Bambu Lab's RSA signatures or to clone original tags.
-- No slicing (STL/3MF → G-code) on the bridge.
+- No slicing on the bridge beyond module 8: one STL, one filament, one plate, the existing profiles, turning only.
+  No painting, no editing of supports, no modifiers, no 3MF projects with their own settings, no STEP.
 - No video transcoding.
 - No automatic continuation of the queue without a manual confirmation of a clear plate; no automatic repeat of a
   failed print.

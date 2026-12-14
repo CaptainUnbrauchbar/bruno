@@ -1,6 +1,6 @@
 # Decisions
 
-As of 2026-12-14. The numbers (E1–E6) come from the scope review. All six are decided.
+As of 2026-12-15. The numbers (E1–E6) come from the scope review. All six are decided.
 
 | # | Question | Decision |
 | --- | --- | --- |
@@ -54,7 +54,8 @@ AGPL – that is the one decision that would unlock it.
   reach it.
 - **Status outward:** the bridge reports events (started, finished, failed, progress) to the app with an API
   token. Web Push and the request status run over this channel. The connection always starts at the bridge.
-- **Slicer:** OrcaSlicer uploads to the bridge inside the home network.
+- **Slicer:** OrcaSlicer uploads to the bridge inside the home network. Since 2026-12-15 the bridge can also
+  slice an STL itself, for the slicing view of the app ("Slicing on the server" below).
 - **Router:** no port forwarding and no open ports. Only fixed addresses (DHCP reservations) for the printer and
   the server.
 - **Without internet:** a running print and the queue on the bridge continue. The user interface is not reachable,
@@ -121,7 +122,8 @@ brings no on-screen keyboard.
 The printer is plugged into a Voltcraft SEM6000, a Bluetooth LE plug with an energy meter. It is reached over
 Bluetooth from the server. Planned as work package AP-44: switch the printer on and off from the app, and record
 the energy of each print next to its filament cost. Switching off is never automatic while a print is running or
-the nozzle is hot.
+the nozzle is hot. Since 2026-12-15 the slicing view switches the printer on when it opens ("Slicing on the
+server" below).
 
 ## Feature target and additions (2026-12-14)
 
@@ -166,3 +168,49 @@ on the printer's stick; diagnostics; the AMS filament backup; heat soak and a st
 charts; maintenance reminders.
 
 **Not wanted:** publishing the state to Home Assistant or as Prometheus metrics. The state is shown in the app.
+
+## Slicing on the server (2026-12-15)
+
+Decided by the owner on 2026-12-15. Until then the scope ruled out any slicing on the bridge.
+
+**What for.** The owner is away with only a phone and wants to print a model that is not sliced yet: download the
+STL, put it on a request in the app, press "Print now". The app opens a slicing view in two steps:
+
+1. **Set up:** a 3D view of the model that can be turned in steps of 15°, 30°, 45° or 90° about every axis; a
+   spool from the AMS or the external spool; one of the owner's process profiles, for example "0.20 mm high
+   quality with supports", which generates tree supports – enough in nine cases out of ten.
+2. **Check:** a view of the sliced result – the model and its supports, not every layer – with time and filament;
+   then the start.
+
+The bridge slices with OrcaSlicer's command line. The result is an ordinary job and goes the normal way: queue,
+pre-flight, upload, start. Nothing is bypassed.
+
+**Limits.** One STL, one filament, one plate, the existing profiles, turning only. No painting or multi-colour, no
+editing of supports, no modifiers, no 3MF projects with their own settings, no STEP. Anything more is done in
+OrcaSlicer on the desktop, as before.
+
+**Taken with it:**
+
+- **Plate confirmation from afar.** The admin may confirm in the app that the plate is clear wherever they are;
+  the confirmation dialog shows the live camera image. This holds for every confirmation in the app, not only in
+  the slicing view. It stays a person's deliberate confirmation, and the bridge still refuses it while it cannot
+  see the printer.
+- **Switching on at once.** "Print now" switches the printer on through the smart plug right away, not at the
+  end: it boots while the server slices, the AMS state is current only while the printer runs, and the camera
+  needs it too. Cancelling switches it off again; the rule that the plug is never switched off while a print runs
+  or the nozzle is hot stays. This takes the switching on before a print, noted for later on 2026-12-14, into the
+  slicing view; switching off after the cool-down stays noted for later.
+- **Profiles from the desktop.** OrcaSlicer on the desktop runs in stealth mode, without Orca Cloud or any other
+  cloud. Its user profiles are kept in a git repository on the server; the bridge slices with a copy of them and
+  never edits them. The server runs the same OrcaSlicer version as the desktop, because profile keys change
+  between versions.
+- **OrcaSlicer as a program.** OrcaSlicer is AGPL-3.0. It runs unchanged as a separate process at a pinned
+  version, which the licence rule allows ([OPEN_SOURCE.md](OPEN_SOURCE.md#licence-rule)). Because it reads files
+  from other people, it runs as its own user, without network, writing only to a temporary folder, with limits on
+  memory and CPU.
+
+**When.** The slicing view builds on nearly everything else – the printer state, the queue and the print start,
+the spools in the slots, the plug, the camera – so it comes as phase 5, after phase 4: AP-60 (slicing in the
+bridge), AP-61 (the slicing view in the app), AP-62 (starting from afar: power and plate). The spike AP-05 belongs
+to phase 0 and does not hold up phase 1: does OrcaSlicer's command line run without a display on Debian 13, how
+long does it take on the N150, and does the printer accept what it writes.
