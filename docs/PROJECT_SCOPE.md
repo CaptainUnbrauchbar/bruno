@@ -42,10 +42,10 @@ work packages.
 
 | Device | Hardware | Role |
 | --- | --- | --- |
-| Printer | Bambu Lab P2S with AMS | Wi-Fi only (no Ethernet port), fixed address, a USB stick inserted |
+| Printer | Bambu Lab P2S with an AMS 2 Pro | Wi-Fi only (no Ethernet port), fixed address, a USB stick inserted. The AMS 2 Pro has its own power supply |
 | Home server, at the printer | MINIX Z150-0dB, fanless: Intel N150, 16 GB RAM, 512 GB NVMe; minimal Debian without a desktop (section 3) | Runs everything: the bridge (printer connection, queue, database, API, slicer upload), go2rtc, Tailscale, the kiosk for the touch panel |
-| Touch display | Waveshare 8-inch capacitive touch display: 1280 × 800, IPS, 10-point, toughened glass; HDMI for the picture, USB-C for touch and power | The touch panel at the printer, attached to the server |
-| NFC | ACR1552U reader (USB, PC/SC) on the server; writable NTAG215 stickers on third-party spools | Tag UID → spool; OpenSpool data on the tag |
+| Touch display | Waveshare 8DP-CAPLCD, an 8-inch capacitive touch display: 1280 × 800, IPS, 10-point, toughened glass; HDMI for the picture, USB-C for touch and power | The touch panel at the printer, attached to the server |
+| NFC | ACR1552U-M1 reader (USB, PC/SC) on the server; writable NTAG215 stickers on third-party spools | Tag UID → spool; OpenSpool data on the tag |
 | Smart plug | Voltcraft SEM6000, Bluetooth LE with energy meter, reached over the server's Bluetooth | The printer is plugged into it |
 
 **One host:** there is no second machine and no split into roles. The bridge runs once, on the server, with the
@@ -119,7 +119,8 @@ found in a check is written back here.
    - A **USB stick** inserted (item 3).
    - **Firmware:** Bambu changes the protocol with firmware updates. The tested firmware is recorded here; the
      printer is updated only after the new version has been tested with the bridge. Tested firmware: *none yet –
-     AP-01 records it.*
+     AP-01 records it.* Installed on the owner's printer on 2026-12-14, not yet tested with the bridge: printer
+     01.03.00.00, AMS 2 Pro 05.00.22.22, filament buffer 01.01.16.19.
    - *Check: AP-01.*
 2. **MQTT (port 8883)**
    - MQTTS (TLS) on `8883`, user `bblp`, password = access code; the self-signed certificate is not verified.
@@ -181,9 +182,17 @@ found in a check is written back here.
    - The next job starts only if the plate is `clear`, the printer is ready and the pre-flight check passed. A
      failed print is never repeated automatically. Nothing bypasses this, not even a slicer upload asking for
      "print now".
-   - *Check: AP-22, with a test for every transition.*
+   - **Which plate lies on the bed** (textured PEI, smooth PEI …) is a second fact the bridge keeps per printer,
+     next to the plate state. A person sets it on the touch panel (module 6); the bridge cannot read it. The P2S
+     checks the plate itself at the start of a print – its chamber camera reads a marker that the newer plates
+     carry – but no field of its reports is known that says which plate it saw. The fact is unset until someone
+     sets it and survives a restart. Setting it leaves the plate state as it is. It is not a confirmation: nothing
+     but the confirmation above sets `clear`. And it takes none away: a plate that was `clear` stays `clear`,
+     because a plate that was just laid on the bed is empty.
+   - *Check: AP-22, with a test for every transition; AP-01 for what the printer's own plate check reports.*
 8. **NFC reader and tags**
-   - **ACR1552U** over USB and PC/SC on the server. No other reader, no second driver (no PN532).
+   - **ACR1552U** over USB and PC/SC on the server. No other reader, no second driver (no PN532). The owner's
+     reader is the ACR1552U-M1, which the ACS driver shows as two slots; the bridge uses the contactless one.
    - Writable **NTAG215** stickers (NTAG216 alike). The **UID** identifies the spool; the master data is also on
      the tag as NDEF `application/json` in the **OpenSpool** format (`protocol`, `version`, `type`, `color_hex`,
      `brand`, `min_temp`, `max_temp`). Tags are **never locked**.
@@ -238,6 +247,9 @@ AP-20, AP-21, AP-22, AP-23, AP-24, AP-26, AP-27.
 - **Pre-flight check:** printer model, nozzle and plate type must match, otherwise no start. A proposed mapping
   filament → slot, changeable by hand: a wrong material blocks, a different colour or too little filament warns.
   Result: the `ams_mapping` or a start with the external spool.
+- **The plate type** of the file is compared with the plate set on the touch panel (section 4, item 7). While
+  none is set the check fails and says so. The printer's own plate check stays a second net, as far as it knows
+  the plates in use; whether the bridge passes the plate type on with the start is decided after AP-01.
 - **Execution:** FTPS upload → `project_file` with the chosen plate → monitoring → plate `occupied` until
   confirmed (section 4, item 7).
 - **Reports to the app** (started, finished, failed; idempotent): the request status follows, and the app marks a
@@ -297,6 +309,9 @@ AP-45.
   (loopback); works without internet and without the app.
 - Shows status and progress, AMS slots, current and next job, plate state. Actions: "plate is clear" (deliberate),
   pause, resume, cancel, light, power (module 7), loading a scanned spool into a slot (module 3).
+- **The plate on the bed** is a field of the start screen, always visible. A tap opens the list of plate types:
+  that is how the owner tells the bridge about a plate change. It is a fact like the plate state, not a setting,
+  so the panel's token may write it. The app's printer view shows it; changing it there is not planned.
 - Its own token: no file upload, no G-code, no settings. No text input (no on-screen keyboard in `cage`).
 - No live camera by default, for power and heat (the printer is right there); possible later.
 - The status parts can come with phase 1; the plate clearance needs AP-22.
@@ -310,16 +325,35 @@ AP-44.
 - The energy of each print goes into the print history, next to its filament cost.
 - Switching off is refused while printing or with a hot nozzle (section 4, item 9).
 
+### Additions decided on 2026-12-14
+
+The owner set the feature target – a level comparable to Bambuddy for one printer – and took the additions
+below. The table with what each one extends, and the list of what is noted for later, is in
+[DECISIONS.md](DECISIONS.md#feature-target-and-additions-2026-12-14).
+
+- Module 1: the USB stick and the door in the printer state; a firmware guard; loading and unloading a slot; the
+  airduct mode; HMS actions and a history of HMS messages.
+- Module 2: no start without a stick; the outcome of a print asked with the plate clearance; **live progress for
+  the owner of a request** (AP-47) – progress, layer, remaining time and state of their own print, served by the
+  app from a snapshot the bridge sends. Friends still never reach the bridge.
+- Module 3: the automatic slot detection keeps its one order, scan first and insert afterwards. A second order
+  (insert first, scan afterwards) was considered and declined.
+- Module 5: push events that can be switched per event.
+- Module 6: the plate on the bed as a field of the touch panel's start screen; the pre-flight check compares the
+  plate type of the file with it.
+- Module 7: the electricity cost of each print from its energy and a price per kWh.
+- New: AMS drying (AP-46) – start, stop, state and a humidity warning.
+
 ## 6. Data ownership and conceptual data model
 
 Every kind of data has exactly one owner; the other side queries it or keeps at most a copy for lookups.
 
 | Entity | Owner | Core fields / note |
 | --- | --- | --- |
-| **Request** | App | Unchanged, `queued → printing → done → picked_up`; follows the reports of its jobs. Users and push subscriptions stay in the app too |
+| **Request** | App | Unchanged, `queued → printing → done → picked_up`; follows the reports of its jobs and keeps the latest progress snapshot of its running job. Users and push subscriptions stay in the app too |
 | **Spool** | App | Inventory item of type filament: material, colour, remaining weight (`quantity`). New in its `attributes` (AP-32): `nfc_uid` (unique), filament ID (`tray_info_idx`), K profile, nozzle temperature from/to |
 | **`Job`** | Bridge | `id`, `request_id` (nullable), `filename`, `file_path`, `plate`, `thumbnail_path`, `queue_position`, `status` (`QUEUED`, `UPLOADING`, `PRINTING`, `PAUSED`, `COMPLETED`, `FAILED`, `CANCELLED`; the full state machine is AP-22's), `estimated_time_s`, `required_filaments_json`, `ams_mapping_json`, `bed_leveling`, `flow_cali`, `timelapse`, `created_at`, `started_at`, `finished_at` |
-| **`PlateState`** | Bridge | `state` (`clear`, `occupied`, `unknown`), `since`; one per printer, `unknown` after every start of the bridge |
+| **`PlateState`** | Bridge | `state` (`clear`, `occupied`, `unknown`), `since`; one per printer, `unknown` after every start of the bridge. Next to it the plate on the bed (`plate_type`, unset until set on the touch panel), which a start of the bridge keeps |
 | **`AmsAssignment`** | Bridge | `ams_id`, `tray_id` (external spool `255` / `254`), `spool_id` (→ spool in the app) |
 | **`PrintRecord`** | Bridge | `job_id`, `started_at`, `finished_at`, `result`, grams per spool, energy |
 | **`SpoolCopy`** | Bridge (copy) | What scanning and printing need from the app's spools; refreshed from the app, never edited in the bridge |
@@ -341,9 +375,9 @@ alongside the print phase.
 | 0 – Clarify | AP-00 to AP-03 (AP-04 dropped) | – |
 | App merge | AP-50 to AP-57 – done on 2026-12-14 | Both apps bilingual on `main`; runs alongside phase 0 |
 | 1 – Read | AP-10 to AP-15 | Phase 0 |
-| 2 – Print | AP-20 to AP-27, AP-45 | Phase 1; AP-25 also on AP-03 |
+| 2 – Print | AP-20 to AP-27, AP-45, AP-47 | Phase 1; AP-25 also on AP-03 |
 | 3 – Filament | AP-30 to AP-36 | Phase 1; the deduction (AP-34) needs the jobs of phase 2 |
-| 4 – Comfort | AP-40 to AP-44 | Phase 2 |
+| 4 – Comfort | AP-40 to AP-44, AP-46 | Phase 2 |
 
 **No frontend work starts before the app merge is done:** the app parts of AP-14, AP-15, AP-26, AP-27, AP-32,
 AP-35, AP-36, AP-40, AP-41, AP-42 and AP-44 wait for it. Each package has its own acceptance criteria in its issue;
@@ -384,6 +418,8 @@ a phase is done when the following holds.
 - A file for another printer model, nozzle or plate type is blocked; a wrong material blocks.
 - A linked request follows its job in the app.
 - The touch panel shows the state and confirms the plate without internet; its token cannot upload or send G-code.
+- The plate on the bed is set on the touch panel's start screen; a job whose file asks for another plate does not
+  start and says which plate it needs.
 
 **Phase 3 – Filament**
 
