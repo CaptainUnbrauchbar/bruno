@@ -1,0 +1,37 @@
+# agent-kit configuration (keys and defaults: agent-kit/agentkit/project.py, DEFAULTS). Run `kit init` after a change:
+# it rewrites the agent-workflow block in CLAUDE.md and the /workon skill.
+name: bye-bye-bambu
+language: en
+main_branch: main
+branch_prefixes: [feat/, fix/, docs/, chore/]
+
+# The submodules: their branches show in rec; work in them uses this repo's to-do list.
+repos:
+  printing-queue-app: printing-queue-app
+  bonzai-backend: bonzai-backend
+
+worktree: "umbrella `git worktree add .work/<slug> -b <prefix>/<slug> origin/main`; a submodule `git -C <submodule> worktree add ../.work/<submodule>-<slug> -b <prefix>/<slug> origin/main` (prefixes `feat/` `fix/` `docs/` `chore/`; `.work/` keeps a submodule's CLAUDE.md from loading twice)"
+
+todo:
+  areas: [backend, queue-app, docs, server, hardware, tools]
+  links: []
+
+rec:
+  views: [todo, activity, branches, status]
+  decisions: ""
+
+checks:
+  work: "the targeted checks of the repo you change (its CLAUDE.md)"
+  commit: "umbrella `node scripts/check-submodules.mjs` and `node scripts/check-links.mjs` (the pre-commit hook runs them); a submodule the checks of its CLAUDE.md"
+  merge: "the same checks; in the two apps push, pull request and merge only after asking the maintainer"
+  work_skill: "the CLAUDE.md of the repo and the docs it names"
+  forbidden: []
+  max_mb: 25
+  pre_commit:
+    - {match: "*.md", run: "node scripts/check-links.mjs"}
+    - {match: ".gitmodules", run: "node scripts/check-submodules.mjs"}
+    - {match: "bonzai-backend", run: "node scripts/check-submodules.mjs"}
+    - {match: "printing-queue-app", run: "node scripts/check-submodules.mjs"}
+
+workshop:
+  enabled: false
