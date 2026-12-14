@@ -42,10 +42,10 @@ work packages.
 
 | Device | Hardware | Role |
 | --- | --- | --- |
-| Printer | Bambu Lab P2S with AMS | Wi-Fi only (no Ethernet port), fixed address, a USB stick inserted |
+| Printer | Bambu Lab P2S with an AMS 2 Pro | Wi-Fi only (no Ethernet port), fixed address, a USB stick inserted. The AMS 2 Pro has its own power supply |
 | Home server, at the printer | MINIX Z150-0dB, fanless: Intel N150, 16 GB RAM, 512 GB NVMe; minimal Debian without a desktop (section 3) | Runs everything: the bridge (printer connection, queue, database, API, slicer upload), go2rtc, Tailscale, the kiosk for the touch panel |
-| Touch display | Waveshare 8-inch capacitive touch display: 1280 × 800, IPS, 10-point, toughened glass; HDMI for the picture, USB-C for touch and power | The touch panel at the printer, attached to the server |
-| NFC | ACR1552U reader (USB, PC/SC) on the server; writable NTAG215 stickers on third-party spools | Tag UID → spool; OpenSpool data on the tag |
+| Touch display | Waveshare 8DP-CAPLCD, an 8-inch capacitive touch display: 1280 × 800, IPS, 10-point, toughened glass; HDMI for the picture, USB-C for touch and power | The touch panel at the printer, attached to the server |
+| NFC | ACR1552U-M1 reader (USB, PC/SC) on the server; writable NTAG215 stickers on third-party spools | Tag UID → spool; OpenSpool data on the tag |
 | Smart plug | Voltcraft SEM6000, Bluetooth LE with energy meter, reached over the server's Bluetooth | The printer is plugged into it |
 
 **One host:** there is no second machine and no split into roles. The bridge runs once, on the server, with the
@@ -119,7 +119,8 @@ found in a check is written back here.
    - A **USB stick** inserted (item 3).
    - **Firmware:** Bambu changes the protocol with firmware updates. The tested firmware is recorded here; the
      printer is updated only after the new version has been tested with the bridge. Tested firmware: *none yet –
-     AP-01 records it.*
+     AP-01 records it.* Installed on the owner's printer on 2026-12-14, not yet tested with the bridge: printer
+     01.03.00.00, AMS 2 Pro 05.00.22.22, filament buffer 01.01.16.19.
    - *Check: AP-01.*
 2. **MQTT (port 8883)**
    - MQTTS (TLS) on `8883`, user `bblp`, password = access code; the self-signed certificate is not verified.
@@ -183,7 +184,8 @@ found in a check is written back here.
      "print now".
    - *Check: AP-22, with a test for every transition.*
 8. **NFC reader and tags**
-   - **ACR1552U** over USB and PC/SC on the server. No other reader, no second driver (no PN532).
+   - **ACR1552U** over USB and PC/SC on the server. No other reader, no second driver (no PN532). The owner's
+     reader is the ACR1552U-M1, which the ACS driver shows as two slots; the bridge uses the contactless one.
    - Writable **NTAG215** stickers (NTAG216 alike). The **UID** identifies the spool; the master data is also on
      the tag as NDEF `application/json` in the **OpenSpool** format (`protocol`, `version`, `type`, `color_hex`,
      `brand`, `min_temp`, `max_temp`). Tags are **never locked**.
@@ -310,13 +312,28 @@ AP-44.
 - The energy of each print goes into the print history, next to its filament cost.
 - Switching off is refused while printing or with a hot nozzle (section 4, item 9).
 
+### Additions decided on 2026-12-14
+
+The owner set the feature target – a level comparable to Bambuddy for one printer – and took the additions
+below. The table with what each one extends, and the list of what is noted for later, is in
+[DECISIONS.md](DECISIONS.md#feature-target-and-additions-2026-12-14).
+
+- Module 1: the USB stick and the door in the printer state; a firmware guard; loading and unloading a slot; the
+  airduct mode; HMS actions and a history of HMS messages.
+- Module 2: no start without a stick; the outcome of a print asked with the plate clearance; **live progress for
+  the owner of a request** – progress, layer, remaining time and state of their own print, served by the app
+  from a snapshot the bridge sends. Friends still never reach the bridge.
+- Module 5: push events that can be switched per event.
+- Module 7: the electricity cost of each print from its energy and a price per kWh.
+- New: AMS drying – start, stop, state and a humidity warning.
+
 ## 6. Data ownership and conceptual data model
 
 Every kind of data has exactly one owner; the other side queries it or keeps at most a copy for lookups.
 
 | Entity | Owner | Core fields / note |
 | --- | --- | --- |
-| **Request** | App | Unchanged, `queued → printing → done → picked_up`; follows the reports of its jobs. Users and push subscriptions stay in the app too |
+| **Request** | App | Unchanged, `queued → printing → done → picked_up`; follows the reports of its jobs and keeps the latest progress snapshot of its running job. Users and push subscriptions stay in the app too |
 | **Spool** | App | Inventory item of type filament: material, colour, remaining weight (`quantity`). New in its `attributes` (AP-32): `nfc_uid` (unique), filament ID (`tray_info_idx`), K profile, nozzle temperature from/to |
 | **`Job`** | Bridge | `id`, `request_id` (nullable), `filename`, `file_path`, `plate`, `thumbnail_path`, `queue_position`, `status` (`QUEUED`, `UPLOADING`, `PRINTING`, `PAUSED`, `COMPLETED`, `FAILED`, `CANCELLED`; the full state machine is AP-22's), `estimated_time_s`, `required_filaments_json`, `ams_mapping_json`, `bed_leveling`, `flow_cali`, `timelapse`, `created_at`, `started_at`, `finished_at` |
 | **`PlateState`** | Bridge | `state` (`clear`, `occupied`, `unknown`), `since`; one per printer, `unknown` after every start of the bridge |

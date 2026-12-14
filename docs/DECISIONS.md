@@ -80,7 +80,11 @@ everything runs on the one server, which now stands at the printer.
 | Device | Hardware | Role |
 | --- | --- | --- |
 | Home server | MINIX Z150-0dB, fanless: Intel N150, 16 GB RAM, 512 GB NVMe | Runs everything: the bridge (printer connection, queue, database, API), camera proxy, VPN endpoint and the kiosk for the touch panel. The NFC reader (ACR1552U, USB) and Bluetooth to the smart plug are on it |
-| Touch display | Waveshare 8-inch capacitive touch display: 1280 × 800, IPS, 10-point, toughened glass; HDMI for the picture, USB-C for touch and power | The touch panel at the printer, attached to the server |
+| Touch display | Waveshare 8DP-CAPLCD, an 8-inch capacitive touch display: 1280 × 800, IPS, 10-point, toughened glass; HDMI for the picture, USB-C for touch and power | The touch panel at the printer, attached to the server |
+
+The printer has an AMS 2 Pro with its own power supply, so it can dry filament while a print runs. The NFC reader
+is the ACR1552U-M1. What each device needs under Debian, the open questions and the findings are in
+[HARDWARE.md](HARDWARE.md); the setup is in [SETUP.md](SETUP.md).
 
 What follows for the project:
 
@@ -118,3 +122,37 @@ The printer is plugged into a Voltcraft SEM6000, a Bluetooth LE plug with an ene
 Bluetooth from the server. Planned as work package AP-44: switch the printer on and off from the app, and record
 the energy of each print next to its filament cost. Switching off is never automatic while a print is running or
 the nozzle is hot.
+
+## Feature target and additions (2026-12-14)
+
+Decided by the owner on 2026-12-14: together with the app, the bridge is to reach a feature level comparable to
+Bambuddy for one printer – cut to the owner's needs, not a copy of it. Bambuddy stays what E1 says: a reference
+for behaviour, none of its code.
+
+The comparison, feature by feature, is in the development plan of the backend
+(`bonzai-backend/docs/DEVELOPMENT_PLAN.md`, section 3). From it the owner took these additions to the scope:
+
+| Addition | Extends |
+| --- | --- |
+| Electricity cost per print: the energy the smart plug measured × a price per kWh, next to the filament cost | Module 7 (AP-44) |
+| USB stick present and door open or closed in the printer state; no stick blocks the start in the pre-flight | Modules 1 and 2 (AP-11, AP-23) |
+| Firmware guard: the firmware of printer and AMS is shown, with a warning when it differs from the tested one | Module 1 (AP-11) |
+| The outcome of a print ("came out well" / "failed") is asked together with the plate clearance | Module 2 (AP-22, AP-27) |
+| Loading and unloading a slot from the app; the airduct mode of the P2S | Module 1 (AP-42) |
+| Push events that can be switched on and off per event | Module 5 (AP-40) |
+| HMS actions (resume, retry, ignore) from the app, and a history of HMS messages | Module 1 (AP-43) |
+| AMS drying: start, stop, state, humidity warning | A new package |
+| Live progress for the owner of a request: a friend sees progress, layer, remaining time and state of their own print in the app | Module 2, a new package next to AP-27 |
+
+On the live progress: friends still never reach the bridge. The bridge sends a small snapshot of the running job
+to the app, the app keeps the latest one for the linked request and shows it to its owner. The camera, the
+controls and the AMS stay in the admin's printer view behind the VPN.
+
+The new packages get their numbers when their issues are created.
+
+**Noted for later,** in no phase yet: switching the printer on before a queued print and off after the cool-down;
+statistics; printing again from the history and a small library of sliced files; the files and timelapse videos
+on the printer's stick; diagnostics; the AMS filament backup; heat soak and a start at a set time; history
+charts; maintenance reminders.
+
+**Not wanted:** publishing the state to Home Assistant or as Prometheus metrics. The state is shown in the app.
