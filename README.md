@@ -6,7 +6,7 @@ over NFC – without Bambu Cloud and without the Bambu phone app.
 This repository is the umbrella of the project. It contains no runtime code; it includes the parts as Git
 submodules and holds everything that concerns more than one of them.
 
-> **Status:** planning. The app is live (v1.2.2): print requests and, for admins, the workshop inventory – the
+> **Status:** planning. The app is live (v1.2.3): print requests and, for admins, the workshop inventory – the
 > former separate inventory app is merged into it ([docs/MIGRATION.md](docs/MIGRATION.md)). The backend is a
 > toolchain skeleton. The scope has been reviewed and rewritten ([docs/PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md)),
 > and the decisions are taken: [docs/DECISIONS.md](docs/DECISIONS.md).
