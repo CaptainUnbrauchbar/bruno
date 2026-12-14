@@ -16,12 +16,13 @@ over this file.**
 
 ## Where things are
 
+- `docs/PROJECT_SCOPE.md` – the project scope (version 2): goals, binding hardware and protocol constraints
+  (section 4), modules, phases with acceptance criteria
 - `docs/DECISIONS.md` – decisions and the owner's constraints (language, scale, hosting, home server)
 - `docs/MIGRATION.md` – plan for merging inventory-app into printing-queue-app
-- `docs/SCOPE_REVIEW.md` – review of the scope: corrections, gaps, phases
+- `docs/SCOPE_REVIEW.md` – review of the original scope (history; its corrections are applied in the scope)
 - `docs/ARCHITECTURE.md` – what belongs in which repo, data ownership, connections
 - `docs/OPEN_SOURCE.md` – work packages (AP-xx) with existing open-source building blocks, licence rule
-- `bonzai-backend/docs/PROJECT_SCOPE.md` – original scope (German)
 - Issues, milestones and the project board of this repo – the work packages for all parts (the label `repo:…`
   says where the work happens)
 

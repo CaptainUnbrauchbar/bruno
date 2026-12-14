@@ -1,0 +1,442 @@
+# Project scope
+
+Cloud-free print queue, printer control and filament management for one Bambu Lab P2S with AMS.
+
+Version 2, as of 2026-12-14. It replaces the German original (version 1, kept in the Git history of
+`bonzai-backend`) and applies the corrections and gaps of [SCOPE_REVIEW.md](SCOPE_REVIEW.md) with the decisions in
+[DECISIONS.md](DECISIONS.md). In more detail: repos, data ownership and connections in
+[ARCHITECTURE.md](ARCHITECTURE.md); work packages (AP-xx, the issues of this repo) and their building blocks in
+[OPEN_SOURCE.md](OPEN_SOURCE.md); the app merge in [MIGRATION.md](MIGRATION.md).
+
+**Not yet tested on the owner's hardware.** The hardware and protocol statements are backed by public
+documentation and by other people's projects, several of them tested on a P2S. Section 4 names the work package
+that checks each item on the owner's printer, reader and Pi.
+
+## 1. Vision and goals
+
+The existing web app for print requests becomes the control centre for one Bambu Lab P2S with AMS and OrcaSlicer –
+without Bambu Cloud and without the Bambu Handy app. "Cloud-free" means free of Bambu's cloud: everything that
+talks to the printer stays in the home network, while the user interface stays a PWA on Cloudflare (section 2
+lists what works without internet).
+
+- Complete independence from Bambu Cloud and the Bambu Handy app.
+- A reliable machine queue: upload, live telemetry and a mandatory plate clearance between two prints.
+- NFC-based management of third-party spools and their remaining weight, synchronised into the AMS.
+- A direct path from OrcaSlicer into the machine queue.
+- Operation at the machine: a touch panel next to the printer, a smart plug for power and energy.
+- Friends' print requests in the app follow what happens on the machine.
+
+Scale: one printer, two at most. All repos are MIT-licensed.
+
+## 2. System architecture and hardware
+
+Browsers cannot open raw TCP/TLS connections, so a PWA cannot speak MQTTS (8883) or implicit FTPS (990) with the
+printer's self-signed certificate. A Cloudflare Worker cannot reach the home network, and an HTTPS page may not
+call an unencrypted address in it (mixed content). So a **bridge** in the home network does all communication with
+the printer, and the admin's browser reaches it through the VPN at an HTTPS address with a valid certificate.
+
+**Repos:** `bonzai-backend` is the bridge, including the touch-panel page. `printing-queue-app` is the one app on
+Cloudflare: requests (friends and admins), inventory and printer view (admins only). `inventory-app` is merged
+into it and then archived. The umbrella `bye-bye-bambu` holds the shared documents and the work packages.
+
+| Device | Hardware | Role |
+| --- | --- | --- |
+| Printer | Bambu Lab P2S with AMS | Wi-Fi only (no Ethernet port), fixed address, a USB stick inserted |
+| Home server | MINIX Z150-0dB, fanless: Intel N150, 16 GB RAM, 512 GB NVMe; Debian or Ubuntu Server | Bridge `core`: printer connection, queue, database, API, camera proxy, VPN endpoint (Tailscale) |
+| Pi at the printer | Raspberry Pi 3 (1 GB RAM), Waveshare 7-inch DSI touch display (1280 × 800); Raspberry Pi OS (64-bit) | Bridge `satellite`: NFC reader, Bluetooth to the plug, touch panel in kiosk mode |
+| NFC | ACR1552U reader (USB, PC/SC) at the Pi; writable NTAG215 stickers on third-party spools | Tag UID → spool; OpenSpool data on the tag |
+| Smart plug | Voltcraft SEM6000, Bluetooth LE with energy meter | The printer is plugged into it |
+
+**Roles:** one codebase, started in one of three roles. `core` on the server: printer connection, queue, database,
+API, slicer upload, go2rtc, panel page. `satellite` on the Pi next to a server: serves NFC events, plug switching
+and readings to the core over the home network with a token; its display shows the panel page from the core.
+`all`: everything on the Pi alone, until the server exists. Moving from `all` to `core` + `satellite` keeps the
+database and the settings.
+
+```text
+   ┌─ Cloudflare ───────────────────────────────────┐
+   │  printing-queue-app                            │
+   │  requests · inventory (admins) · printer view  │
+   └────────────────────▲───────────────────────────┘
+                        │ (3) HTTPS + API token, always started by the bridge
+   ┌────────────────────┴───────────────────────────┐
+   │  Home server                                   │◄─(1) HTTPS + token over the VPN ── admin's browser
+   │  bridge `core` · go2rtc · Tailscale Serve      │◄─(2) HTTP in the home network ── OrcaSlicer
+   └───┬────────────────────────────▲───────────────┘
+       │ (5) MQTTS 8883             │ (4) home network + token
+       │     FTPS 990               │
+       │     RTSPS 322    ┌─────────┴───────────────────────┐
+       │                  │  Raspberry Pi 3 at the printer  │
+       │                  │  bridge `satellite`             │
+       │                  │  touch panel (kiosk mode)       │
+       │                  │  NFC reader (USB)               │
+       │                  │  smart plug (Bluetooth)         │
+       ▼                  └─────────────────────────────────┘
+   [Bambu Lab P2S + AMS]
+```
+
+1. **Admin's browser → core:** REST, WebSocket and camera over HTTPS with a valid certificate (Tailscale Serve)
+   and a token. Only devices in the owner's tailnet get there.
+2. **OrcaSlicer → core:** upload inside the home network with an upload key. A file becomes a job and never starts
+   by itself.
+3. **Core → app:** events (started, finished, failed, progress), request status and usage per spool, with an API
+   token of the app; the bridge also fetches the spools from there. The connection always starts at the bridge.
+4. **Satellite ↔ core:** NFC scans, plug readings and switching commands, the panel page.
+5. **Core → printer:** MQTTS, FTPS and RTSPS (section 4).
+
+The router opens no ports; it only gives fixed addresses (DHCP reservations) to the printer, the server and the Pi.
+Friends never reach the printer or the bridge.
+
+**Without internet** a running print, the machine queue, the touch panel, the slicer upload and scanning and
+loading spools keep working (the bridge keeps a copy of the spools). Events and usage bookings for the app wait
+and are sent later, exactly once. The app's user interface, served by Cloudflare, and with it Web Push are not
+available.
+
+## 3. Tech stack
+
+| Part | Choice |
+| --- | --- |
+| App (PWA) | `printing-queue-app`: Cloudflare Worker with a Hono API and a React SPA, D1 and R2. Stays on Cloudflare |
+| Bridge | Node.js LTS (24 or newer), TypeScript (strict), Hono, zod, SQLite with migrations, Vitest – the conventions of the app. REST and WebSocket API, described by OpenAPI from the zod schemas |
+| Printer protocols | `mqtt` (MQTT.js), `basic-ftp`; a ZIP reader with random access and `fast-xml-parser` for `.gcode.3mf` |
+| NFC | `pcscd` with the ACS driver `acsccid`; from Node with `nfc-pcsc` or through a small `pyscard` helper service – decided by AP-02/AP-30 |
+| Smart plug | BlueZ; our own small client after the protocol of `voltcraft-sem-6000`, or `sem6000` (Python) as a service – decided in AP-44 |
+| Camera proxy | go2rtc, unmodified |
+| Touch panel | Chromium in kiosk mode under `labwc` or `cage`; the page comes from the bridge |
+| Operation | systemd, Tailscale Serve |
+| Slicer | OrcaSlicer |
+
+Licence: MIT. No code from AGPL/GPL projects or from projects without a licence ([OPEN_SOURCE.md](OPEN_SOURCE.md)).
+
+## 4. Binding hardware and protocol constraints (must read)
+
+Every implementation must keep to these rules; breaking one makes the real printer misbehave. Each item names the
+work package that checks it on the owner's hardware; until then it is the best available knowledge. A deviation
+found in a check is written back here.
+
+1. **Printer mode and firmware**
+   - **LAN-only mode with developer mode.** Without developer mode the P2S rejects every writing MQTT command.
+   - **"LAN Only Liveview"** switched on as well – a separate switch; without it port 322 stays closed.
+   - A **USB stick** inserted (item 3).
+   - **Firmware:** Bambu changes the protocol with firmware updates. The tested firmware is recorded here; the
+     printer is updated only after the new version has been tested with the bridge. Tested firmware: *none yet –
+     AP-01 records it.*
+   - *Check: AP-01.*
+2. **MQTT (port 8883)**
+   - MQTTS (TLS) on `8883`, user `bblp`, password = access code; the self-signed certificate is not verified.
+   - Commands to `device/{SERIAL_NUMBER}/request`, state from `device/{SERIAL_NUMBER}/report`.
+   - Commands are sent as **JSON without whitespace** (a P2S quirk documented by BambuLab-P2S-Automation).
+   - Reports can be partial; the bridge merges them into one state and asks for everything with `pushall` after
+     every (re)connect.
+   - A command counts as done only when a report shows the new state; otherwise a timeout with a message.
+   - *Check: AP-01.*
+3. **FTPS upload (port 990)**
+   - **Implicit FTPS** (TLS) on `990`, user `bblp`, password = access code, self-signed certificate.
+   - **TLS session reuse** is mandatory for the data channel; clients without it fail.
+   - **No SNI:** the printer rejects SNI on local IP addresses; TLS is opened without a server name.
+   - **USB stick only:** FTPS writes only to the inserted stick (root directory), never to the internal storage
+     (FTP error `553`). The internal storage is reachable only through a separate protocol on port 6000, which is
+     not used. No stick, no print start.
+   - Streamed, never held in memory as a whole; free space checked before, size verified after, old files on the
+     stick cleaned up.
+   - *Check: AP-01; implementation AP-21.*
+4. **File format and print start**
+   - Jobs are **`.gcode.3mf`** files sliced in OrcaSlicer, started with MQTT `project_file`:
+     `param: "Metadata/plate_N.gcode"`, `url: "ftp:///<file name>.gcode.3mf"` (URL form from version 1).
+   - **The plate is chosen, not fixed:** a file can hold several plates; `N` is the plate of the job.
+   - The command carries `ams_mapping` (or `use_ams: false` for the external spool) and the options bed levelling,
+     flow calibration and timelapse. With a **wrong `ams_mapping`** the printer pauses instead of starting, so the
+     mapping comes from the pre-flight check.
+   - Raw `.gcode` (`gcode_file`) is not used: current firmware often ignores it, and it has no AMS mapping.
+   - Single G-code lines: `gcode_line`, admin only. Skip objects: `skip_objects` with the object IDs from
+     `Metadata/slice_info.config`.
+   - *Check: AP-01 (one start with the AMS, one with the external spool).*
+5. **AMS, external spool and filament data**
+   - The AMS's RFID reader accepts only signed Bambu tags (RSA-2048) and ignores others (`tag_uid` stays empty).
+     Third-party spools are identified only by the NFC reader at the Pi.
+   - **`ams_filament_setting`** writes a slot. Its fields: `ams_id`, `tray_id`, `tray_info_idx`, `tray_color`
+     (`RRGGBBAA`), `nozzle_temp_min`, `nozzle_temp_max`, `tray_type`. Nothing else.
+   - **`tray_info_idx` is the Bambu filament ID** (for example `GFL99`, generic PLA). Without a matching ID printer
+     and slicer mistreat the filament, so every spool carries one, by default derived from its material.
+   - **The K factor is not part of `ams_filament_setting`.** The K value (pressure advance) is a calibration
+     profile stored in the printer, assigned to a slot with **`extrusion_cali_sel`**. The printer can lose the
+     assignment (for example after a restart), so the bridge sets it again before a print.
+   - The bridge reads back whether the printer took the data. Slots with original Bambu spools are never
+     overwritten.
+   - **Addressing:** a slot is `ams_id` + `tray_id`. External spool: `ams_id 255`, `tray_id 254`. An AMS HT has
+     IDs of its own (to be taken from the protocol reference when one is added). Never assume a single AMS.
+   - *Check: AP-01 (`ams_filament_setting` and `extrusion_cali_sel` on one slot).*
+6. **Camera (port 322)**
+   - RTSPS on `322`, only with "LAN Only Liveview". The printer usually allows one camera connection: go2rtc holds
+     it and fans it out to every viewer.
+   - **No transcoding** (no FFmpeg re-encoding), on the Pi and on the server: passthrough as WebRTC, MSE as
+     fallback.
+   - *Check: AP-01; implementation AP-15.*
+7. **Plate clearance (safety gate)**
+   - The bridge keeps a **plate state per printer**: `clear`, `occupied` or `unknown`.
+   - Every print occupies the plate – from the queue, from the printer's touchscreen or directly from a slicer.
+   - When `print.gcode_state` turns `FINISH` or `FAILED` the plate stays `occupied`; the queue **never** starts the
+     next job by itself. Only a person's explicit, deliberate confirmation (in the app or on the touch panel, not a
+     single accidental tap) sets `clear`.
+   - After a restart of the bridge the plate is `unknown` and the queue is locked until someone confirms.
+   - The next job starts only if the plate is `clear`, the printer is ready and the pre-flight check passed. A
+     failed print is never repeated automatically. Nothing bypasses this, not even a slicer upload asking for
+     "print now".
+   - *Check: AP-22, with a test for every transition.*
+8. **NFC reader and tags**
+   - **ACR1552U** over USB and PC/SC on the Pi. No other reader, no second driver (no PN532, I²C or GPIO).
+   - Writable **NTAG215** stickers (NTAG216 alike). The **UID** identifies the spool; the master data is also on
+     the tag as NDEF `application/json` in the **OpenSpool** format (`protocol`, `version`, `type`, `color_hex`,
+     `brand`, `min_temp`, `max_temp`). Tags are **never locked**.
+   - *Check: AP-02.*
+9. **Smart plug**
+   - Voltcraft SEM6000 over Bluetooth LE from the Pi; protocol reference `voltcraft-sem-6000`.
+   - Switching off is refused while a print is running or the nozzle is hot, and never automatic in those states.
+   - *Check: the spike at the start of AP-44.*
+10. **Hosts and resources**
+    - Debian-family Linux on **arm64 and amd64**. Nothing Pi-specific such as GPIO; native modules build on both.
+    - The Pi 3 (1 GB RAM) also runs the kiosk browser: as `satellite` it only serves its hardware; as `all` it
+      keeps memory use and SD-card writes low.
+    - The display (Waveshare 7inch DSI LCD (E)) is listed by its maker as compatible with the Pi 3B/3B+ and uses
+      the KMS driver (Raspberry Pi OS Bookworm or newer). Its power draw is not documented; the 5 V supply must
+      carry Pi, display and NFC reader.
+    - *Check: AP-13 and AP-45.*
+
+## 5. Functional scope (modules)
+
+Underneath all modules: the bridge skeleton (AP-10) and connectivity and operation (AP-13), see section 9. Every
+screen and every text for people is in English and German.
+
+### Module 1: Printer bridge and live telemetry
+
+AP-11, AP-12, AP-14, AP-24, AP-41, AP-42, AP-43.
+
+- A stable MQTTS connection that reconnects by itself and resynchronises; the app sees whether the bridge reaches
+  the printer, and since when it does not.
+- Live telemetry over WebSocket, a snapshot over REST: `gcode_state` (`IDLE`, `PREPARE`, `RUNNING`, `PAUSE`,
+  `FINISH`, `FAILED`); progress `mc_percent`, remaining time `mc_remaining_time`, layers; temperatures (nozzle,
+  bed, chamber) and fans; every AMS unit and slot including the external spool (filament, colour, material,
+  temperature, humidity, active slot); HMS messages.
+- **HMS texts:** the printer reports codes only. A catalogue (template: ha-bambulab) turns them into English and
+  German text; unknown codes are shown as the code (AP-43).
+- Control: pause, resume, cancel, speed level (Silent, Standard, Sport, Ludicrous), light (AP-24); temperatures,
+  fans, axes and homing, a free `gcode_line` for the admin with a confirmation (AP-42); **skip objects** in a
+  running print (AP-41).
+- The section "Printer" in the app, admins only (AP-14).
+
+### Module 2: Machine queue and file pipeline
+
+AP-20, AP-21, AP-22, AP-23, AP-24, AP-26, AP-27.
+
+- **Terms:** a *job* is one plate of a `.gcode.3mf` on the machine, owned by the bridge. A *request* is a friend's
+  print wish, owned by the app. A job can point to a request; a request can have several jobs. (The app's code
+  keeps requests in a table named `jobs`; in this scope "job" always means the machine job.)
+- Jobs are uploaded, reordered, held, deleted and re-queued.
+- **Metadata** from the file, read without loading it whole: per plate thumbnail, print time, filaments (material,
+  colour, grams) and objects; printer model, nozzle diameter, plate type.
+- **Pre-flight check:** printer model, nozzle and plate type must match, otherwise no start. A proposed mapping
+  filament → slot, changeable by hand: a wrong material blocks, a different colour or too little filament warns.
+  Result: the `ams_mapping` or a start with the external spool.
+- **Execution:** FTPS upload → `project_file` with the chosen plate → monitoring → plate `occupied` until
+  confirmed (section 4, item 7).
+- **Reports to the app** (started, finished, failed; idempotent): the request status follows, and the app marks a
+  request done without a deduction of its own (AP-27).
+- **Print history** in the bridge: duration, result, usage per spool, energy (module 7).
+- In the app: job list, mapping dialog, plate clearance, linking a job to a request (AP-26).
+
+### Module 3: NFC spools and filament
+
+AP-30, AP-31, AP-32, AP-33, AP-34, AP-35, AP-36.
+
+- **Spools belong to the app** (inventory items of type filament). The bridge keeps a read-only copy so that
+  scanning and printing work without internet; it has no spool model of its own.
+- **New spool fields in the app** (AP-32): NFC UID (unique), filament ID (default from the material, changeable),
+  K profile, nozzle temperature from/to.
+- **Tags:** the UID points to one spool (identical spools stay apart, each with its own remaining weight); the
+  master data is also on the tag in the OpenSpool format.
+- **Scan at the Pi:** an unknown UID opens a dialog in the app to create or link a spool and optionally write the
+  tag. A known spool can be loaded into a chosen slot or in automatic mode – from the app or the touch panel.
+- **Automatic slot detection:** a scan opens a short window (for example 30–60 s). If the AMS reports filament
+  pushed into a slot during it, the bridge assigns the spool there, sends `ams_filament_setting` and selects the K
+  profile. The assignment survives a restart; an emptied slot releases it.
+- **Usage:** after each print the grams per filament from the file are deducted from the spools in the assigned
+  slots, proportionally after a cancel. **Only the bridge deducts**, by a booking in the app that waits while the
+  internet is down and is never made twice. A slot without a spool gives a visible hint.
+- In the app's inventory section: link and write tags, load into a slot, an AMS view (AP-35). Optional: Web NFC on
+  Android (AP-36); on iOS the reader at the Pi or a QR code remains.
+
+### Module 4: OrcaSlicer integration
+
+AP-03 (spike), AP-25.
+
+- An upload endpoint in the bridge: a subset of the OctoPrint API (`GET /api/version`, `POST /api/files/local`)
+  with its own key. A copy of the P2S profile in OrcaSlicer uses `bbl_use_printhost` and `use_3mf`, so "Upload"
+  sends a `.gcode.3mf`.
+- The file is written to disk (size limit), parsed and queued. It **never starts by itself**, even if the slicer
+  asks for "print now".
+- **Depends on AP-03:** the options were found in the OrcaSlicer source, not yet tried. The spike also notes what
+  the slicer loses this way (for example AMS sync, the device tab); if too much, a "virtual printer" is assessed.
+
+### Module 5: Camera and push notifications
+
+AP-15, AP-40 (channel: AP-27).
+
+- **Camera:** go2rtc passes the stream through into the app's printer view, over the VPN; it ends when the view
+  closes.
+- **Push:** the bridge reports events, the app sends Web Push with the keys and subscriptions it already has; the
+  bridge builds no push of its own. Events: print finished (with the request to clear the plate), pause or
+  filament change, HMS error. Recipients: the admin, for "finished" also the owner of the request. Texts in the
+  recipient's language.
+
+### Module 6: Touch panel at the printer (new)
+
+AP-45.
+
+- A kiosk page on the Pi's display, served by the bridge in the home network; works without internet and without
+  the app.
+- Shows status and progress, AMS slots, current and next job, plate state. Actions: "plate is clear" (deliberate),
+  pause, resume, cancel, light, power (module 7), loading a scanned spool into a slot (module 3).
+- Its own token: no file upload, no G-code, no settings. No live camera.
+- The status parts can come with phase 1; the plate clearance needs AP-22.
+
+### Module 7: Smart plug and energy (new)
+
+AP-44.
+
+- The bridge reaches the SEM6000 over Bluetooth LE from the Pi (`satellite`).
+- The printer is switched on and off from the app's printer view and the touch panel; state and live power shown.
+- The energy of each print goes into the print history, next to its filament cost.
+- Switching off is refused while printing or with a hot nozzle (section 4, item 9).
+
+## 6. Data ownership and conceptual data model
+
+Every kind of data has exactly one owner; the other side queries it or keeps at most a copy for lookups.
+
+| Entity | Owner | Core fields / note |
+| --- | --- | --- |
+| **Request** | App | Unchanged, `queued → printing → done → picked_up`; follows the reports of its jobs. Users and push subscriptions stay in the app too |
+| **Spool** | App | Inventory item of type filament: material, colour, remaining weight (`quantity`). New in its `attributes` (AP-32): `nfc_uid` (unique), filament ID (`tray_info_idx`), K profile, nozzle temperature from/to. Until the merge in `inventory-app` |
+| **`Job`** | Bridge | `id`, `request_id` (nullable), `filename`, `file_path`, `plate`, `thumbnail_path`, `queue_position`, `status` (`QUEUED`, `UPLOADING`, `PRINTING`, `PAUSED`, `COMPLETED`, `FAILED`, `CANCELLED`; the full state machine is AP-22's), `estimated_time_s`, `required_filaments_json`, `ams_mapping_json`, `bed_leveling`, `flow_cali`, `timelapse`, `created_at`, `started_at`, `finished_at` |
+| **`PlateState`** | Bridge | `state` (`clear`, `occupied`, `unknown`), `since`; one per printer, `unknown` after every start of the bridge |
+| **`AmsAssignment`** | Bridge | `ams_id`, `tray_id` (external spool `255` / `254`), `spool_id` (→ spool in the app) |
+| **`PrintRecord`** | Bridge | `job_id`, `started_at`, `finished_at`, `result`, grams per spool, energy |
+| **`SpoolCopy`** | Bridge (copy) | What scanning and printing need from the app's spools; refreshed from the app, never edited in the bridge |
+| **Outbox** | Bridge | Events and usage bookings waiting for the app; each delivered exactly once |
+| Printer state | Printer | In the bridge's memory only, including what the printer reports for each slot |
+| Credentials, tokens | `.env` | Never in a database or a repo |
+
+Changed against version 1: no `Printer` table (one printer is configured in `.env`), no
+`WAITING_FOR_PLATE_CLEAR` job status (the gate is the plate state), no `Spool` table in the bridge.
+
+## 7. Phases and acceptance criteria
+
+Work incrementally along these phases and do not build later phases in advance. Against version 1 there is a
+phase 0, the camera and the slicer upload come earlier (they depend on nothing), and the filament phase can run
+alongside the print phase.
+
+| Phase (milestone) | Work packages | Depends on |
+| --- | --- | --- |
+| 0 – Clarify | AP-00 to AP-03 (AP-04 dropped) | – |
+| App merge | AP-50 to AP-57 | Both apps bilingual on `main`; runs alongside phase 0 |
+| 1 – Read | AP-10 to AP-15 | Phase 0 |
+| 2 – Print | AP-20 to AP-27, AP-45 | Phase 1; AP-25 also on AP-03 |
+| 3 – Filament | AP-30 to AP-36 | Phase 1; the deduction (AP-34) needs the jobs of phase 2 |
+| 4 – Comfort | AP-40 to AP-44 | Phase 2 |
+
+**No frontend work starts before the app merge is done:** the app parts of AP-14, AP-15, AP-26, AP-27, AP-32,
+AP-35, AP-36, AP-40, AP-41, AP-42 and AP-44 wait for it. Each package has its own acceptance criteria in its issue;
+a phase is done when the following holds.
+
+**Phase 0 – Clarify** (no production code)
+
+- On the owner's P2S, by script: a `.gcode.3mf` uploaded and started, once with the AMS and once with the
+  external spool; `ams_filament_setting` and `extrusion_cali_sel` tried; the camera seen through go2rtc; a whole
+  print and a filament change recorded for the mock; the firmware recorded in section 4.
+- On the Pi: the ACR1552U reads an NTAG215 UID and writes OpenSpool data that a phone reads back; the NFC library
+  is chosen.
+- OrcaSlicer uploads a `.gcode.3mf` to a test endpoint.
+- This scope exists (AP-00), and deviations found above are written back into it.
+
+**App merge**
+
+- The inventory is an admin-only section of `printing-queue-app`; a test calls every inventory route as a
+  non-admin and gets a refusal.
+- The data has moved with its IDs: counts match, photos and printed QR labels still work.
+- The old address redirects; `inventory-app` is archived and no longer a submodule anywhere.
+
+**Phase 1 – Read**
+
+- Status, AMS and camera are live in the app's printer view.
+- The bridge is reachable only from the tailnet (HTTPS) and the home network, and answers only with a valid token
+  and only to the app's origins.
+- With `MOCK_HARDWARE=true` everything runs without printer and reader, replaying the recordings of phase 0; the
+  tests run against them.
+- After a Wi-Fi dropout or a printer restart the bridge is back in sync by itself.
+- The services come back after a power cut, as `all` on the Pi and as `core` + `satellite`.
+
+**Phase 2 – Print**
+
+- Two jobs in a row: the second starts only after the plate is confirmed clear – also after a restart of the
+  bridge, and also when the first print was started at the printer.
+- A file from OrcaSlicer becomes a job and does not start by itself.
+- A file for another printer model, nozzle or plate type is blocked; a wrong material blocks.
+- A linked request follows its job in the app.
+- The touch panel shows the state and confirms the plate without internet; its token cannot upload or send G-code.
+
+**Phase 3 – Filament**
+
+- Scan a spool, push it into a slot: the AMS shows material and colour, and the K profile is selected.
+- An unknown tag leads to a new spool; a written tag reads back as OpenSpool.
+- After a print the remaining weight of each spool used is right (after a cancel, proportionally); a booking made
+  while the internet was down arrives later, exactly once.
+
+**Phase 4 – Comfort**
+
+- The push for "finished" arrives on a real phone, in the recipient's language.
+- An object is skipped in a running print; HMS codes appear as English and German text.
+- The plug switches the printer and records the energy per print; switching off is refused while printing.
+
+## 8. Out of scope
+
+- No Bambu Cloud APIs, no Bambu Connect, no MakerWorld.
+- No attempt to break Bambu Lab's RSA signatures or to clone original tags.
+- No slicing (STL/3MF → G-code) on the bridge.
+- No video transcoding, on the Pi or the server; no live camera on the touch panel.
+- No automatic continuation of the queue without a manual confirmation of a clear plate; no automatic repeat of a
+  failed print.
+- No print-farm features: no printer groups, billing, batch orders or dispatch across printers; nothing for more
+  than two printers.
+- No Bambuddy: not as the engine behind our interface, not as a fork, none of its code (AGPL). It stays a
+  reference for behaviour and a comparison on the bench.
+- No second NFC reader or driver: the ACR1552U over PC/SC only.
+- No second owner for data: no spool or request model and no Web Push in the bridge, no filament deduction in the
+  app.
+- No port forwarding or other exposure of the bridge to the internet.
+
+## 9. Binding rules for the implementation
+
+- **Layers and adapters:** `routes/` (HTTP, zod) → `services/` (logic) → hardware adapters and SQLite; services do
+  not import from Hono. Hardware sits behind exchangeable, transport-neutral interfaces – `PrinterService` (MQTT,
+  FTPS), `QueueService`, `NfcService` (PC/SC), `PowerService` (Bluetooth plug) – so the satellite can serve reader
+  and plug to the core over the home network.
+- **Mocks and tests:** every hardware service has a mock, switched by `MOCK_HARDWARE=true`, so app, queue and panel
+  can be developed without printer, reader, plug or Pi. The printer mock replays `report` messages recorded on the
+  owner's P2S (AP-01), and the tests run against these recordings. The queue's state machine has a test for every
+  transition.
+- **Access control:** the bridge is reachable from the tailnet (Tailscale Serve) and the home network, never from
+  the internet. Every request needs a token; CORS admits only the app's origins. Tokens by purpose: admin (app),
+  touch panel (no file upload, no G-code, no settings), satellite, OrcaSlicer upload. A free `gcode_line` is for
+  the admin only.
+- **Secrets:** printer address, serial number, access code and all tokens come from `.env` only (with a
+  `.env.example` in the repo), never from code, a repo or a database.
+- **Resilience:** after a Wi-Fi dropout or a printer restart the bridge reconnects with a growing delay and
+  resynchronises with `pushall`. The queue state survives a restart of the bridge, also in the middle of a print;
+  the plate is then `unknown`. Reports and bookings to the app are buffered and idempotent.
+- **Resources:** `.gcode.3mf` files are streamed for parsing and upload. Keep the Pi light; uploaded files and the
+  database live on the core, preferably not on an SD card.
+- **Languages:** every user interface (app, touch panel) and everything the bridge produces for people – API error
+  messages, HMS texts, push notifications – exists in English and German. Code and documentation are in English.
+- **Operation (AP-13):** bridge and go2rtc run as systemd services that come back after a power cut;
+  `GET /api/health`; rotated logs; a backup of the bridge database; size limits and cleanup for uploaded files on
+  the server and on the printer's USB stick; a setup guide for printer, server and VPN in this repo
+  (`docs/SETUP.md`). Not settled yet: how the bridge itself is updated.

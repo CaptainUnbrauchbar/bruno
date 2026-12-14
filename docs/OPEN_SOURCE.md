@@ -35,7 +35,7 @@ The bridge is MIT, like the apps. From that follows:
 
 | AP | Content | Building block | Kind |
 | --- | --- | --- | --- |
-| AP-00 | Scope v2 (all decisions are taken) | – | – |
+| AP-00 | [Scope v2](PROJECT_SCOPE.md) (all decisions are taken) | – | – |
 | AP-01 | Printer spike: read status, upload a file, start a print, record messages | `curl`, `mosquitto_pub/sub`; procedure from BambuLab-P2S-Automation (MIT) | Template |
 | AP-02 | NFC spike: ACR1552U on the Pi, read a UID, write NDEF | `pcscd`, `pcsc-tools`, ACS driver `acsccid` | Program |
 | AP-03 | OrcaSlicer spike: upload a `.gcode.3mf` to a test endpoint | OrcaSlicer options `bbl_use_printhost`, `use_3mf` | Program |
@@ -121,7 +121,7 @@ the backend (Git URL in `package.json`), not as another submodule in the main fo
 
 | Project | Licence | State | For us |
 | --- | --- | --- | --- |
-| [Bambuddy](https://github.com/maziggy/bambuddy) | AGPL-3.0 | 3,500 stars, commits daily | Covers modules 1, 2 and 4 almost completely, built for print farms. Python/FastAPI + React. Reference for behaviour only. |
+| [Bambuddy](https://github.com/maziggy/bambuddy) | AGPL-3.0 | 3,500 stars, commits daily | Covers modules 1, 2 and 4 of the [scope](PROJECT_SCOPE.md) almost completely, built for print farms. Python/FastAPI + React. Reference for behaviour only. |
 | [bambu-sprout](https://github.com/joberthel/bambu-sprout) | none | new, 0 stars | The same idea as this project for the P2S (TypeScript, go2rtc, mock). No licence – look, do not copy. |
 | [BambuLab-P2S-Automation](https://github.com/sowmiksudo/BambuLab-P2S-Automation) | MIT | small | Python. Documents the FTPS and JSON quirks of the P2S. Code may be reused. |
 | [OctoPrint-BambuPrinter](https://github.com/jneilliii/OctoPrint-BambuPrinter) | AGPL-3.0 | active | Brings OctoPrint along, too heavy for the purpose. |

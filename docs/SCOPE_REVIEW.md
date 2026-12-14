@@ -1,8 +1,7 @@
 # Review of the project scope
 
-As of 2026-12-13. Reviewed: the original scope,
-[`bonzai-backend/docs/PROJECT_SCOPE.md`](https://github.com/CaptainUnbrauchbar/bonzai-backend/blob/main/docs/PROJECT_SCOPE.md)
-(German), against
+As of 2026-12-13. Reviewed: the original scope (version 1, German), then at `docs/PROJECT_SCOPE.md` in
+`bonzai-backend` and since removed there; it stays in the Git history of that repo. It was reviewed against
 
 - the two existing apps (`printing-queue-app`, `inventory-app`, both v1.0.0 on Cloudflare),
 - public protocol documentation and projects that are tested on a P2S (sources at the end).
@@ -10,7 +9,9 @@ As of 2026-12-13. Reviewed: the original scope,
 **Not checked:** the behaviour of the owner's printer, NFC reader and Pi. Everything called "confirmed" below is
 backed by other people's projects, not by an experiment of our own. The spikes in phase 0 close that gap.
 
-The decisions that followed from this review are in [DECISIONS.md](DECISIONS.md).
+The decisions that followed from this review are in [DECISIONS.md](DECISIONS.md). **The current scope is
+[PROJECT_SCOPE.md](PROJECT_SCOPE.md)** (version 2), which applies the corrections and closes the gaps below. This
+review is kept as history; section numbers in it refer to the original.
 
 ## Verdict
 
@@ -116,8 +117,9 @@ also applies to everything the bridge produces for people to read: error message
 
 1. **Put a phase 0 first** (a few evenings, no production code): check the three hardware assumptions on the
    owner's devices – start a print by script, the NFC reader on the Pi, the upload from OrcaSlicer.
-2. **Bring the scope to version 2** with the corrections above, in English, and move it to the main repo: it
-   describes all repos, not only the backend.
+2. **Scope version 2 – done.** The scope has been rewritten in English with the corrections and gaps above and
+   the decisions, and moved to the main repo, because it describes all repos, not only the backend:
+   [PROJECT_SCOPE.md](PROJECT_SCOPE.md).
 3. **Store nothing twice.** Spools, requests and machine state each have one owner (see
    [ARCHITECTURE.md](ARCHITECTURE.md)).
 4. **Reorder the phases.** The camera (only configuration of go2rtc) and the slicer upload (about a hundred lines)

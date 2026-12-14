@@ -8,13 +8,14 @@ submodules and holds everything that concerns more than one of them.
 
 > **Status:** planning. The two apps are live (v1.0.0) and are being merged into one
 > ([docs/MIGRATION.md](docs/MIGRATION.md)); the backend is a toolchain skeleton. The scope has been reviewed and
-> the decisions are taken: [docs/DECISIONS.md](docs/DECISIONS.md).
+> rewritten ([docs/PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md)), and the decisions are taken:
+> [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Parts
 
 | Folder | Repo | Role |
 | --- | --- | --- |
-| [`bonzai-backend/`](https://github.com/CaptainUnbrauchbar/bonzai-backend) | Backend | Bridge on a Raspberry Pi: MQTT/FTPS to the printer, NFC reader, API for the apps |
+| [`bonzai-backend/`](https://github.com/CaptainUnbrauchbar/bonzai-backend) | Backend | Bridge in the home network (home server, plus a Raspberry Pi at the printer): MQTT/FTPS to the printer, NFC reader, smart plug, touch panel, API for the app |
 | [`printing-queue-app/`](https://github.com/CaptainUnbrauchbar/printing-queue-app) | Frontend | Print requests from friends, later also the printer view |
 | [`inventory-app/`](https://github.com/CaptainUnbrauchbar/inventory-app) | Frontend | Workshop inventory with the filament spools – being merged into the printing queue |
 
@@ -57,12 +58,14 @@ node scripts/check-links.mjs           # relative links in the Markdown files re
 
 ## Documentation
 
+- [docs/PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md) – the project scope: goals, hardware and protocol constraints,
+  modules, phases with acceptance criteria
 - [docs/DECISIONS.md](docs/DECISIONS.md) – decisions and constraints
 - [docs/MIGRATION.md](docs/MIGRATION.md) – plan for merging the inventory app into the printing queue
-- [docs/SCOPE_REVIEW.md](docs/SCOPE_REVIEW.md) – review of the scope: corrections, gaps, recommendations, phases
+- [docs/SCOPE_REVIEW.md](docs/SCOPE_REVIEW.md) – review of the original scope: corrections, gaps, recommendations,
+  phases (applied in the current scope)
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) – repo layout, data ownership, connections
 - [docs/OPEN_SOURCE.md](docs/OPEN_SOURCE.md) – work packages and what already exists as open source
-- [Original scope](https://github.com/CaptainUnbrauchbar/bonzai-backend/blob/main/docs/PROJECT_SCOPE.md) (German)
 - [Project board](https://github.com/users/CaptainUnbrauchbar/projects/1) and
   [issues](https://github.com/CaptainUnbrauchbar/bye-bye-bambu/issues) – the work packages, grouped into
   milestones by phase

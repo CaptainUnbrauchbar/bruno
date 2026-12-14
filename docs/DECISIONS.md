@@ -55,8 +55,8 @@ AGPL – that is the one decision that would unlock it.
 - **Status outward:** the bridge reports events (started, finished, failed, progress) to the app with an API
   token. Web Push and the request status run over this channel. The connection always starts at the bridge.
 - **Slicer:** OrcaSlicer uploads to the bridge inside the home network.
-- **Router:** no port forwarding and no open ports. Only fixed addresses (DHCP reservations) for the printer and
-  for the machine the bridge runs on.
+- **Router:** no port forwarding and no open ports. Only fixed addresses (DHCP reservations) for the printer, the
+  server and the Pi.
 - **Without internet:** a running print and the queue on the bridge continue. The user interface is not reachable,
   because it is served by Cloudflare.
 

@@ -73,8 +73,9 @@ Every kind of data has exactly one owner. The other side queries it or holds at 
 | Printer state | the printer | The bridge only holds it in memory. |
 | Printer credentials | `.env` on the server | Never in a database, never in a repo. |
 
-**Terms:** a "request" is a friend's wish in the app. A "job" is one run on the machine, in the bridge. The scope
-calls both "queue", which invites confusion.
+**Terms:** a "request" is a friend's wish in the app. A "job" is one run on the machine, in the bridge. The
+original scope called both "queue", which invited confusion; [PROJECT_SCOPE.md](PROJECT_SCOPE.md) keeps the two
+terms apart.
 
 **Filament deduction:** only the bridge deducts, per spool and also after a cancelled print. The app then marks a
 request as done without a deduction of its own and only shows grams and cost.
@@ -127,7 +128,8 @@ Pi.
 ```text
 bye-bye-bambu/            main repo
 ├─ README.md  CLAUDE.md  LICENSE
-├─ docs/                  DECISIONS.md, MIGRATION.md, SCOPE_REVIEW.md, ARCHITECTURE.md, OPEN_SOURCE.md
+├─ docs/                  PROJECT_SCOPE.md, DECISIONS.md, MIGRATION.md, SCOPE_REVIEW.md, ARCHITECTURE.md,
+│                         OPEN_SOURCE.md
 ├─ scripts/               checks (run locally; the CI workflow is switched off while the repo is private)
 ├─ bonzai-backend/        submodule
 ├─ printing-queue-app/    submodule (itself still contains an empty submodule inventory-app/)
