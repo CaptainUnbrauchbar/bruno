@@ -7,7 +7,13 @@ increments: one pull request per item, each merged once its checks are green, an
 ## State
 
 - printing-queue-app is live as **v1.1.0** (the merged app; the former v2.0.0 was renumbered).
-- English code comments, part 1 of 5 is merged (#8, client pages).
+- Merged on `main` since, not released yet: English comments part 1 of 5 (#8, client pages), blue accent (#9),
+  no inventory links under More – Import & restore is under More › Administration now (#10), swipe between the
+  inventory tabs (#11), own app icon (#12). So items 1–4 below are **done**; left are the English parts 2–5,
+  item 5 and the release.
+- Order for the rest: the English parts 2–5 first (rebase each on `main`; expect small conflicts in
+  `src/client/i18n/{en,de}.ts`, `MorePage.tsx`, `SectionNav.tsx` and the docs, which #10–#11 touched), then
+  English sample data, then the screenshots, then the release.
 - Parts 2–5 were interrupted by the usage limit. Their **uncommitted** work is in Git worktrees of the work clone
   (`.work/printing-queue-app`), each on its own branch based on `main` at `d159232`:
 
@@ -57,8 +63,14 @@ increments: one pull request per item, each merged once its checks are green, an
    that tab row; check the other tab rows of the app too). Touch only, a clear horizontal threshold, no conflict
    with vertical scrolling, horizontally scrolling elements, text fields, sliders or the 3D preview; respects
    `prefers-reduced-motion`; unit tests for the gesture logic.
-5. **New README screenshots in English** (`docs/screenshots/*.png`, today German). Take them last, after the
-   colour and icon change, from a local instance with the seed data (`npm run db:reset`) in English, same eight
-   views and sizes as now; update the alt texts if needed.
+5. **New README screenshots in English** (`docs/screenshots/*.png`). The interface in them is English already;
+   what is German is the **sample data** of `db/seed.sql` (job titles, messages, locations, items, attribute
+   values) and the starter categories with their field labels from migration `0005_inventory`. So first a pull
+   request with English sample data: translate `db/seed.sql`, rename the starter categories and their field
+   labels there with `UPDATE` (never edit the migration; `Sonstiges` and `Filament` stay, attribute keys stay),
+   and adjust the API tests that use the seed (`test/api/helpers.ts`, `test/api/inventory/{items,spools}.test.ts`,
+   `test/api/maintenance.test.ts` and others). Then the screenshots from a local instance (`npm run db:reset`),
+   same eight views, sizes and themes as now (phone 390 × 844 at 2×), plus a test cube and two messages as
+   before; update the alt texts and the note below the table in the README.
 
 Then **release 1.2.0** (minor: new features), release notes in English. Afterwards delete this file.
