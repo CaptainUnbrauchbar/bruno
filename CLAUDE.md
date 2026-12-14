@@ -5,7 +5,7 @@ shared, and includes two repos as submodules:
 
 - `bonzai-backend/` – bridge on the home server at the printer (toolchain skeleton, no printer code yet)
 - `printing-queue-app/` – the app: print requests, and for admins the workshop inventory with the filament spools
-  (PWA on Cloudflare, v2.0.0)
+  (PWA on Cloudflare, v1.1.0)
 
 Every submodule has its own `CLAUDE.md` with architecture and conventions. **It applies there and takes precedence
 over this file.**

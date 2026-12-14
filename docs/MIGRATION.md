@@ -3,7 +3,7 @@
 Decided by the owner on 2026-12-13. The migration is coordinated from this repo; the detail decisions below are
 taken here. Work packages: AP-50 to AP-57 (milestone "App merge").
 
-> **Done on 2026-12-14.** printing-queue-app 2.0.0 is live with the inventory as an admin section, the data is
+> **Done on 2026-12-14.** printing-queue-app 1.1.0 is live with the inventory as an admin section, the data is
 > imported (1 location, 10 categories, 32 items; IDs, photos and spools checked), the old address redirects
 > (inventory-app 1.1.0) and the inventory-app repo is archived. The rest of this document is kept as the record of
 > how it was done; [What happened](#what-happened) has the actual sequence.
@@ -95,7 +95,7 @@ All on 2026-12-14:
 | --- | --- |
 | 0 | Both bilingual conversions on `main` (printing-queue-app #4, inventory-app #4 and #6) |
 | 1 | Branch `feat/inventory-merge`: inventory code with its history (subtree), backend, UI, docs; then the HTTP integration and the switch removed (decision 9) and the remaining repo texts switched to English |
-| 2 | printing-queue-app #5 merged as a merge commit; tag `v2.0.0` – the release workflow applied migration `0005_inventory` and deployed. `APP_CONFIG_JSON` got `"language": "de"` first, so the instance stays German |
+| 2 | printing-queue-app #5 merged as a merge commit; tag `v2.0.0` – the release workflow applied migration `0005_inventory` and deployed; on the owner's wish for small increments the release was renumbered right after to `v1.1.0` (#7, same code). `APP_CONFIG_JSON` got `"language": "de"` first, so the instance stays German |
 | 3 | Data moved with the owner's admin API tokens: export from the old app, `POST /api/admin/inventory/import` into the merged one. Checked: counts 1/10/32 equal, all 32 items equal in ID, name, quantity and photo key, all 32 photos served, the filament picker lists the 32 spools with photos |
 | 4 | inventory-app #8 merged, tag `v1.1.0`: pages redirect with 308 to the same path, the API answers 410, installed copies remove their service worker. Repo archived |
 | 5 | Here: submodule `inventory-app` removed, docs updated, AP-51 to AP-57 closed |

@@ -37,7 +37,8 @@ the printer, and the admin's browser reaches it through the VPN at an HTTPS addr
 
 **Repos:** `bonzai-backend` is the bridge, including the touch-panel page. `printing-queue-app` is the one app on
 Cloudflare: requests (friends and admins), inventory and printer view (admins only). The former `inventory-app`
-is merged into it (version 2.0.0) and archived. The umbrella `bye-bye-bambu` holds the shared documents and the work packages.
+is merged into it (version 1.1.0) and archived. The umbrella `bye-bye-bambu` holds the shared documents and the
+work packages.
 
 | Device | Hardware | Role |
 | --- | --- | --- |

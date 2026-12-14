@@ -3,7 +3,7 @@
 As of 2026-12-14. This follows the decisions in [DECISIONS.md](DECISIONS.md): our own bridge on one home server,
 direct access over the VPN, an outbound status channel, and one app instead of two.
 
-The two former apps are one since printing-queue-app 2.0.0 (2026-12-14). The former `inventory-app` is archived
+The two former apps are one since printing-queue-app 1.1.0 (2026-12-14). The former `inventory-app` is archived
 and its address redirects to the app ([MIGRATION.md](MIGRATION.md)).
 
 ## The repos
@@ -130,5 +130,5 @@ bye-bye-bambu/            main repo
 ```
 
 Every submodule stays a repo of its own with its own releases. The main repo only records which commits belong
-together. Until version 2.0.0 the printing queue included `inventory-app` as a nested submodule of its own; the
+together. Until version 1.1.0 the printing queue included `inventory-app` as a nested submodule of its own; the
 merge removed it, so there are no nested submodules any more.
