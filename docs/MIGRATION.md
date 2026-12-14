@@ -86,10 +86,10 @@ on which its branch is based).
 | --- | --- | --- |
 | 0 | Both bilingual conversions are on `main` | agents in the two repos; this session merges |
 | 1 | Branch `feat/inventory-merge` in printing-queue-app: AP-51 to AP-55, all checks green, pull request, merge | this session |
-| 2 | Release of the merged app. The old app keeps running and stays authoritative | owner tags |
+| 2 | Release of the merged app (version 2.0.0). The old app keeps running and stays authoritative | this session tags |
 | 3 | Switch-over: export from the old app, import into the merged app, compare counts, check photos and a few spools by hand. The flag flips | owner present |
-| 4 | Last release of inventory-app: redirect and self-removing service worker | owner tags |
-| 5 | Clean-up release of the merged app, archive inventory-app, remove its submodule here, update the docs | this session, owner tags |
+| 4 | Last release of inventory-app: redirect and self-removing service worker – only after step 3 is confirmed | this session |
+| 5 | Clean-up release of the merged app, archive inventory-app, remove its submodule here, update the docs | this session |
 
 Between steps 2 and 3 nothing changes for friends. Between 3 and 4 the old inventory must not be edited any more.
 
@@ -111,9 +111,10 @@ To be confirmed at the first deployment: the API token stored in the printing-qu
 use the bucket `inventory-images`. If that token is limited to single buckets, the deployment fails with a clear
 message and the token needs that bucket added.
 
-Pull requests are merged by this session once their checks are green (the owner's go-ahead of 2026-12-13).
-Release tags deploy to production and stay with the owner. Further owner actions: be there for the switch-over (or
-hand over an admin API token for it), later delete the old database and the old secrets.
+Pull requests are merged by this session once their checks are green (the owner's go-ahead of 2026-12-13), and it
+also pushes and releases once the work is finished and verified (go-ahead of 2026-12-14). What stays with the
+owner: the switch-over of the data in step 3, which needs an admin login in both apps (or admin API tokens handed
+over for it), and later deleting the old database and the old secrets.
 
 ## What changes for scripts and agents
 
@@ -124,7 +125,18 @@ hand over an admin API token for it), later delete the old database and the old 
 | Paths | `/api/items…` | `/api/admin/inventory/items…` |
 | Docs | `inventory-app/docs/AGENT.md`, `API.md` | merged into the printing queue's |
 
-## Open details
+## Details settled during the work
 
-- How an admin enters a longer secret in a login screen built around a PIN.
-- The navigation for admins, which gains the inventory and later the printer section.
+- **Admin secret:** the forms tell admins about the 8 characters and check them; the login screen itself is
+  unchanged and takes letters as well as digits. A user who is promoted to admin needs a new secret in the same
+  step.
+- **Navigation:** friends keep three entries (My jobs, New, More). Admins have five: Queue, Mine, Inventory, Users,
+  More. Inside the inventory a row of tabs leads to items, locations, scan, categories and labels. The printer
+  section will need a place; moving Users under More is the obvious way.
+- **Offline:** the old inventory app could be opened without a connection. To keep that for admins without
+  changing what friends see, an admin's last sign-in status is remembered on the device and used only when the
+  server gives no answer.
+- **What friends download:** the inventory screens are separate chunks that are left out of the precache; an
+  admin's device fetches them in the background.
+- **"Not empty" for the import:** untouched starter categories do not count as data, so the first import needs no
+  extra confirmation.
