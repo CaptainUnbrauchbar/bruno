@@ -13,3 +13,7 @@ Thumbs.db
 
 # Separate clones for work that must not disturb agents in the submodule folders
 .work/
+
+# agent-kit
+.claude/worktrees/
+__pycache__/
