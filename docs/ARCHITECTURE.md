@@ -20,7 +20,8 @@ and its address redirects to the app ([MIGRATION.md](MIGRATION.md)).
 ### `bye-bye-bambu` – shared, no runtime code
 
 - Scope, architecture, decisions, migration plan, open-source overview (`docs/`)
-- Hardware setup: printer settings, server with touch display, NFC reader, smart plug, VPN
+- Hardware setup: the guide [SETUP.md](SETUP.md) (printer settings, server, router; later VPN), the hardware facts
+  and findings in [HARDWARE.md](HARDWARE.md), and the answer file for the Debian installer in `server/`
 - Work packages (issues, milestones, project board) for all repos
 - Rules for work across repo boundaries (`CLAUDE.md`)
 - Later: a script that starts everything locally
@@ -123,7 +124,8 @@ No router configuration is needed beyond fixed addresses (DHCP reservations) for
 bye-bye-bambu/            main repo
 ├─ README.md  CLAUDE.md  LICENSE
 ├─ docs/                  PROJECT_SCOPE.md, DECISIONS.md, MIGRATION.md, SCOPE_REVIEW.md, ARCHITECTURE.md,
-│                         OPEN_SOURCE.md
+│                         OPEN_SOURCE.md, SETUP.md, HARDWARE.md
+├─ server/                preseed.cfg (answers for the Debian installer), README.md
 ├─ scripts/               checks (run locally; the CI workflow is switched off while the repo is private)
 ├─ bonzai-backend/        submodule
 └─ printing-queue-app/    submodule

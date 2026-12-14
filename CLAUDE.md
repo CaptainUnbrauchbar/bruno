@@ -23,6 +23,10 @@ over this file.**
 - `docs/SCOPE_REVIEW.md` – review of the original scope (history; its corrections are applied in the scope)
 - `docs/ARCHITECTURE.md` – what belongs in which repo, data ownership, connections
 - `docs/OPEN_SOURCE.md` – work packages (AP-xx) with existing open-source building blocks, licence rule
+- `docs/SETUP.md` – setup guide: printer, server with Debian, router (a draft until tried on the hardware)
+- `docs/HARDWARE.md` – the hardware: what each device needs under Debian, open questions, findings
+- `server/` – the answer file for the Debian installer (`preseed.cfg`) and how to use it. Everything after the
+  installation is the Ansible playbook in `bonzai-backend/deploy/ansible/`
 - Issues, milestones and the project board of this repo – the work packages for all parts (the label `repo:…`
   says where the work happens)
 
@@ -46,6 +50,8 @@ over this file.**
   pointer here.
 - Shared documents belong here, not in a submodule.
 - No credentials, personal names or local paths in the repo.
+- Findings at the hardware go into `docs/HARDWARE.md` – never with MAC addresses, serial numbers or host names.
+  The answer file in `server/` never gets partitioning keys, passwords, password hashes or SSH keys.
 - The two new repos (`bye-bye-bambu`, `bonzai-backend`) are private. Do not make them public without asking.
 - Before finishing a change here: `node scripts/check-submodules.mjs` and `node scripts/check-links.mjs`. The CI
   workflow that would run them is switched off on GitHub while the repo is private, so the local run is the check.

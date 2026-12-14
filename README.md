@@ -65,6 +65,11 @@ node scripts/check-links.mjs           # relative links in the Markdown files re
   phases (applied in the current scope)
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) – repo layout, data ownership, connections
 - [docs/OPEN_SOURCE.md](docs/OPEN_SOURCE.md) – work packages and what already exists as open source
+- [docs/SETUP.md](docs/SETUP.md) – setup guide: printer, server with Debian, router (a draft, not yet tried on the
+  hardware)
+- [docs/HARDWARE.md](docs/HARDWARE.md) – the hardware: what each device needs, open questions, findings
+- [server/README.md](server/README.md) – installing Debian on the server with the answer file
+  [server/preseed.cfg](server/preseed.cfg)
 - [Project board](https://github.com/users/CaptainUnbrauchbar/projects/1) and
   [issues](https://github.com/CaptainUnbrauchbar/bye-bye-bambu/issues) – the work packages, grouped into
   milestones by phase
