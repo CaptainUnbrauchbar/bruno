@@ -83,7 +83,7 @@ everything runs on the one server, which now stands at the printer.
 | Touch display | Waveshare 8DP-CAPLCD, an 8-inch capacitive touch display: 1280 × 800, IPS, 10-point, toughened glass; HDMI for the picture, USB-C for touch and power | The touch panel at the printer, attached to the server |
 
 The printer has an AMS 2 Pro with its own power supply, so it can dry filament while a print runs. The NFC reader
-is the ACR1552U-M1. What each device needs under Debian, the open questions and the findings are in
+is the ACR1552U-M1. The server is connected to the home network by cable. What each device needs under Debian, the open questions and the findings are in
 [HARDWARE.md](HARDWARE.md); the setup is in [SETUP.md](SETUP.md).
 
 What follows for the project:
@@ -139,16 +139,14 @@ The comparison, feature by feature, is in the development plan of the backend
 | Firmware guard: the firmware of printer and AMS is shown, with a warning when it differs from the tested one | Module 1 (AP-11) |
 | The outcome of a print ("came out well" / "failed") is asked together with the plate clearance | Module 2 (AP-22, AP-27) |
 | Loading and unloading a slot from the app; the airduct mode of the P2S | Module 1 (AP-42) |
-| Push events that can be switched on and off per event | Module 5 (AP-40) |
+| Push events that can be switched on and off per event; the list of events is in AP-40 | Module 5 (AP-40) |
 | HMS actions (resume, retry, ignore) from the app, and a history of HMS messages | Module 1 (AP-43) |
-| AMS drying: start, stop, state, humidity warning | A new package |
-| Live progress for the owner of a request: a friend sees progress, layer, remaining time and state of their own print in the app | Module 2, a new package next to AP-27 |
+| AMS drying: start, stop, state, humidity warning | A new package: AP-46 |
+| Live progress for the owner of a request: a friend sees progress, layer, remaining time and state of their own print in the app | Module 2, a new package: AP-47 |
 
 On the live progress: friends still never reach the bridge. The bridge sends a small snapshot of the running job
 to the app, the app keeps the latest one for the linked request and shows it to its owner. The camera, the
 controls and the AMS stay in the admin's printer view behind the VPN.
-
-The new packages get their numbers when their issues are created.
 
 **Noted for later,** in no phase yet: switching the printer on before a queued print and off after the cool-down;
 statistics; printing again from the history and a small library of sliced files; the files and timelapse videos

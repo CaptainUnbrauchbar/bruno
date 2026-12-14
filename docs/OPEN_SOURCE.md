@@ -64,6 +64,7 @@ The bridge is MIT, like the apps. From that follows:
 | AP-25 | Upload endpoint for OrcaSlicer (subset of the OctoPrint API) | – | Own code |
 | AP-26 | UI: queue, mapping, plate clearance, link to requests | – | Own code |
 | AP-27 | Print history and status reports to the app | The app's existing API | Own code |
+| AP-47 | Live progress of a request for its owner: the bridge sends a snapshot, the app shows it to the friend | The channel of AP-27 | Own code |
 | AP-45 | Touch panel at the printer: kiosk page on the server's touch display for plate clearance, pause, spool loading, AMS, power | Chromium under `cage` (programs; `labwc` if blanking when idle needs it); the page itself is ours | Program + own code |
 
 ### Phase 3 – filament
@@ -86,6 +87,7 @@ The bridge is MIT, like the apps. From that follows:
 | AP-41 | Skip objects | Command from OpenBambuAPI | Own code |
 | AP-42 | Extended control: temperatures, fans, axes, `gcode_line` | Commands from OpenBambuAPI | Own code |
 | AP-43 | HMS messages in plain text, English and German | Error catalogue from ha-bambulab (MIT) | Template (data) |
+| AP-46 | AMS drying: start, stop, state, humidity warning | Recordings of AP-01 and the protocol references; an existing MIT implementation first | Template, own code |
 | AP-44 | Smart plug Voltcraft SEM6000: switch the printer, energy per print | Protocol from Heckie75/voltcraft-sem-6000 (MIT); `trimm-b/sem6000` (MIT, Python) as a ready service or as the model for our own client | Template, possibly program |
 
 ### App merge

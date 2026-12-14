@@ -321,11 +321,11 @@ below. The table with what each one extends, and the list of what is noted for l
 - Module 1: the USB stick and the door in the printer state; a firmware guard; loading and unloading a slot; the
   airduct mode; HMS actions and a history of HMS messages.
 - Module 2: no start without a stick; the outcome of a print asked with the plate clearance; **live progress for
-  the owner of a request** – progress, layer, remaining time and state of their own print, served by the app
-  from a snapshot the bridge sends. Friends still never reach the bridge.
+  the owner of a request** (AP-47) – progress, layer, remaining time and state of their own print, served by the
+  app from a snapshot the bridge sends. Friends still never reach the bridge.
 - Module 5: push events that can be switched per event.
 - Module 7: the electricity cost of each print from its energy and a price per kWh.
-- New: AMS drying – start, stop, state and a humidity warning.
+- New: AMS drying (AP-46) – start, stop, state and a humidity warning.
 
 ## 6. Data ownership and conceptual data model
 
@@ -358,9 +358,9 @@ alongside the print phase.
 | 0 – Clarify | AP-00 to AP-03 (AP-04 dropped) | – |
 | App merge | AP-50 to AP-57 – done on 2026-12-14 | Both apps bilingual on `main`; runs alongside phase 0 |
 | 1 – Read | AP-10 to AP-15 | Phase 0 |
-| 2 – Print | AP-20 to AP-27, AP-45 | Phase 1; AP-25 also on AP-03 |
+| 2 – Print | AP-20 to AP-27, AP-45, AP-47 | Phase 1; AP-25 also on AP-03 |
 | 3 – Filament | AP-30 to AP-36 | Phase 1; the deduction (AP-34) needs the jobs of phase 2 |
-| 4 – Comfort | AP-40 to AP-44 | Phase 2 |
+| 4 – Comfort | AP-40 to AP-44, AP-46 | Phase 2 |
 
 **No frontend work starts before the app merge is done:** the app parts of AP-14, AP-15, AP-26, AP-27, AP-32,
 AP-35, AP-36, AP-40, AP-41, AP-42 and AP-44 wait for it. Each package has its own acceptance criteria in its issue;
