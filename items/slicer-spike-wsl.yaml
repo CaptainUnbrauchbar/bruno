@@ -1,0 +1,12 @@
+id: slicer-spike-wsl
+title: Try OrcaSlicer's command line headless on Debian 13 in WSL before the server exists (AP-05, first half)
+kind: task
+severity: info
+status: open
+area: tools
+next: Owner installs Debian in WSL (wsl --install -d Debian, creates the account); then run the AP-05 steps there
+  with WSLg off
+source: owner, conversation of 2026-12-15
+refs:
+- '#46'
+created: '2026-12-15'

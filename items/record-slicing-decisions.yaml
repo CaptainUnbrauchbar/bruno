@@ -1,0 +1,15 @@
+id: record-slicing-decisions
+title: Record the owner's decisions on slicing on the server (2026-12-15) in the docs of both repos
+kind: task
+severity: info
+status: open
+area: docs
+next: Umbrella PR with decisions, scope module 8, phase 5; backend PR with the development plan
+source: owner, conversation of 2026-12-15
+refs:
+- '#46'
+- '#47'
+- '#48'
+- '#49'
+- '#18'
+created: '2026-12-15'
