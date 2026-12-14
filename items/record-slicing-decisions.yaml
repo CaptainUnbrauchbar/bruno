@@ -2,9 +2,11 @@ id: record-slicing-decisions
 title: Record the owner's decisions on slicing on the server (2026-12-15) in the docs of both repos
 kind: task
 severity: info
-status: open
+status: waiting
 area: docs
-next: Umbrella PR with decisions, scope module 8, phase 5; backend PR with the development plan
+next: Umbrella part merged (PR 50); after bonzai-backend PR 16 is merged, move the submodule pointer in the umbrella
+  and close this item
+when: the owner has merged bonzai-backend PR 16
 source: owner, conversation of 2026-12-15
 refs:
 - '#46'
