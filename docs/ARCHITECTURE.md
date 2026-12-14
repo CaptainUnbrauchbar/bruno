@@ -36,6 +36,7 @@ and its address redirects to the app ([MIGRATION.md](MIGRATION.md)).
 - Slot assignment: `ams_filament_setting`, K profile, automatic slot detection
 - Computing usage per spool and reporting it to the app (with a buffer in case the internet is down)
 - Upload endpoint for OrcaSlicer
+- Slicing an STL with OrcaSlicer's command line, for the slicing view of the app (phase 5)
 - Reporting events to the app
 - Configuration for go2rtc; installation and operation on the server with an Ansible playbook
 - REST and WebSocket API with an OpenAPI description – the contract for the app
@@ -56,7 +57,9 @@ Three sections with one login:
   filament ID, K profile and temperatures; "link / write tag" through the reader of the bridge, optionally Web NFC
   on Android; "load into AMS slot"; a view of which spool is in which slot.
 - **Printer** (admins only): live status, AMS, camera, control, HMS messages; the machine queue with file upload,
-  filament mapping, start, plate clearance, skip objects; power switch and energy.
+  filament mapping, start, plate clearance (with the live camera image, so it can be confirmed from afar), skip
+  objects; power switch and energy. From phase 5 the slicing view: "Print now" on a request with an STL slices it
+  on the server, also from a phone.
 
 Also: an endpoint for events from the bridge (request status and Web Push, which already exists), and settings
 for the address and token of the bridge. Every screen is bilingual (English and German).
@@ -67,10 +70,11 @@ Every kind of data has exactly one owner. The other side queries it or holds at 
 
 | Data | Owner | Note |
 | --- | --- | --- |
-| A friend's request, its history, users, push subscriptions | the app | Unchanged. |
+| A friend's request, its history, users, push subscriptions | the app | Unchanged. Model files stay in the app; the bridge fetches a copy to slice one (phase 5). |
 | Spool: material, colour, remaining weight, NFC UID, filament ID, K profile | the app | The bridge keeps a copy so that scanning and printing work without internet. |
 | Machine job (one plate of a `.gcode.3mf`), order, plate state | the bridge | Can point to a request; a request can have several jobs. |
 | AMS assignment (slot → spool), print history of the machine, energy per print | the bridge | |
+| OrcaSlicer profiles: machine, process, filament | the owner's OrcaSlicer on the desktop | A git repository on the server keeps them; the bridge slices with a copy and never edits them (phase 5). |
 | Printer state | the printer | The bridge only holds it in memory. |
 | Printer credentials | `.env` on the server | Never in a database, never in a repo. |
 
@@ -90,7 +94,7 @@ request as done without a deduction of its own and only shows grams and cost.
    │  [printing-queue-app]   requests · inventory · printer view
    └────▲──────────────────────────────────────────────────┘
         │ (3) events, request status, usage per spool;
-        │     fetch spools – HTTPS + API token, always started by the bridge
+        │     fetch spools and model files – HTTPS + API token, always started by the bridge
         │
    ┌────┴───────────────────────────────┐         home network
    │  Home server, at the printer       │
@@ -110,8 +114,8 @@ request as done without a deduction of its own and only shows grams and cost.
 2. **Slicer:** OrcaSlicer uploads to the bridge inside the home network; the file becomes a job in the queue and
    never starts by itself.
 3. **Status and inventory:** the bridge reports events and books usage in the app, and fetches the spools from
-   it. The connection always starts at the bridge; nothing is open from outside. Without internet the bookings
-   wait in the bridge.
+   it – from phase 5 also the model files it slices. The connection always starts at the bridge; nothing is open
+   from outside. Without internet the bookings wait in the bridge.
 
 On the server itself, the kiosk shows the panel page that the bridge serves over loopback; the NFC reader is on
 USB and the smart plug is reached over Bluetooth LE.

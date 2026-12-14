@@ -1,7 +1,7 @@
 # Work packages and existing open-source building blocks
 
-As of 2026-12-13. Licences and activity are taken from GitHub on that day. The numbers (AP-xx) match the issues in
-the main repo.
+As of 2026-12-13, phase 5 added on 2026-12-15. Licences and activity are taken from GitHub on those days. The
+numbers (AP-xx) match the issues in the main repo.
 
 ## The result in one sentence
 
@@ -40,6 +40,7 @@ The bridge is MIT, like the apps. From that follows:
 | AP-02 | NFC spike: ACR1552U on the server, read a UID, write NDEF | `pcscd`, `pcsc-tools`, ACS driver `acsccid` | Program |
 | AP-03 | OrcaSlicer spike: upload a `.gcode.3mf` to a test endpoint | OrcaSlicer options `bbl_use_printhost`, `use_3mf` | Program |
 | AP-04 | ~~Try Bambuddy on the Pi 3~~ – dropped, E1 is decided | – | – |
+| AP-05 | Slicer spike for phase 5: OrcaSlicer's command line on Debian 13 without a display – slice an STL with the owner's profiles, time it on the server, start the result on the printer | OrcaSlicer (AGPL-3.0), unmodified | Program |
 
 ### Phase 1 – read
 
@@ -89,6 +90,16 @@ The bridge is MIT, like the apps. From that follows:
 | AP-43 | HMS messages in plain text, English and German | Error catalogue from ha-bambulab (MIT) | Template (data) |
 | AP-46 | AMS drying: start, stop, state, humidity warning | Recordings of AP-01 and the protocol references; an existing MIT implementation first | Template, own code |
 | AP-44 | Smart plug Voltcraft SEM6000: switch the printer, energy per print | Protocol from Heckie75/voltcraft-sem-6000 (MIT); `trimm-b/sem6000` (MIT, Python) as a ready service or as the model for our own client | Template, possibly program |
+
+### Phase 5 – slice
+
+Decided on 2026-12-15 ([DECISIONS.md](DECISIONS.md#slicing-on-the-server-2026-12-15)).
+
+| AP | Content | Building block | Kind |
+| --- | --- | --- | --- |
+| AP-60 | Slicing in the bridge: OrcaSlicer as a confined program, the profiles from the desktop by git, an API for profiles, slicing, progress and result, a preview of walls and supports | OrcaSlicer's command line (AGPL-3.0, unmodified, a separate process); git | Program + own code |
+| AP-61 | Slicing view in the app: turn the model, choose spool and profile; check the result as model and supports, with time and grams | three.js (MIT, already in the app); `gcode-preview` (MIT) or our own line drawing | Library + own code |
+| AP-62 | Starting from afar: the printer switched on at "Print now" and off on cancel; the plate confirmed with the live camera image | AP-44 (plug), AP-15 (camera), AP-22 (plate) | Own code |
 
 ### App merge
 
@@ -167,3 +178,5 @@ No Node.js library exists for this plug.
 | [MQTT.js](https://github.com/mqttjs/MQTT.js) | MIT | MQTT client (AP-11). |
 | [basic-ftp](https://github.com/patrickjuchli/basic-ftp) | MIT | FTPS client (AP-21). |
 | [nfc-pcsc](https://github.com/pokusew/nfc-pcsc) | MIT | NFC over PC/SC (AP-30), barely maintained. |
+| [OrcaSlicer](https://github.com/SoftFever/OrcaSlicer) | AGPL-3.0 | The desktop slicer; its command line slices on the server (AP-05, AP-60), unmodified, as a program. |
+| [gcode-preview](https://github.com/remcoder/gcode-preview) | MIT | Draws G-code with three.js; a candidate for the check step of the slicing view (AP-61). |
