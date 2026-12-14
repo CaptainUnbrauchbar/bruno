@@ -1,6 +1,6 @@
 # Decisions
 
-As of 2026-12-13. The numbers (E1–E6) come from the scope review. All six are decided.
+As of 2026-12-14. The numbers (E1–E6) come from the scope review. All six are decided.
 
 | # | Question | Decision |
 | --- | --- | --- |
@@ -17,8 +17,8 @@ As of 2026-12-13. The numbers (E1–E6) come from the scope review. All six are 
   English and German.
 - **Scale:** one printer today, two at most. No print-farm features: no printer groups, billing, batch orders or
   dispatch across printers.
-- **Hosting:** the PWA stays on Cloudflare. The backend runs on a Raspberry Pi 3 today and moves to a fanless
-  x86-64 home server; the Pi stays at the printer. See "Hardware" below.
+- **Hosting:** the PWA stays on Cloudflare. The backend runs on one fanless x86-64 home server that stands at the
+  printer (Debian, amd64); there is no Raspberry Pi any more. See "Hardware" below.
 - **CI:** the CI workflows of the two private repos are switched off on GitHub (no Actions minutes for private
   repos on this account). The checks are run locally before every push. Re-enable with
   `gh workflow enable ci.yml` once that changes or the repos are public.
@@ -55,8 +55,8 @@ AGPL – that is the one decision that would unlock it.
 - **Status outward:** the bridge reports events (started, finished, failed, progress) to the app with an API
   token. Web Push and the request status run over this channel. The connection always starts at the bridge.
 - **Slicer:** OrcaSlicer uploads to the bridge inside the home network.
-- **Router:** no port forwarding and no open ports. Only fixed addresses (DHCP reservations) for the printer, the
-  server and the Pi.
+- **Router:** no port forwarding and no open ports. Only fixed addresses (DHCP reservations) for the printer and
+  the server.
 - **Without internet:** a running print and the queue on the bridge continue. The user interface is not reachable,
   because it is served by Cloudflare.
 
@@ -72,41 +72,49 @@ The inventory becomes a section of the printing queue that only admins can see. 
 
 Only the bridge deducts filament.
 
-## Hardware: home server and the Pi at the printer
+## Hardware: one home server at the printer
 
-Decided by the owner on 2026-12-13.
+Decided by the owner on 2026-12-13 and changed on 2026-12-14: the Raspberry Pi at the printer is dropped, and
+everything runs on the one server, which now stands at the printer.
 
 | Device | Hardware | Role |
 | --- | --- | --- |
-| Home server | MINIX Z150-0dB, fanless: Intel N150, 16 GB RAM, 512 GB NVMe | Runs the bridge: printer connection, queue, database, API, camera proxy, VPN endpoint |
-| Pi at the printer | Raspberry Pi 3 with a Waveshare 7-inch DSI touch display (1280 × 800) | Satellite: NFC reader, Bluetooth to the smart plug, touch panel |
+| Home server | MINIX Z150-0dB, fanless: Intel N150, 16 GB RAM, 512 GB NVMe | Runs everything: the bridge (printer connection, queue, database, API), camera proxy, VPN endpoint and the kiosk for the touch panel. The NFC reader (ACR1552U, USB) and Bluetooth to the smart plug are on it |
+| Touch display | Waveshare 8-inch capacitive touch display: 1280 × 800, IPS, 10-point, toughened glass; HDMI for the picture, USB-C for touch and power | The touch panel at the printer, attached to the server |
 
 What follows for the project:
 
-- **Linux on both.** Debian or Ubuntu Server on the home server (it ships with Windows 11 Pro, which is
-  replaced), Raspberry Pi OS (64-bit) on the Pi. Everything the bridge needs – `pcscd` for the NFC reader, BlueZ
-  for Bluetooth, Tailscale, go2rtc, systemd – is at home there.
-- **One codebase, three roles.** `bonzai-backend` is started with a role: `all` (everything on the Pi, as long as
-  there is no server), `core` (the server) or `satellite` (the Pi next to a server). The satellite only serves
-  its hardware – NFC events, plug switching and readings – to the core over the home network, with a token.
-  Nothing may depend on Pi-specific hardware such as GPIO; native modules must build on arm64 and amd64.
-- **A touch panel at the printer** (work package AP-45). The Pi shows a small page in kiosk mode for what is done
-  standing at the machine: confirming that the plate is clear, pause and cancel, loading a scanned spool into a
-  slot, the AMS, light and power. It is served by the bridge inside the home network, so it works without
-  internet and without the app on Cloudflare. It gets its own token with few rights: no file upload, no G-code,
-  no settings. English and German like every other screen.
-- **Keep the Pi light.** It has 1 GB of RAM and will run a browser. No live camera on the panel (the printer is
-  right there), no bridge core once the server exists.
-- **The Pi 3 limits stop being the design limit** for the bridge, but passing the camera stream through without
-  re-encoding stays the right choice.
+- **A minimal Debian.** Debian without a desktop (current stable, amd64) replaces the Windows 11 Pro the server
+  ships with. Everything the bridge needs – `pcscd` for the NFC reader, BlueZ for Bluetooth, Tailscale, go2rtc,
+  systemd – is at home there. amd64 is the only target.
+- **One host, one process setup.** The bridge runs once, on this machine; reader, Bluetooth and display are
+  local. There is no split into roles. Hardware access still sits behind interfaces with mocks, so development
+  and tests work without the hardware.
+- **Provisioning with Ansible.** The playbook lives in `bonzai-backend` and is run on the server itself: the
+  development machine runs Windows, which cannot be an Ansible control node.
+- **A touch panel at the printer** (work package AP-45). The kiosk is `cage`, a Wayland compositor for one
+  application, running Chromium with a small page for what is done standing at the machine: confirming that the
+  plate is clear, pause and cancel, loading a scanned spool into a slot, the AMS, light and power. The bridge
+  serves the page on the same machine (loopback), so it works without internet and without the app on
+  Cloudflare. It gets its own token with few rights: no file upload, no G-code, no settings. English and German
+  like every other screen.
+- **Low power draw and little heat** are the owner's aim with this setup, without giving up Chromium. No live
+  camera on the panel by default (the printer is right there); it would be possible later. The camera stream is
+  passed through without re-encoding, because re-encoding is not needed.
+- **Open: containers.** The owner proposed Docker as part of the stack. The recommendation, not yet answered by
+  the owner: run the bridge and go2rtc as systemd services set up by Ansible, without containers, because both
+  hardware paths (the USB reader through `pcscd`, Bluetooth through BlueZ) and go2rtc's networking would have to
+  be passed into a container; Docker stays available on the machine for other services.
 
-Checked for the display: Waveshare's wiki for the 7inch DSI LCD (E) lists the Pi 3B and 3B+ as compatible. It
-connects with the included 15-pin cable, is powered from the Pi's 5 V pins through spring contacts and uses the
-KMS driver on Raspberry Pi OS Bookworm or newer. Its power draw is not documented; the Pi, the display and the USB
-NFC reader together need a strong 5 V supply.
+Not known yet about the display, to be checked in AP-45: its native orientation and the touch mapping under
+`cage`; whether it goes dark when the system blanks it – `cage` itself has no idle handling, so dimming or
+switching off when idle may need a helper or a slightly larger compositor such as `labwc`; whether a USB port of
+the server can power it or it needs its own supply. The panel page must get by without text input, because `cage`
+brings no on-screen keyboard.
 
 ## Smart plug (Voltcraft SEM6000)
 
-The printer is plugged into a Voltcraft SEM6000, a Bluetooth LE plug with an energy meter. It is reached from the Pi
-at the printer. Planned as work package AP-44: switch the printer on and off from the app, and record the energy of each print next to its filament
-cost. Switching off is never automatic while a print is running or the nozzle is hot.
+The printer is plugged into a Voltcraft SEM6000, a Bluetooth LE plug with an energy meter. It is reached over
+Bluetooth from the server. Planned as work package AP-44: switch the printer on and off from the app, and record
+the energy of each print next to its filament cost. Switching off is never automatic while a print is running or
+the nozzle is hot.

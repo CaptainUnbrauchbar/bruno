@@ -15,7 +15,7 @@ submodules and holds everything that concerns more than one of them.
 
 | Folder | Repo | Role |
 | --- | --- | --- |
-| [`bonzai-backend/`](https://github.com/CaptainUnbrauchbar/bonzai-backend) | Backend | Bridge in the home network (home server, plus a Raspberry Pi at the printer): MQTT/FTPS to the printer, NFC reader, smart plug, touch panel, API for the app |
+| [`bonzai-backend/`](https://github.com/CaptainUnbrauchbar/bonzai-backend) | Backend | Bridge on the home server at the printer: MQTT/FTPS to the printer, NFC reader, smart plug, touch panel, API for the app |
 | [`printing-queue-app/`](https://github.com/CaptainUnbrauchbar/printing-queue-app) | Frontend | Print requests from friends, later also the printer view |
 | [`inventory-app/`](https://github.com/CaptainUnbrauchbar/inventory-app) | Frontend | Workshop inventory with the filament spools – being merged into the printing queue |
 

@@ -1,7 +1,7 @@
 # Architecture and repo layout
 
-As of 2026-12-13. This follows the decisions in [DECISIONS.md](DECISIONS.md): our own bridge, direct access over
-the VPN, an outbound status channel, and one app instead of two.
+As of 2026-12-14. This follows the decisions in [DECISIONS.md](DECISIONS.md): our own bridge on one home server,
+direct access over the VPN, an outbound status channel, and one app instead of two.
 
 **Transition:** today there are still two apps. `inventory-app` is being merged into `printing-queue-app`
 ([MIGRATION.md](MIGRATION.md)); until the switch-over it stays a submodule here and keeps running. This document
@@ -12,7 +12,7 @@ describes the target and marks what is different until then.
 | Repo | Role | Runs on | Visibility |
 | --- | --- | --- | --- |
 | `bye-bye-bambu` (this folder) | Umbrella: includes the others as submodules, holds everything shared | – | private |
-| `bonzai-backend` | Bridge to the printer | Home server (MINIX Z150-0dB) plus the Raspberry Pi 3 at the printer; until the server exists, the Pi alone | private |
+| `bonzai-backend` | Bridge to the printer | Home server (MINIX Z150-0dB) at the printer | private |
 | `printing-queue-app` | The app: print requests, inventory (admins), printer view (admins) | Cloudflare Worker | public |
 | `inventory-app` | *Until the merge:* inventory and spools | Cloudflare Worker | public, archived afterwards |
 
@@ -21,7 +21,7 @@ describes the target and marks what is different until then.
 ### `bye-bye-bambu` – shared, no runtime code
 
 - Scope, architecture, decisions, migration plan, open-source overview (`docs/`)
-- Hardware setup: printer settings, server, Pi with touch display, NFC reader, smart plug, VPN
+- Hardware setup: printer settings, server with touch display, NFC reader, smart plug, VPN
 - Work packages (issues, milestones, project board) for all repos
 - Rules for work across repo boundaries (`CLAUDE.md`)
 - Later: a script that starts everything locally
@@ -37,14 +37,15 @@ describes the target and marks what is different until then.
 - Computing usage per spool and reporting it to the app (with a buffer in case the internet is down)
 - Upload endpoint for OrcaSlicer
 - Reporting events to the app
-- Configuration for go2rtc, installation and operation on the server and the Pi
+- Configuration for go2rtc; installation and operation on the server with an Ansible playbook
 - REST and WebSocket API with an OpenAPI description – the contract for the app
-- The touch panel: a small page for the display at the printer, served by the bridge itself
+- The touch panel: a small page for the display at the printer, served by the bridge itself and shown by Chromium
+  in `cage`
 
-It runs on Debian-family Linux on arm64 and amd64 and must not depend on Pi-specific hardware. One codebase,
-started in one of three roles: `core` on the server, `satellite` on the Pi at the printer (NFC reader, Bluetooth,
-touch panel), or `all` on the Pi alone while there is no server. The satellite serves its hardware to the core
-over the home network, which is why hardware access sits behind interfaces.
+It runs on a minimal Debian (amd64) on the home server, which stands at the printer; the NFC reader, Bluetooth and
+the touch display are attached to it. One host, one process setup. Hardware access sits behind interfaces with
+mocks, so development and tests work without the hardware. Whether the bridge and go2rtc run as systemd services
+or in containers is still open ([DECISIONS.md](DECISIONS.md)).
 
 ### `printing-queue-app` – the app
 
@@ -92,21 +93,16 @@ request as done without a deduction of its own and only shows grams and cost.
         │     fetch spools – HTTPS + API token, always started by the bridge
         │
    ┌────┴───────────────────────────────┐         home network
-   │  Home server                       │
-   │  [bonzai-backend core]  [go2rtc]   │◄──(1) HTTPS + token over the VPN──  admin's browser
-   │                                    │        (REST, WebSocket, camera)       (PWA from Cloudflare)
-   │                                    │◄──(2) HTTP in the LAN──  OrcaSlicer (upload)
-   └──┬──────────────▲──────────────┬───┘
-      │ MQTTS 8883   │ (4) LAN,     │ RTSPS 322
-      │ FTPS 990     │     token    │
-      │        ┌─────┴───────────────────────────┐
-      │        │  Raspberry Pi 3 at the printer  │
-      │        │  [bonzai-backend satellite]     │
-      │        │  [touch panel in kiosk mode]    │
-      │        │    │ USB        │ Bluetooth     │
-      │        │ [NFC reader]  [smart plug]      │
-      │        └─────────────────────────────────┘
-  [Bambu Lab P2S + AMS]
+   │  Home server, at the printer       │
+   │  [bonzai-backend]  [go2rtc]        │◄──(1) HTTPS + token over the VPN──  admin's browser
+   │  [Tailscale Serve]                 │        (REST, WebSocket, camera)       (PWA from Cloudflare)
+   │  [cage + Chromium] → touch display │◄──(2) HTTP in the LAN──  OrcaSlicer (upload)
+   │  NFC reader (USB) · Bluetooth      │
+   └──┬───────────────────────────┬─────┘
+      │ MQTTS 8883, FTPS 990,     │ Bluetooth LE
+      │ RTSPS 322                 │
+      ▼                           ▼
+  [Bambu Lab P2S + AMS] ◄─power─ [smart plug]
 ```
 
 1. **Control and view:** the admin's browser talks to the bridge directly. Only devices in the owner's VPN get
@@ -117,11 +113,10 @@ request as done without a deduction of its own and only shows grams and cost.
    it. The connection always starts at the bridge; nothing is open from outside. Without internet the bookings
    wait in the bridge.
 
-4. **Satellite and panel:** the Pi reports NFC scans and plug readings to the core and takes switching commands
-   from it. Its display shows the panel page from the core. Both stay inside the home network.
+On the server itself, the kiosk shows the panel page that the bridge serves over loopback; the NFC reader is on
+USB and the smart plug is reached over Bluetooth LE.
 
-No router configuration is needed beyond fixed addresses (DHCP reservations) for the printer, the server and the
-Pi.
+No router configuration is needed beyond fixed addresses (DHCP reservations) for the printer and the server.
 
 ## Working folder
 

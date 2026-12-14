@@ -10,7 +10,7 @@ Version 2, as of 2026-12-14. It replaces the German original (version 1, kept in
 
 **Not yet tested on the owner's hardware.** The hardware and protocol statements are backed by public
 documentation and by other people's projects, several of them tested on a P2S. Section 4 names the work package
-that checks each item on the owner's printer, reader and Pi.
+that checks each item on the owner's printer, reader, plug and server.
 
 ## 1. Vision and goals
 
@@ -42,16 +42,14 @@ into it and then archived. The umbrella `bye-bye-bambu` holds the shared documen
 | Device | Hardware | Role |
 | --- | --- | --- |
 | Printer | Bambu Lab P2S with AMS | Wi-Fi only (no Ethernet port), fixed address, a USB stick inserted |
-| Home server | MINIX Z150-0dB, fanless: Intel N150, 16 GB RAM, 512 GB NVMe; Debian or Ubuntu Server | Bridge `core`: printer connection, queue, database, API, camera proxy, VPN endpoint (Tailscale) |
-| Pi at the printer | Raspberry Pi 3 (1 GB RAM), Waveshare 7-inch DSI touch display (1280 × 800); Raspberry Pi OS (64-bit) | Bridge `satellite`: NFC reader, Bluetooth to the plug, touch panel in kiosk mode |
-| NFC | ACR1552U reader (USB, PC/SC) at the Pi; writable NTAG215 stickers on third-party spools | Tag UID → spool; OpenSpool data on the tag |
-| Smart plug | Voltcraft SEM6000, Bluetooth LE with energy meter | The printer is plugged into it |
+| Home server, at the printer | MINIX Z150-0dB, fanless: Intel N150, 16 GB RAM, 512 GB NVMe; minimal Debian without a desktop (section 3) | Runs everything: the bridge (printer connection, queue, database, API, slicer upload), go2rtc, Tailscale, the kiosk for the touch panel |
+| Touch display | Waveshare 8-inch capacitive touch display: 1280 × 800, IPS, 10-point, toughened glass; HDMI for the picture, USB-C for touch and power | The touch panel at the printer, attached to the server |
+| NFC | ACR1552U reader (USB, PC/SC) on the server; writable NTAG215 stickers on third-party spools | Tag UID → spool; OpenSpool data on the tag |
+| Smart plug | Voltcraft SEM6000, Bluetooth LE with energy meter, reached over the server's Bluetooth | The printer is plugged into it |
 
-**Roles:** one codebase, started in one of three roles. `core` on the server: printer connection, queue, database,
-API, slicer upload, go2rtc, panel page. `satellite` on the Pi next to a server: serves NFC events, plug switching
-and readings to the core over the home network with a token; its display shows the panel page from the core.
-`all`: everything on the Pi alone, until the server exists. Moving from `all` to `core` + `satellite` keeps the
-database and the settings.
+**One host:** there is no second machine and no split into roles. The bridge runs once, on the server, with the
+reader, Bluetooth and the display attached locally. The owner's aim with this setup: low power draw and little
+heat without giving up Chromium.
 
 ```text
    ┌─ Cloudflare ───────────────────────────────────┐
@@ -60,32 +58,29 @@ database and the settings.
    └────────────────────▲───────────────────────────┘
                         │ (3) HTTPS + API token, always started by the bridge
    ┌────────────────────┴───────────────────────────┐
-   │  Home server                                   │◄─(1) HTTPS + token over the VPN ── admin's browser
-   │  bridge `core` · go2rtc · Tailscale Serve      │◄─(2) HTTP in the home network ── OrcaSlicer
-   └───┬────────────────────────────▲───────────────┘
-       │ (5) MQTTS 8883             │ (4) home network + token
+   │  Home server, at the printer                   │◄─(1) HTTPS + token over the VPN ── admin's browser
+   │  bridge · go2rtc · Tailscale Serve             │◄─(2) HTTP in the home network ── OrcaSlicer
+   │  kiosk: cage + Chromium → touch display        │
+   │  NFC reader (USB) · Bluetooth                  │
+   └───┬────────────────────────────┬───────────────┘
+       │ (4) MQTTS 8883             │ Bluetooth LE
        │     FTPS 990               │
-       │     RTSPS 322    ┌─────────┴───────────────────────┐
-       │                  │  Raspberry Pi 3 at the printer  │
-       │                  │  bridge `satellite`             │
-       │                  │  touch panel (kiosk mode)       │
-       │                  │  NFC reader (USB)               │
-       │                  │  smart plug (Bluetooth)         │
-       ▼                  └─────────────────────────────────┘
-   [Bambu Lab P2S + AMS]
+       │     RTSPS 322              │
+       ▼                            ▼
+   [Bambu Lab P2S + AMS] ◄─power── [smart plug]
 ```
 
-1. **Admin's browser → core:** REST, WebSocket and camera over HTTPS with a valid certificate (Tailscale Serve)
+1. **Admin's browser → bridge:** REST, WebSocket and camera over HTTPS with a valid certificate (Tailscale Serve)
    and a token. Only devices in the owner's tailnet get there.
-2. **OrcaSlicer → core:** upload inside the home network with an upload key. A file becomes a job and never starts
-   by itself.
-3. **Core → app:** events (started, finished, failed, progress), request status and usage per spool, with an API
+2. **OrcaSlicer → bridge:** upload inside the home network with an upload key. A file becomes a job and never
+   starts by itself.
+3. **Bridge → app:** events (started, finished, failed, progress), request status and usage per spool, with an API
    token of the app; the bridge also fetches the spools from there. The connection always starts at the bridge.
-4. **Satellite ↔ core:** NFC scans, plug readings and switching commands, the panel page.
-5. **Core → printer:** MQTTS, FTPS and RTSPS (section 4).
+4. **Bridge → printer:** MQTTS, FTPS and RTSPS (section 4).
 
-The router opens no ports; it only gives fixed addresses (DHCP reservations) to the printer, the server and the Pi.
-Friends never reach the printer or the bridge.
+On the machine itself, the kiosk shows the panel page that the bridge serves over loopback; the reader is on USB,
+the plug is reached over Bluetooth LE. The router opens no ports; it only gives fixed addresses (DHCP
+reservations) to the printer and the server. Friends never reach the printer or the bridge.
 
 **Without internet** a running print, the machine queue, the touch panel, the slicer upload and scanning and
 loading spools keep working (the bridge keeps a copy of the spools). Events and usage bookings for the app wait
@@ -102,9 +97,17 @@ available.
 | NFC | `pcscd` with the ACS driver `acsccid`; from Node with `nfc-pcsc` or through a small `pyscard` helper service – decided by AP-02/AP-30 |
 | Smart plug | BlueZ; our own small client after the protocol of `voltcraft-sem-6000`, or `sem6000` (Python) as a service – decided in AP-44 |
 | Camera proxy | go2rtc, unmodified |
-| Touch panel | Chromium in kiosk mode under `labwc` or `cage`; the page comes from the bridge |
+| Operating system | Minimal Debian without a desktop, current stable, amd64 – the only target. It replaces the Windows 11 Pro the server ships with |
+| Touch panel | `cage` (a Wayland compositor for one application) running Chromium, which shows the panel page served by the bridge |
+| Provisioning | Ansible; the playbook lives in `bonzai-backend` and is run on the server itself (the development machine runs Windows, which cannot be an Ansible control node) |
 | Operation | systemd, Tailscale Serve |
+| Containers | Open – see below |
 | Slicer | OrcaSlicer |
+
+**Open: containers.** The owner proposed Docker as part of the stack. The recommendation, not yet answered by the
+owner: run the bridge and go2rtc as systemd services set up by Ansible, without containers, because both hardware
+paths (the USB reader through `pcscd`, Bluetooth through BlueZ) and go2rtc's networking would have to be passed
+into a container; Docker stays available on the machine for other services.
 
 Licence: MIT. No code from AGPL/GPL projects or from projects without a licence ([OPEN_SOURCE.md](OPEN_SOURCE.md)).
 
@@ -153,7 +156,7 @@ found in a check is written back here.
    - *Check: AP-01 (one start with the AMS, one with the external spool).*
 5. **AMS, external spool and filament data**
    - The AMS's RFID reader accepts only signed Bambu tags (RSA-2048) and ignores others (`tag_uid` stays empty).
-     Third-party spools are identified only by the NFC reader at the Pi.
+     Third-party spools are identified only by the NFC reader on the server.
    - **`ams_filament_setting`** writes a slot. Its fields: `ams_id`, `tray_id`, `tray_info_idx`, `tray_color`
      (`RRGGBBAA`), `nozzle_temp_min`, `nozzle_temp_max`, `tray_type`. Nothing else.
    - **`tray_info_idx` is the Bambu filament ID** (for example `GFL99`, generic PLA). Without a matching ID printer
@@ -169,8 +172,8 @@ found in a check is written back here.
 6. **Camera (port 322)**
    - RTSPS on `322`, only with "LAN Only Liveview". The printer usually allows one camera connection: go2rtc holds
      it and fans it out to every viewer.
-   - **No transcoding** (no FFmpeg re-encoding), on the Pi and on the server: passthrough as WebRTC, MSE as
-     fallback.
+   - **No transcoding** (no FFmpeg re-encoding): passthrough as WebRTC, MSE as fallback. Re-encoding is not
+     needed.
    - *Check: AP-01; implementation AP-15.*
 7. **Plate clearance (safety gate)**
    - The bridge keeps a **plate state per printer**: `clear`, `occupied` or `unknown`.
@@ -184,23 +187,25 @@ found in a check is written back here.
      "print now".
    - *Check: AP-22, with a test for every transition.*
 8. **NFC reader and tags**
-   - **ACR1552U** over USB and PC/SC on the Pi. No other reader, no second driver (no PN532, I²C or GPIO).
+   - **ACR1552U** over USB and PC/SC on the server. No other reader, no second driver (no PN532).
    - Writable **NTAG215** stickers (NTAG216 alike). The **UID** identifies the spool; the master data is also on
      the tag as NDEF `application/json` in the **OpenSpool** format (`protocol`, `version`, `type`, `color_hex`,
      `brand`, `min_temp`, `max_temp`). Tags are **never locked**.
    - *Check: AP-02.*
 9. **Smart plug**
-   - Voltcraft SEM6000 over Bluetooth LE from the Pi; protocol reference `voltcraft-sem-6000`.
+   - Voltcraft SEM6000 over Bluetooth LE from the server; protocol reference `voltcraft-sem-6000`.
    - Switching off is refused while a print is running or the nozzle is hot, and never automatic in those states.
    - *Check: the spike at the start of AP-44.*
-10. **Hosts and resources**
-    - Debian-family Linux on **arm64 and amd64**. Nothing Pi-specific such as GPIO; native modules build on both.
-    - The Pi 3 (1 GB RAM) also runs the kiosk browser: as `satellite` it only serves its hardware; as `all` it
-      keeps memory use and SD-card writes low.
-    - The display (Waveshare 7inch DSI LCD (E)) is listed by its maker as compatible with the Pi 3B/3B+ and uses
-      the KMS driver (Raspberry Pi OS Bookworm or newer). Its power draw is not documented; the 5 V supply must
-      carry Pi, display and NFC reader.
-    - *Check: AP-13 and AP-45.*
+10. **Server and touch display**
+    - One server, minimal Debian on **amd64**. Native modules only have to build there.
+    - Low power draw and little heat are the aim: no transcoding (item 6), and no live camera on the panel by
+      default (possible later).
+    - The panel page needs **no text input**: `cage` brings no on-screen keyboard.
+    - Not known yet about the display under `cage`: its native orientation and the touch mapping; whether it goes
+      dark when the system blanks it (`cage` itself has no idle handling, so dimming or switching off when idle may
+      need a helper or a slightly larger compositor such as `labwc`); whether a USB port of the server can power it
+      or it needs its own supply.
+    - *Check: AP-13 (provisioning and operation on the server), AP-45 (display, kiosk and the open points above).*
 
 ## 5. Functional scope (modules)
 
@@ -254,8 +259,8 @@ AP-30, AP-31, AP-32, AP-33, AP-34, AP-35, AP-36.
   K profile, nozzle temperature from/to.
 - **Tags:** the UID points to one spool (identical spools stay apart, each with its own remaining weight); the
   master data is also on the tag in the OpenSpool format.
-- **Scan at the Pi:** an unknown UID opens a dialog in the app to create or link a spool and optionally write the
-  tag. A known spool can be loaded into a chosen slot or in automatic mode – from the app or the touch panel.
+- **Scan at the reader:** an unknown UID opens a dialog in the app to create or link a spool and optionally write
+  the tag. A known spool can be loaded into a chosen slot or in automatic mode – from the app or the touch panel.
 - **Automatic slot detection:** a scan opens a short window (for example 30–60 s). If the AMS reports filament
   pushed into a slot during it, the bridge assigns the spool there, sends `ams_filament_setting` and selects the K
   profile. The assignment survives a restart; an emptied slot releases it.
@@ -263,7 +268,7 @@ AP-30, AP-31, AP-32, AP-33, AP-34, AP-35, AP-36.
   slots, proportionally after a cancel. **Only the bridge deducts**, by a booking in the app that waits while the
   internet is down and is never made twice. A slot without a spool gives a visible hint.
 - In the app's inventory section: link and write tags, load into a slot, an AMS view (AP-35). Optional: Web NFC on
-  Android (AP-36); on iOS the reader at the Pi or a QR code remains.
+  Android (AP-36); on iOS the reader at the printer or a QR code remains.
 
 ### Module 4: OrcaSlicer integration
 
@@ -292,18 +297,19 @@ AP-15, AP-40 (channel: AP-27).
 
 AP-45.
 
-- A kiosk page on the Pi's display, served by the bridge in the home network; works without internet and without
-  the app.
+- A page on the server's touch display, shown by Chromium in `cage` and served by the bridge on the same machine
+  (loopback); works without internet and without the app.
 - Shows status and progress, AMS slots, current and next job, plate state. Actions: "plate is clear" (deliberate),
   pause, resume, cancel, light, power (module 7), loading a scanned spool into a slot (module 3).
-- Its own token: no file upload, no G-code, no settings. No live camera.
+- Its own token: no file upload, no G-code, no settings. No text input (no on-screen keyboard in `cage`).
+- No live camera by default, for power and heat (the printer is right there); possible later.
 - The status parts can come with phase 1; the plate clearance needs AP-22.
 
 ### Module 7: Smart plug and energy (new)
 
 AP-44.
 
-- The bridge reaches the SEM6000 over Bluetooth LE from the Pi (`satellite`).
+- The bridge reaches the SEM6000 over the server's Bluetooth LE.
 - The printer is switched on and off from the app's printer view and the touch panel; state and live power shown.
 - The energy of each print goes into the print history, next to its filament cost.
 - Switching off is refused while printing or with a hot nozzle (section 4, item 9).
@@ -352,8 +358,8 @@ a phase is done when the following holds.
 - On the owner's P2S, by script: a `.gcode.3mf` uploaded and started, once with the AMS and once with the
   external spool; `ams_filament_setting` and `extrusion_cali_sel` tried; the camera seen through go2rtc; a whole
   print and a filament change recorded for the mock; the firmware recorded in section 4.
-- On the Pi: the ACR1552U reads an NTAG215 UID and writes OpenSpool data that a phone reads back; the NFC library
-  is chosen.
+- On the server: the ACR1552U reads an NTAG215 UID and writes OpenSpool data that a phone reads back; the NFC
+  library is chosen.
 - OrcaSlicer uploads a `.gcode.3mf` to a test endpoint.
 - This scope exists (AP-00), and deviations found above are written back into it.
 
@@ -372,7 +378,7 @@ a phase is done when the following holds.
 - With `MOCK_HARDWARE=true` everything runs without printer and reader, replaying the recordings of phase 0; the
   tests run against them.
 - After a Wi-Fi dropout or a printer restart the bridge is back in sync by itself.
-- The services come back after a power cut, as `all` on the Pi and as `core` + `satellite`.
+- The server is set up by the Ansible playbook; bridge and go2rtc come back by themselves after a power cut.
 
 **Phase 2 – Print**
 
@@ -401,7 +407,7 @@ a phase is done when the following holds.
 - No Bambu Cloud APIs, no Bambu Connect, no MakerWorld.
 - No attempt to break Bambu Lab's RSA signatures or to clone original tags.
 - No slicing (STL/3MF → G-code) on the bridge.
-- No video transcoding, on the Pi or the server; no live camera on the touch panel.
+- No video transcoding.
 - No automatic continuation of the queue without a manual confirmation of a clear plate; no automatic repeat of a
   failed print.
 - No print-farm features: no printer groups, billing, batch orders or dispatch across printers; nothing for more
@@ -416,27 +422,28 @@ a phase is done when the following holds.
 ## 9. Binding rules for the implementation
 
 - **Layers and adapters:** `routes/` (HTTP, zod) → `services/` (logic) → hardware adapters and SQLite; services do
-  not import from Hono. Hardware sits behind exchangeable, transport-neutral interfaces – `PrinterService` (MQTT,
-  FTPS), `QueueService`, `NfcService` (PC/SC), `PowerService` (Bluetooth plug) – so the satellite can serve reader
-  and plug to the core over the home network.
+  not import from Hono. Hardware sits behind exchangeable interfaces – `PrinterService` (MQTT, FTPS),
+  `QueueService`, `NfcService` (PC/SC), `PowerService` (Bluetooth plug).
 - **Mocks and tests:** every hardware service has a mock, switched by `MOCK_HARDWARE=true`, so app, queue and panel
-  can be developed without printer, reader, plug or Pi. The printer mock replays `report` messages recorded on the
-  owner's P2S (AP-01), and the tests run against these recordings. The queue's state machine has a test for every
-  transition.
-- **Access control:** the bridge is reachable from the tailnet (Tailscale Serve) and the home network, never from
-  the internet. Every request needs a token; CORS admits only the app's origins. Tokens by purpose: admin (app),
-  touch panel (no file upload, no G-code, no settings), satellite, OrcaSlicer upload. A free `gcode_line` is for
-  the admin only.
+  can be developed on the development machine without printer, reader, plug or server. The printer mock replays
+  `report` messages recorded on the owner's P2S (AP-01), and the tests run against these recordings. The queue's
+  state machine has a test for every transition.
+- **Access control:** the bridge is reachable from the tailnet (Tailscale Serve), the home network and, for the
+  panel, loopback – never from the internet. Every request needs a token; CORS admits only the app's origins.
+  Tokens by purpose: admin (app), touch panel (no file upload, no G-code, no settings), OrcaSlicer upload. A free
+  `gcode_line` is for the admin only.
 - **Secrets:** printer address, serial number, access code and all tokens come from `.env` only (with a
   `.env.example` in the repo), never from code, a repo or a database.
 - **Resilience:** after a Wi-Fi dropout or a printer restart the bridge reconnects with a growing delay and
   resynchronises with `pushall`. The queue state survives a restart of the bridge, also in the middle of a print;
   the plate is then `unknown`. Reports and bookings to the app are buffered and idempotent.
-- **Resources:** `.gcode.3mf` files are streamed for parsing and upload. Keep the Pi light; uploaded files and the
-  database live on the core, preferably not on an SD card.
+- **Resources:** `.gcode.3mf` files are streamed for parsing and upload. Uploaded files and the database live on
+  the server's NVMe. Low power draw and little heat stay the aim (section 4, item 10).
 - **Languages:** every user interface (app, touch panel) and everything the bridge produces for people – API error
   messages, HMS texts, push notifications – exists in English and German. Code and documentation are in English.
-- **Operation (AP-13):** bridge and go2rtc run as systemd services that come back after a power cut;
-  `GET /api/health`; rotated logs; a backup of the bridge database; size limits and cleanup for uploaded files on
-  the server and on the printer's USB stick; a setup guide for printer, server and VPN in this repo
-  (`docs/SETUP.md`). Not settled yet: how the bridge itself is updated.
+- **Operation (AP-13):** the server – minimal Debian, `cage` with Chromium for the panel, systemd, Tailscale
+  Serve – is provisioned by the Ansible playbook in `bonzai-backend`, run on the server itself. Bridge, go2rtc and
+  the kiosk come back by themselves after a power cut; `GET /api/health`; rotated logs; a backup of the bridge
+  database; size limits and cleanup for uploaded files on the server and on the printer's USB stick; a setup guide
+  for printer, server and VPN in this repo (`docs/SETUP.md`). Open: whether bridge and go2rtc run as systemd
+  services or in containers (section 3). Not settled yet: how the bridge itself is updated.

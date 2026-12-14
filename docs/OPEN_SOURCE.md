@@ -37,7 +37,7 @@ The bridge is MIT, like the apps. From that follows:
 | --- | --- | --- | --- |
 | AP-00 | [Scope v2](PROJECT_SCOPE.md) (all decisions are taken) | – | – |
 | AP-01 | Printer spike: read status, upload a file, start a print, record messages | `curl`, `mosquitto_pub/sub`; procedure from BambuLab-P2S-Automation (MIT) | Template |
-| AP-02 | NFC spike: ACR1552U on the Pi, read a UID, write NDEF | `pcscd`, `pcsc-tools`, ACS driver `acsccid` | Program |
+| AP-02 | NFC spike: ACR1552U on the server, read a UID, write NDEF | `pcscd`, `pcsc-tools`, ACS driver `acsccid` | Program |
 | AP-03 | OrcaSlicer spike: upload a `.gcode.3mf` to a test endpoint | OrcaSlicer options `bbl_use_printhost`, `use_3mf` | Program |
 | AP-04 | ~~Try Bambuddy on the Pi 3~~ – dropped, E1 is decided | – | – |
 
@@ -48,7 +48,7 @@ The bridge is MIT, like the apps. From that follows:
 | AP-10 | Bridge skeleton: server, configuration, token check, database, CI | Hono, zod, SQLite – as in the apps | Library |
 | AP-11 | Printer connection and state model, reconnect, mock | `mqtt` (MIT); field meanings from ha-bambulab (MIT) and OpenBambuAPI | Library + template |
 | AP-12 | Live API (WebSocket, snapshot over REST) | Hono | Library |
-| AP-13 | Connectivity and operation: HTTPS over the VPN, roles `core` / `satellite` / `all`, services on the server and the Pi, backup | Tailscale Serve, systemd | Program |
+| AP-13 | Connectivity and operation: HTTPS over the VPN, provisioning of the server with Ansible (run on the server itself), services (systemd or containers – open, see [DECISIONS.md](DECISIONS.md)), backup | Tailscale Serve, Ansible, systemd | Program |
 | AP-14 | Printer view in the app | – | Own code |
 | AP-15 | Camera | go2rtc (MIT): pass RTSPS through as WebRTC/MSE without re-encoding | Program |
 
@@ -64,7 +64,7 @@ The bridge is MIT, like the apps. From that follows:
 | AP-25 | Upload endpoint for OrcaSlicer (subset of the OctoPrint API) | – | Own code |
 | AP-26 | UI: queue, mapping, plate clearance, link to requests | – | Own code |
 | AP-27 | Print history and status reports to the app | The app's existing API | Own code |
-| AP-45 | Touch panel at the printer: kiosk page on the Pi's display for plate clearance, pause, spool loading, AMS, power | Chromium in kiosk mode under `labwc` or `cage` (programs); the page itself is ours | Program + own code |
+| AP-45 | Touch panel at the printer: kiosk page on the server's touch display for plate clearance, pause, spool loading, AMS, power | Chromium under `cage` (programs; `labwc` if blanking when idle needs it); the page itself is ours | Program + own code |
 
 ### Phase 3 – filament
 
@@ -107,8 +107,8 @@ between our own repos; nothing to reuse from outside.
 ## Fork candidates
 
 - **`nfc-pcsc`** (AP-30): the only likely fork. The package depends on a native module and has not been touched
-  since the end of 2024. If it does not build on current Node and the Pi, a small Python service with `pyscard` is
-  an easier way out than a fork.
+  since the end of 2024. If it does not build on current Node on the server, a small Python service with `pyscard`
+  is an easier way out than a fork.
 - **Bambuddy:** not forked. The reasoning with figures is in [DECISIONS.md](DECISIONS.md) (E1).
 - Everything else runs unchanged as a program or a library.
 

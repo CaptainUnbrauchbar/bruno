@@ -121,3 +121,13 @@ In this order; details in [MIGRATION.md](MIGRATION.md) and in the work packages 
    archive the repository. Do not delete the bucket `inventory-images`.
 7. **Here:** remove the `inventory-app` submodule, update MIGRATION.md (decision 9, "Way back", the sequence),
    README, CLAUDE.md and Dependabot, close AP-51 to AP-57, delete this file.
+
+## Also open: issues with outdated wording
+
+On 2026-12-14 the hardware changed: no Raspberry Pi, everything on the home server at the printer, an 8-inch HDMI
+touch display, minimal Debian with cage and Ansible (see [DECISIONS.md](DECISIONS.md), "Hardware"). The documents
+are updated; these issues still describe the Pi, the roles or the DSI display and need their text adjusted:
+AP-01 (#2), AP-02 (#3), AP-13 (#9), AP-15 (#11), AP-30 (#20), AP-35 (#25), AP-36 (#26), AP-44 (#39), AP-45 (#40).
+AP-45 also lacks the new display checks (orientation and touch mapping under cage, whether the display goes dark
+when blanked, whether a USB port can power it) and "no text input on the panel". AP-13 lacks Ansible and the open
+question whether the bridge runs under systemd or in containers.

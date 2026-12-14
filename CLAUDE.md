@@ -3,7 +3,7 @@
 Umbrella repo for the cloud-free control of a Bambu Lab P2S with AMS. It contains no runtime code, only what is
 shared, and includes three repos as submodules:
 
-- `bonzai-backend/` – bridge on the Raspberry Pi (toolchain skeleton, no printer code yet)
+- `bonzai-backend/` – bridge on the home server at the printer (toolchain skeleton, no printer code yet)
 - `printing-queue-app/` – printing queue (PWA on Cloudflare, v1.0.0)
 - `inventory-app/` – workshop inventory with filament spools (PWA on Cloudflare, v1.0.0)
 
@@ -38,8 +38,8 @@ over this file.**
 - **Licence:** no code from AGPL/GPL projects or from projects without a licence (details in
   `docs/OPEN_SOURCE.md`).
 - **Scale:** one printer, two at most. No print-farm features.
-- **Hosting:** the PWA stays on Cloudflare. The backend runs on a Pi 3 today and on a small x86-64 home server
-  soon: Debian-family Linux, arm64 and amd64, nothing Pi-specific.
+- **Hosting:** the PWA stays on Cloudflare. The backend runs on one small fanless x86-64 home server at the
+  printer, with the NFC reader, Bluetooth and the touch display attached: minimal Debian, amd64 only.
 - **Changes across repo boundaries:** commit in the respective submodule, by its rules. In the two apps `main` is
   protected: branch, push and pull request only after asking. Other agents may be working in a submodule's folder
   at the same time – do not change files there without checking its state first. Afterwards move the submodule
