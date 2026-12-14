@@ -48,7 +48,7 @@ The bridge is MIT, like the apps. From that follows:
 | AP-10 | Bridge skeleton: server, configuration, token check, database, CI | Hono, zod, SQLite – as in the apps | Library |
 | AP-11 | Printer connection and state model, reconnect, mock | `mqtt` (MIT); field meanings from ha-bambulab (MIT) and OpenBambuAPI | Library + template |
 | AP-12 | Live API (WebSocket, snapshot over REST) | Hono | Library |
-| AP-13 | Connectivity and operation: HTTPS over the VPN, provisioning of the server with Ansible (run on the server itself), services (systemd or containers – open, see [DECISIONS.md](DECISIONS.md)), backup | Tailscale Serve, Ansible, systemd | Program |
+| AP-13 | Connectivity and operation: HTTPS over the VPN, provisioning of the server with Ansible (run on the server itself), systemd services without containers ([DECISIONS.md](DECISIONS.md)), backup | Tailscale Serve, Ansible, systemd | Program |
 | AP-14 | Printer view in the app | – | Own code |
 | AP-15 | Camera | go2rtc (MIT): pass RTSPS through as WebRTC/MSE without re-encoding | Program |
 

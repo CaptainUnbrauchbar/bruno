@@ -102,13 +102,8 @@ available.
 | Touch panel | `cage` (a Wayland compositor for one application) running Chromium, which shows the panel page served by the bridge |
 | Provisioning | Ansible; the playbook lives in `bonzai-backend` and is run on the server itself (the development machine runs Windows, which cannot be an Ansible control node) |
 | Operation | systemd, Tailscale Serve |
-| Containers | Open – see below |
+| Containers | None for the bridge: bridge and go2rtc are plain systemd services ([DECISIONS.md](DECISIONS.md)) |
 | Slicer | OrcaSlicer |
-
-**Open: containers.** The owner proposed Docker as part of the stack. The recommendation, not yet answered by the
-owner: run the bridge and go2rtc as systemd services set up by Ansible, without containers, because both hardware
-paths (the USB reader through `pcscd`, Bluetooth through BlueZ) and go2rtc's networking would have to be passed
-into a container; Docker stays available on the machine for other services.
 
 Licence: MIT. No code from AGPL/GPL projects or from projects without a licence ([OPEN_SOURCE.md](OPEN_SOURCE.md)).
 
@@ -446,5 +441,5 @@ a phase is done when the following holds.
   Serve – is provisioned by the Ansible playbook in `bonzai-backend`, run on the server itself. Bridge, go2rtc and
   the kiosk come back by themselves after a power cut; `GET /api/health`; rotated logs; a backup of the bridge
   database; size limits and cleanup for uploaded files on the server and on the printer's USB stick; a setup guide
-  for printer, server and VPN in this repo (`docs/SETUP.md`). Open: whether bridge and go2rtc run as systemd
-  services or in containers (section 3). Not settled yet: how the bridge itself is updated.
+  for printer, server and VPN in this repo (`docs/SETUP.md`). Bridge and go2rtc run as systemd services, without
+  containers (section 3). Not settled yet: how the bridge itself is updated.

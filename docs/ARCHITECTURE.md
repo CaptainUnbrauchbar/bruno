@@ -43,8 +43,8 @@ and its address redirects to the app ([MIGRATION.md](MIGRATION.md)).
 
 It runs on a minimal Debian (amd64) on the home server, which stands at the printer; the NFC reader, Bluetooth and
 the touch display are attached to it. One host, one process setup. Hardware access sits behind interfaces with
-mocks, so development and tests work without the hardware. Whether the bridge and go2rtc run as systemd services
-or in containers is still open ([DECISIONS.md](DECISIONS.md)).
+mocks, so development and tests work without the hardware. The bridge and go2rtc run as plain systemd services,
+without containers ([DECISIONS.md](DECISIONS.md)).
 
 ### `printing-queue-app` – the app
 

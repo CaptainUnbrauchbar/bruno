@@ -101,10 +101,10 @@ What follows for the project:
 - **Low power draw and little heat** are the owner's aim with this setup, without giving up Chromium. No live
   camera on the panel by default (the printer is right there); it would be possible later. The camera stream is
   passed through without re-encoding, because re-encoding is not needed.
-- **Open: containers.** The owner proposed Docker as part of the stack. The recommendation, not yet answered by
-  the owner: run the bridge and go2rtc as systemd services set up by Ansible, without containers, because both
-  hardware paths (the USB reader through `pcscd`, Bluetooth through BlueZ) and go2rtc's networking would have to
-  be passed into a container; Docker stays available on the machine for other services.
+- **No containers for the bridge.** Decided by the owner on 2026-12-14: the bridge and go2rtc run as plain
+  systemd services set up by Ansible. Containers would need both hardware paths (the USB reader through `pcscd`,
+  Bluetooth through BlueZ) and go2rtc's networking passed through, for no gain on a single host. The owner had
+  first proposed Docker as part of the stack; Docker can still be installed later for other services.
 
 Not known yet about the display, to be checked in AP-45: its native orientation and the touch mapping under
 `cage`; whether it goes dark when the system blanks it – `cage` itself has no idle handling, so dimming or
