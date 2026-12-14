@@ -143,10 +143,20 @@ The comparison, feature by feature, is in the development plan of the backend
 | HMS actions (resume, retry, ignore) from the app, and a history of HMS messages | Module 1 (AP-43) |
 | AMS drying: start, stop, state, humidity warning | A new package: AP-46 |
 | Live progress for the owner of a request: a friend sees progress, layer, remaining time and state of their own print in the app | Module 2, a new package: AP-47 |
+| The plate on the bed: a field on the start screen of the touch panel, always visible, set by the owner when the plate changes; the pre-flight check compares the plate type of a file with it | Modules 2 and 6 (AP-23, AP-45) |
 
 On the live progress: friends still never reach the bridge. The bridge sends a small snapshot of the running job
 to the app, the app keeps the latest one for the linked request and shows it to its owner. The camera, the
 controls and the AMS stay in the admin's printer view behind the VPN.
+
+On the plate: the bridge cannot read which plate lies on the bed. The P2S checks the plate itself when a print
+starts, with its chamber camera and a marker on the newer plates, and warns on a mismatch; its reports are not
+known to say which plate it saw, and owners report plates it does not recognise. So the owner sets the plate at
+the panel, and the printer's check stays a second net. According to its FAQ the printer also looks for objects
+on the bed before a print; that never replaces the confirmation of a clear plate.
+
+**Declined** on the same day: a second order for the automatic slot detection (insert first, scan afterwards).
+One order stays: scan the spool, then push it in.
 
 **Noted for later,** in no phase yet: switching the printer on before a queued print and off after the cool-down;
 statistics; printing again from the history and a small library of sliced files; the files and timelapse videos
