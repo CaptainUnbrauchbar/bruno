@@ -11,6 +11,22 @@ increments: one pull request per item, each merged once its checks are green, an
   no inventory links under More – Import & restore is under More › Administration now (#10), swipe between the
   inventory tabs (#11), own app icon (#12). So items 1–4 below are **done**; left are the English parts 2–5,
   item 5 and the release.
+- **Update, later on 2026-12-14:** also merged – German phone tab bar "Queue"/„Eigene“ (#13), swipe between the
+  printer tabs of the queue (#14; swiping never switches the bottom tab bar), English parts 2–5 (#15–#18),
+  English config errors (#19). The owner allowed merging and deploying 1.2.0 without asking. Still to do, each
+  as its own pull request:
+  1. English sample data in `db/seed.sql` with the API tests (branch `feat/english-sample-data`, worktree
+     `.work/pq-tests`).
+  2. Own colour for a spool: an extra circle with a pipette that opens the system colour picker (branch
+     `feat/custom-colour`, worktree `.work/pq-client-core`).
+  3. Optional instance setting `adminName`, used in `filament.undecidedHint` (branch `feat/admin-name`, worktree
+     `.work/pq-worker-shared`). Before the tag: add `"adminName": "Flori"` to the GitHub variable
+     `APP_CONFIG_JSON` of printing-queue-app (never into the repo).
+  4. Nozzle and bed temperature as a range (e.g. 230–250 °C), easy to enter – after item 1. The fields are
+     category fields (`temp_duese`, `temp_bett`, kind `number`, unit °C, in the Filament category's `fields`),
+     so this needs a range field kind, a D1 migration for existing values and categories, and the import of old
+     exports; min/max must stay machine-readable (the bridge sets `nozzle_temp_min/max`).
+  5. Then the screenshots, then release 1.2.0.
 - Order for the rest: the English parts 2–5 first (rebase each on `main`; expect small conflicts in
   `src/client/i18n/{en,de}.ts`, `MorePage.tsx`, `SectionNav.tsx` and the docs, which #10–#11 touched), then
   English sample data, then the screenshots, then the release.
