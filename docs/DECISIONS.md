@@ -153,7 +153,9 @@ On the plate: the bridge cannot read which plate lies on the bed. The P2S checks
 starts, with its chamber camera and a marker on the newer plates, and warns on a mismatch; its reports are not
 known to say which plate it saw, and owners report plates it does not recognise. So the owner sets the plate at
 the panel, and the printer's check stays a second net. According to its FAQ the printer also looks for objects
-on the bed before a print; that never replaces the confirmation of a clear plate.
+on the bed before a print; that never replaces the confirmation of a clear plate. Setting another plate leaves
+the plate state as it is: it confirms nothing, and a plate that was confirmed clear does not have to be confirmed
+again, because a plate that was just laid on the bed is empty.
 
 **Declined** on the same day: a second order for the automatic slot detection (insert first, scan afterwards).
 One order stays: scan the spool, then push it in.

@@ -186,8 +186,9 @@ found in a check is written back here.
      next to the plate state. A person sets it on the touch panel (module 6); the bridge cannot read it. The P2S
      checks the plate itself at the start of a print – its chamber camera reads a marker that the newer plates
      carry – but no field of its reports is known that says which plate it saw. The fact is unset until someone
-     sets it and survives a restart. Setting it is not a confirmation: nothing but the confirmation above sets
-     `clear`.
+     sets it and survives a restart. Setting it leaves the plate state as it is. It is not a confirmation: nothing
+     but the confirmation above sets `clear`. And it takes none away: a plate that was `clear` stays `clear`,
+     because a plate that was just laid on the bed is empty.
    - *Check: AP-22, with a test for every transition; AP-01 for what the printer's own plate check reports.*
 8. **NFC reader and tags**
    - **ACR1552U** over USB and PC/SC on the server. No other reader, no second driver (no PN532). The owner's
