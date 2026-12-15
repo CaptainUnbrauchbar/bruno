@@ -2,7 +2,7 @@ id: ui-redesign-werkbank
 title: 'UI redesign "Werkbank": new look for the app (friends and admin area) and the touch panel'
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: 'Design documented (umbrella PR #55, merged). App restyled in nine stacked PRs, printing-queue-app #38 (tokens,
   fonts) <- #39 (navigation, logo, pictogram) <- #40 (tickets) <- #41 (cost comparison) <- #42 (inventory) <- #43
@@ -15,5 +15,8 @@ next: 'Design documented (umbrella PR #55, merged). App restyled in nine stacked
 when: the owner approves the draft or asks for changes
 source: owner, conversation of 2026-12-15
 created: '2026-12-15'
-claimed_by: Mira
-branch: docs/design-werkbank
+branch: chore/pin-queue-app-1.3.1
+done_at: '2026-12-15T19:11:14+01:00'
+done_by: Mira
+resolution: 'printing-queue-app #38-#46, released as v1.3.1; umbrella #55 (design), #57 (pin). Follow-up: ui-werkbank-bridge-screens'
+commit: 24b64555442081237c94b0184f8a46fecd2dae53
