@@ -1,10 +1,12 @@
 # Installing Debian on the server
 
 > **Status:** Draft – written before the hardware was touched (2026-12-14). Steps marked *not tried* are from
-> documentation only. At the time of writing, every step on this page is *not tried*.
+> documentation only. *Tried in a VM* means: tried on 2026-12-15 in QEMU with UEFI firmware (OVMF), Secure Boot
+> on with Microsoft's keys, the image attached as a USB stick, an NVMe disk – not yet on the server itself.
 
-This folder holds the answer file for the Debian 13 installer, [preseed.cfg](preseed.cfg), and explains how to
-use it from a Windows 11 computer. It is one step of the [setup guide](../docs/SETUP.md) (section 4); the
+This folder holds the answer file for the Debian 13 installer, [preseed.cfg](preseed.cfg), a script that builds
+an installer image with the file inside, [build-installer.sh](build-installer.sh), and explains how to use them
+from a Windows 11 computer. It is one step of the [setup guide](../docs/SETUP.md) (section 4); the
 hardware is described in [HARDWARE.md](../docs/HARDWARE.md).
 
 ## What the answer file does
@@ -74,22 +76,54 @@ The image is written to the stick as a whole; everything on the stick is erased.
 use tools that change the image, such as UNetbootin ([installation guide, 4.3.1][dg-usb]).
 
 A stick written this way holds a read-only ISO 9660 file system. A file cannot simply be added to it – which
-decides how the installer gets the answer file.
+decides how the installer gets the answer file. Write the image built in section 3a, or the original image if
+you load the answer file over the network (section 4.1).
+
+If the writing tool asks how to write the image (Rufus asks "ISO image mode" or "DD image mode"), choose writing
+it as a whole, in Rufus "DD image mode"; *not tried*.
+
+## 3a. Build an image with the answer file inside (recommended)
+
+*Tried in a VM.*
+
+[build-installer.sh](build-installer.sh) takes the official netinst image from section 2 and writes a copy with
+two changes: the answer file lies in the image's root folder, and the boot menu gets a new first entry,
+**"Install with answer file"**, that loads it from the stick. With it, no web server and no typed boot line are
+needed. Nothing else of the image changes: the signed boot loaders stay as they are, so Secure Boot works as with
+the original. The entry is the same as "Graphical install" plus `auto=true`, the path of the answer file and its
+MD5 checksum, so the installer stops if the file on the stick is not the one built in.
+
+It needs a Linux with `xorriso`; on Windows, a Debian or Ubuntu in WSL does. In WSL, with the image and
+`SHA512SUMS` in the same folder:
+
+```bash
+sudo apt install xorriso
+bash server/build-installer.sh <folder>/debian-13.<x>.<y>-amd64-netinst.iso
+```
+
+The script checks the image against `SHA512SUMS` first and refuses an answer file with partitioning, password or
+boot loader keys. It writes `debian-13.<x>.<y>-amd64-netinst-preseed.iso` next to the input and prints its
+SHA-512. A Windows folder is reachable from WSL under `/mnt/c/…`. The built image is about as large as the
+original; `*.iso` is ignored by git.
+
+At the server: start from the stick (see [SETUP.md, section 3](../docs/SETUP.md#3-server-firmware-setup)) and
+press Enter on "Install with answer file". Then go on with section 5.
 
 ## 4. How the installer gets the answer file
 
 | Method | Boot parameter | What it needs | Limits |
 | --- | --- | --- | --- |
-| **Network** (recommended) | `url=http://…/preseed.cfg` | A web server in the home network; the server on a network cable | Read only after the network is configured, so the questions before it cannot be preseeded; `auto=true` moves the language and keyboard questions after it |
-| File on the installer image | `preseed/file=/cdrom/preseed.cfg` | A remastered image with the file added | Rebuilding the ISO is extra work, and the stick is read-only |
+| File on the installer image (recommended, section 3a) | `preseed/file=/cdrom/preseed.cfg` | A remastered image with the file added; `build-installer.sh` does it | The file cannot be changed on the stick: change it in the repository and build again |
+| **Network** | `url=http://…/preseed.cfg` | A web server in the home network; the server on a network cable | Read only after the network is configured, so the questions before it cannot be preseeded; `auto=true` moves the language and keyboard questions after it |
 | File on an hd-media stick | `preseed/file=/hd-media/preseed.cfg` | The hd-media installation method: installer boot files and an ISO on a writable stick (guide, section 4.4) | More preparation; not the image-as-a-whole stick of section 3 |
 | Inside the initrd | none: a `preseed.cfg` in the root of the initrd is read automatically | A rebuilt initrd | The most preparation; the guide calls it out of its scope |
 | DHCP | none | A DHCP server that can hand out a file name | Not covered here |
 
 All of these are from [appendix B.1 and B.2 of the installation guide][dg-apb2].
 
-**Recommendation: the network.** The development machine serves the file with a tiny web server for the few
-minutes of the installation.
+**Recommendation: the image of section 3a.** It needs neither a web server nor a typed boot line. The network
+(sections 4.1 and 4.2) is the way without a rebuilt image: the development machine serves the file with a tiny
+web server for the few minutes of the installation.
 
 While the repository is private, a raw GitHub address of the file does not work without a token. Once the
 repository is public, loading the file over HTTPS straight from GitHub may work, but is not confirmed; this
@@ -154,22 +188,28 @@ Optional: to make sure the installer uses exactly this file, add `preseed/url/ch
 
 ## 5. What the installer still asks
 
-*Not tried.* Expected from the answer file and the installation guide; the order may differ.
+*Tried in a VM* with the image of section 3a, in this order. The VM had one network card; the server has a wired
+port and Wi-Fi, so it should ask for the interface as well (not tried).
 
 | Question | Note |
 | --- | --- |
+| Country ("Select your location") | The list shows the countries where English is an official language; Germany is under "other" → "Europe". The time zone follows from it ([6.3.1.2][dg-components]). **Pick the country with the arrow keys and check it:** typing a letter jumps to the first match, and "G" in Europe is Georgia, not Germany. No question about the locale follows: the answer file sets `en_US.UTF-8` |
+| Keyboard layout | The layout of your keyboard ("German" for QWERTZ). Typing jumps here too: "G" lands on Georgian, which then asks for a key to switch layouts – go back if that question appears |
 | Primary network interface (only if more than one is found) | Choose the wired one (its name starts with `en`), not Wi-Fi (`wl`) |
-| Host name, domain name | Your choice. Keep both out of the repository |
-| Country ("Select your location") | The list shows the countries where English is an official language; the others are under "other". The time zone follows from it ([6.3.1.2][dg-components]) |
-| Keyboard layout | The layout of your keyboard |
-| Root password | **Leave it empty.** Then the root account is disabled, `sudo` is installed, and the first user may use `sudo` ([6.3.2.1][dg-components]). The rest of the setup relies on `sudo` |
+| Host name, domain name | Your choice. Keep both out of the repository. The domain may stay empty |
+| Root password | **Leave both fields empty.** Then the root account is disabled, `sudo` is installed, and the first user may use `sudo` ([6.3.2.1][dg-components]). The rest of the setup relies on `sudo` |
 | Full name, user name and password of the first user | This is `<user>` in the guides |
-| Time zone | Only if the country has more than one ([6.3.3][dg-components]) |
-| Partitioning – every question | See [SETUP.md, section 4](../docs/SETUP.md#4-installing-debian). The installer asks for a confirmation before it writes anything to a disk ([6.3.4.2][dg-components]) |
-| Possibly: missing firmware, boot loader questions | Not answered by the file. Note any firmware file names for [HARDWARE.md](../docs/HARDWARE.md) |
+| Time zone | Only if the country has more than one ([6.3.3][dg-components]); not asked for Germany |
+| Partitioning – every question | See [SETUP.md, section 4](../docs/SETUP.md#4-installing-debian). "Guided – use entire disk", then the NVMe disk (`/dev/nvme0n1`, listed first; the stick is `sda`), then "All files in one partition". The last screen lists the changes and asks "Write the changes to disks?" with **No** preselected: choose Yes only there, after reading the disk name |
+| Possibly: missing firmware, boot loader questions | Not answered by the file; none came up in the VM. Note any firmware file names for [HARDWARE.md](../docs/HARDWARE.md) |
 | "Installation complete" | Remove the installer stick, then continue; the server reboots into Debian |
 
-Then stop the web server on the development machine (`Ctrl+C`).
+In the VM, the base system and the packages took about four minutes after the confirmation. The installed system
+had: Secure Boot on, kernel 6.12, `git`, `ansible-core`, `pciutils`, `usbutils`, `openssh-server` and `sudo`
+installed, the first user in the group `sudo`, `non-free-firmware` in the apt sources, the locale `en_US.UTF-8`,
+the chosen keyboard layout and NTP active.
+
+With the network method, stop the web server on the development machine afterwards (`Ctrl+C`).
 
 ## Changing the answer file
 

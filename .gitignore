@@ -27,3 +27,6 @@ __pycache__/
 
 # agent-kit
 .fc_headless.json
+
+# Installer images (server/build-installer.sh)
+*.iso
