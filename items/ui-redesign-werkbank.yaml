@@ -12,3 +12,5 @@ next: 'Draft on a private design canvas in the owner''s claude.ai account (token
 when: the owner approves the draft or asks for changes
 source: owner, conversation of 2026-12-15
 created: '2026-12-15'
+claimed_by: Mira
+branch: docs/design-werkbank
