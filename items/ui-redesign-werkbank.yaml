@@ -4,11 +4,11 @@ kind: task
 severity: info
 status: open
 area: queue-app
-next: 'Design documented (umbrella PR #55, merged). App restyled in six stacked PRs, printing-queue-app #38 (tokens,
+next: 'Design documented (umbrella PR #55, merged). App restyled in eight stacked PRs, printing-queue-app #38 (tokens,
   fonts) <- #39 (navigation, logo, pictogram) <- #40 (tickets) <- #41 (cost comparison) <- #42 (inventory) <- #43
-  (sliding queue switch, steady inventory head), versions 1.4.0 to 1.9.0; waiting for the owner OK to merge in order,
-  then release and pin in the umbrella. Later, with the bridge: printer view, camera, AMS, plate clearance (app)
-  and the touch panel (bonzai-backend).'
+  (sliding queue switch, steady inventory head) <- #44 (desktop layouts, one left edge, create buttons with their
+  lists), versions 1.4.0 to 1.10.0; waiting for the owner OK to merge in order, then release and pin in the umbrella.
+  Later, with the bridge: printer view, camera, AMS, plate clearance (app) and the touch panel (bonzai-backend).'
 when: the owner approves the draft or asks for changes
 source: owner, conversation of 2026-12-15
 created: '2026-12-15'
