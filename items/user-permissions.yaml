@@ -1,0 +1,10 @@
+id: user-permissions
+title: 'PWA: per-user permissions – read-only inventory (parts and/or filament) and creating API tokens'
+kind: task
+severity: info
+status: open
+area: queue-app
+next: Migration, shared permission rules, read API for users, admin user API, Users tab and inventory for users,
+  docs, 1.3.0; one PR
+source: owner, conversation of 2026-12-15
+created: '2026-12-15'
