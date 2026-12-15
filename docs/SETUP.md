@@ -90,8 +90,10 @@ check that it starts by itself and is reachable over SSH again.
 *Not tried.*
 
 The answer file, the image, the USB stick, the steps before wiping Windows and the boot parameters are described
-in [server/README.md](../server/README.md). In short: the installer loads [preseed.cfg](../server/preseed.cfg)
-from a small web server on the development machine and answers the impersonal questions with it.
+in [server/README.md](../server/README.md). In short: [build-installer.sh](../server/build-installer.sh) builds
+an installer image with [preseed.cfg](../server/preseed.cfg) inside; its boot menu entry "Install with answer
+file" loads the file, which answers the impersonal questions. Without the rebuilt image, the installer loads the
+file from a small web server on the development machine.
 
 **Use the wired network port.** The printer is Wi-Fi only; the server does not have to be. A cable is the
 reliable choice, and the installer fetches the answer file and every package over the network. If the installer
