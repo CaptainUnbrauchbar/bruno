@@ -1,0 +1,15 @@
+id: slicer-spike-server
+title: Spike D on the server and at the printer (AP-05, second half) - time on the N150, the owner's presets, a
+  CLI-sliced file started on the P2S
+kind: task
+severity: info
+status: waiting
+area: hardware
+next: Run spikes/slicer/setup.sh and slice.sh on the server; upload and start a CLI-sliced file with spike B; tick
+  the list "Still open" in spikes/README.md
+when: Debian runs on the server (step 0.1) and the printer spike B is set up (step 0.3)
+source: spike D in WSL, 2026-12-15
+refs:
+- '#46'
+- bonzai-backend PR 17
+created: '2026-12-15'
