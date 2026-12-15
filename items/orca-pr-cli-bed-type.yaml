@@ -5,14 +5,10 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'The owner makes this, to learn - no agent takes it. Related (checked 2026-12-15): OrcaSlicer PR 15598 (open,
-  reviewed 2026-12-12) makes the CLI default curr_bed_type from the printer as the GUI does, in the same code; it
-  sets no plate type of our choice. An explicit option is a new feature: open an issue first, name PR 15598, wait
-  for a yes from a maintainer, and only after the printer_model_id PR (CONTRIBUTING.md: not many PRs at once). Today
-  --curr_bed_type is refused ("Invalid option"), and only <metadata key="bed_type" value="..."/> on a plate in Metadata/model_settings.config
-  of a 3MF input works (spike D, set-bed-type.sh). CLI options: src/libslic3r/PrintConfig.cpp (CLITransformConfigDef,
-  CLIMiscConfigDef); the plate type is applied in src/OrcaSlicer.cpp (plate_bed_type == btDefault, around line 8095
-  on main 5bc194b). Once released: the bridge passes the option instead of wrapping the STL in a 3MF (AP-60).'
+next: 'No PR needed (found 2026-12-15): the option exists as --curr-bed-type, with hyphens; spike D only tried --curr_bed_type.
+  Measured with 2.5.4 and main 5bc194b, see spike-d-plate-type-correction. Left upstream, if the owner wants: test
+  PR 15598 (the CLI default is Cool Plate whatever the printer) and say so there. The owner decides whether to close
+  this item.'
 source: spike D in WSL, 2026-12-15
 refs:
 - '#46'
