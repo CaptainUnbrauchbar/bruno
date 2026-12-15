@@ -5,13 +5,14 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'The owner makes this PR, to learn - no agent takes it. Reproduce with bonzai-backend spikes/slicer (spike
-  D) without the workaround in setup.sh: slice_info.config gets printer_model_id="" (expected N7 for the P2S). Cause:
-  the CLI reads model_id from resources/profiles/BBL/machine_full/<printer_model>.json, which the .opc packing removed
-  (src/OrcaSlicer.cpp on main 5bc194b, around lines 2370, 2627, 2690, 2710, 2885, 4828); the id would have to come
-  from the loaded vendor bundle''s printer model (resources/printers/N7.json has it too). No upstream issue or PR
-  on this found on 2026-12-15; check again first, and read CONTRIBUTING.md. Once a release has the fix: drop the
-  workaround (AP-60).'
+next: 'The owner makes this PR, to learn - no agent takes it. Prior art (checked 2026-12-15): OrcaSlicer PR 17220
+  (closed 2026-11-26 after the label "see guide") ported the unmerged bambulab/BambuStudio PR 12871 and fell back
+  to profiles/BBL/machine/<model>.json, a folder the 2.5.4 package does not ship either (only BBL.opc, BBL/filament
+  and cover pictures); CONTRIBUTING.md refuses ports of unmerged code. So an own fix: take the id as the GUI does
+  (Preset::get_printer_type: the model in preset_bundle.vendors whose name is printer_model, its model_id) from
+  the PresetBundle the CLI loads (ensure_cli_preset_bundle in src/OrcaSlicer.cpp), before plate_data->printer_model_id
+  is set (around line 7508 on main 5bc194b). Automated test: a shell test in tests/cli (Linux only, label RequiresApp).
+  Link PR 17220 in the description and say how this differs. Once a release has the fix: drop the workaround (AP-60).'
 source: spike D in WSL, 2026-12-15
 refs:
 - '#46'
