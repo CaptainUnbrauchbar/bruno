@@ -178,5 +178,5 @@ No Node.js library exists for this plug.
 | [MQTT.js](https://github.com/mqttjs/MQTT.js) | MIT | MQTT client (AP-11). |
 | [basic-ftp](https://github.com/patrickjuchli/basic-ftp) | MIT | FTPS client (AP-21). |
 | [nfc-pcsc](https://github.com/pokusew/nfc-pcsc) | MIT | NFC over PC/SC (AP-30), barely maintained. |
-| [OrcaSlicer](https://github.com/SoftFever/OrcaSlicer) | AGPL-3.0 | The desktop slicer; its command line slices on the server (AP-05, AP-60), unmodified, as a program. |
+| [OrcaSlicer](https://github.com/SoftFever/OrcaSlicer) | AGPL-3.0 | The desktop slicer; its command line slices on the server (AP-05, AP-60), unmodified, as a program. No fork (2026-12-15): what 2.5.4 lacks is worked around in the bridge and proposed upstream ([DECISIONS.md](DECISIONS.md#slicing-on-the-server-2026-12-15)). |
 | [gcode-preview](https://github.com/remcoder/gcode-preview) | MIT | Draws G-code with three.js; a candidate for the check step of the slicing view (AP-61). |
