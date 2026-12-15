@@ -2,7 +2,7 @@ id: installer-iso
 title: Installer image with the answer file built in (no web server, no typed boot line)
 kind: task
 severity: info
-status: open
+status: done
 area: server
 next: server/build-installer.sh remasters the netinst ISO with preseed.cfg and a boot menu entry; check it in QEMU
   with UEFI; document it in server/README.md
@@ -10,5 +10,8 @@ source: owner, 2026-12-15 - server hardware arrives tomorrow
 refs:
 - '#9'
 created: '2026-12-15'
-claimed_by: Ilka
 branch: feat/installer-iso
+done_at: '2026-12-15T18:20:55+01:00'
+done_by: Ilka
+resolution: 'PR #56'
+commit: 23e652f8432c3dd418c01ab5518db47e5e83f174
