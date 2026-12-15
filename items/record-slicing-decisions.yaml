@@ -4,9 +4,10 @@ kind: task
 severity: info
 status: waiting
 area: docs
-next: Umbrella part merged (PR 50); after bonzai-backend PR 16 is merged, move the submodule pointer in the umbrella
-  and close this item
-when: the owner has merged bonzai-backend PR 16
+next: Umbrella parts merged (PR 50, PR 52). After bonzai-backend PR 16 and PR 17 are merged, write the answers of
+  spike D into docs/DEVELOPMENT_PLAN.md - B18 (inherits is resolved by the CLI) and B19 (preview from the G-code;
+  pictures need Xvfb) - then move the submodule pointer in the umbrella and close this item
+when: the owner has merged bonzai-backend PR 16 and PR 17
 source: owner, conversation of 2026-12-15
 refs:
 - '#46'
