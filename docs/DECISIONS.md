@@ -209,6 +209,15 @@ OrcaSlicer on the desktop, as before.
   from other people, it runs as its own user, without network, writing only to a temporary folder, with limits on
   memory and CPU.
 
+**No fork of OrcaSlicer.** Decided by the owner on 2026-12-15, after the first half of the spike AP-05. A fork
+would mean building a large C++ project ourselves – about 65 MB of source, several hundred commits a month, a
+release nearly every week – and bringing it to the desktop's version again before every update: upkeep that one
+maintainer cannot carry, the same reason as for Bambuddy in E1. What the command line of OrcaSlicer 2.5.4 lacks is
+worked around in the bridge instead: a 3MF with the plate type as its input, `--ensure-on-bed` with every turn,
+and the printer's model id, which 2.5.4 leaves empty (spike D in `bonzai-backend/spikes/README.md`). The two gaps
+are proposed upstream as pull requests, which the owner makes. A workaround goes once a release has the fix – if
+ever.
+
 **When.** The slicing view builds on nearly everything else – the printer state, the queue and the print start,
 the spools in the slots, the plug, the camera – so it comes as phase 5, after phase 4: AP-60 (slicing in the
 bridge), AP-61 (the slicing view in the app), AP-62 (starting from afar: power and plate). The spike AP-05 belongs
