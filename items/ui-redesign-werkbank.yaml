@@ -1,0 +1,14 @@
+id: ui-redesign-werkbank
+title: 'UI redesign "Werkbank": new look for the app (friends and admin area) and the touch panel'
+kind: task
+severity: info
+status: waiting
+area: queue-app
+next: 'Draft on a private design canvas in the owner''s claude.ai account (tokens: stone ground, ink, rust accent;
+  Sora, Figtree, Martian Mono; queue tickets with the place number, status lights, layer progress, spool swatches;
+  screens for sign-in, my jobs, new job, job detail, admin queue, printer view, inventory, two touch-panel states).
+  After the owner''s OK, write DESIGN.md with the tokens and rules, then restyle the PWA in small PRs (tokens and
+  fonts, then shell and navigation, then jobs, then inventory); the panel follows in bonzai-backend when it is built.'
+when: the owner approves the draft or asks for changes
+source: owner, conversation of 2026-12-15
+created: '2026-12-15'
