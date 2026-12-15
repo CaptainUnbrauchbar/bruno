@@ -1,0 +1,20 @@
+id: spike-d-plate-type-correction
+title: 'Correct spike D and the decision text: OrcaSlicer''s command line does take the plate type (--curr-bed-type)'
+kind: task
+severity: info
+status: open
+area: backend
+next: 'Measured on 2026-12-15 with OrcaSlicer 2.5.4 (AppImage) and with main 5bc194b: --curr-bed-type "Textured
+  PEI Plate" gives bed_type textured_plate and a bed of 55 C for PLA, without it cool_plate and 35 C; an unknown
+  value ends the run (exit 254). The command line turns every setting key into an option with hyphens for underscores;
+  spike D only tried --curr_bed_type. To correct: bonzai-backend spikes/README.md (table row of set-bed-type.sh,
+  the finding "The plate type only through a 3MF", "So the bridge hands OrcaSlicer a 3MF, not the bare STL") and
+  whether set-bed-type.sh stays; the umbrella docs/DECISIONS.md ("No fork of OrcaSlicer": "a 3MF with the plate
+  type as its input" and "The two gaps are proposed upstream" - one gap is left, the printer model id); AP-60 passes
+  the option and needs no 3MF wrapper for the plate type. Still true: without the option the command line takes
+  Cool Plate whatever the printer (upstream PR 15598 would change that default).'
+source: preparing the upstream PRs, 2026-12-15
+refs:
+- orca-pr-cli-bed-type
+- bonzai-backend PR 17
+created: '2026-12-15'
