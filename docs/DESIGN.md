@@ -156,5 +156,6 @@ invented, with the names of the app's seed data.
 - **App** (`printing-queue-app`): the tokens live in its stylesheet as CSS variables for both modes, the fonts come
   from npm (`@fontsource`), the building blocks are its component classes and React components. Screens that need
   the bridge (printer, AMS, camera, plate clearance) follow when the bridge offers them; until then the app adopts
-  the look of the screens it has.
+  the look of the screens it has. Live since v1.3.1 (printing-queue-app #38 to #46), with a sign-in page whose
+  texts an instance can set (`loginTitle`, `loginTagline`, `loginFooter`).
 - **Touch panel** (`bonzai-backend`): built with the bridge, from the same tokens in their dark values.

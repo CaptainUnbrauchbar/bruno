@@ -7,7 +7,7 @@ This repository is the umbrella of the project. It contains no runtime code; it 
 submodules and holds everything that concerns more than one of them.
 
 > **Status:** planning. 
-> The app is live (v1.2.5): print requests for friends/guests and workshop inventory access for admins. Backend is a skeleton and work in progress.
+> The app is live (v1.3.1, in the design [Werkbank](docs/DESIGN.md)): print requests for friends/guests and workshop inventory access for admins. Backend is a skeleton and work in progress.
 
 ## Parts
 
