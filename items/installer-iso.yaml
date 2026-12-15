@@ -10,3 +10,5 @@ source: owner, 2026-12-15 - server hardware arrives tomorrow
 refs:
 - '#9'
 created: '2026-12-15'
+claimed_by: Ilka
+branch: feat/installer-iso
