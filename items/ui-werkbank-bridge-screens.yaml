@@ -1,0 +1,13 @@
+id: ui-werkbank-bridge-screens
+title: 'Design "Werkbank" for the screens that need the bridge: printer view, camera, AMS, plate clearance (app)
+  and the touch panel'
+kind: task
+severity: info
+status: open
+area: queue-app
+next: Drafts are on the design canvas (docs/DESIGN.md, screens table; admin phone views with camera, touch panel
+  artboards). Build them in printing-queue-app once the bridge offers printer state, camera and AMS; the touch panel
+  in bonzai-backend from the same tokens in their dark values.
+when: the bridge offers printer state, camera and AMS to the app
+source: owner, conversation of 2026-12-15 (follow-up of ui-redesign-werkbank)
+created: '2026-12-15'
