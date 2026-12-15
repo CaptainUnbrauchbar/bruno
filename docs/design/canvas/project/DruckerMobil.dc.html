@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Drucker (Admin, Telefon)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/78df1bf226c77375ada6d7288a9bf1f9">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Martian+Mono:wdth,wght@75..112.5,400..600&amp;family=Sora:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.cam-btn{background:rgba(0,0,0,.55);color:#F1F1EC;border:0}
+.cam-btn:hover{background:rgba(0,0,0,.75)}
+</style>
+</helmet>
+<div class="wb {{mode}}" style="--accent: {{accent}}; width: 390px; min-height: 844px; display: flex; flex-direction: column; overflow-x: clip">
+
+  <header style="display: flex; align-items: center; gap: 8px; padding: 22px 12px 14px 20px">
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+      <h1 class="h" style="font-size: 28px">Drucker</h1>
+      <span class="lbl">P2S · AMS 2 Pro · verbunden</span>
+    </div>
+    <button class="btn btn-line btn-icon" type="button" aria-label="Steckdose an, 142 W" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"></path></svg></button>
+    <button class="btn btn-line btn-icon" type="button" aria-label="Licht" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path></svg></button>
+  </header>
+
+  <section aria-label="Kamera" style="position: relative; width: 100%; aspect-ratio: 16 / 9; background: #0E1110">
+    <div data-picture-slot style="position: absolute; inset: 0; background: #0E1110; color: #9A9B96; display: flex; align-items: center; justify-content: center; font: 500 13px var(--f-text)">Kamerabild</div>
+    <span class="led live" style="position: absolute; left: 12px; top: 12px; padding: 6px 10px; border-radius: 6px; background: rgba(0,0,0,.55); color: #F1F1EC">Live</span>
+    <button class="btn btn-icon cam-btn" type="button" aria-label="Kamera im Vollbild" style="position: absolute; right: 8px; bottom: 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"></path></svg></button>
+    <button class="btn btn-icon cam-btn" type="button" aria-label="Standbild speichern" style="position: absolute; right: 60px; bottom: 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"></path><circle cx="12" cy="13" r="3"></circle></svg></button>
+  </section>
+
+  <main style="flex: 1; padding: 20px 16px 28px; display: flex; flex-direction: column; gap: 20px">
+
+    <section aria-labelledby="dm-job" style="display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span class="led live s-print">Druckt seit 08:00</span>
+        <h2 id="dm-job" class="h" style="font-size: 21px">Handyhalterung fürs Fahrrad</h2>
+        <span class="muted" style="font-size: 14px"><a href="Auftrag.dc.html" style="color: var(--ink); text-underline-offset: 3px">Auftrag von Max</a> · PETG Schwarz aus A1</span>
+      </div>
+      <div style="display: flex; align-items: flex-end; gap: 16px">
+        <span class="mono" style="font-size: 52px; font-weight: 600; line-height: 0.85; letter-spacing: -0.05em; color: var(--accent-text)">64<span style="font-size: 26px">%</span></span>
+        <div class="bar" style="--p: 64%; flex: 1; height: 14px; margin-bottom: 4px"><i></i></div>
+      </div>
+      <dl style="margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 12px">
+        <dt class="lbl">Rest</dt><dt class="lbl">Fertig um</dt><dt class="lbl">Schicht</dt>
+        <dd class="mono" style="margin: 0; font-size: 15px; font-weight: 500">1 h 20 min</dd>
+        <dd class="mono" style="margin: 0; font-size: 15px; font-weight: 500">ca. 14:35</dd>
+        <dd class="mono" style="margin: 0; font-size: 15px; font-weight: 500">141 / 220</dd>
+      </dl>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+        <div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 8px; background: var(--sunk)"><span class="lbl">Düse</span><span class="mono" style="font-size: 15px; font-weight: 500">245 °C</span></div>
+        <div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 8px; background: var(--sunk)"><span class="lbl">Bett</span><span class="mono" style="font-size: 15px; font-weight: 500">75 °C</span></div>
+        <div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 8px; background: var(--sunk)"><span class="lbl">Kammer</span><span class="mono" style="font-size: 15px; font-weight: 500">38 °C</span></div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <button class="btn btn-line" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h3v16H7zM14 4h3v16h-3z"></path></svg>Pausieren</button>
+        <button class="btn btn-bad" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z"></path></svg>Abbrechen</button>
+      </div>
+      <div class="seg" role="group" aria-label="Tempo" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+        <button type="button" aria-pressed="false" style="padding: 0 4px">Leise</button>
+        <button type="button" aria-pressed="true" style="padding: 0 4px">Standard</button>
+        <button type="button" aria-pressed="false" style="padding: 0 4px">Sport</button>
+        <button type="button" aria-pressed="false" style="padding: 0 4px">Ludicrous</button>
+      </div>
+      <span class="muted" style="font-size: 13px">Keine HMS-Meldungen · Energie dieser Druck <span class="mono">0,21 kWh</span></span>
+    </section>
+
+    <section class="card" aria-labelledby="dm-ams" style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 id="dm-ams" class="h" style="font-size: 17px">AMS 2 Pro</h2>
+        <span class="lbl">Feuchte 18 %</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <button type="button" style="display: flex; gap: 10px; align-items: center; min-height: 64px; padding: 10px; border-radius: 8px; border: 2px solid var(--accent); background: var(--accent-soft); color: inherit; font: inherit; text-align: left">
+          <span class="spool" style="--c: #1A1A1A; width: 36px; height: 36px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.3)"></span>
+          <span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span class="lbl" style="color: var(--accent-text)">A1 · aktiv</span><span style="font-weight: 600; font-size: 14px">PETG Schwarz</span><span class="mono muted" style="font-size: 12px">930 g</span></span>
+        </button>
+        <button type="button" style="display: flex; gap: 10px; align-items: center; min-height: 64px; padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: inherit; font: inherit; text-align: left">
+          <span class="spool" style="--c: #F2F1EC; width: 36px; height: 36px"></span>
+          <span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span class="lbl">A2</span><span style="font-weight: 600; font-size: 14px">PLA Weiß</span><span class="mono muted" style="font-size: 12px">610 g</span></span>
+        </button>
+        <button type="button" style="display: flex; gap: 10px; align-items: center; min-height: 64px; padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: inherit; font: inherit; text-align: left">
+          <span class="spool" style="--c: #F57C00; width: 36px; height: 36px"></span>
+          <span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span class="lbl">A3</span><span style="font-weight: 600; font-size: 14px">PLA Orange</span><span class="mono" style="font-size: 12px; color: var(--bad)">165 g</span></span>
+        </button>
+        <button type="button" style="display: flex; gap: 10px; align-items: center; min-height: 64px; padding: 10px; border-radius: 8px; border: 1px dashed var(--line-2); background: none; color: inherit; font: inherit; text-align: left">
+          <span class="spool empty" style="width: 36px; height: 36px"></span>
+          <span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span class="lbl">A4</span><span style="font-weight: 600; font-size: 14px">Leer</span><span class="muted" style="font-size: 12px">Spule laden</span></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="dm-next" style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+        <h2 id="dm-next" class="h" style="font-size: 17px">Als Nächstes</h2>
+        <button class="btn btn-line btn-sm" type="button" style="min-height: 44px"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"></path></svg>Hochladen</button>
+      </div>
+      <p style="margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--sunk); font-size: 14px; line-height: 1.4">Nach diesem Druck gibst du die Platte frei – auch von unterwegs, mit dem Kamerabild.</p>
+      <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+        <li style="display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line)">
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+            <span style="font-weight: 600">Kabelhalter (Max)</span>
+            <span class="mono muted" style="font-size: 12px">2 h 05 min · 38 g PLA Weiß → A2</span>
+            <span class="led s-ready">Prüfung bestanden</span>
+          </span>
+          <button class="btn btn-tonal btn-sm" type="button" disabled style="min-height: 44px">Starten</button>
+        </li>
+        <li style="display: flex; gap: 12px; align-items: center; padding: 10px 0 0">
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+            <span style="font-weight: 600">Kalibrierwürfel</span>
+            <span class="mono muted" style="font-size: 12px">22 min · 8 g PLA Grau → ?</span>
+            <span class="led s-warn">Kein graues PLA geladen</span>
+          </span>
+          <button class="btn btn-line btn-sm" type="button" style="min-height: 44px">Zuordnen</button>
+        </li>
+      </ol>
+    </section>
+
+  </main>
+
+  <nav aria-label="Hauptnavigation" style="background: var(--rail); padding-bottom: 20px">
+    <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+      <li><a class="tab" href="AdminWarteschlangeMobil.dc.html"><span style="position: relative; display: flex"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg><span class="count" style="position: absolute; top: -9px; left: 13px">5</span></span>Queue</a></li>
+      <li><a class="tab" href="DruckerMobil.dc.html" aria-current="page"><span style="position: relative; display: flex"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16"></path><path d="M2.5 21h19"></path><path d="M4 7.5h16"></path><path d="M10.5 7.5h3l-.5 2.5h-2z"></path><path d="M12 10v1"></path><path d="M7 17.5h10"></path><path d="M9.5 17.5v-3.5h5v3.5"></path></svg><span class="led live" style="position: absolute; top: -3px; right: -6px; color: var(--accent)"></span></span>Drucker</a></li>
+      <li><a class="tab" href="InventarMobil.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18M21 3v18M3 12h18M3 21h18"></path><path d="M6 12V7h5v5M13 21v-5h5v5"></path></svg>Inventar</a></li>
+      <li><a class="tab" href="MeineAuftraege.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>Eigene</a></li>
+      <li><a class="tab" href="#mehr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg>Mehr</a></li>
+    </ul>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":true},"accent":{"editor":"color","default":"#C2501B","options":["#C2501B","#1D4ED8","#0F766E","#B45309"]},"$preview":{"width":390,"height":1455}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { mode: (this.props.dark ?? true) ? 'dark' : '', accent: this.props.accent ?? '#C2501B' };
+  }
+}
+</script>
+</body>
+</html>

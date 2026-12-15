@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Inventar (Admin, Telefon)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/78df1bf226c77375ada6d7288a9bf1f9">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Martian+Mono:wdth,wght@75..112.5,400..600&amp;family=Sora:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.subnav a{display:flex;align-items:center;min-height:44px;padding:0 2px;color:var(--muted);text-decoration:none;font-weight:500;border-bottom:2px solid transparent;white-space:nowrap}
+.subnav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+.row{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.nut{flex:none;width:36px;height:36px;border-radius:6px;background:var(--sunk);display:flex;align-items:center;justify-content:center;color:var(--ink-2)}
+</style>
+</helmet>
+<div class="wb {{mode}}" style="--accent: {{accent}}; width: 390px; min-height: 844px; display: flex; flex-direction: column; overflow-x: clip">
+
+  <main style="flex: 1; padding: 24px 16px 28px; display: flex; flex-direction: column; gap: 16px">
+    <header style="display: flex; align-items: flex-start; gap: 8px; padding: 0 4px">
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+        <h1 class="h" style="font-size: 28px">Inventar</h1>
+        <span class="lbl">8 Teile · 2 knapp</span>
+      </div>
+      <a class="btn btn-line btn-icon" href="#scannen" aria-label="Scannen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"></path></svg></a>
+      <a class="btn btn-ink btn-icon" href="#neu" aria-label="Neues Teil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a>
+    </header>
+
+    <nav class="subnav" aria-label="Bereiche des Inventars" style="display: flex; gap: 22px; border-bottom: 1px solid var(--line); overflow-x: auto; margin: 0 -16px; padding: 0 20px; scrollbar-width: none">
+      <a href="InventarMobil.dc.html" aria-current="page">Teile</a>
+      <a href="#orte">Orte</a>
+      <a href="#kategorien">Kategorien</a>
+      <a href="#etiketten">Etiketten</a>
+      <a href="#daten">Import und Export</a>
+    </nav>
+
+    <div style="position: relative">
+      <label for="im-q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Inventar durchsuchen</label>
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 12px; top: 12px; color: var(--muted)"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+      <input id="im-q" class="inp" type="search" placeholder="Suchen, z. B. „m3 messing“" style="padding-left: 42px">
+    </div>
+
+    <div role="group" aria-label="Filter" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 0 16px; scrollbar-width: none">
+      <button class="chip" type="button" aria-pressed="true">Alle</button>
+      <button class="chip" type="button" aria-pressed="false">Filament</button>
+      <button class="chip" type="button" aria-pressed="false" style="color: var(--bad); border-color: color-mix(in oklab, var(--bad) 45%, var(--card))">Unter Mindestbestand<span class="mono" style="font-size: 12px">2</span></button>
+      <button class="chip" type="button" aria-pressed="false">Schrauben</button>
+    </div>
+
+    <div class="card" style="display: flex; flex-direction: column">
+      <a class="row" href="#teil-7">
+        <span class="spool" style="--c: #1A1A1A; width: 36px; height: 36px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.3)"></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">PETG Schwarz</span><span class="muted" style="font-size: 13px">Filament-Trockenbox</span></span>
+        <span style="width: 64px; display: flex; flex-direction: column; gap: 6px; align-items: flex-end"><span class="mono" style="font-size: 13px; font-weight: 500">930 g</span><span class="fill" style="width: 100%; --p: 93%"><i></i></span></span>
+      </a>
+      <a class="row" href="#teil-8">
+        <span class="spool" style="--c: #F57C00; width: 36px; height: 36px"></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">PLA Orange</span><span class="muted" style="font-size: 13px">fast leer – nachbestellen</span></span>
+        <span style="width: 64px; display: flex; flex-direction: column; gap: 6px; align-items: flex-end"><span class="mono" style="font-size: 13px; font-weight: 600; color: var(--bad)">165 g</span><span class="fill low" style="width: 100%; --p: 16%"><i></i></span></span>
+      </a>
+      <a class="row" href="#teil-1">
+        <span class="nut"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7.5v9L12 21.5l-8.5-5v-9z"></path><circle cx="12" cy="12" r="3.2"></circle></svg></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Zylinderschraube M3×10</span><span class="muted" style="font-size: 13px">Schraubensortiment</span></span>
+        <span class="mono" style="font-size: 13px; font-weight: 500">180 Stk</span>
+      </a>
+      <a class="row" href="#teil-2">
+        <span class="nut"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7.5v9L12 21.5l-8.5-5v-9z"></path><circle cx="12" cy="12" r="3.2"></circle></svg></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Einschmelzmutter M3</span><span class="muted" style="font-size: 13px">Schraubensortiment · min. 50</span></span>
+        <span class="mono" style="font-size: 13px; font-weight: 600; color: var(--bad)">35 Stk</span>
+      </a>
+      <a class="row" href="#teil-3">
+        <span class="nut"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7.5v9L12 21.5l-8.5-5v-9z"></path><circle cx="12" cy="12" r="3.2"></circle></svg></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Neodym-Scheibenmagnet 6×3 mm</span><span class="muted" style="font-size: 13px">Schraubensortiment</span></span>
+        <span class="mono" style="font-size: 13px; font-weight: 500">40 Stk</span>
+      </a>
+      <a class="row" href="#teil-6">
+        <span class="nut"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7.5v9L12 21.5l-8.5-5v-9z"></path><circle cx="12" cy="12" r="3.2"></circle></svg></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Kugellager 608ZZ</span><span class="muted" style="font-size: 13px">Werkstattregal</span></span>
+        <span class="mono" style="font-size: 13px; font-weight: 500">12 Stk</span>
+      </a>
+      <a class="row" href="#teil-5">
+        <span class="nut"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7.5v9L12 21.5l-8.5-5v-9z"></path><circle cx="12" cy="12" r="3.2"></circle></svg></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Trapezgewindespindel TR8×8, 300 mm</span><span class="muted" style="font-size: 13px">Werkstattregal</span></span>
+        <span class="mono" style="font-size: 13px; font-weight: 500">2 Stk</span>
+      </a>
+    </div>
+  </main>
+
+  <nav aria-label="Hauptnavigation" style="background: var(--rail); padding-bottom: 20px">
+    <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+      <li><a class="tab" href="AdminWarteschlangeMobil.dc.html"><span style="position: relative; display: flex"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg><span class="count" style="position: absolute; top: -9px; left: 13px">5</span></span>Queue</a></li>
+      <li><a class="tab" href="DruckerMobil.dc.html"><span style="position: relative; display: flex"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16"></path><path d="M2.5 21h19"></path><path d="M4 7.5h16"></path><path d="M10.5 7.5h3l-.5 2.5h-2z"></path><path d="M12 10v1"></path><path d="M7 17.5h10"></path><path d="M9.5 17.5v-3.5h5v3.5"></path></svg><span class="led live" style="position: absolute; top: -3px; right: -6px; color: var(--accent)"></span></span>Drucker</a></li>
+      <li><a class="tab" href="InventarMobil.dc.html" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18M21 3v18M3 12h18M3 21h18"></path><path d="M6 12V7h5v5M13 21v-5h5v5"></path></svg>Inventar</a></li>
+      <li><a class="tab" href="MeineAuftraege.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>Eigene</a></li>
+      <li><a class="tab" href="#mehr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg>Mehr</a></li>
+    </ul>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":true},"accent":{"editor":"color","default":"#C2501B","options":["#C2501B","#1D4ED8","#0F766E","#B45309"]},"$preview":{"width":390,"height":890}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { mode: (this.props.dark ?? true) ? 'dark' : '', accent: this.props.accent ?? '#C2501B' };
+  }
+}
+</script>
+</body>
+</html>

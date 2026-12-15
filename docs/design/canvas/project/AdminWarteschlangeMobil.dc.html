@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Warteschlange (Admin, Telefon)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/78df1bf226c77375ada6d7288a9bf1f9">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Martian+Mono:wdth,wght@75..112.5,400..600&amp;family=Sora:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="wb {{mode}}" style="--accent: {{accent}}; width: 390px; min-height: 844px; display: flex; flex-direction: column; overflow-x: clip">
+
+  <main style="flex: 1; padding: 24px 16px 28px; display: flex; flex-direction: column; gap: 18px">
+    <header style="display: flex; align-items: flex-start; gap: 12px; padding: 0 4px">
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+        <h1 class="h" style="font-size: 28px">Warteschlange</h1>
+        <span class="lbl">5 warten · 1 im Druck · 1 abholbereit</span>
+      </div>
+      <a class="btn btn-primary btn-icon" href="NeuerAuftrag.dc.html" aria-label="Neuer Auftrag"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a>
+    </header>
+
+    <div role="group" aria-label="Status" style="display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 0 16px; scrollbar-width: none">
+      <button class="chip" type="button" aria-pressed="true">Offen</button>
+      <button class="chip" type="button" aria-pressed="false">Wartet</button>
+      <button class="chip" type="button" aria-pressed="false">Im Druck</button>
+      <button class="chip" type="button" aria-pressed="false">Abholbereit</button>
+      <button class="chip" type="button" aria-pressed="false">Archiv</button>
+    </div>
+
+    <section aria-labelledby="m-3d" style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 0 2px 6px 4px; border-bottom: 2px solid var(--ink)">
+        <h2 id="m-3d" class="h" style="font-size: 18px; flex: 1">3D-Druck</h2>
+        <span class="mono muted" style="font-size: 12px">4 warten</span>
+        <button class="btn btn-ghost btn-sm btn-icon" type="button" aria-label="Reihenfolge ändern"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 16-4 4-4-4M17 20V4M3 8l4-4 4 4M7 4v16"></path></svg></button>
+      </div>
+
+      <article class="ticket" style="border-color: color-mix(in oklab, var(--accent) 45%, var(--line))">
+        <div class="stub" style="width: 64px"><div class="plate" style="--p: 64%; width: 34px"><i></i></div><span class="mono" style="font-size: 12px; font-weight: 600; color: var(--accent-text)">64 %</span></div>
+        <div style="flex: 1; min-width: 0; padding: 12px 12px 12px 14px; display: flex; flex-direction: column; gap: 5px">
+          <span class="led live s-print">Druckt · 1 h 20 min</span>
+          <a href="Auftrag.dc.html" style="font-weight: 600; color: inherit; text-decoration: none; line-height: 1.3">Handyhalterung fürs Fahrrad</a>
+          <span class="muted" style="font-size: 13px">Max · PETG Schwarz</span>
+          <button class="btn btn-tonal btn-sm" type="button" style="align-self: flex-start; margin-top: 4px; min-height: 44px"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Fertig</button>
+        </div>
+        <a href="DruckerMobil.dc.html" aria-label="Kamera und Drucker ansehen" style="flex: none; width: 88px; position: relative; border-left: 1px solid var(--line); border-radius: 0 9px 9px 0; overflow: hidden; background: #0E1110">
+          <div data-picture-slot style="position: absolute; inset: 0; background: #0E1110; color: #9A9B96; display: flex; align-items: center; justify-content: center; font: 500 12px var(--f-text)">Kamera</div>
+          <span class="led live" style="position: absolute; left: 8px; bottom: 8px; color: #F1F1EC; font-size: 10px">Live</span>
+        </a>
+      </article>
+
+      <article class="ticket">
+        <div class="stub" style="width: 64px"><span class="lbl">Platz</span><span class="place" style="font-size: 24px">01</span></div>
+        <div style="flex: 1; min-width: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 5px">
+          <a href="Auftrag.dc.html" style="font-weight: 600; color: inherit; text-decoration: none">Ersatzclip fürs Rollo</a>
+          <span class="muted" style="font-size: 13px">Lea · × 2 · PLA Weiß</span>
+          <span style="display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px"><span style="color: var(--warn); font-weight: 600">bis 20.12.</span><span style="color: var(--accent-text); font-weight: 600">1 neue Nachricht</span></span>
+          <button class="btn btn-tonal btn-sm" type="button" style="align-self: flex-start; margin-top: 4px; min-height: 44px"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg>Druck starten</button>
+        </div>
+      </article>
+
+      <a class="ticket" href="Auftrag.dc.html">
+        <div class="stub" style="width: 64px"><span class="lbl">Platz</span><span class="place" style="font-size: 24px">02</span></div>
+        <div style="flex: 1; min-width: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 5px">
+          <span style="font-weight: 600">Kalibrierwürfel</span>
+          <span class="muted" style="font-size: 13px">Admin · PLA Grau</span>
+        </div>
+      </a>
+
+      <a class="ticket" href="Auftrag.dc.html">
+        <div class="stub" style="width: 64px"><span class="lbl">Platz</span><span class="place" style="font-size: 24px">03</span></div>
+        <div style="flex: 1; min-width: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 5px">
+          <span style="font-weight: 600">Kabelhalter für den Schreibtisch</span>
+          <span class="muted" style="font-size: 13px">Max · × 5 · PLA Weiß</span>
+        </div>
+      </a>
+
+      <a class="ticket" href="Auftrag.dc.html">
+        <div class="stub" style="width: 64px"><span class="lbl">Platz</span><span class="place" style="font-size: 24px">04</span></div>
+        <div style="flex: 1; min-width: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 5px">
+          <span style="font-weight: 600">Ersatzteil Staubsauger</span>
+          <span class="muted" style="font-size: 13px">Max · via API</span>
+        </div>
+      </a>
+    </section>
+
+    <section aria-labelledby="m-paper" style="display: flex; flex-direction: column; gap: 10px; padding-top: 6px">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 0 4px 8px; border-bottom: 2px solid var(--ink)">
+        <h2 id="m-paper" class="h" style="font-size: 18px; flex: 1">Papierdruck</h2>
+        <span class="mono muted" style="font-size: 12px">1 wartet</span>
+      </div>
+
+      <article class="ticket">
+        <div class="stub" style="width: 64px"><span class="lbl">Platz</span><span class="place" style="font-size: 24px">01</span></div>
+        <div style="flex: 1; min-width: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 5px">
+          <a href="Auftrag.dc.html" style="font-weight: 600; color: inherit; text-decoration: none">Bewerbungsunterlagen</a>
+          <span class="muted" style="font-size: 13px">Lea · A4 · Farbe · × 2</span>
+          <span style="font-size: 13px; color: var(--bad); font-weight: 600">bis heute</span>
+          <button class="btn btn-tonal btn-sm" type="button" style="align-self: flex-start; margin-top: 4px; min-height: 44px"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg>Druck starten</button>
+        </div>
+      </article>
+
+      <article class="ticket">
+        <div class="stub" style="width: 64px; color: var(--ok)"><svg class="i l" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m8 12.5 2.8 2.8L16.5 9.5"></path></svg></div>
+        <div style="flex: 1; min-width: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 5px">
+          <span class="led s-ready">Abholbereit</span>
+          <a href="Auftrag.dc.html" style="font-weight: 600; color: inherit; text-decoration: none">Konzerttickets</a>
+          <span class="muted" style="font-size: 13px">Max · A4 · Schwarzweiß</span>
+          <button class="btn btn-line btn-sm" type="button" style="align-self: flex-start; margin-top: 4px; min-height: 44px"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Abgeholt</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <nav aria-label="Hauptnavigation" style="background: var(--rail); padding-bottom: 20px">
+    <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+      <li><a class="tab" href="AdminWarteschlangeMobil.dc.html" aria-current="page"><span style="position: relative; display: flex"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg><span class="count" style="position: absolute; top: -9px; left: 13px">5</span></span>Queue</a></li>
+      <li><a class="tab" href="DruckerMobil.dc.html"><span style="position: relative; display: flex"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16"></path><path d="M2.5 21h19"></path><path d="M4 7.5h16"></path><path d="M10.5 7.5h3l-.5 2.5h-2z"></path><path d="M12 10v1"></path><path d="M7 17.5h10"></path><path d="M9.5 17.5v-3.5h5v3.5"></path></svg><span class="led live" style="position: absolute; top: -3px; right: -6px; color: var(--accent)"></span></span>Drucker</a></li>
+      <li><a class="tab" href="InventarMobil.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18M21 3v18M3 12h18M3 21h18"></path><path d="M6 12V7h5v5M13 21v-5h5v5"></path></svg>Inventar</a></li>
+      <li><a class="tab" href="MeineAuftraege.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>Eigene</a></li>
+      <li><a class="tab" href="#mehr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg>Mehr</a></li>
+    </ul>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":true},"accent":{"editor":"color","default":"#C2501B","options":["#C2501B","#1D4ED8","#0F766E","#B45309"]},"$preview":{"width":390,"height":1255}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { mode: (this.props.dark ?? true) ? 'dark' : '', accent: this.props.accent ?? '#C2501B' };
+  }
+}
+</script>
+</body>
+</html>
