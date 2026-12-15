@@ -12,6 +12,3 @@ source: owner, conversation of 2026-12-15
 refs:
 - printing-queue-app#37
 created: '2026-12-15'
-claimed_by: Clara
-repo: printing-queue-app
-branch: feat/user-permissions
