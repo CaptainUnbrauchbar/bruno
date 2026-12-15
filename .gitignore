@@ -21,3 +21,9 @@ __pycache__/
 # agent-kit
 .vscode/layout.local.json
 .vscode/layout.state.json
+
+# Claude skills come from the private agent-kit plugin marketplace (kit skills); none is kept here
+.claude/skills/
+
+# agent-kit
+.fc_headless.json

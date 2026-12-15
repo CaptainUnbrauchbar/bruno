@@ -41,4 +41,5 @@ naming its issue in `refs`.
 - **Done** after the finishing commit: `todo done <id> --resolution "PR #n" --by <name>`; add what stays open.
 - **Coordinate through the list;** message another session only about a file you both change. The owner watches `rec`.
 - **Checks:** while working the targeted checks of the repo you change (its CLAUDE.md); before each commit umbrella `node scripts/check-submodules.mjs` and `node scripts/check-links.mjs` (the pre-commit hook runs them); a submodule the checks of its CLAUDE.md; before the merge merge `main` in, then the same checks; in the two apps push, pull request and merge only after asking the maintainer. Never bypass the pre-commit hook.
+- **Skills** come from the agent-kit plugin marketplace (`enabledPlugins` in `.claude/settings.json`, `kit skills`); they are edited in agent-kit (`agentkit/skills/<name>`) and committed there.
 <!-- agentkit:end -->
