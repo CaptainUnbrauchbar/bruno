@@ -21,3 +21,6 @@ __pycache__/
 # agent-kit
 .vscode/layout.local.json
 .vscode/layout.state.json
+
+# agent-kit skills: copies, the source is in the private agent-kit repo (kit skills)
+.claude/skills/
