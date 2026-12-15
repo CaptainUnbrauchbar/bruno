@@ -1,0 +1,21 @@
+id: orca-pr-printer-model-id
+title: 'OrcaSlicer upstream PR: the CLI leaves printer_model_id empty in slice_info.config since the profiles are
+  packed into .opc (2.5)'
+kind: task
+severity: info
+status: open
+area: backend
+next: 'The owner makes this PR, to learn - no agent takes it. Reproduce with bonzai-backend spikes/slicer (spike
+  D) without the workaround in setup.sh: slice_info.config gets printer_model_id="" (expected N7 for the P2S). Cause:
+  the CLI reads model_id from resources/profiles/BBL/machine_full/<printer_model>.json, which the .opc packing removed
+  (src/OrcaSlicer.cpp on main 5bc194b, around lines 2370, 2627, 2690, 2710, 2885, 4828); the id would have to come
+  from the loaded vendor bundle''s printer model (resources/printers/N7.json has it too). No upstream issue or PR
+  on this found on 2026-12-15; check again first, and read CONTRIBUTING.md. Once a release has the fix: drop the
+  workaround (AP-60).'
+source: spike D in WSL, 2026-12-15
+refs:
+- '#46'
+- '#47'
+- bonzai-backend PR 17
+created: '2026-12-15'
+claimed_by: owner

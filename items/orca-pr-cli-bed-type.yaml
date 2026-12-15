@@ -1,0 +1,21 @@
+id: orca-pr-cli-bed-type
+title: 'OrcaSlicer upstream PR: a CLI option for the plate type (curr_bed_type); today only the plate of a 3MF input
+  sets it'
+kind: task
+severity: info
+status: open
+area: backend
+next: 'The owner makes this PR, to learn - no agent takes it. Today --curr_bed_type is refused ("Invalid option"),
+  a preset cannot carry it, and only <metadata key="bed_type" value="..."/> on a plate in Metadata/model_settings.config
+  of a 3MF input works (spike D, set-bed-type.sh). CLI options are defined in src/libslic3r/PrintConfig.cpp (CLITransformConfigDef,
+  CLIMiscConfigDef; e.g. ensure_on_bed, ground_face_point); the plate''s type is applied in src/OrcaSlicer.cpp (plate_bed_type
+  == btDefault, around line 8095 on main 5bc194b). Perhaps ask in an issue first whether the maintainers want the
+  option. No upstream issue or PR found on 2026-12-15. Once released: the bridge can pass the option instead of
+  wrapping the STL in a 3MF (AP-60).'
+source: spike D in WSL, 2026-12-15
+refs:
+- '#46'
+- '#47'
+- bonzai-backend PR 17
+created: '2026-12-15'
+claimed_by: owner
