@@ -5,14 +5,13 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'The owner makes this PR, to learn - no agent takes it. Prior art (checked 2026-12-15): OrcaSlicer PR 17220
-  (closed 2026-11-26 after the label "see guide") ported the unmerged bambulab/BambuStudio PR 12871 and fell back
-  to profiles/BBL/machine/<model>.json, a folder the 2.5.4 package does not ship either (only BBL.opc, BBL/filament
-  and cover pictures); CONTRIBUTING.md refuses ports of unmerged code. So an own fix: take the id as the GUI does
-  (Preset::get_printer_type: the model in preset_bundle.vendors whose name is printer_model, its model_id) from
-  the PresetBundle the CLI loads (ensure_cli_preset_bundle in src/OrcaSlicer.cpp), before plate_data->printer_model_id
-  is set (around line 7508 on main 5bc194b). Automated test: a shell test in tests/cli (Linux only, label RequiresApp).
-  Link PR 17220 in the description and say how this differs. Once a release has the fix: drop the workaround (AP-60).'
+next: 'Ready locally, nothing pushed (2026-12-15): branch fix/cli-printer-model-id in the owner''s clone of the
+  fork, two commits on main 5bc194b (the fix; a CLI test and unit tests). Built and tested in the WSL system orca-dev
+  (Ubuntu 24.04): the id is N7 for the P2S on every input path, the CLI suite 12 of 12, libslic3r without a failure,
+  clang-tidy passes; Windows and macOS not built. The PR text is drafted in PR_DESCRIPTION.md in that clone (ignored
+  locally). Next, the owner: read the diff and the text, push the branch, open the PR against OrcaSlicer main, then
+  comment /bot add-label bug-fix. It links the closed PR 17220 and says how it differs. Once a release has the fix:
+  drop the workaround in spikes/slicer/setup.sh (AP-60).'
 source: spike D in WSL, 2026-12-15
 refs:
 - '#46'
