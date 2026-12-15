@@ -1,0 +1,17 @@
+id: orca-model-id-workaround-removal
+title: Drop the printer_model_id workaround once an OrcaSlicer release has the fix (OrcaSlicer PR 18415)
+kind: task
+severity: info
+status: waiting
+area: backend
+next: 'Watch OrcaSlicer PR 18415 (the owner''s; open since 2026-12-15, label bug-fix to set, CI waits for a maintainer''s
+  approval): answer review comments, push new commits, no force-push after a review. When a release has the fix:
+  remove the machine_full file from bonzai-backend spikes/slicer/setup.sh and the finding "The printer''s model
+  id is missing" in spikes/README.md, raise the pinned OrcaSlicer version, and check with slice.sh that printer_model_id
+  is N7 without the workaround (AP-60). If the PR is refused: keep the workaround and record why in docs/DECISIONS.md.'
+when: an OrcaSlicer release contains PR 18415, or the PR is closed without a merge
+source: the owner's upstream PR, 2026-12-15
+refs:
+- orca-pr-printer-model-id
+- bonzai-backend PR 17
+created: '2026-12-15'
