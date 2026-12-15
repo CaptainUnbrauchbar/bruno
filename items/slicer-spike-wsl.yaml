@@ -10,3 +10,6 @@ source: owner, conversation of 2026-12-15
 refs:
 - '#46'
 created: '2026-12-15'
+claimed_by: Anton
+repo: bonzai-backend
+branch: spike/orca-cli
