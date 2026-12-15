@@ -12,10 +12,10 @@ requests, workshop inventory for admins).
 `docs/`: `PROJECT_SCOPE.md` (goals, binding hardware and protocol constraints in section 4, phases),
 `DECISIONS.md` (decisions, the owner's constraints), `ARCHITECTURE.md` (what belongs where, data ownership),
 `OPEN_SOURCE.md` (work packages AP-xx with building blocks, licence rule), `SETUP.md`, `HARDWARE.md` (findings at
-the hardware), `MIGRATION.md`, `SCOPE_REVIEW.md` (history). `server/`: the Debian installer answer file; everything
-after the installation is the Ansible playbook in `bonzai-backend/deploy/ansible/`. Work packages (the roadmap) are
-the issues of this repo (label `repo:…`); agent work (claims, findings, tasks, questions) is the to-do list below,
-naming its issue in `refs`.
+the hardware), `DESIGN.md` (the visual design of the app and the touch panel; every UI follows it), `MIGRATION.md`,
+`SCOPE_REVIEW.md` (history). `server/`: the Debian installer answer file; everything after the installation is the
+Ansible playbook in `bonzai-backend/deploy/ansible/`. Work packages (the roadmap) are the issues of this repo (label
+`repo:…`); agent work (claims, findings, tasks, questions) is the to-do list below, naming its issue in `refs`.
 
 ## Rules
 

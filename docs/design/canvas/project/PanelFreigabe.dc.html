@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Touch-Panel: Platte freigeben</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/78df1bf226c77375ada6d7288a9bf1f9">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Martian+Mono:wdth,wght@75..112.5,400..600&amp;family=Sora:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="wb {{mode}}" style="--accent: {{accent}}; box-sizing: border-box; width: 1280px; height: 800px; padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 20px; font-size: 18px; overflow: hidden">
+
+  <header style="display: flex; align-items: center; gap: 18px; min-height: 64px">
+    <svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true"><rect width="32" height="32" rx="8" style="fill: var(--accent)"></rect><path d="M9 21.5h14M9 16.5h14M11.5 11.5h9" style="stroke: #fff; stroke-width: 2.6; stroke-linecap: round"></path></svg>
+    <span class="h" style="font-size: 26px">P2S</span>
+    <span class="led s-ready" style="font-size: 14px">Fertig</span>
+    <div style="margin-left: auto; display: flex; align-items: center; gap: 12px">
+      <button class="btn btn-line" type="button" style="min-height: 60px; padding: 0 20px; font-size: 17px; gap: 12px"><span class="lbl">Platte</span>Texturiertes PEI</button>
+      <button class="btn btn-line" type="button" style="min-height: 60px; padding: 0 20px; font-size: 17px" aria-pressed="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"></path></svg><span class="mono">9 W</span></button>
+      <button class="btn btn-line btn-icon" type="button" aria-label="Licht" aria-pressed="true" style="min-height: 60px; width: 60px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 26px; height: 26px"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path></svg></button>
+    </div>
+  </header>
+
+  <div style="flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 20px">
+
+    <section class="card" aria-labelledby="f-title" style="padding: 32px; display: flex; flex-direction: column; justify-content: center; gap: 32px; border-radius: 14px; border: 2px solid var(--ok-dot)">
+      <div style="display: flex; align-items: center; gap: 36px">
+        <div aria-hidden="true" style="position: relative; flex: none; width: 210px; height: 200px; border-bottom: 6px solid var(--ink-2)">
+          <i style="position: absolute; left: 40px; right: 40px; bottom: 0; height: 58%; background: repeating-linear-gradient(to top, var(--ok-dot) 0 4px, transparent 4px 7px)"></i>
+          <span style="position: absolute; right: 0; top: 0; width: 52px; height: 52px; border-radius: 50%; background: var(--ok-dot); color: #10241A; display: flex; align-items: center; justify-content: center"><svg class="i l" viewBox="0 0 24 24" style="stroke-width: 2.5"><path d="M20 6 9 17l-5-5"></path></svg></span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span class="led s-ready" style="font-size: 13px">Druck fertig · 14:35</span>
+          <h1 id="f-title" class="h" style="font-size: 42px">Platte freigeben</h1>
+          <p style="margin: 0; font-size: 20px; line-height: 1.45; color: var(--ink-2)">Nimm die Handyhalterung ab und schau, ob die Platte leer und sauber ist. Erst danach startet der nächste Druck.</p>
+        </div>
+      </div>
+      <div style="display: flex; gap: 14px">
+        <button class="btn btn-primary" type="button" style="flex: 2; min-height: 96px; font-size: 24px; gap: 14px; border-radius: 12px"><svg class="i l" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.25"><path d="M20 6 9 17l-5-5"></path></svg>Platte ist frei</button>
+        <button class="btn btn-line" type="button" style="flex: 1; min-height: 96px; font-size: 19px; border-radius: 12px">Druck misslungen</button>
+      </div>
+    </section>
+
+    <div style="min-height: 0; display: flex; flex-direction: column; gap: 20px">
+      <section class="card" aria-labelledby="f-next" style="padding: 24px; display: flex; flex-direction: column; gap: 14px; border-radius: 14px">
+        <h2 id="f-next" class="lbl" style="margin: 0; font-size: 12px">Als Nächstes</h2>
+        <span style="font-weight: 600; font-size: 22px">Kabelhalter (Max)</span>
+        <span class="mono muted" style="font-size: 14px">2 h 05 min · 38 g PLA Weiß</span>
+        <ul style="list-style: none; margin: 4px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; font-size: 16px">
+          <li style="display: flex; gap: 10px; align-items: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--ok)"><path d="M20 6 9 17l-5-5"></path></svg>Drucker und Düse passen</li>
+          <li style="display: flex; gap: 10px; align-items: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--ok)"><path d="M20 6 9 17l-5-5"></path></svg>Platte: Texturiertes PEI</li>
+          <li style="display: flex; gap: 10px; align-items: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--ok)"><path d="M20 6 9 17l-5-5"></path></svg><span style="display: flex; align-items: center; gap: 8px">PLA Weiß in A2 <span class="spool" style="--c: #F2F1EC; width: 22px; height: 22px"></span></span></li>
+        </ul>
+        <span class="led s-wait" style="font-size: 12px; margin-top: 4px">Startet nach der Freigabe</span>
+      </section>
+
+      <section class="card" aria-labelledby="f-done" style="flex: 1; padding: 24px; display: flex; flex-direction: column; gap: 14px; border-radius: 14px">
+        <h2 id="f-done" class="lbl" style="margin: 0; font-size: 12px">Dieser Druck</h2>
+        <dl style="margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 18px; font-size: 16px">
+          <dt class="muted">Dauer</dt><dd class="mono" style="margin: 0">6 h 35 min</dd>
+          <dt class="muted">Filament</dt><dd class="mono" style="margin: 0">42 g PETG Schwarz</dd>
+          <dt class="muted">Rest A1</dt><dd class="mono" style="margin: 0">888 g</dd>
+          <dt class="muted">Energie</dt><dd class="mono" style="margin: 0">0,33 kWh</dd>
+        </dl>
+      </section>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":true},"accent":{"editor":"color","default":"#C2501B","options":["#C2501B","#1D4ED8","#0F766E","#B45309"]},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { mode: (this.props.dark ?? true) ? 'dark' : '', accent: this.props.accent ?? '#C2501B' };
+  }
+}
+</script>
+</body>
+</html>

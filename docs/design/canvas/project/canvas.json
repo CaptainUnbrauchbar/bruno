@@ -1,0 +1,173 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Anmelden.dc.html": {
+      "h": 844,
+      "title": "Anmelden (Telefon)",
+      "w": 390,
+      "x": 0,
+      "y": 1560
+    },
+    "Auftrag.dc.html": {
+      "h": 1286,
+      "title": "Auftrag mit Verlauf (Telefon)",
+      "w": 390,
+      "x": 1410,
+      "y": 1560
+    },
+    "Drucker.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "title": "Admin: Drucker",
+      "w": 1440,
+      "x": 1520,
+      "y": 4140
+    },
+    "Inventar.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "title": "Admin: Inventar",
+      "w": 1440,
+      "x": 3040,
+      "y": 4140
+    },
+    "Main.dc.html": {
+      "h": 1200,
+      "title": "Grundlagen: Farben, Schrift, Bausteine",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "MeineAuftraege.dc.html": {
+      "h": 971,
+      "title": "Meine Aufträge (Telefon)",
+      "w": 390,
+      "x": 470,
+      "y": 1560
+    },
+    "NeuerAuftrag.dc.html": {
+      "h": 2209,
+      "title": "Neuer Auftrag (Telefon)",
+      "w": 390,
+      "x": 940,
+      "y": 1560
+    },
+    "PanelDruck.dc.html": {
+      "h": 800,
+      "title": "Touch-Panel: Druck läuft",
+      "w": 1280,
+      "x": 0,
+      "y": 7420
+    },
+    "PanelFreigabe.dc.html": {
+      "h": 800,
+      "title": "Touch-Panel: Platte freigeben",
+      "w": 1280,
+      "x": 1360,
+      "y": 7420
+    },
+    "Warteschlange.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "title": "Admin: Warteschlange",
+      "w": 1440,
+      "x": 0,
+      "y": 4140
+    },
+    "AdminWarteschlangeMobil.dc.html": {
+      "x": 0,
+      "y": 5600,
+      "w": 390,
+      "h": 1255,
+      "title": "Admin: Warteschlange (Telefon)"
+    },
+    "DruckerMobil.dc.html": {
+      "x": 470,
+      "y": 5600,
+      "w": 390,
+      "h": 1455,
+      "title": "Admin: Drucker mit Kamera (Telefon)"
+    },
+    "PlatteFreigebenMobil.dc.html": {
+      "x": 940,
+      "y": 5600,
+      "w": 390,
+      "h": 994,
+      "title": "Admin: Platte freigeben mit Kamera (Telefon)"
+    },
+    "InventarMobil.dc.html": {
+      "x": 1410,
+      "y": 5600,
+      "w": 390,
+      "h": 890,
+      "title": "Admin: Inventar (Telefon)"
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-15T16:40:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "t-front",
+    "t-back",
+    "t-admin-mobile",
+    "t-panel"
+  ],
+  "notes": {
+    "t-back": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Backend – Admin-Bereich: Warteschlange, Drucker, Inventar",
+      "w": 240,
+      "x": 0,
+      "y": 3900
+    },
+    "t-front": {
+      "kind": "title1",
+      "maxW": 1800,
+      "text": "Frontend – was Freunde sehen",
+      "w": 240,
+      "x": 0,
+      "y": 1300
+    },
+    "t-panel": {
+      "kind": "title1",
+      "maxW": 2640,
+      "text": "Touch-Panel am Drucker (bonzai-backend), 1280 × 800",
+      "w": 240,
+      "x": 0,
+      "y": 7180
+    },
+    "t-admin-mobile": {
+      "kind": "title1",
+      "maxW": 1800,
+      "text": "Backend – Admin am Telefon: Warteschlange, Drucker mit Kamera, Freigabe, Inventar",
+      "w": 240,
+      "x": 0,
+      "y": 5360
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Anmelden.dc.html",
+    "MeineAuftraege.dc.html",
+    "NeuerAuftrag.dc.html",
+    "Auftrag.dc.html",
+    "Warteschlange.dc.html",
+    "Drucker.dc.html",
+    "Inventar.dc.html",
+    "AdminWarteschlangeMobil.dc.html",
+    "DruckerMobil.dc.html",
+    "PlatteFreigebenMobil.dc.html",
+    "InventarMobil.dc.html",
+    "PanelDruck.dc.html",
+    "PanelFreigabe.dc.html"
+  ],
+  "pages": [],
+  "title": "Druckwarteschlange – UI-Entwurf „Werkbank“"
+}
