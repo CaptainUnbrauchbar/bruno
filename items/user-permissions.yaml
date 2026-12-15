@@ -8,3 +8,6 @@ next: Migration, shared permission rules, read API for users, admin user API, Us
   docs, 1.3.0; one PR
 source: owner, conversation of 2026-12-15
 created: '2026-12-15'
+claimed_by: Clara
+repo: printing-queue-app
+branch: feat/user-permissions
