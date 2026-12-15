@@ -79,5 +79,8 @@
         ]
       }
     ]
+  },
+  "enabledPlugins": {
+    "workon@agent-kit": true
   }
 }
