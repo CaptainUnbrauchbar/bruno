@@ -3,7 +3,7 @@ title: 'OrcaSlicer upstream PR: the CLI leaves printer_model_id empty in slice_i
   packed into .opc (2.5)'
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'Ready locally, nothing pushed (2026-12-15): branch fix/cli-printer-model-id in the owner''s clone of the
   fork, two commits on main 5bc194b (the fix; a CLI test and unit tests). Built and tested in the WSL system orca-dev
@@ -18,4 +18,8 @@ refs:
 - '#47'
 - bonzai-backend PR 17
 created: '2026-12-15'
-claimed_by: owner
+branch: main
+done_at: '2026-12-15T03:44:20+01:00'
+done_by: Ruth
+resolution: 'OrcaSlicer PR 18415 (opened by the owner on 2026-12-15, not merged yet). Follow-up: orca-model-id-workaround-removal'
+commit: 8c938431e4552fae67bd3d147d6a425c71476b51
