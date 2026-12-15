@@ -1,0 +1,14 @@
+id: nfc-spike-server
+title: Spike C on the server - pcscd driver choice, reader names under Linux, Node variant (nfc-pcsc)
+kind: task
+severity: info
+status: open
+area: hardware
+next: Run the role nfc, then spikes/README.md spike C on Debian (Python and Node); compare with the Windows pre-run
+  in the same README
+when: Debian runs on the server (step 0.1)
+source: Windows pre-run of spike C, 2026-12-15
+refs:
+- '#3'
+- bonzai-backend PR 20
+created: '2026-12-15'
