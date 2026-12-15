@@ -3,7 +3,7 @@ title: 'OrcaSlicer upstream PR: a CLI option for the plate type (curr_bed_type);
   sets it'
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'No PR needed (found 2026-12-15): the option exists as --curr-bed-type, with hyphens; spike D only tried --curr_bed_type.
   Measured with 2.5.4 and main 5bc194b, see spike-d-plate-type-correction. Left upstream, if the owner wants: test
@@ -15,4 +15,9 @@ refs:
 - '#47'
 - bonzai-backend PR 17
 created: '2026-12-15'
-claimed_by: owner
+branch: main
+done_at: '2026-12-15T02:58:36+01:00'
+done_by: Ruth
+resolution: 'No PR needed: the option exists as --curr-bed-type (hyphens); measured with 2.5.4 and main 5bc194b
+  on 2026-12-15. Follow-up: spike-d-plate-type-correction'
+commit: 8c938431e4552fae67bd3d147d6a425c71476b51
