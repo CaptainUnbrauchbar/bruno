@@ -5,9 +5,9 @@ severity: info
 status: waiting
 area: queue-app
 next:
-  PR 37 open, CI green. After the OK: merge, tag v1.3.0 (migration 0007 deletes the API tokens of non-admins), GitHub
-    release, pin the submodule in the umbrella
-when: the owner gives the OK to merge printing-queue-app PR 37 and release 1.3.0
+  PR 37 merged into main (abe08c8) on 2026-12-15. Release later, only after the owner's OK: tag v1.3.0 (deploys;
+    migration 0007 deletes the API tokens of non-admins), GitHub release, then pin the submodule in the umbrella
+when: the owner gives the OK to release 1.3.0
 source: owner, conversation of 2026-12-15
 refs:
 - printing-queue-app#37
