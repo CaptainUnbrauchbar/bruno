@@ -2,7 +2,7 @@ id: slicer-spike-wsl
 title: Try OrcaSlicer's command line headless on Debian 13 in WSL before the server exists (AP-05, first half)
 kind: task
 severity: info
-status: open
+status: done
 area: tools
 next: Owner installs Debian in WSL (wsl --install -d Debian, creates the account); then run the AP-05 steps there
   with WSLg off
@@ -10,6 +10,9 @@ source: owner, conversation of 2026-12-15
 refs:
 - '#46'
 created: '2026-12-15'
-claimed_by: Anton
 repo: bonzai-backend
 branch: spike/orca-cli
+done_at: '2026-12-15T01:37:38+01:00'
+done_by: Anton
+resolution: 'bonzai-backend PR 17 (spike D: scripts and findings in spikes/README.md)'
+commit: 6f22c9f6ed6759a45f2d1055066037b7ed35e62a
