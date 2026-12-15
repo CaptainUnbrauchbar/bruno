@@ -17,3 +17,7 @@ Thumbs.db
 # agent-kit
 .claude/worktrees/
 __pycache__/
+
+# agent-kit
+.vscode/layout.local.json
+.vscode/layout.state.json
