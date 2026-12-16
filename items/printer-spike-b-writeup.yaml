@@ -5,35 +5,17 @@ kind: task
 severity: info
 status: open
 area: hardware
-next: FOUND on 2026-12-16 (server on Debian 13, Node 24; recordings in spikes/printer/raw on the server, unscrubbed).
-  Settings - LAN Only, developer mode and LAN Only Liveview on, a stick of about 115 GiB, FAT32, formatted by the
-  printer itself; the access code did not change when LAN Only was switched on. Firmware by get-version as expected
-  - ota 01.03.00.00, AMS 2 Pro n3f/0 05.00.22.22, ahb 01.01.16.19. MQTT.js - TLS without verification and without
-  SNI works; full reports about one per second, no partial ones; pushall gives 99 keys in print; no reconnect seen.
-  ledctrl chamber_light off/on answers success (developer mode takes writes). FTPS with basic-ftp - control channel
-  TLSv1.2, vsFTPd 3.0.5, data channel TLSv1.3 with session reused false and it still works; 708 KiB in 0.2 s; SIZE
-  check ok; AVBL is unknown to the printer (500), the free space of the stick is in the report instead (ipcam.tl_external_free_kb
-  / tl_external_total_kb); a path outside the root of the stick gives 553 Could not create file. extrusion_cali_get
-  is answered - one profile (cali_idx 0, GFG00). ams_filament_setting on slot 3 (ams 0, tray 2, a third-party TPU
-  spool) with the seven fields only (no slot_id, no setting_id) - answered success, the next report shows all values,
-  the printer's screen showed Generic PLA in orange; written back to TPU-AMS 161616 GFU98 200-250 the same way,
-  cali_idx stayed -1 (recording label filament-setting). project_file with the AMS - url ftp:///<name>, md5 from
-  Metadata/plate_1.gcode.md5, ams_mapping [0] plus ams_mapping2 {ams_id 0, slot_id 0}, bed_type textured_plate,
-  answered SUCCESS, RUNNING within seconds, finished after about 15 min (slicer said 17 min), print fine; whole
-  print recorded (label print-ams). The session recording also holds a third-party spool pushed into slot 1 (tray_exist_bits
-  c to d; tag_uid zeros, remain -1). xcam has buildplate_marker_detector true. Camera - rtsps on 322 /streaming/live/1
-  through go2rtc 1.10.0 (rtspx), H.264 High 4.1, 1080p, about 1.8 Mbit/s, passed through; WebRTC and MSE both smooth
-  with minimal delay in the browser; load of go2rtc on the N150 about 3 % of one core idle, 4 % with one viewer,
-  6 % with two, 40 MB memory; the report names the address itself (ipcam.rtsp_url). During the print the reports
-  carried ledctrl answers with fail for chamber_light2 and column_light (not ours, source unknown). STILL OPEN -
-  step 4 cali-sel (only with a third-party spool that has a fitting K profile of its own; whether cali_idx -1 can
-  be set back is unknown); step 5 start from the external spool; step 7 pause/resume/stop; step 8 filament change;
-  step 9 spool pushed in with times, with our NFC tag, with a Bambu spool; step 10 plate check with a wrong bed
-  type; step 11 is void without Bambu's network plug-in; step 13 scrub the recordings into fixtures; whether the
-  md5 is needed. Then write all of it into the findings list of spike B and into docs/HARDWARE.md, and deviations
-  back into the scope (step 0.6). CLEAN UP on the server at the end - ~/go2rtc-spike (binary and a config with the
-  access code), the test endpoint on port 5000, /etc/sudoers.d/90-bringup.
+next: Spike B findings of 2026-12-16 are written up in bonzai-backend PR 23 (spikes/README.md) and PR 67 of this
+  repo (docs/HARDWARE.md, scope section 4); merge the two PRs. STILL OPEN - step 4 cali-sel (only with a third-party
+  spool that has a fitting K profile of its own; whether cali_idx -1 can be set back); step 5 start from the external
+  spool; step 7 pause/resume/stop; step 8 filament change; step 9 spool pushed in with times, with our NFC tag,
+  with a Bambu spool; step 10 plate check with a wrong bed type; step 11 is void without Bambu's network plug-in;
+  step 13 scrub the recordings into fixtures; whether the md5 is needed. Then write the new results into the findings
+  list of spike B and into docs/HARDWARE.md, and deviations back into the scope (step 0.6). CLEAN UP on the server
+  at the end - ~/go2rtc-spike (binary and a config with the access code), the test endpoint on port 5000, /etc/sudoers.d/90-bringup.
 source: spike B with the owner, 2026-12-16
 refs:
 - '#2'
+- bonzai-backend PR 23
+- '#67'
 created: '2026-12-17'
