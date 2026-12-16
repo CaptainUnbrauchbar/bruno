@@ -115,7 +115,8 @@ everything runs on the one server, which now stands at the printer.
 | Touch display | Waveshare 8DP-CAPLCD, an 8-inch capacitive touch display: 1280 × 800, IPS, 10-point, toughened glass; HDMI for the picture, USB-C for touch and power | The touch panel at the printer, attached to the server |
 
 The printer has an AMS 2 Pro with its own power supply, so it can dry filament while a print runs. The NFC reader
-is the ACR1552U-M1. The server is connected to the home network by cable. What each device needs under Debian, the open questions and the findings are in
+is the ACR1552U-M1. The server is connected to the home network over Wi-Fi (5 GHz), not by cable – the owner's
+choice on 2026-12-16, which replaces the earlier "by cable". What each device needs under Debian, the open questions and the findings are in
 [HARDWARE.md](HARDWARE.md); the setup is in [SETUP.md](SETUP.md).
 
 What follows for the project:

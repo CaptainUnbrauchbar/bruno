@@ -144,7 +144,9 @@ found in a check is written back here.
 4. **File format and print start**
    - Jobs are **`.gcode.3mf`** files sliced in OrcaSlicer, started with MQTT `project_file`:
      `param: "Metadata/plate_N.gcode"`, `url: "ftp:///<file name>.gcode.3mf"` (URL form from version 1).
-   - **The plate is chosen, not fixed:** a file can hold several plates; `N` is the plate of the job.
+   - **The plate is chosen, not fixed:** a file can hold several plates; `N` is the plate of the job. An upload
+     from OrcaSlicer carries the G-code of one plate only (the thumbnails of all), and names it in the form field
+     `plateindex`; the bridge takes `N` from there and from the file, never assumes plate 1 (AP-03, 2026-12-16).
    - The command carries `ams_mapping` (or `use_ams: false` for the external spool) and the options bed levelling,
      flow calibration and timelapse. With a **wrong `ams_mapping`** the printer pauses instead of starting, so the
      mapping comes from the pre-flight check.
@@ -196,6 +198,9 @@ found in a check is written back here.
 8. **NFC reader and tags**
    - **ACR1552U** over USB and PC/SC on the server. No other reader, no second driver (no PN532). The owner's
      reader is the ACR1552U-M1, which the ACS driver shows as two slots; the bridge uses the contactless one.
+   - **The contactless slot is chosen by its name** (it contains "PICC"), **never by its index** or the number at
+     the end of the name: after unplugging and replugging, the two slots swapped their numbers (AP-02 on Debian,
+     2026-12-16). The SAM slot is never watched.
    - Writable **NTAG215** stickers (NTAG216 alike). The **UID** identifies the spool; the master data is also on
      the tag as NDEF `application/json` in the **OpenSpool** format (`protocol`, `version`, `type`, `color_hex`,
      `brand`, `min_temp`, `max_temp`). Tags are **never locked**.
@@ -290,8 +295,10 @@ AP-03 (spike), AP-25.
   sends a `.gcode.3mf`.
 - The file is written to disk (size limit), parsed and queued. It **never starts by itself**, even if the slicer
   asks for "print now".
-- **Depends on AP-03:** the options were found in the OrcaSlicer source, not yet tried. The spike also notes what
-  the slicer loses this way (for example AMS sync, the device tab); if too much, a "virtual printer" is assessed.
+- **AP-03 tried it on 2026-12-16** (OrcaSlicer 2.5.4): both options work; the key arrives as `X-Api-Key`; the
+  upload carries one plate, named in the form field `plateindex` (section 4 item 4). The slicer shows no AMS or
+  device information this way; the app and the bridge take that role, and the owner accepts it (no "virtual
+  printer").
 
 ### Module 5: Camera and push notifications
 
