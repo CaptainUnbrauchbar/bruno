@@ -5,7 +5,7 @@
 //   e.g. node docs/design/render.mjs NeuerAuftrag 390 2209 12-new-job
 //
 // The artboards are Design Components of the canvas: this keeps their markup, puts the tokens of
-// canvas/assets/werkbank.css in place of the canvas' uploaded copy and fills the two tweaks (dark mode, accent).
+// canvas/assets/konsole.css in place of the canvas' uploaded copy and fills the two tweaks (dark mode, accent).
 // Chrome: CHROME or the usual Windows path. Fonts load from Google Fonts, as on the canvas.
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -25,7 +25,7 @@ const helmet = (text.match(/<helmet>([\s\S]*?)<\/helmet>/) ?? [, ''])[1];
 const body = (text.match(/<\/helmet>([\s\S]*?)<\/x-dc>/) ?? [, ''])[1]
   .replaceAll('{{mode}}', light ? '' : 'dark')
   .replaceAll('{{accent}}', '#C2501B');
-const css = pathToFileURL(join(here, 'canvas', 'assets', 'werkbank.css')).href;
+const css = pathToFileURL(join(here, 'canvas', 'assets', 'konsole.css')).href;
 const html = `<!doctype html><html lang="de"><head><meta charset="utf-8"><link rel="stylesheet" href="${css}">${helmet}</head><body>${body}</body></html>`;
 
 const work = mkdtempSync(join(tmpdir(), 'design-render-'));

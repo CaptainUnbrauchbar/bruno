@@ -10,7 +10,7 @@
       "y": 1560
     },
     "Auftrag.dc.html": {
-      "h": 1286,
+      "h": 1297,
       "title": "Auftrag mit Verlauf (Telefon)",
       "w": 390,
       "x": 1410,
@@ -33,21 +33,21 @@
       "y": 4140
     },
     "Main.dc.html": {
-      "h": 1200,
+      "h": 1090,
       "title": "Grundlagen: Farben, Schrift, Bausteine",
       "w": 1440,
       "x": 0,
       "y": 0
     },
     "MeineAuftraege.dc.html": {
-      "h": 971,
+      "h": 1010,
       "title": "Meine Aufträge (Telefon)",
       "w": 390,
       "x": 470,
       "y": 1560
     },
     "NeuerAuftrag.dc.html": {
-      "h": 2209,
+      "h": 2125,
       "title": "Neuer Auftrag (Telefon)",
       "w": 390,
       "x": 940,
@@ -79,28 +79,28 @@
       "x": 0,
       "y": 5600,
       "w": 390,
-      "h": 1255,
+      "h": 1291,
       "title": "Admin: Warteschlange (Telefon)"
     },
     "DruckerMobil.dc.html": {
       "x": 470,
       "y": 5600,
       "w": 390,
-      "h": 1455,
+      "h": 1480,
       "title": "Admin: Drucker mit Kamera (Telefon)"
     },
     "PlatteFreigebenMobil.dc.html": {
       "x": 940,
       "y": 5600,
       "w": 390,
-      "h": 994,
+      "h": 1021,
       "title": "Admin: Platte freigeben mit Kamera (Telefon)"
     },
     "InventarMobil.dc.html": {
       "x": 1410,
       "y": 5600,
       "w": 390,
-      "h": 890,
+      "h": 866,
       "title": "Admin: Inventar (Telefon)"
     }
   },
@@ -169,5 +169,5 @@
     "PanelFreigabe.dc.html"
   ],
   "pages": [],
-  "title": "Druckwarteschlange – UI-Entwurf „Werkbank“"
+  "title": "Druckwarteschlange – UI-Entwurf „Konsole“"
 }

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <title>Anmelden</title>
 <script src="./support.js"></script>
-<link rel="stylesheet" href="/_blob/78df1bf226c77375ada6d7288a9bf1f9">
+<link rel="stylesheet" href="/_blob/9b68ac0e5b7eb67685f2dca411546256">
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Martian+Mono:wdth,wght@75..112.5,400..600&amp;family=Sora:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&amp;display=swap">
 <style>
 body{margin:0}
 </style>
@@ -17,9 +17,9 @@ body{margin:0}
 <div class="wb {{mode}}" style="--accent: {{accent}}; width: 390px; height: 844px; display: flex; flex-direction: column; overflow: hidden">
 
   <header class="layers-bg" style="height: 300px; padding: 64px 28px 32px; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; border-bottom: 1px solid var(--line)">
-    <svg viewBox="0 0 32 32" width="52" height="52" aria-hidden="true"><rect width="32" height="32" rx="8" style="fill: var(--accent)"></rect><path d="M9 21.5h14M9 16.5h14M11.5 11.5h9" style="stroke: #fff; stroke-width: 2.6; stroke-linecap: round"></path></svg>
-    <h1 class="h" style="font-size: 30px">Druckwarteschlange</h1>
-    <p style="margin: 0; font-size: 16px; color: var(--ink-2)">3D- und Papierdruck einreichen und verfolgen</p>
+    <svg viewBox="0 0 32 32" width="52" height="52" aria-hidden="true"><rect width="32" height="32" style="fill: var(--accent)"></rect><path d="M9 21.5h14M9 16.5h14M11.5 11.5h9" style="stroke: #fff; stroke-width: 2.6; stroke-linecap: square"></path></svg>
+    <h1 class="h" style="font-size: 24px">Druckwarteschlange</h1>
+    <p style="margin: 0; font-size: 14px; color: var(--ink-2)">3D- und Papierdruck einreichen und verfolgen</p>
   </header>
 
   <form style="padding: 28px; display: flex; flex-direction: column; gap: 18px">
@@ -35,10 +35,10 @@ body{margin:0}
       </div>
       <button class="btn btn-ghost btn-sm" type="button" style="align-self: flex-start; padding: 0 4px; color: var(--ink-2); font-weight: 500; min-height: 44px">Tastatur mit Buchstaben</button>
     </div>
-    <button class="btn btn-primary" type="submit" style="min-height: 52px; font-size: 16px">Anmelden</button>
+    <button class="btn btn-primary" type="submit" style="min-height: 52px; font-size: 14px">Anmelden</button>
   </form>
 
-  <p class="hint" style="margin: auto 28px 32px">Noch kein Zugang? Frag den Admin. Dieses Gerät bleibt angemeldet, solange du es mindestens alle 180 Tage nutzt.</p>
+  <p class="hint" style="margin: auto 28px 32px">Kein Zugang? Den Admin fragen.<br>Anmeldung gilt 180 Tage ab letzter Nutzung.</p>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;dark&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#C2501B&quot;,&quot;options&quot;:[&quot;#C2501B&quot;,&quot;#1D4ED8&quot;,&quot;#0F766E&quot;,&quot;#B45309&quot;]},&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844}}">

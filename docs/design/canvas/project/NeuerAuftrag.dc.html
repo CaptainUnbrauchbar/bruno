@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <title>Neuer Auftrag</title>
 <script src="./support.js"></script>
-<link rel="stylesheet" href="/_blob/78df1bf226c77375ada6d7288a9bf1f9">
+<link rel="stylesheet" href="/_blob/9b68ac0e5b7eb67685f2dca411546256">
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Martian+Mono:wdth,wght@75..112.5,400..600&amp;family=Sora:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&amp;display=swap">
 <style>
 body{margin:0}
 .radio-tile input{position:absolute;opacity:0;pointer-events:none}
@@ -25,7 +25,7 @@ body{margin:0}
 
   <header style="display: flex; align-items: center; gap: 8px; min-height: 60px; padding: 8px 8px 8px 6px; border-bottom: 1px solid var(--line); background: var(--card)">
     <a class="btn btn-ghost btn-icon" href="MeineAuftraege.dc.html" aria-label="Schließen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></a>
-    <h1 class="h" style="font-size: 20px">Neuer Auftrag</h1>
+    <h1 class="h" style="font-size: 17px">Neuer Auftrag</h1>
   </header>
 
   <form id="job-form" style="flex: 1; padding: 22px 16px 28px; display: flex; flex-direction: column; gap: 30px">
@@ -36,21 +36,21 @@ body{margin:0}
         <label class="radio-tile card" style="position: relative; display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 2px solid var(--ink); cursor: pointer">
           <input type="radio" name="printer" value="3d" checked>
           <svg class="i l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16"></path><path d="M2.5 21h19"></path><path d="M4 7.5h16"></path><path d="M10.5 7.5h3l-.5 2.5h-2z"></path><path d="M12 10v1"></path><path d="M7 17.5h10"></path><path d="M9.5 17.5v-3.5h5v3.5"></path></svg>
-          <span style="font-weight: 600; font-size: 16px">3D-Druck</span>
-          <span class="muted" style="font-size: 13px; line-height: 1.35">Teile, Halter, Ersatzteile …</span>
+          <span style="font-weight: 600; font-size: 14px">3D-Druck</span>
+          <span class="muted" style="font-size: 13px; line-height: 1.35">Teile, Halter, Ersatzteile</span>
           <span style="position: absolute; top: 10px; right: 10px; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: center"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 2.5"><path d="M20 6 9 17l-5-5"></path></svg></span>
         </label>
         <label class="radio-tile card" style="position: relative; display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 2px solid var(--line); cursor: pointer">
           <input type="radio" name="printer" value="paper">
           <svg class="i l" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2.5H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z"></path><path d="M14 2.5v5h5"></path><path d="M8.5 12.5h7M8.5 16h5"></path></svg>
-          <span style="font-weight: 600; font-size: 16px">Papierdruck</span>
-          <span class="muted" style="font-size: 13px; line-height: 1.35">Dokumente, Fotos, Tickets …</span>
+          <span style="font-weight: 600; font-size: 14px">Papierdruck</span>
+          <span class="muted" style="font-size: 13px; line-height: 1.35">Dokumente, Fotos, Tickets</span>
         </label>
       </div>
     </fieldset>
 
     <section style="display: flex; flex-direction: column; gap: 16px" aria-labelledby="h-what">
-      <h2 id="h-what" class="h" style="font-size: 19px">Was soll gedruckt werden?</h2>
+      <h2 id="h-what" class="h" style="font-size: 16px">Auftrag</h2>
       <div class="field">
         <label for="f-title">Titel</label>
         <input id="f-title" class="inp" type="text" value="Halterung für Fahrradlicht">
@@ -58,16 +58,16 @@ body{margin:0}
       <div class="field">
         <label for="f-desc">Beschreibung</label>
         <textarea id="f-desc" class="inp" rows="4" style="resize: vertical; min-height: 112px">Für einen Lenker mit 31,8 mm. Bitte stabil drucken, die Lampe wiegt etwa 150 g.</textarea>
-        <span class="hint">Wofür ist das Teil, welche Maße, worauf kommt es an? Je genauer, desto weniger Rückfragen.</span>
+        <span class="hint">Wofür, welche Maße, worauf kommt es an?</span>
       </div>
     </section>
 
     <section style="display: flex; flex-direction: column; gap: 20px" aria-labelledby="h-details">
-      <h2 id="h-details" class="h" style="font-size: 19px">Details</h2>
+      <h2 id="h-details" class="h" style="font-size: 16px">Details</h2>
 
       <div class="field">
         <span class="flabel" id="l-qty">Anzahl</span>
-        <div role="group" aria-labelledby="l-qty" style="display: flex; align-items: center; gap: 0; align-self: flex-start; border: 1px solid var(--line-2); border-radius: 8px; background: var(--card)">
+        <div role="group" aria-labelledby="l-qty" style="display: flex; align-items: center; gap: 0; align-self: flex-start; border: 1px solid var(--line-2); border-radius: 0; background: var(--card)">
           <button class="btn btn-ghost btn-icon" type="button" aria-label="Eins weniger"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
           <span class="mono" style="min-width: 48px; text-align: center; font-size: 17px; font-weight: 500">1</span>
           <button class="btn btn-ghost btn-icon" type="button" aria-label="Eins mehr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
@@ -77,7 +77,7 @@ body{margin:0}
       <div class="field">
         <span class="flabel">Material (optional)</span>
         <div style="display: flex; flex-wrap: wrap; gap: 8px">
-          <button class="chip" type="button" aria-pressed="false">Keine Ahnung</button>
+          <button class="chip" type="button" aria-pressed="false">weiß nicht</button>
           <button class="chip" type="button" aria-pressed="false">PLA</button>
           <button class="chip" type="button" aria-pressed="true">PETG</button>
           <button class="chip" type="button" aria-pressed="false">PLA-CF</button>
@@ -85,8 +85,8 @@ body{margin:0}
           <button class="chip" type="button" aria-pressed="false">Anderes</button>
         </div>
         <div class="card" style="margin-top: 4px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; background: var(--sunk); border-color: transparent">
-          <p style="margin: 0; font-weight: 600">Zäh und robust – gut für Funktionsteile und Halterungen.</p>
-          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--ink-2)">
+          <p style="margin: 0; font-weight: 600">Zäh und robust. Für Funktionsteile und Halterungen.</p>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--ink-2)">
             <li style="display: flex; gap: 8px"><span class="mono" style="color: var(--ok)" aria-label="Vorteil">+</span>Schlagfest, biegt statt zu brechen</li>
             <li style="display: flex; gap: 8px"><span class="mono" style="color: var(--ok)" aria-label="Vorteil">+</span>Hält bis ca. 75 °C</li>
             <li style="display: flex; gap: 8px"><span class="mono" style="color: var(--bad)" aria-label="Nachteil">−</span>Zieht leicht Fäden</li>
@@ -104,7 +104,7 @@ body{margin:0}
           <button class="chip" type="button" aria-pressed="false" style="padding-left: 8px"><span class="spool" style="--c: #1E5BB8; width: 24px; height: 24px"></span>Blau</button>
           <button class="chip" type="button" aria-pressed="false">egal</button>
         </div>
-        <span class="hint" style="display: flex; align-items: center; gap: 6px; color: var(--ok)"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>PETG Schwarz ist im Vorrat.</span>
+        <span class="hint" style="display: flex; align-items: center; gap: 6px; color: var(--ok)"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>PETG Schwarz im Vorrat</span>
       </div>
 
       <div class="field">
@@ -113,13 +113,13 @@ body{margin:0}
           <input id="f-due" class="inp mono" type="text" inputmode="numeric" placeholder="TT.MM.JJJJ" style="padding-left: 44px; font-size: 15px">
           <svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 12px; top: 12px; color: var(--muted)"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 2v4M8 2v4M3 10h18"></path></svg>
         </div>
-        <span class="hint">Bis wann brauchst du es spätestens?</span>
+        <span class="hint">Spätester Termin</span>
       </div>
     </section>
 
     <section style="display: flex; flex-direction: column; gap: 12px" aria-labelledby="h-files">
-      <h2 id="h-files" class="h" style="font-size: 19px">Dateien und Links</h2>
-      <button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 16px; border: 1.5px dashed var(--line-2); border-radius: 10px; background: none; color: var(--ink); font: inherit; cursor: pointer">
+      <h2 id="h-files" class="h" style="font-size: 16px">Dateien und Links</h2>
+      <button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 16px; border: 1.5px dashed var(--line-2); border-radius: 0; background: none; color: var(--ink); font: inherit; cursor: pointer">
         <svg class="i l" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"></path></svg>
         <span style="font-weight: 600">Dateien wählen</span>
         <span class="hint">STL, 3MF, OBJ, Fotos oder PDF</span>
@@ -135,23 +135,23 @@ body{margin:0}
       <div class="field" style="margin-top: 6px">
         <label for="f-link">Link (optional)</label>
         <input id="f-link" class="inp" type="url" placeholder="https://">
-        <span class="hint">z. B. zum Modell auf Printables, MakerWorld oder Thingiverse.</span>
+        <span class="hint">z. B. Printables, MakerWorld, Thingiverse</span>
       </div>
     </section>
 
     <section class="card" aria-labelledby="h-cost" style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
       <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
-        <h2 id="h-cost" class="h" style="font-size: 19px">Was kostet das?</h2>
+        <h2 id="h-cost" class="h" style="font-size: 16px">Kosten</h2>
         <span class="lbl">Modell ca. 38 g</span>
       </div>
-      <p style="margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink-2)">Dasselbe Teil kostet je nach Material unterschiedlich viel. Tipp auf ein Material, um es zu wählen.</p>
+      <p style="margin: 0; font-size: 13px; line-height: 1.45; color: var(--ink-2)">Dasselbe Teil je Material. Antippen wählt das Material.</p>
       <div role="group" aria-label="Kosten je Material" style="display: flex; flex-direction: column; gap: 6px">
         <button class="costrow" type="button" aria-pressed="false"><span>PLA</span><span class="b"><i style="width: 51%"></i></span><span class="mono" style="text-align: right">0,74 €</span></button>
         <button class="costrow" type="button" aria-pressed="true"><span>PETG</span><span class="b"><i style="width: 60%"></i></span><span class="mono" style="text-align: right">0,87 €</span></button>
         <button class="costrow" type="button" aria-pressed="false"><span>PLA-CF</span><span class="b"><i style="width: 90%"></i></span><span class="mono" style="text-align: right">1,30 €</span></button>
         <button class="costrow" type="button" aria-pressed="false"><span>PETG-CF</span><span class="b"><i style="width: 100%"></i></span><span class="mono" style="text-align: right">1,44 €</span></button>
       </div>
-      <p class="hint" style="margin: 0">Geschätzt aus dem Modell mit üblicher Füllung, für 1 Stück. PETG: Preis der Spule im Vorrat, sonst typischer Marktpreis.</p>
+      <p class="hint" style="margin: 0">Schätzung für 1 Stück bei üblicher Füllung. Preis der Spule im Vorrat, sonst Marktpreis.</p>
     </section>
   </form>
 
@@ -160,11 +160,11 @@ body{margin:0}
       <span class="mono" style="font-size: 18px; font-weight: 600; color: var(--accent-text)">ca. 0,87 €</span>
       <span class="lbl">PETG · Platz 5</span>
     </div>
-    <button class="btn btn-primary" type="submit" form="job-form" style="flex: 1; min-height: 52px; font-size: 16px">Auftrag einreichen</button>
+    <button class="btn btn-primary" type="submit" form="job-form" style="flex: 1; min-height: 52px; font-size: 14px">Auftrag einreichen</button>
   </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;dark&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#C2501B&quot;,&quot;options&quot;:[&quot;#C2501B&quot;,&quot;#1D4ED8&quot;,&quot;#0F766E&quot;,&quot;#B45309&quot;]},&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:2209}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;dark&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#C2501B&quot;,&quot;options&quot;:[&quot;#C2501B&quot;,&quot;#1D4ED8&quot;,&quot;#0F766E&quot;,&quot;#B45309&quot;]},&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:2125}}">
 class Component extends DCLogic {
   renderVals() {
     return { mode: this.props.dark ? 'dark' : '', accent: this.props.accent ?? '#C2501B' };

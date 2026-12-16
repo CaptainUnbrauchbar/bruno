@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <title>Meine Aufträge</title>
 <script src="./support.js"></script>
-<link rel="stylesheet" href="/_blob/78df1bf226c77375ada6d7288a9bf1f9">
+<link rel="stylesheet" href="/_blob/9b68ac0e5b7eb67685f2dca411546256">
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Martian+Mono:wdth,wght@75..112.5,400..600&amp;family=Sora:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&amp;display=swap">
 <style>
 body{margin:0}
 </style>
@@ -18,26 +18,26 @@ body{margin:0}
 
   <main style="flex: 1; padding: 28px 16px 28px; display: flex; flex-direction: column; gap: 20px">
     <header style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px">
-      <h1 class="h" style="font-size: 28px">Meine Aufträge</h1>
-      <p class="muted" style="margin: 0; font-size: 15px">Hallo Max · 3 offen</p>
+      <h1 class="h" style="font-size: 22px">Meine Aufträge</h1>
+      <p class="muted" style="margin: 0; font-size: 14px">Max · 3 offen · 2 im Archiv</p>
     </header>
 
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
       <div class="card" style="padding: 14px; display: flex; flex-direction: column; gap: 10px">
         <span class="lbl">3D-Druck</span>
-        <span class="led live s-print">Druckt</span>
+        <span class="led live s-print">druckt</span>
         <span class="mono" style="font-size: 13px; color: var(--ink-2)">4 warten</span>
       </div>
       <div class="card" style="padding: 14px; display: flex; flex-direction: column; gap: 10px">
         <span class="lbl">Papierdruck</span>
-        <span class="led s-done">Frei</span>
+        <span class="led s-done">frei</span>
         <span class="mono" style="font-size: 13px; color: var(--ink-2)">1 wartet</span>
       </div>
     </div>
 
-    <div role="status" style="display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 10px; background: var(--ok-soft); color: var(--ok)">
+    <div role="status" style="display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 0; background: var(--ok-soft); color: var(--ok)">
       <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
-      <p style="margin: 0; font-weight: 600; font-size: 15px">Ein Auftrag ist fertig und liegt zur Abholung bereit.</p>
+      <p style="margin: 0; font-weight: 600; font-size: 14px">1 Auftrag abholbereit: Konzerttickets</p>
     </div>
 
     <section style="display: flex; flex-direction: column; gap: 12px" aria-labelledby="h-open">
@@ -52,10 +52,10 @@ body{margin:0}
           <span class="lbl" style="color: var(--ok)">Fertig</span>
         </div>
         <div style="flex: 1; min-width: 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
-          <span class="led s-ready">Abholbereit</span>
-          <span style="font-weight: 600; font-size: 16px; line-height: 1.3">Konzerttickets</span>
+          <span class="led s-ready">abholbereit</span>
+          <span style="font-weight: 600; font-size: 14px; line-height: 1.3">Konzerttickets</span>
           <span class="muted" style="font-size: 13px">Papierdruck · A4 · Schwarzweiß</span>
-          <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; padding: 4px 10px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-text); font-size: 13px; font-weight: 600"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>1 neue Nachricht</span>
+          <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; padding: 4px 10px; border-radius: 0; background: var(--accent-soft); color: var(--accent-text); font-size: 13px; font-weight: 600"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>1 neue Nachricht</span>
         </div>
       </a>
 
@@ -65,8 +65,8 @@ body{margin:0}
           <span class="lbl" style="color: var(--accent-text); margin-top: 4px">Druckt</span>
         </div>
         <div style="flex: 1; min-width: 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
-          <span class="led live s-print">Wird gedruckt</span>
-          <span style="font-weight: 600; font-size: 16px; line-height: 1.3">Handyhalterung fürs Fahrrad</span>
+          <span class="led live s-print">druckt</span>
+          <span style="font-weight: 600; font-size: 14px; line-height: 1.3">Handyhalterung fürs Fahrrad</span>
           <span class="muted" style="font-size: 13px">3D-Druck · PETG Schwarz · seit 08:00</span>
         </div>
       </a>
@@ -78,9 +78,9 @@ body{margin:0}
           <span class="lbl">von 4</span>
         </div>
         <div style="flex: 1; min-width: 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
-          <span class="led s-wait">Wartet</span>
-          <span style="font-weight: 600; font-size: 16px; line-height: 1.3">Kabelhalter für den Schreibtisch</span>
-          <span class="muted" style="font-size: 13px">2 Aufträge vor dir · × 5 · PLA</span>
+          <span class="led s-wait">wartet</span>
+          <span style="font-weight: 600; font-size: 14px; line-height: 1.3">Kabelhalter für den Schreibtisch</span>
+          <span class="muted" style="font-size: 13px">2 vor dir · 5 Stk · PLA</span>
         </div>
       </a>
     </section>
@@ -94,14 +94,14 @@ body{margin:0}
         <a href="Auftrag.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 16px; color: inherit; text-decoration: none; border-bottom: 1px solid var(--line)">
           <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
             <span style="font-weight: 500">Drachenmodell 40 cm</span>
-            <span class="led s-bad">Abgelehnt</span>
+            <span class="led s-bad">abgelehnt</span>
           </span>
           <span class="mono muted" style="font-size: 12px">5. Dez.</span>
         </a>
         <a href="Auftrag.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 16px; color: inherit; text-decoration: none">
           <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
             <span style="font-weight: 500">Ersatzknopf Waschmaschine</span>
-            <span class="led s-done">Abgeholt</span>
+            <span class="led s-done">abgeholt</span>
           </span>
           <span class="mono muted" style="font-size: 12px">28. Nov.</span>
         </a>
@@ -111,14 +111,14 @@ body{margin:0}
 
   <nav aria-label="Hauptnavigation" style="background: var(--rail); padding-bottom: 20px">
     <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
-      <li><a class="tab" href="MeineAuftraege.dc.html" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>Eigene</a></li>
-      <li><a class="tab" href="NeuerAuftrag.dc.html" style="color: var(--rail-ink)"><span style="display: flex; align-items: center; justify-content: center; width: 52px; height: 34px; border-radius: 8px; background: var(--accent); color: var(--on-accent)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>Neu</a></li>
-      <li><a class="tab" href="#mehr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg>Mehr</a></li>
+      <li><a class="tab" href="MeineAuftraege.dc.html" aria-current="page">Eigene</a></li>
+      <li><a class="tab" href="NeuerAuftrag.dc.html" style="color: var(--rail-ink)"><span style="display: flex; align-items: center; justify-content: center; width: 52px; height: 28px; border-radius: 0; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 18px">+</span>Neu</a></li>
+      <li><a class="tab" href="#mehr">Mehr</a></li>
     </ul>
   </nav>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;dark&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#C2501B&quot;,&quot;options&quot;:[&quot;#C2501B&quot;,&quot;#1D4ED8&quot;,&quot;#0F766E&quot;,&quot;#B45309&quot;]},&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:971}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;dark&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#C2501B&quot;,&quot;options&quot;:[&quot;#C2501B&quot;,&quot;#1D4ED8&quot;,&quot;#0F766E&quot;,&quot;#B45309&quot;]},&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:1010}}">
 class Component extends DCLogic {
   renderVals() {
     return { mode: this.props.dark ? 'dark' : '', accent: this.props.accent ?? '#C2501B' };
