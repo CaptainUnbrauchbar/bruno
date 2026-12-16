@@ -5,9 +5,11 @@ kind: task
 severity: info
 status: waiting
 area: hardware
-next: Run spikes/slicer/setup.sh and slice.sh on the server; upload and start a CLI-sliced file with spike B; tick
-  the list "Still open" in spikes/README.md
-when: Debian runs on the server (step 0.1) and the printer spike B is set up (step 0.3)
+next:
+  Still open after 2026-12-16 (setup.sh and the test models on the N150 done): slice the owner's own presets and
+    two real models on the server; upload and start a CLI-sliced file with spike B; tick the rest of the list "Still
+    open" in spikes/README.md
+when: The printer spike B is set up (step 0.3)
 source: spike D in WSL, 2026-12-15
 refs:
 - '#46'
