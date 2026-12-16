@@ -4,11 +4,9 @@ kind: task
 severity: info
 status: open
 area: docs
-next: 'Design docs merged (umbrella #62). printing-queue-app: three stacked PRs, open and not merged - #49 look
-  (font, square boxes, states in brackets), #50 no icons in text buttons and navigation (on #49), #51 short texts
-  and lowercase states (on #50). Then: the owner reviews, merge in order, release when the owner says so, move the
-  submodule pointer. Later: inventory texts in the same style.'
-when: the owner merges the three PRs
+next: 'On main and pinned (printing-queue-app #49-#51, umbrella #62 docs, #63 pin); not released, v1.3.1 still shows
+  Werkbank. Open: the release when the owner says so; the inventory texts in the same style (section Texts of docs/DESIGN.md).'
+when: the owner asks for the release, or someone works on the inventory texts
 source: owner, conversation of 2026-12-16
 created: '2026-12-16'
 claimed_by: Edda
