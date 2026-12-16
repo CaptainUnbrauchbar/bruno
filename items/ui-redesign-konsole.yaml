@@ -4,11 +4,11 @@ kind: task
 severity: info
 status: open
 area: docs
-next: Draft is on the design canvas (all 14 artboards, stylesheet konsole.css; Werkbank stays in the canvas history).
-  Waits for the owner's review. After the OK - docs/DESIGN.md (type, texts, building blocks), the canvas copy in
-  docs/design/canvas and the screenshots; then printing-queue-app (fonts via @fontsource/jetbrains-mono, tokens,
-  texts in en and de). ui-werkbank-bridge-screens then follows the new look.
-when: the owner approves the draft
+next: 'Design docs merged (umbrella #62). printing-queue-app: three stacked PRs, open and not merged - #49 look
+  (font, square boxes, states in brackets), #50 no icons in text buttons and navigation (on #49), #51 short texts
+  and lowercase states (on #50). Then: the owner reviews, merge in order, release when the owner says so, move the
+  submodule pointer. Later: inventory texts in the same style.'
+when: the owner merges the three PRs
 source: owner, conversation of 2026-12-16
 created: '2026-12-16'
 claimed_by: Edda
