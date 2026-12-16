@@ -224,7 +224,7 @@ Findings:
 Bambu Lab P2S with an AMS 2 Pro, Wi-Fi only. The AMS 2 Pro has its own power supply, so it can dry filament while
 a print runs.
 
-Firmware installed on 2026-12-14 – installed, not yet tested with the bridge:
+Firmware installed on 2026-12-14, confirmed by `get-version` on 2026-12-16:
 
 | Part | Version |
 | --- | --- |
@@ -236,9 +236,37 @@ Modes, ports and the tested firmware: [PROJECT_SCOPE.md, section
 4](PROJECT_SCOPE.md#4-binding-hardware-and-protocol-constraints-must-read). Settings: [SETUP.md, section
 2](SETUP.md#2-printer).
 
-Findings:
+Findings (2026-12-16, spike B on the server, Debian 13 and Node 24; the findings list is in `spikes/README.md` of
+`bonzai-backend`):
 
-- (none yet)
+- **Settings:** LAN Only, developer mode and LAN Only Liveview are on. The access code did not change when LAN Only
+  was switched on.
+- **Stick:** FAT32, about 115 GiB, formatted by the printer itself.
+- **MQTT:** TLS without verification and without SNI works with MQTT.js; no reconnect was seen. The printer sends
+  full reports, about one per second; no partial ones were seen in about an hour. `pushall` returns 99 keys in
+  `print`. With developer mode the printer takes writing commands: `ledctrl` for `chamber_light` answered success
+  for off and on.
+- **FTPS** with `basic-ftp`: the control channel uses TLSv1.2 (vsFTPd 3.0.5), the data channel TLSv1.3; the session
+  was not reused and the transfer worked all the same. 708 KiB took 0.2 s, and the size check passed. The printer
+  does not know `AVBL` (answer `500`); the free space of the stick is in the report (`ipcam.tl_external_free_kb`
+  and `tl_external_total_kb`). A path outside the root of the stick gives `553 Could not create file`.
+- **Print start:** `project_file` with the URL `ftp:///<name>`, the `md5` from `Metadata/plate_1.gcode.md5`,
+  `ams_mapping` `[0]` plus `ams_mapping2` with `ams_id 0` and `slot_id 0`, and `bed_type` `textured_plate` was
+  answered with success; the state was `RUNNING` within seconds. The print finished after about 15 minutes (the
+  slicer said 17) and was fine. Whether the `md5` is needed is not known yet.
+- **AMS:** `extrusion_cali_get` is answered (one profile, `cali_idx` 0, `GFG00`). `ams_filament_setting` with the
+  seven fields only (no `slot_id`, no `setting_id`) was answered with success and the next report showed the new
+  values; written back the same way, `cali_idx` stayed -1. A third-party spool pushed into slot 1 changed
+  `tray_exist_bits` from `c` to `d` and showed `tag_uid` all zeros and `remain` -1. `xcam.buildplate_marker_detector`
+  is `true`.
+- **Camera:** `rtsps` on port 322, path `/streaming/live/1`, through go2rtc 1.10.0 (`rtspx`). H.264 High 4.1, 1080p,
+  about 1.8 Mbit/s, passed through without transcoding; WebRTC and MSE are both smooth with minimal delay in the
+  browser. The load of go2rtc on the N150: about 3 % of one core idle, 4 % with one viewer, 6 % with two; 40 MB of
+  memory. The report names the stream address itself (`ipcam.rtsp_url`).
+- **Unexplained:** during the print the reports carried `ledctrl` answers with `fail` for `chamber_light2` and
+  `column_light`. We did not send them; the source is unknown.
+- **Still open:** `extrusion_cali_sel`, a start from the external spool, pause, resume and stop, a filament change,
+  spools pushed in (timing, our NFC tag, a Bambu spool), the plate check with a wrong bed type.
 
 ## Sources
 
