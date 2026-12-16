@@ -9,5 +9,3 @@ next: 'On main and pinned (printing-queue-app #49-#51, umbrella #62 docs, #63 pi
 when: the owner asks for the release, or someone works on the inventory texts
 source: owner, conversation of 2026-12-16
 created: '2026-12-16'
-claimed_by: Edda
-branch: docs/design-konsole
