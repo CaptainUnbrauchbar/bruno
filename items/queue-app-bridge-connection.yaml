@@ -1,0 +1,13 @@
+id: queue-app-bridge-connection
+title: 'PWA: admin-only connection to the bridge - settings (address, token on the device), typed client, connection
+  test, status indicator'
+kind: task
+severity: info
+status: open
+area: queue-app
+next: Build on feat/bridge-connection in printing-queue-app; base for the printer view (AP-14) once GET /api/printer
+  exists.
+source: owner, conversation of 2026-12-16 (prepare the app for printer control)
+refs:
+- bye-bye-bambu#10
+created: '2026-12-16'
