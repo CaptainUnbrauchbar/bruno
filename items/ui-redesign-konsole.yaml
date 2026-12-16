@@ -1,0 +1,13 @@
+id: ui-redesign-konsole
+title: 'UI redesign "Konsole": one monospaced face, short console-style texts, same colours and layout as "Werkbank"'
+kind: task
+severity: info
+status: open
+area: docs
+next: Draft is on the design canvas (all 14 artboards, stylesheet konsole.css; Werkbank stays in the canvas history).
+  Waits for the owner's review. After the OK - docs/DESIGN.md (type, texts, building blocks), the canvas copy in
+  docs/design/canvas and the screenshots; then printing-queue-app (fonts via @fontsource/jetbrains-mono, tokens,
+  texts in en and de). ui-werkbank-bridge-screens then follows the new look.
+when: the owner approves the draft
+source: owner, conversation of 2026-12-16
+created: '2026-12-16'
