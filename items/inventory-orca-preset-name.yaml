@@ -1,0 +1,13 @@
+id: inventory-orca-preset-name
+title: A filament type in the inventory gets the name of the OrcaSlicer filament preset that belongs to it
+kind: task
+severity: info
+status: waiting
+area: queue-app
+next: Add the field to the filament type of the inventory (admin section) and show it in the type's editor, in English
+  and German. Design with AP-32/AP-33 in mind, since the bridge passes it on per slot.
+when: the spike orca-plugin-spike (AP-06) shows that an OrcaSlicer plug-in can select the filament preset per slot
+source: the owner's decision of 2026-12-16 (docs/DECISIONS.md, OrcaSlicer without Bambu's network plug-in)
+refs:
+- bye-bye-bambu issue 65
+created: '2026-12-16'
