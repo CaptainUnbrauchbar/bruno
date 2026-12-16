@@ -1,0 +1,14 @@
+id: camera-sharing-without-vpn
+title: Camera for selected users without Tailscale - snapshots through the app first, later Tailscale Funnel with
+  short-lived tokens from the app
+kind: question
+severity: info
+status: open
+area: backend
+next: Owner decides the way (1 snapshots pushed to the app; 2 Tailscale Funnel for the camera path only; 3 Cloudflare
+  Tunnel); then amend decision E3 in docs/DECISIONS.md and the camera package
+when: the owner decides
+source: owner, 2026-12-16 - wants to share the camera with selected users who have no Tailscale
+refs:
+- AP-15
+created: '2026-12-16'
