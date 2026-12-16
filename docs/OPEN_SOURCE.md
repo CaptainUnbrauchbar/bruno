@@ -41,6 +41,7 @@ The bridge is MIT, like the apps. From that follows:
 | AP-03 | OrcaSlicer spike: upload a `.gcode.3mf` to a test endpoint | OrcaSlicer options `bbl_use_printhost`, `use_3mf` | Program |
 | AP-04 | ~~Try Bambuddy on the Pi 3~~ – dropped, E1 is decided | – | – |
 | AP-05 | Slicer spike for phase 5: OrcaSlicer's command line on Debian 13 without a display – slice an STL with the owner's profiles, time it on the server, start the result on the printer | OrcaSlicer (AGPL-3.0), unmodified | Program |
+| AP-06 | OrcaSlicer plug-in spike: can a Python plug-in set the filament list of the bridge's printer preset from the bridge's slot data | OrcaSlicer's plug-in system; template orca-creality-cfs-sync (MIT) | Template |
 
 ### Phase 1 – read
 
@@ -79,6 +80,7 @@ The bridge is MIT, like the apps. From that follows:
 | AP-34 | Deduct usage per spool, also after a cancelled print, with a buffer | Calculation from OpenSpoolMan (MIT) | Template |
 | AP-35 | UI in the inventory section: link a tag, load into a slot, AMS view | – | Own code |
 | AP-36 | Optional: Web NFC on Android | Browser API | Own code |
+| AP-37 | OrcaSlicer plug-in: the filament list follows the AMS (depends on AP-06; AP-33 for third-party spools) | OrcaSlicer's plug-in system; orca-creality-cfs-sync (MIT) as template | Own code |
 
 ### Phase 4 – comfort
 
@@ -180,3 +182,5 @@ No Node.js library exists for this plug.
 | [nfc-pcsc](https://github.com/pokusew/nfc-pcsc) | MIT | NFC over PC/SC (AP-30), barely maintained. |
 | [OrcaSlicer](https://github.com/SoftFever/OrcaSlicer) | AGPL-3.0 | The desktop slicer; its command line slices on the server (AP-05, AP-60), unmodified, as a program. No fork (2026-12-15): what 2.5.4 lacks is worked around in the bridge and proposed upstream ([DECISIONS.md](DECISIONS.md#slicing-on-the-server-2026-12-15)). |
 | [gcode-preview](https://github.com/remcoder/gcode-preview) | MIT | Draws G-code with three.js; a candidate for the check step of the slicing view (AP-61). |
+| [orca-creality-cfs-sync](https://github.com/Ruivalim/orca-creality-cfs-sync) | MIT | An OrcaSlicer plug-in that syncs the filaments of a Klipper printer in the background; template for AP-06/AP-37. |
+| [orca_spoolman_presets](https://github.com/HappyPants9999/orca_spoolman_presets) | GPL-3.0 | Does nearly the same; read for the plug-in interface only, no code taken. |

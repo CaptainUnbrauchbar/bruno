@@ -255,3 +255,72 @@ the spools in the slots, the plug, the camera – so it comes as phase 5, after 
 bridge), AP-61 (the slicing view in the app), AP-62 (starting from afar: power and plate). The spike AP-05 belongs
 to phase 0 and does not hold up phase 1: does OrcaSlicer's command line run without a display on Debian 13, how
 long does it take on the N150, and does the printer accept what it writes.
+
+## OrcaSlicer without Bambu's network plug-in; the filament list through our own plug-in (2026-12-16)
+
+Decided by the owner on 2026-12-16, after spike AP-03.
+
+**The question.** AP-03 showed that OrcaSlicer 2.5.4, with the bridge as a third-party print host, uploads fine but
+shows no AMS or device data. The scope had accepted that. The owner now finds it too cumbersome to pick the
+filaments by hand in OrcaSlicer: full control over the filament data, including third-party spools that carry our
+own NFC tags, is the main point of the own backend. So the filament list in OrcaSlicer shall follow the AMS
+automatically, without sending anything to Bambu.
+
+**Options weighed.**
+
+1. *OrcaSlicer connects to the printer directly in LAN mode through Bambu's network plug-in* (a second printer
+   preset used only for syncing). Rejected by the owner: the plug-in is closed source, is downloaded from Bambu's
+   servers, and in the diagram on Bambu's wiki page on
+   [third-party integration](https://wiki.bambulab.com/en/software/third-party-integration) it is a building
+   block of Bambu's "authorization control" with a line to the cloud; what else it contacts cannot be checked. A
+   "Print" in that preset would also bypass the queue and the plate confirmation.
+2. *A virtual printer: the bridge poses as a Bambu printer.* Rejected: OrcaSlicer reaches Bambu printers only
+   through that same plug-in.
+3. *Replacing the network plug-in with an open reimplementation.* Such projects exist
+   ([bambu_network_oss](https://git.contentnation.net/grumpydevelop/bambu_network_oss), GPL-3.0;
+   [BB-Open](https://f.sfconservancy.org/lazerusrm/BB-Open);
+   [reverse-networking](https://f.sfconservancy.org/praveen/reverse-networking), AGPL). Rejected: GPL and AGPL
+   are excluded by our licence rule, so it would be a rewrite against an interface taken from AGPL code; at least
+   one of them needs an OrcaSlicer patched to skip the integrity check of the plug-in; the interface changes with
+   OrcaSlicer versions; and Bambu has threatened legal steps against a project that re-enabled blocked functions
+   ([report](https://www.tomshardware.com/3d-printing/developer-re-enables-3d-printer-features-that-bambu-lab-disabled-firm-promptly-threatens-legal-action-orcaslicer-bambulab-project-now-shuttered)).
+4. *The bridge poses as a Klipper/Moonraker printer*, and OrcaSlicer's built-in Moonraker printer agent syncs the
+   filaments (it reads `GET /server/database/item?namespace=lane_data`). Rejected at the desk, not tried: judging
+   by the texts in the 2.5.4 binary, that agent uploads the plate's plain G-code taken out of the 3MF, not the
+   `.gcode.3mf` that the P2S needs for a start with an AMS mapping; whether the agent can be chosen for a Bambu
+   preset is unknown.
+5. *A helper that writes the filament selection into `OrcaSlicer.conf` before OrcaSlicer starts.* The file keeps,
+   per printer preset under `orca_presets`, the keys `filament` and `filament_colors`, and ends with an MD5
+   checksum line. It works only at start (OrcaSlicer reads the file at start and overwrites it on exit), so there
+   is no sync during a session. **Kept as the fallback.**
+6. *Our own OrcaSlicer plug-in in Python.* **Chosen.**
+
+**The choice.** OrcaSlicer has had its own plug-in system since 2.5 (File > Plugins); the installed 2.5.4
+contains it. Our plug-in asks the bridge for the slots (`GET /api/printer`, which exists since bonzai-backend
+PR 22) and sets, for the bridge's printer preset, the filament preset per slot – and the colour, which the owner
+calls a nice-to-have, not critical. The upload stays as it is: the `.gcode.3mf` goes to the bridge and into the
+queue. There is no Bambu plug-in and no patched OrcaSlicer, and the code is our own, under MIT.
+
+- *Evidence that it can work.* Two community plug-ins do nearly the same for Klipper printers.
+  [orca-creality-cfs-sync](https://github.com/Ruivalim/orca-creality-cfs-sync) (MIT) syncs in the background every
+  15 seconds once the printer is selected; it is the template. [orca_spoolman_presets](https://github.com/HappyPants9999/orca_spoolman_presets)
+  (GPL-3.0; read for the interface only, nothing taken) sets the filament preset per slot and syncs when a printer
+  preset is selected or a new project starts; it says that colours were not offered to plug-ins in 2.5.3.
+- *Intended behaviour.* The list syncs automatically when the printer preset is selected, when a new project
+  starts, and when the contents of the AMS change. A list the user changed by hand stays until the AMS changes or
+  the user presses "sync".
+- *Third-party spools.* A filament type in the app's inventory carries the name of the owner's OrcaSlicer filament
+  preset; the bridge passes it on per slot and the plug-in selects it. Bambu spools and generic settings are
+  matched through the filament id of the slot (for example `GFG97` is Generic PCTG).
+- *The safety net stays.* The pre-flight of the bridge (AP-23) compares the file's filaments with the slots before
+  every start, whatever OrcaSlicer showed.
+
+**Open, to be answered by the spike AP-06.** The plug-in interface is new, no official documentation was found,
+and it may change between OrcaSlicer versions; the pinned OrcaSlicer version, the same as on the server (see
+[module 8](PROJECT_SCOPE.md#module-8-slicing-on-the-server-new-2026-12-15)), softens that. Whether colours can be
+set in 2.5.4. Whether it works with a Bambu preset that uses a third-party print host, and in stealth mode.
+
+**If the spike fails:** option 5.
+
+**When.** The spike AP-06 belongs to phase 0 and does not hold up phase 1. The plug-in itself is AP-37 in phase 3,
+because it needs the slot data and the filament-preset names of the spools (AP-33).

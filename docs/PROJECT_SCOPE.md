@@ -288,7 +288,7 @@ AP-30, AP-31, AP-32, AP-33, AP-34, AP-35, AP-36.
 
 ### Module 4: OrcaSlicer integration
 
-AP-03 (spike), AP-25.
+AP-03 (spike), AP-25, AP-06 (spike), AP-37.
 
 - An upload endpoint in the bridge: a subset of the OctoPrint API (`GET /api/version`, `POST /api/files/local`)
   with its own key. A copy of the P2S profile in OrcaSlicer uses `bbl_use_printhost` and `use_3mf`, so "Upload"
@@ -297,8 +297,15 @@ AP-03 (spike), AP-25.
   asks for "print now".
 - **AP-03 tried it on 2026-12-16** (OrcaSlicer 2.5.4): both options work; the key arrives as `X-Api-Key`; the
   upload carries one plate, named in the form field `plateindex` (section 4 item 4). The slicer shows no AMS or
-  device information this way; the app and the bridge take that role, and the owner accepts it (no "virtual
-  printer").
+  device information this way.
+- **The filament list follows the AMS** (decided on 2026-12-16, [DECISIONS.md](DECISIONS.md#orcaslicer-without-bambus-network-plug-in-the-filament-list-through-our-own-plug-in-2026-12-16)):
+  picking the filaments by hand is too cumbersome for the owner, and Bambu's network plug-in and a "virtual
+  printer" are ruled out. Instead an own OrcaSlicer plug-in (Python, AP-37) asks the bridge for the slots and sets
+  the filament preset per slot for the bridge's printer preset, and the colour if 2.5.4 allows it. It syncs when
+  the printer preset is selected, when a new project starts and when the AMS changes. A filament type in the
+  inventory carries the name of the OrcaSlicer filament preset for third-party spools. **Pending the spike AP-06**;
+  if that fails, a helper writes the selection into `OrcaSlicer.conf` before OrcaSlicer starts. The pre-flight
+  (AP-23) stays the safety net.
 
 ### Module 5: Camera and push notifications
 
@@ -410,11 +417,11 @@ alongside the print phase.
 
 | Phase (milestone) | Work packages | Depends on |
 | --- | --- | --- |
-| 0 – Clarify | AP-00 to AP-03 (AP-04 dropped), AP-05 | – |
+| 0 – Clarify | AP-00 to AP-03 (AP-04 dropped), AP-05, AP-06 | – |
 | App merge | AP-50 to AP-57 – done on 2026-12-14 | Both apps bilingual on `main`; runs alongside phase 0 |
 | 1 – Read | AP-10 to AP-15 | Phase 0, except AP-05 |
 | 2 – Print | AP-20 to AP-27, AP-45, AP-47 | Phase 1; AP-25 also on AP-03 |
-| 3 – Filament | AP-30 to AP-36 | Phase 1; the deduction (AP-34) needs the jobs of phase 2 |
+| 3 – Filament | AP-30 to AP-37 | Phase 1; the deduction (AP-34) needs the jobs of phase 2; AP-37 also on AP-06 |
 | 4 – Comfort | AP-40 to AP-44, AP-46 | Phase 2 |
 | 5 – Slice | AP-60 to AP-62 | Phase 4, and of phase 3 the spools in the slots (AP-33); AP-05 |
 
@@ -430,6 +437,9 @@ a phase is done when the following holds.
 - On the server: the ACR1552U reads an NTAG215 UID and writes OpenSpool data that a phone reads back; the NFC
   library is chosen.
 - OrcaSlicer uploads a `.gcode.3mf` to a test endpoint.
+- For the filament list in OrcaSlicer, not holding up phase 1 (AP-06): an OrcaSlicer plug-in sets the filament preset
+  (and, if possible, the colour) per slot of the bridge's printer preset from the bridge's slot data, with a Bambu
+  preset that uses a third-party print host and in stealth mode; otherwise the helper for `OrcaSlicer.conf` is built.
 - This scope exists (AP-00), and deviations found above are written back into it.
 - For phase 5, not holding up phase 1 (AP-05): OrcaSlicer's command line slices an STL with the owner's profiles
   on Debian 13 without a display, its time on the server is known, and the printer starts the result.
@@ -466,6 +476,7 @@ a phase is done when the following holds.
 
 - Scan a spool, push it into a slot: the AMS shows material and colour, and the K profile is selected.
 - An unknown tag leads to a new spool; a written tag reads back as OpenSpool.
+- In OrcaSlicer the filament list of the bridge's printer preset follows the AMS (AP-37).
 - After a print the remaining weight of each spool used is right (after a cancel, proportionally); a booking made
   while the internet was down arrives later, exactly once.
 
