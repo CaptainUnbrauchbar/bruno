@@ -11,3 +11,5 @@ next: Draft is on the design canvas (all 14 artboards, stylesheet konsole.css; W
 when: the owner approves the draft
 source: owner, conversation of 2026-12-16
 created: '2026-12-16'
+claimed_by: Edda
+branch: docs/design-konsole
