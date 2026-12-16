@@ -37,3 +37,6 @@ source: spike B with the owner, 2026-12-16
 refs:
 - '#2'
 created: '2026-12-17'
+claimed_by: Hanne
+repo: bonzai-backend
+branch: docs/spike-b-findings
