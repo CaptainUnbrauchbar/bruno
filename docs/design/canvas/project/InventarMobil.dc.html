@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <title>Inventar (Admin, Telefon)</title>
 <script src="./support.js"></script>
-<link rel="stylesheet" href="/_blob/78df1bf226c77375ada6d7288a9bf1f9">
+<link rel="stylesheet" href="/_blob/9b68ac0e5b7eb67685f2dca411546256">
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Martian+Mono:wdth,wght@75..112.5,400..600&amp;family=Sora:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&amp;display=swap">
 <style>
 body{margin:0}
 .subnav a{display:flex;align-items:center;min-height:44px;padding:0 2px;color:var(--muted);text-decoration:none;font-weight:500;border-bottom:2px solid transparent;white-space:nowrap}
@@ -24,7 +24,7 @@ body{margin:0}
   <main style="flex: 1; padding: 24px 16px 28px; display: flex; flex-direction: column; gap: 16px">
     <header style="display: flex; align-items: flex-start; gap: 8px; padding: 0 4px">
       <div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
-        <h1 class="h" style="font-size: 28px">Inventar</h1>
+        <h1 class="h" style="font-size: 22px">Inventar</h1>
         <span class="lbl">8 Teile · 2 knapp</span>
       </div>
       <a class="btn btn-line btn-icon" href="#scannen" aria-label="Scannen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"></path></svg></a>
@@ -60,7 +60,7 @@ body{margin:0}
       </a>
       <a class="row" href="#teil-8">
         <span class="spool" style="--c: #F57C00; width: 36px; height: 36px"></span>
-        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">PLA Orange</span><span class="muted" style="font-size: 13px">fast leer – nachbestellen</span></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">PLA Orange</span><span class="muted" style="font-size: 13px">fast leer, nachbestellen</span></span>
         <span style="width: 64px; display: flex; flex-direction: column; gap: 6px; align-items: flex-end"><span class="mono" style="font-size: 13px; font-weight: 600; color: var(--bad)">165 g</span><span class="fill low" style="width: 100%; --p: 16%"><i></i></span></span>
       </a>
       <a class="row" href="#teil-1">
@@ -93,16 +93,16 @@ body{margin:0}
 
   <nav aria-label="Hauptnavigation" style="background: var(--rail); padding-bottom: 20px">
     <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
-      <li><a class="tab" href="AdminWarteschlangeMobil.dc.html"><span style="position: relative; display: flex"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"></path><path d="m2 17 10 5 10-5"></path><path d="m2 12 10 5 10-5"></path></svg><span class="count" style="position: absolute; top: -9px; left: 13px">5</span></span>Queue</a></li>
-      <li><a class="tab" href="DruckerMobil.dc.html"><span style="position: relative; display: flex"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16"></path><path d="M2.5 21h19"></path><path d="M4 7.5h16"></path><path d="M10.5 7.5h3l-.5 2.5h-2z"></path><path d="M12 10v1"></path><path d="M7 17.5h10"></path><path d="M9.5 17.5v-3.5h5v3.5"></path></svg><span class="led live" style="position: absolute; top: -3px; right: -6px; color: var(--accent)"></span></span>Drucker</a></li>
-      <li><a class="tab" href="InventarMobil.dc.html" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18M21 3v18M3 12h18M3 21h18"></path><path d="M6 12V7h5v5M13 21v-5h5v5"></path></svg>Inventar</a></li>
-      <li><a class="tab" href="MeineAuftraege.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>Eigene</a></li>
-      <li><a class="tab" href="#mehr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg>Mehr</a></li>
+      <li><a class="tab" href="AdminWarteschlangeMobil.dc.html"><span style="position: relative">Queue<span class="count" style="position: absolute; top: -14px; right: -18px">5</span></span></a></li>
+      <li><a class="tab" href="DruckerMobil.dc.html"><span style="position: relative">Drucker<span aria-hidden="true" style="position: absolute; top: -6px; right: -9px; width: 6px; height: 6px; background: var(--accent)"></span></span></a></li>
+      <li><a class="tab" href="InventarMobil.dc.html" aria-current="page">Inventar</a></li>
+      <li><a class="tab" href="MeineAuftraege.dc.html">Eigene</a></li>
+      <li><a class="tab" href="#mehr">Mehr</a></li>
     </ul>
   </nav>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":true},"accent":{"editor":"color","default":"#C2501B","options":["#C2501B","#1D4ED8","#0F766E","#B45309"]},"$preview":{"width":390,"height":890}}'>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":true},"accent":{"editor":"color","default":"#C2501B","options":["#C2501B","#1D4ED8","#0F766E","#B45309"]},"$preview":{"width":390,"height":866}}'>
 class Component extends DCLogic {
   renderVals() {
     return { mode: (this.props.dark ?? true) ? 'dark' : '', accent: this.props.accent ?? '#C2501B' };

@@ -2,39 +2,38 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Werkbank – Grundlagen</title>
+<title>Konsole – Grundlagen</title>
 <script src="./support.js"></script>
-<link rel="stylesheet" href="/_blob/78df1bf226c77375ada6d7288a9bf1f9">
+<link rel="stylesheet" href="/_blob/9b68ac0e5b7eb67685f2dca411546256">
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Martian+Mono:wdth,wght@75..112.5,400..600&amp;family=Sora:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&amp;display=swap">
 <style>
 body{margin:0}
 a{color:inherit}
 </style>
 </helmet>
-<div class="wb {{mode}}" style="--accent: {{accent}}; box-sizing: border-box; width: 1440px; min-height: 1200px; padding: 72px 80px; display: flex; flex-direction: column; gap: 48px">
+<div class="wb {{mode}}" style="--accent: {{accent}}; box-sizing: border-box; width: 1440px; min-height: 1090px; padding: 72px 80px; display: flex; flex-direction: column; gap: 48px">
 
   <header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 48px">
     <div style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
       <div style="display: flex; align-items: center; gap: 12px">
-        <svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true"><rect width="32" height="32" rx="8" style="fill: var(--accent)"></rect><path d="M9 21.5h14M9 16.5h14M11.5 11.5h9" style="stroke: #fff; stroke-width: 2.6; stroke-linecap: round"></path></svg>
+        <svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true"><rect width="32" height="32" style="fill: var(--accent)"></rect><path d="M9 21.5h14M9 16.5h14M11.5 11.5h9" style="stroke: #fff; stroke-width: 2.6; stroke-linecap: square"></path></svg>
         <span class="lbl">Druckwarteschlange · UI-Entwurf</span>
       </div>
-      <h1 class="h" style="font-size: 76px; letter-spacing: -0.04em">Werkbank</h1>
-      <p style="margin: 0; font-size: 19px; line-height: 1.5; color: var(--ink-2); max-width: 600px">Steingrau als Grund, Tinte für Text, Rost-Orange nur für das, was gerade läuft oder gedrückt werden soll. Aufträge sind Wartemarken mit großer Platznummer.</p>
+      <h1 class="h" style="font-size: 48px">Konsole</h1>
+      <p style="margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink-2); max-width: 600px">Eine Schrift für alles, Kästen mit Haarlinien, Zustände in eckigen Klammern, Texte so kurz wie eine Statuszeile. Die Farben bleiben: Stein, Tinte, Rost für das, was läuft oder gedrückt werden soll.</p>
     </div>
     <div style="display: flex; flex-direction: column; gap: 10px; width: 380px">
-      <span class="lbl">Die Wartemarke</span>
+      <span class="lbl">Auftrag in der Liste</span>
       <div class="ticket" style="min-height: 104px">
         <div class="stub"><span class="lbl">Platz</span><span class="place">03</span><span class="lbl">von 4</span></div>
         <div style="flex: 1; min-width: 0; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
-          <span class="led s-wait">Wartet</span>
-          <span style="font-weight: 600; font-size: 16px; line-height: 1.3">Kabelhalter für den Schreibtisch</span>
-          <span class="muted" style="font-size: 13px">2 Aufträge vor dir · 3D-Druck · × 5</span>
+          <span class="led s-wait">wartet</span>
+          <span style="font-weight: 600; font-size: 14px; line-height: 1.3">Kabelhalter für den Schreibtisch</span>
+          <span class="muted" style="font-size: 13px">2 vor dir · 3D-Druck · 5 Stk</span>
         </div>
       </div>
     </div>
@@ -45,47 +44,47 @@ a{color:inherit}
     <section class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 18px" aria-labelledby="h-farben">
       <h2 id="h-farben" class="lbl" style="margin: 0">Farben</h2>
       <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px">
-        <div style="display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 8px; background: #EEEEEB; box-shadow: inset 0 0 0 1px #D5D5CF"></span><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Stein</span><span class="mono muted" style="font-size: 12px">#EEEEEB</span></span></div>
-        <div style="display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 8px; background: #FAFAF8; box-shadow: inset 0 0 0 1px #D5D5CF"></span><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Blatt</span><span class="mono muted" style="font-size: 12px">#FAFAF8</span></span></div>
-        <div style="display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 8px; background: #1C1D1F"></span><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Tinte</span><span class="mono muted" style="font-size: 12px">#1C1D1F</span></span></div>
-        <div style="display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 8px; background: #5F6066"></span><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Grau</span><span class="mono muted" style="font-size: 12px">#5F6066</span></span></div>
-        <div style="display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 8px; background: var(--accent)"></span><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Rost (Akzent)</span><span class="mono muted" style="font-size: 12px">#C2501B</span></span></div>
-        <div style="display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 8px; background: #276B44"></span><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Fertig</span><span class="mono muted" style="font-size: 12px">#276B44</span></span></div>
-        <div style="display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 8px; background: #B3261E"></span><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Abgelehnt</span><span class="mono muted" style="font-size: 12px">#B3261E</span></span></div>
-        <div style="display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 8px; background: #161C1A"></span><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Nacht (dunkel)</span><span class="mono muted" style="font-size: 12px">#161C1A</span></span></div>
+        <div style="display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 0; background: #EEEEEB; box-shadow: inset 0 0 0 1px #D5D5CF"></span><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Stein</span><span class="mono muted" style="font-size: 12px">#EEEEEB</span></span></div>
+        <div style="display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 0; background: #FAFAF8; box-shadow: inset 0 0 0 1px #D5D5CF"></span><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Blatt</span><span class="mono muted" style="font-size: 12px">#FAFAF8</span></span></div>
+        <div style="display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 0; background: #1C1D1F"></span><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Tinte</span><span class="mono muted" style="font-size: 12px">#1C1D1F</span></span></div>
+        <div style="display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 0; background: #5F6066"></span><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Grau</span><span class="mono muted" style="font-size: 12px">#5F6066</span></span></div>
+        <div style="display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 0; background: var(--accent)"></span><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Rost (Akzent)</span><span class="mono muted" style="font-size: 12px">#C2501B</span></span></div>
+        <div style="display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 0; background: #276B44"></span><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Fertig</span><span class="mono muted" style="font-size: 12px">#276B44</span></span></div>
+        <div style="display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 0; background: #B3261E"></span><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Abgelehnt</span><span class="mono muted" style="font-size: 12px">#B3261E</span></span></div>
+        <div style="display: flex; gap: 12px; align-items: center"><span style="width: 40px; height: 40px; border-radius: 0; background: #161C1A"></span><span style="display: flex; flex-direction: column"><span style="font-weight: 600">Nacht (dunkel)</span><span class="mono muted" style="font-size: 12px">#161C1A</span></span></div>
       </div>
-      <p class="hint" style="margin: 0">Der Akzent bleibt wie heute in der Konfiguration wählbar; Rost ist der Vorschlag.</p>
+      <p class="hint" style="margin: 0">Akzent in der Konfiguration wählbar (accentColor), Rost ist der Standard.</p>
     </section>
 
     <section class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 20px" aria-labelledby="h-schrift">
       <h2 id="h-schrift" class="lbl" style="margin: 0">Schrift</h2>
       <div style="display: flex; flex-direction: column; gap: 4px">
-        <span class="h" style="font-size: 32px">Meine Aufträge</span>
-        <span class="muted" style="font-size: 13px">Sora 600 · Überschriften</span>
+        <span class="h" style="font-size: 24px">Meine Aufträge</span>
+        <span class="muted" style="font-size: 13px">JetBrains Mono 700 · Überschriften, 22–24 px</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 4px">
-        <span style="font-size: 17px; line-height: 1.5">Wofür ist das Teil, welche Maße, worauf kommt es an? Je genauer, desto weniger Rückfragen.</span>
-        <span class="muted" style="font-size: 13px">Figtree 400–600 · Text und Bedienelemente</span>
+        <span style="font-size: 15px; line-height: 1.5">Wofür ist das Teil, welche Maße, worauf kommt es an?</span>
+        <span class="muted" style="font-size: 13px">JetBrains Mono 400 · Text und Bedienelemente, 14 px</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 4px">
         <span class="mono" style="font-size: 20px; font-weight: 500">Platz 03 · 212 g · 245 °C</span>
-        <span class="muted" style="font-size: 13px">Martian Mono · Zahlen, Etiketten, Zustände</span>
+        <span class="muted" style="font-size: 13px">dieselbe Schrift · Zahlen, Etiketten, 12 px</span>
       </div>
     </section>
 
     <section class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 18px" aria-labelledby="h-status">
-      <h2 id="h-status" class="lbl" style="margin: 0">Zustände wie Maschinen-Lampen</h2>
+      <h2 id="h-status" class="lbl" style="margin: 0">Zustände wie im Boot-Log</h2>
       <div style="display: flex; flex-direction: column; gap: 14px">
-        <div style="display: flex; justify-content: space-between; align-items: center"><span class="led s-wait">Wartet</span><span class="muted" style="font-size: 13px">Tinte, ruhig</span></div>
-        <div style="display: flex; justify-content: space-between; align-items: center"><span class="led live s-print">Wird gedruckt</span><span class="muted" style="font-size: 13px">Akzent, pulsiert</span></div>
-        <div style="display: flex; justify-content: space-between; align-items: center"><span class="led s-ready">Abholbereit</span><span class="muted" style="font-size: 13px">Grün</span></div>
-        <div style="display: flex; justify-content: space-between; align-items: center"><span class="led s-done">Abgeholt</span><span class="muted" style="font-size: 13px">Grau, Archiv</span></div>
-        <div style="display: flex; justify-content: space-between; align-items: center"><span class="led s-bad">Abgelehnt</span><span class="muted" style="font-size: 13px">Rot, Archiv</span></div>
+        <div style="display: flex; justify-content: space-between; align-items: center"><span class="led s-wait">wartet</span><span class="muted" style="font-size: 13px">Tinte, ruhig</span></div>
+        <div style="display: flex; justify-content: space-between; align-items: center"><span class="led live s-print">druckt</span><span class="muted" style="font-size: 13px">Akzent, Cursor blinkt</span></div>
+        <div style="display: flex; justify-content: space-between; align-items: center"><span class="led s-ready">abholbereit</span><span class="muted" style="font-size: 13px">Grün</span></div>
+        <div style="display: flex; justify-content: space-between; align-items: center"><span class="led s-done">abgeholt</span><span class="muted" style="font-size: 13px">Grau, Archiv</span></div>
+        <div style="display: flex; justify-content: space-between; align-items: center"><span class="led s-bad">abgelehnt</span><span class="muted" style="font-size: 13px">Rot, Archiv</span></div>
       </div>
       <div style="display: flex; align-items: flex-end; gap: 18px; padding-top: 6px">
         <div class="plate run" style="--p: 64%"><i></i></div>
         <div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
-          <span class="lbl">Fortschritt in Schichten</span>
+          <span class="lbl">Fortschritt in Blöcken</span>
           <div class="bar" style="--p: 64%"><i></i></div>
         </div>
       </div>
@@ -96,17 +95,17 @@ a{color:inherit}
     <h2 id="h-bausteine" class="lbl" style="margin: 0; grid-column: 1 / -1">Bausteine</h2>
 
     <div style="display: flex; flex-direction: column; gap: 14px">
-      <span class="flabel" style="font-weight: 600; font-size: 14px">Knöpfe</span>
+      <span class="flabel" style="font-weight: 600; font-size: 13px">Knöpfe</span>
       <div style="display: flex; flex-wrap: wrap; gap: 10px">
-        <button class="btn btn-primary" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Auftrag einreichen</button>
+        <button class="btn btn-primary" type="button">Auftrag einreichen</button>
         <button class="btn btn-line" type="button">Abbrechen</button>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 10px">
-        <button class="btn btn-tonal btn-sm" type="button"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg>Druck starten</button>
+        <button class="btn btn-tonal btn-sm" type="button">Druck starten</button>
         <button class="btn btn-ink btn-sm" type="button">Platte freigeben</button>
         <button class="btn btn-bad btn-sm" type="button">Ablehnen</button>
       </div>
-      <p class="hint" style="margin: 0">Ein orangefarbener Knopf pro Bildschirm. Flach, 8 px Radius, beim Drücken 1 px tiefer.</p>
+      <p class="hint" style="margin: 0">Ein Akzent-Knopf pro Bildschirm. Ein Kasten mit einem Wort, ohne Symbol, ohne Rundung.</p>
     </div>
 
     <div style="display: flex; flex-direction: column; gap: 14px">
@@ -115,9 +114,9 @@ a{color:inherit}
         <input id="demo-title" class="inp" type="text" placeholder="z. B. Halterung für Fahrradlicht">
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px">
-        <span style="font-weight: 600; font-size: 14px">Material (optional)</span>
+        <span style="font-weight: 600; font-size: 13px">Material (optional)</span>
         <div style="display: flex; flex-wrap: wrap; gap: 8px">
-          <button class="chip" type="button" aria-pressed="false">Keine Ahnung</button>
+          <button class="chip" type="button" aria-pressed="false">weiß nicht</button>
           <button class="chip" type="button" aria-pressed="false">PLA</button>
           <button class="chip" type="button" aria-pressed="true">PETG</button>
         </div>
@@ -125,7 +124,7 @@ a{color:inherit}
     </div>
 
     <div style="display: flex; flex-direction: column; gap: 14px">
-      <span style="font-weight: 600; font-size: 14px">Filament als Spule</span>
+      <span style="font-weight: 600; font-size: 13px">Filament als Spule</span>
       <div style="display: flex; gap: 14px; align-items: center">
         <span class="spool l" style="--c: #1A1A1A"></span>
         <span class="spool l" style="--c: #F2F1EC"></span>
@@ -141,7 +140,7 @@ a{color:inherit}
   </section>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;dark&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#C2501B&quot;,&quot;options&quot;:[&quot;#C2501B&quot;,&quot;#1D4ED8&quot;,&quot;#0F766E&quot;,&quot;#B45309&quot;]},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1200}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;dark&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#C2501B&quot;,&quot;options&quot;:[&quot;#C2501B&quot;,&quot;#1D4ED8&quot;,&quot;#0F766E&quot;,&quot;#B45309&quot;]},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1090}}">
 class Component extends DCLogic {
   renderVals() {
     return { mode: this.props.dark ? 'dark' : '', accent: this.props.accent ?? '#C2501B' };

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <title>Auftrag: Kabelhalter für den Schreibtisch</title>
 <script src="./support.js"></script>
-<link rel="stylesheet" href="/_blob/78df1bf226c77375ada6d7288a9bf1f9">
+<link rel="stylesheet" href="/_blob/9b68ac0e5b7eb67685f2dca411546256">
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Martian+Mono:wdth,wght@75..112.5,400..600&amp;family=Sora:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&amp;display=swap">
 <style>
 body{margin:0}
 </style>
@@ -17,7 +17,7 @@ body{margin:0}
 <div class="wb {{mode}}" style="--accent: {{accent}}; width: 390px; min-height: 844px; display: flex; flex-direction: column">
 
   <header style="display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 8px; border-bottom: 1px solid var(--line); background: var(--card)">
-    <a class="btn btn-ghost" href="MeineAuftraege.dc.html" style="padding: 0 10px 0 6px; font-weight: 500"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>Meine Aufträge</a>
+    <a class="btn btn-ghost" href="MeineAuftraege.dc.html" style="padding: 0 10px 0 6px; font-weight: 500">← Meine Aufträge</a>
     <a class="btn btn-ghost" href="NeuerAuftrag.dc.html" style="font-weight: 500">Bearbeiten</a>
   </header>
 
@@ -30,17 +30,17 @@ body{margin:0}
         <span class="lbl">von 4</span>
       </div>
       <div style="flex: 1; min-width: 0; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; justify-content: center">
-        <span class="led s-wait">Wartet</span>
-        <h1 class="h" style="font-size: 21px">Kabelhalter für den Schreibtisch</h1>
-        <p class="muted" style="margin: 0; font-size: 14px">2 Aufträge vor dir, einer wird gerade gedruckt.</p>
+        <span class="led s-wait">wartet</span>
+        <h1 class="h" style="font-size: 18px">Kabelhalter für den Schreibtisch</h1>
+        <p class="muted" style="margin: 0; font-size: 13px">2 vor dir, 1 davon im Druck</p>
       </div>
     </div>
 
     <ol aria-label="Ablauf" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px">
-      <li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 2px; background: var(--ink)"></span><span class="lbl" style="color: var(--ink)">Eingereicht</span></li>
-      <li aria-current="step" style="display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 2px; background: var(--accent)"></span><span class="lbl" style="color: var(--accent-text)">Wartet</span></li>
-      <li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 2px; background: var(--line)"></span><span class="lbl">Im Druck</span></li>
-      <li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 2px; background: var(--line)"></span><span class="lbl">Abholbereit</span></li>
+      <li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 0; background: var(--ink)"></span><span class="lbl" style="color: var(--ink)">Eingereicht</span></li>
+      <li aria-current="step" style="display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 0; background: var(--accent)"></span><span class="lbl" style="color: var(--accent-text)">Wartet</span></li>
+      <li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 0; background: var(--line)"></span><span class="lbl">Im Druck</span></li>
+      <li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 0; background: var(--line)"></span><span class="lbl">Abholbereit</span></li>
     </ol>
 
     <section class="card" aria-labelledby="h-details" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
@@ -58,7 +58,7 @@ body{margin:0}
       <h2 id="h-files" class="lbl" style="margin: 0; padding: 0 4px; color: var(--ink)">Dateien und Links</h2>
       <div class="card" style="display: flex; flex-direction: column">
         <a href="#vorschau" style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 14px; color: inherit; text-decoration: none; border-bottom: 1px solid var(--line)">
-          <span class="layers-bg" style="width: 44px; height: 44px; border-radius: 6px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; background-color: var(--sunk)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"></path><path d="m3 8 9 5 9-5M12 13v8"></path></svg></span>
+          <span class="layers-bg" style="width: 44px; height: 44px; border-radius: 0; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; background-color: var(--sunk)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"></path><path d="m3 8 9 5 9-5M12 13v8"></path></svg></span>
           <span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
             <span style="font-weight: 500">kabelhalter.stl</span>
             <span class="mono muted" style="font-size: 12px">3D-Vorschau · 84 KB</span>
@@ -77,25 +77,25 @@ body{margin:0}
       <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px">
         <li style="display: flex; align-items: center; gap: 10px; padding: 0 4px">
           <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--ink-2)"></span>
-          <span style="font-size: 14px; font-weight: 500">Eingereicht</span>
+          <span style="font-size: 13px; font-weight: 500">Eingereicht</span>
           <span class="mono muted" style="font-size: 12px; margin-left: auto">11.12. · 13:00</span>
         </li>
         <li style="display: flex; flex-direction: column; gap: 6px; max-width: 300px">
-          <span style="display: flex; gap: 8px; align-items: baseline; padding: 0 4px"><span style="font-weight: 600; font-size: 14px">Admin</span><span class="mono muted" style="font-size: 12px">12.12. · 09:14</span></span>
-          <p class="card" style="margin: 0; padding: 12px 14px; line-height: 1.45; border-radius: 4px 12px 12px 12px">Passt Weiß statt „egal“? Dann drucke ich alle fünf in einem Rutsch.</p>
+          <span style="display: flex; gap: 8px; align-items: baseline; padding: 0 4px"><span style="font-weight: 600; font-size: 13px">Admin</span><span class="mono muted" style="font-size: 12px">12.12. · 09:14</span></span>
+          <p class="card" style="margin: 0; padding: 12px 14px; line-height: 1.45; border-radius: 0">Passt Weiß statt „egal“? Dann drucke ich alle fünf in einem Rutsch.</p>
         </li>
         <li style="display: flex; flex-direction: column; gap: 6px; max-width: 300px; align-self: flex-end; align-items: flex-end">
-          <span style="display: flex; gap: 8px; align-items: baseline; padding: 0 4px"><span style="font-weight: 600; font-size: 14px">Du</span><span class="mono muted" style="font-size: 12px">12.12. · 09:30</span></span>
-          <p style="margin: 0; padding: 12px 14px; line-height: 1.45; border-radius: 12px 4px 12px 12px; background: var(--ink); color: var(--card)">Weiß ist super, danke!</p>
+          <span style="display: flex; gap: 8px; align-items: baseline; padding: 0 4px"><span style="font-weight: 600; font-size: 13px">Du</span><span class="mono muted" style="font-size: 12px">12.12. · 09:30</span></span>
+          <p style="margin: 0; padding: 12px 14px; line-height: 1.45; border-radius: 0; background: var(--ink); color: var(--card)">Weiß ist super, danke!</p>
         </li>
       </ol>
       <form style="display: flex; flex-direction: column; gap: 6px">
-        <label for="msg" class="flabel" style="font-weight: 600; font-size: 14px">Nachricht an den Admin</label>
+        <label for="msg" class="flabel" style="font-weight: 600; font-size: 13px">Nachricht an den Admin</label>
         <div style="display: flex; gap: 8px; align-items: flex-end">
           <textarea id="msg" class="inp" rows="2" style="flex: 1; resize: none" placeholder="Schreib etwas …"></textarea>
           <button class="btn btn-primary btn-icon" type="submit" aria-label="Senden"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"></path><path d="M22 2 11 13"></path></svg></button>
         </div>
-        <span class="hint">Der Admin bekommt eine Benachrichtigung.</span>
+        <span class="hint">Der Admin wird benachrichtigt.</span>
       </form>
     </section>
 
@@ -104,14 +104,14 @@ body{margin:0}
 
   <nav aria-label="Hauptnavigation" style="background: var(--rail); padding-bottom: 20px">
     <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
-      <li><a class="tab" href="MeineAuftraege.dc.html" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>Eigene</a></li>
-      <li><a class="tab" href="NeuerAuftrag.dc.html" style="color: var(--rail-ink)"><span style="display: flex; align-items: center; justify-content: center; width: 52px; height: 34px; border-radius: 8px; background: var(--accent); color: var(--on-accent)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>Neu</a></li>
-      <li><a class="tab" href="#mehr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg>Mehr</a></li>
+      <li><a class="tab" href="MeineAuftraege.dc.html" aria-current="page">Eigene</a></li>
+      <li><a class="tab" href="NeuerAuftrag.dc.html" style="color: var(--rail-ink)"><span style="display: flex; align-items: center; justify-content: center; width: 52px; height: 28px; border-radius: 0; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 18px">+</span>Neu</a></li>
+      <li><a class="tab" href="#mehr">Mehr</a></li>
     </ul>
   </nav>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;dark&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#C2501B&quot;,&quot;options&quot;:[&quot;#C2501B&quot;,&quot;#1D4ED8&quot;,&quot;#0F766E&quot;,&quot;#B45309&quot;]},&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:1286}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;dark&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#C2501B&quot;,&quot;options&quot;:[&quot;#C2501B&quot;,&quot;#1D4ED8&quot;,&quot;#0F766E&quot;,&quot;#B45309&quot;]},&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:1297}}">
 class Component extends DCLogic {
   renderVals() {
     return { mode: this.props.dark ? 'dark' : '', accent: this.props.accent ?? '#C2501B' };
