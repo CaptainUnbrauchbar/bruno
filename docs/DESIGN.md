@@ -191,7 +191,8 @@ invented, with the names of the app's seed data.
 
 - **App** (`printing-queue-app`): the tokens live in its stylesheet as CSS variables for both modes, the face comes
   from npm (`@fontsource-variable/jetbrains-mono`), the building blocks are its component classes and React
-  components, the texts are its catalogs (`en.ts`, `de.ts`). "Werkbank" is live since v1.3.1; "Konsole" is the open
-  part of `ui-redesign-konsole`. Screens that need the bridge (printer, AMS, camera, plate clearance) follow when
-  the bridge offers them (`ui-werkbank-bridge-screens`).
+  components, the texts are its catalogs (`en.ts`, `de.ts`). "Konsole" is on main since printing-queue-app #49
+  (look), #50 (no icons in text buttons and the navigation) and #51 (texts), not released yet: v1.3.1 still shows
+  "Werkbank". The inventory's texts follow later (`ui-redesign-konsole`). Screens that need the bridge (printer,
+  AMS, camera, plate clearance) follow when the bridge offers them (`ui-werkbank-bridge-screens`).
 - **Touch panel** (`bonzai-backend`): built with the bridge, from the same tokens in their dark values.
