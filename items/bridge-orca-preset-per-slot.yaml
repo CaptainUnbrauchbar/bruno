@@ -1,0 +1,15 @@
+id: bridge-orca-preset-per-slot
+title: The bridge passes the OrcaSlicer preset name per slot in GET /api/printer, and the slicer side gets a read
+  access to it
+kind: task
+severity: info
+status: waiting
+area: backend
+next: Take the preset name from the spool's filament type in the app and add it per slot to GET /api/printer; Bambu
+  spools and generic settings are matched through the filament id. Decide which token the slicer side uses for the
+  read access (open).
+when: the spike orca-plugin-spike (AP-06) shows that an OrcaSlicer plug-in can select the filament preset per slot
+source: the owner's decision of 2026-12-16 (docs/DECISIONS.md, OrcaSlicer without Bambu's network plug-in)
+refs:
+- bye-bye-bambu issue 65
+created: '2026-12-16'
