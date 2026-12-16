@@ -9,5 +9,5 @@ next: Add the field to the filament type of the inventory (admin section) and sh
 when: the spike orca-plugin-spike (AP-06) shows that an OrcaSlicer plug-in can select the filament preset per slot
 source: the owner's decision of 2026-12-16 (docs/DECISIONS.md, OrcaSlicer without Bambu's network plug-in)
 refs:
-- bye-bye-bambu issue 65
+- '#65'
 created: '2026-12-16'
