@@ -1,7 +1,8 @@
 # Hardware
 
 > **Status:** Draft – written before the hardware was touched (2026-12-14). Steps marked *not tried* are from
-> documentation only.
+> documentation only. On 2026-12-16 the server was set up and the NFC reader tried on it; the findings are in the
+> sections below. Display, smart plug and printer are not tried yet.
 
 One place for the facts about the hardware: what each device is, how it is attached, what Debian 13 needs for it
 and what is still open. Why this hardware was chosen is in
@@ -16,20 +17,21 @@ the device's section. **open question** – the documentation does not answer it
 
 | Device | What it is | Attached | What Debian 13 needs | State |
 | --- | --- | --- | --- | --- |
-| Server | MINIX Z150-0dB, fanless: Intel N150, 16 GB RAM, 512 GB NVMe; AMI UEFI firmware (spec sheet) | – | `intel-microcode` (non-free-firmware) | not tried |
-| Server graphics | Intel UHD Graphics of the N150 | HDMI to the touch display | `firmware-intel-graphics` (non-free-firmware); kernel module `i915` expected | not tried |
-| Server Ethernet | One 2.5 GbE port. The MINIX spec sheet names a Realtek RTL8125BG | Cable to the router | `firmware-realtek` (non-free-firmware, has `rtl_nic/rtl8125b-*.fw`); kernel module `r8169` expected | not tried |
-| Server Wi-Fi | Wi-Fi 6. The spec sheet names Intel Wireless-AX101 or AX201 | Not used: the server is on a cable | `firmware-iwlwifi` (non-free-firmware); kernel module `iwlwifi` expected | not tried |
-| Server Bluetooth | Bluetooth 5.2 (MINIX manual); chip not known | Internal | `bluez` 5.82. If the chip is Intel: its firmware (`intel/ibt-*`) is in `firmware-iwlwifi` | open question |
+| Server | MINIX Z150-0dB, fanless: Intel N150, 16 GB RAM, 512 GB NVMe (YEESTOR GMT1000, DRAM-less); AMI UEFI firmware | – | `intel-microcode` (non-free-firmware) | works |
+| Server graphics | Intel UHD Graphics of the N150 (Alder Lake-N, `8086:46d4`) | HDMI to the touch display | `firmware-intel-graphics` (non-free-firmware); kernel module `i915` | works (the display itself not tried) |
+| Server Ethernet | One 2.5 GbE port: Realtek RTL8125 (`10ec:8125`) | Not used: the server is on Wi-Fi | `firmware-realtek` (non-free-firmware); kernel module `r8169` | driver loaded, not used |
+| Server Wi-Fi | Wi-Fi 6: Intel CNVi (`8086:54f0`) | Wi-Fi to the router, 5 GHz – the server's network connection | `firmware-iwlwifi` (non-free-firmware); kernel module `iwlwifi` | works |
+| Server Bluetooth | Bluetooth 5.2 (MINIX manual): Intel, on USB (`8087:0026`) | Internal | `bluez` 5.82; firmware `intel/ibt-*` from `firmware-iwlwifi` | controller found (the plug not tried) |
 | Touch display | Waveshare 8DP-CAPLCD: 8 inches, capacitive touch, 1280 × 800, IPS, 10-point | HDMI for the picture; USB-C for touch and power | Picture: as server graphics. Touch: USB; kernel module `hid-multitouch` expected (not confirmed). Brightness: `ddcutil` 2.2.0, which needs the kernel module `i2c-dev` | not tried |
-| NFC reader | ACS ACR1552U-M1, PC/SC | USB | `pcscd` 2.3.3 with a CCID driver: `libacsccid1` 1.1.12 (from ACS) or `libccid` (generic) | open question |
+| NFC reader | ACS ACR1552U-M1, PC/SC | USB | `pcscd` 2.3.3 with the ACS driver `libacsccid1` 1.1.12 | works |
 | Smart plug | Voltcraft SEM6000, Bluetooth LE with energy meter; the printer is plugged into it | Bluetooth LE from the server, less than a metre away | `bluez` 5.82 | not tried |
 | Printer | Bambu Lab P2S with AMS 2 Pro; Wi-Fi only | Wi-Fi, home network only | Nothing on the server; ports and modes in [PROJECT_SCOPE.md, section 4](PROJECT_SCOPE.md#4-binding-hardware-and-protocol-constraints-must-read) | not tried |
 
-"Expected" means: the usual Linux driver for this kind of device, not yet seen on this unit. The chip names from
-the MINIX spec sheet are not confirmed on the unit either; the spec sheet lists two possible Wi-Fi modules.
+"Expected" means: the usual Linux driver for this kind of device, not yet seen on this unit. The chips were read
+on the unit on 2026-12-16 (section [Server](#server)).
 
-Debian 13 ships kernel 6.12 (7.3 in backports). Package versions are those of Debian 13 on 2026-12-14.
+Debian 13 ships kernel 6.12 (7.3 in backports); the server runs 6.12 without the backports kernel. Package
+versions are those of Debian 13 on 2026-12-14.
 
 ### Ports of the server
 
@@ -46,7 +48,7 @@ From the MINIX user manual and spec sheet:
 
 ## Recording the hardware
 
-*Not tried.* Run these once on the freshly installed system, before the playbook, and keep the output:
+*Tried on 2026-12-16.* Run these once on the freshly installed system, before the playbook, and keep the output:
 
 ```bash
 uname -r
@@ -90,19 +92,36 @@ MINIX Z150-0dB. Setup: [SETUP.md, sections 3–5](SETUP.md#3-server-firmware-set
 
 Open questions:
 
-- Which Ethernet, Wi-Fi and Bluetooth chips the unit has. The spec sheet names a Realtek RTL8125BG and an Intel
-  AX101 or AX201; the manual only says "802.11AX Dual Band Wi-Fi 6 (2.4GHz/5GHz), BT 5.2". Whether kernel 6.12
-  drives all of them, or the backports kernel is needed.
-- The firmware setting that switches the server on by itself after a power cut: its name and menu. The spec sheet
-  lists "AC Power Loss" as a feature. AP-13 requires that the services come back after a power cut.
-- The key for the firmware setup and for the boot menu (not confirmed; see
-  [SETUP.md](SETUP.md#3-server-firmware-setup)).
-- Secure Boot stays on. Debian should boot with it through its signed shim (installation guide, 3.6.4); to be
-  seen on this unit.
+- The exact name and menu of the power-loss setting were not noted (it is there and works, see below).
 
-Findings:
+Findings (2026-12-16, Debian 13.8, kernel 6.12):
 
-- (none yet)
+- **Firmware:** American Megatrends, version `JLN01.060` (build date 03/24/2026). Firmware setup: **Delete** at
+  power-on; one-time boot menu: **F11**. `sudo systemctl reboot --firmware-setup` restarts into the firmware setup
+  (a screen is still needed to use it).
+- **Secure Boot** was on and stays on; Debian boots with it.
+- **Power loss:** the firmware has the setting; it was set to "Last State" first, then to **"Power On"**. Pulling
+  the plug of the running server and plugging it back in starts it without the button – tried twice: at the desk,
+  and at its final place without a screen and a keyboard. The firmware does not stop when no keyboard is
+  attached, and a reboot without screen and keyboard works too.
+- **`lspci -nnk` and `lsusb`** (the essentials):
+
+  | Device | IDs | Driver | Firmware |
+  | --- | --- | --- | --- |
+  | Wi-Fi Intel CNVi | `8086:54f0` (subsystem `8086:0074`) | `iwlwifi` | `so-a0-hr-b0-89.ucode` loaded |
+  | Bluetooth Intel, USB (`lsusb`: "AX201 Bluetooth") | `8087:0026` | `btusb` expected, controller `hci0` present | `intel/ibt-0040-4150.sfi` loaded |
+  | Ethernet Realtek RTL8125 2.5GbE, rev 05 | `10ec:8125` | `r8169` | not used |
+  | Graphics Intel Alder Lake-N | `8086:46d4` | `i915` | DMC, GuC and HuC loaded |
+  | NVMe YEESTOR GMT1000 (DRAM-less) | `1d89:ef25` | – | – |
+
+- **Firmware messages:** the only "failed to load" line is `iwl-debug-yoyo.bin`, a debug file of the Wi-Fi driver
+  that Debian does not ship – harmless. The installer installed `firmware-iwlwifi`, `firmware-realtek`,
+  `firmware-intel-graphics` and `intel-microcode` by itself. No backports kernel is needed.
+- **Memory and disk:** 16 GB RAM; about 452 GB for the root file system.
+- **Network: Wi-Fi, not a cable** (the owner's choice). At the final place next to the router: 5 GHz (5200 MHz),
+  Wi-Fi 6, link 490 Mbit/s, signal −36 dBm. 5 GHz keeps the 2.4 GHz band free for Bluetooth (the smart plug).
+- **Slicing** with OrcaSlicer's command line on the N150: times and memory in the spike D notes of
+  `bonzai-backend` (`spikes/README.md`).
 
 ## Touch display
 
@@ -121,6 +140,8 @@ Waveshare 8DP-CAPLCD, an 8-inch capacitive touch display. Vendor wiki:
 
 Open questions (from [DECISIONS.md](DECISIONS.md#hardware-one-home-server-at-the-printer) and
 [PROJECT_SCOPE.md, section 4 item 10](PROJECT_SCOPE.md#4-binding-hardware-and-protocol-constraints-must-read)):
+
+The display arrives at the end of the week of 2026-12-16; nothing about it is tried yet.
 
 - **Orientation:** its native orientation under `cage`. The vendor's table gives the display area as 107.64 mm
   (H) × 172.22 mm (V), taller than wide, while its timing table gives 1280 × 800 – whether the panel needs to be
@@ -161,14 +182,23 @@ AP-02.
 
 Open questions:
 
-- Which driver claims the reader when both are installed, and whether a kernel NFC driver takes the device
-  before `pcscd` does.
-- Which USB port it goes into (any; to be noted).
-- Under which names `pcsc_scan` lists the two slots of the M1, so that the bridge can pick the contactless one.
+- Which library the bridge uses (`pyscard` or `nfc-pcsc`): both work, the choice belongs to AP-30.
 
-Findings:
+Findings (2026-12-16, on the server; the details and the Windows pre-run are in the spike C notes of
+`bonzai-backend`, `spikes/README.md`):
 
-- (none yet)
+- `lsusb`: `072f:2303` "ACR1552". pcscd uses `ifd-acsccid.bundle` – the only driver the Ansible role `nfc`
+  installs. No kernel NFC module is loaded; nothing takes the reader before pcscd.
+- `pcsc_scan` lists **two readers**: `ACS ACR1552 1S CL Reader [ACR1552 1S CL Reader PICC] (<serial>) 00 00` and
+  `ACS ACR1552 1S CL Reader [ACR1552 1S CL Reader SAM] (<serial>) 01 00`. pcscd logs "PowerUp failed" for the SAM
+  slot, because no SAM is inserted – expected.
+- ATR of an NTAG215: `3B 8F 80 01 80 4F 0C A0 00 00 03 06 03 00 03 00 00 00 00 68`; UID 7 bytes.
+- **After unplugging and replugging, the two slots swapped their numbers** (PICC `01 00`, SAM `00 00`); the reader
+  came back without a restart. So the contactless slot is chosen by its name ("PICC"), never by its index –
+  [PROJECT_SCOPE.md, section 4 item 8](PROJECT_SCOPE.md#4-binding-hardware-and-protocol-constraints-must-read).
+- Both libraries work: Python with `python3-pyscard` 2.2.2 from Debian (readers, UID, reading the record written
+  on Windows) and Node 24 with `nfc-pcsc` (readers, UID, writing and reading); a record written with Node read
+  back correctly with Python. `nfc-pcsc` builds after `apt install build-essential python3 libpcsclite-dev`.
 
 ## Smart plug
 
@@ -181,7 +211,9 @@ Open questions:
 
 - Whether the connection is stable at that distance all the same: the server has a metal housing and two
   external antennas (MINIX manual), and whether Bluetooth uses those antennas is not confirmed.
-- The Bluetooth chip of the server (see [Server](#server)).
+
+The server's Bluetooth is an Intel USB controller (`8087:0026`); Debian finds it as `hci0` (see
+[Server](#server)). Its Wi-Fi runs on 5 GHz, which leaves 2.4 GHz to Bluetooth.
 
 Findings:
 
