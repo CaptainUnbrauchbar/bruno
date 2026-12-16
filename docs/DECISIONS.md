@@ -61,6 +61,37 @@ AGPL – that is the one decision that would unlock it.
 - **Without internet:** a running print and the queue on the bridge continue. The user interface is not reachable,
   because it is served by Cloudflare.
 
+### Depending on Tailscale, and the way out
+
+Decided by the owner on 2026-12-16: stay with Tailscale, and keep leaving it cheap. Headscale was weighed and
+deferred.
+
+What comes from the company Tailscale: the coordination server (login, keys), the relays used when no direct
+connection is possible, and the certificates for `*.ts.net` behind Tailscale Serve. The clients are open source
+and the tunnels are WireGuard; the traffic does not pass through Tailscale's servers when a direct connection
+works.
+
+Rules that keep the way out cheap:
+
+- Nothing in the bridge depends on Tailscale: no `ts.net` name, no Tailscale API, no Tailscale identity headers.
+  The bridge takes its addresses and allowed origins from its configuration (`APP_ORIGINS` and the like) and
+  checks its own tokens.
+- Publishing is the job of the Ansible role, not of the bridge: Tailscale Serve terminates HTTPS in front of a
+  bridge that listens on loopback or the home network. Another reverse proxy with its own certificate can take its
+  place without a change to the bridge.
+- Features only Tailscale has (Funnel) are optional extras with a fallback, never the only way to a function.
+
+When to leave: Tailscale's free plan no longer covers this setup, its terms change in a way the owner does not
+accept, or the service is gone.
+
+How (weighed on 2026-12-16, not tried): Headscale, the open-source coordination server, on a small rented server
+(VPS) – not on the home server, which would need a port forward and could not be reached from outside when the
+home internet is down. The same Tailscale clients point to it. Because Headscale issues no certificates for
+Tailscale Serve, the bridge then needs a domain of its own and a Let's Encrypt certificate by DNS challenge (for
+example through Cloudflare DNS), and there is no Funnel. Effort: about one to one and a half days, as an Ansible
+role; afterwards the updates and backups of the VPS are the owner's. Camera sharing with users outside the tailnet
+is an open question of its own (to-do `camera-sharing-without-vpn`).
+
 ## E4 – one app, and who owns which data
 
 The inventory becomes a section of the printing queue that only admins can see. Reasons, costs and the plan are in
