@@ -11,3 +11,6 @@ next: Write the plug-in and a small endpoint that serves the printer's slots in 
 source: the owner's wish of 2026-12-16 - the filament list in OrcaSlicer follows the AMS without Bambu's network
   plug-in
 created: '2026-12-16'
+claimed_by: Malte
+repo: bonzai-backend
+branch: feat/orca-plugin-spike
