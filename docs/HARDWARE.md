@@ -243,8 +243,9 @@ Findings (2026-12-16, spike B on the server, Debian 13 and Node 24; the findings
   was switched on.
 - **Stick:** FAT32, about 115 GiB, formatted by the printer itself.
 - **MQTT:** TLS without verification and without SNI works with MQTT.js; no reconnect was seen. The printer sends
-  full reports only, about one per second, never partial ones. `pushall` returns 99 keys in `print`. With developer
-  mode the printer takes writing commands: `ledctrl` for `chamber_light` answered success for off and on.
+  full reports, about one per second; no partial ones were seen in about an hour. `pushall` returns 99 keys in
+  `print`. With developer mode the printer takes writing commands: `ledctrl` for `chamber_light` answered success
+  for off and on.
 - **FTPS** with `basic-ftp`: the control channel uses TLSv1.2 (vsFTPd 3.0.5), the data channel TLSv1.3; the session
   was not reused and the transfer worked all the same. 708 KiB took 0.2 s, and the size check passed. The printer
   does not know `AVBL` (answer `500`); the free space of the stick is in the report (`ipcam.tl_external_free_kb`
