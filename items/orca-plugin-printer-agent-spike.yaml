@@ -1,0 +1,54 @@
+id: orca-plugin-printer-agent-spike
+title: Spike E2 - OrcaSlicer PrinterAgent capability in the filament-sync plug-in so native AMS sync sets slot count
+  and colours on click
+kind: task
+severity: info
+status: open
+area: backend
+target: 'bonzai-backend spikes/orca-plugin/bonzai_filament_sync.py (building on orca-plugin-spike / PR #24)'
+evidence: 'Source analysis of OrcaSlicer v2.5.4 (read for API/behaviour only, AGPL-3.0, nothing copied): (1) Script
+  API limits confirmed: PluginHostPresets.cpp exposes only begin_update(slot, preset_name) for existing slots (1..N);
+  no binding adds/removes slots or writes project_config (filament_colour), Plater::on_filament_change does not
+  copy default_filament_colour into the slot, and PluginAuditManager.cpp blocks direct access to OrcaSlicer.conf.
+  (2) Bambu presets can select another printer agent: TabPrinter shows the printer_agent dropdown (Basic information
+  -> Advanced -> Printer Agent) for Bambu printers too, and GUI_App::resolve_printer_agent_id() falls back to BBL
+  only when printer_agent is empty; works in stealth mode without Bambu''s network plug-in. (3) Print-host upload
+  stays intact: Plater::priv::on_action_print_plate / on_action_print_all branch on (preset_bundle.use_bbl_network()
+  || app_config->get_bool("use_printer_agents")). With bbl_use_printhost=true (use_bbl_network()==false) and OrcaSlicer''s
+  default use_printer_agents=false, upload keeps using send_gcode_legacy (OctoPrint POST /api/files/local with X-Api-Key,
+  .gcode.3mf, plateindex). (4) Native AMS sync solves both gaps: when the active agent returns get_filament_sync_mode()
+  != FilamentSyncMode::none, Sidebar::update_all_preset_comboboxes() shows the native AMS sync button (m_bpButton_ams_filament).
+  Clicking it runs Sidebar::sync_ams_list() -> PresetBundle::sync_ams_list(), which adds/removes filament slots
+  (Overwrite, or Map + append) and writes filament_colour (and multi-colour) to project_config. (5) Python PrinterAgentBase
+  callback mechanism: PrinterAgentPluginCapability exposes orca.printer_agent.PrinterAgentBase with FilamentSyncMode.Subscription;
+  NetworkAgent::set_printer_agent() forwards set_on_ssdp_msg_fn, set_on_local_connect_fn, and set_on_local_message_fn
+  as Python callables (pybind11/functional.h). Pushing a Bambu-shaped LAN status JSON via on_local_message_fn feeds
+  GUI_App''s lan_message_arrive_fn -> MachineObject::parse_json("lan", msg) -> sidebar().load_ams_list(obj), populating
+  both AMS trays (print.ams) and the external spool (vir_slot / vt_slot). Set dev_type/model_id to the printer''s
+  model id (N7 for P2S) in SSDP/device info so Plater::is_same_printer_for_connected_and_selected() passes. (6)
+  Preset matching catch and hybrid synergy: PresetBundle::sync_ams_list() matches filament_id only against base/system
+  presets (filaments.get_preset_base(f) == &f) and does not know slicer_preset; combining PrinterAgentBase with
+  the existing ScriptPluginCapabilityBase lets native sync handle slot count + colours, after which the script capability
+  applies user presets / slicer_preset via begin_update() without overwriting filament_colour. (7) Alternative (not
+  preferred): built-in MoonrakerPrinterAgent (printer_agent="moonraker") calls GET /server/database/item?namespace=lane_data
+  with X-Api-Key, but adds a foreign Moonraker endpoint to the bridge and maps the 5th (external) spool as lane
+  B1 instead of Ext.'
+next: 'Follow-up after orca-plugin-spike (PR #24) live test. Implement Option A in a worktree on bonzai-backend:
+  register an orca.printer_agent.PrinterAgentBase capability alongside FilamentSync in spikes/orca-plugin/bonzai_filament_sync.py
+  using FilamentSyncMode.Subscription. Reuse the existing GET /api/printer poller to announce the bridge device
+  via on_ssdp_msg_fn (model_id from active preset / N7) and push Bambu-shaped print.ams + vir_slot JSON (including
+  colour, filament_id, material) plus a minimal info/ota version payload to on_local_message_fn so is_info_ready()
+  and load_ams_list() succeed. Verify live in OrcaSlicer 2.5.4 (stealth mode, no Bambu network plug-in): (1) select
+  the custom Printer Agent in the "Bambu Lab P2S Bridge" preset; (2) native AMS sync icon appears next to +/-; (3)
+  clicking Sync adds/removes slots (AMS + Ext) and sets exact slot colours; (4) the script capability then upgrades
+  slots to user presets / slicer_preset while preserving colours; (5) OctoPrint .gcode.3mf upload still works unchanged.
+  Fallback only if Python PrinterAgentBase hits an unexpected runtime issue: Option B (built-in Moonraker agent
+  + lane_data endpoint). Scope decision (2026-12-17): click-to-sync is sufficient; no upstream OrcaSlicer PR for
+  set_slot_color / add_slot / remove_slot is needed for now.'
+source: owner's request of 2026-12-17 to check whether slot count and colour limits of spike E can be solved in
+  OrcaSlicer 2.5.4; owner confirmed click-to-sync is sufficient and no upstream PR is needed for now
+refs:
+- '#64'
+- orca-plugin-spike
+- bonzai-backend PR 24
+created: '2026-12-17'
