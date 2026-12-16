@@ -11,3 +11,6 @@ source: owner, conversation of 2026-12-16 (prepare the app for printer control)
 refs:
 - bye-bye-bambu#10
 created: '2026-12-16'
+claimed_by: Frieda
+repo: printing-queue-app
+branch: feat/bridge-connection
