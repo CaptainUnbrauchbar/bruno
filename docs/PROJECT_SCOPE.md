@@ -119,16 +119,17 @@ found in a check is written back here.
    - **"LAN Only Liveview"** switched on as well – a separate switch; without it port 322 stays closed.
    - A **USB stick** inserted (item 3).
    - **Firmware:** Bambu changes the protocol with firmware updates. The tested firmware is recorded here; the
-     printer is updated only after the new version has been tested with the bridge. Tested firmware: *none yet –
-     AP-01 records it.* Installed on the owner's printer on 2026-12-14, not yet tested with the bridge: printer
-     01.03.00.00, AMS 2 Pro 05.00.22.22, filament buffer 01.01.16.19.
+     printer is updated only after the new version has been tested with the bridge. Tested firmware: printer
+     01.03.00.00, AMS 2 Pro 05.00.22.22, filament buffer 01.01.16.19 (installed on 2026-12-14; confirmed by spike B on
+     2026-12-16).
    - *Check: AP-01.*
 2. **MQTT (port 8883)**
    - MQTTS (TLS) on `8883`, user `bblp`, password = access code; the self-signed certificate is not verified.
    - Commands to `device/{SERIAL_NUMBER}/request`, state from `device/{SERIAL_NUMBER}/report`.
    - Commands are sent as **JSON without whitespace** (a P2S quirk documented by BambuLab-P2S-Automation).
    - Reports can be partial; the bridge merges them into one state and asks for everything with `pushall` after
-     every (re)connect.
+     every (re)connect. Spike B on 2026-12-16 saw only full reports, about one per second; the bridge still has to
+     cope with both.
    - A command counts as done only when a report shows the new state; otherwise a timeout with a message.
    - *Check: AP-01.*
 3. **FTPS upload (port 990)**
@@ -139,11 +140,12 @@ found in a check is written back here.
      (FTP error `553`). The internal storage is reachable only through a separate protocol on port 6000, which is
      not used. No stick, no print start.
    - Streamed, never held in memory as a whole; free space checked before, size verified after, old files on the
-     stick cleaned up.
+     stick cleaned up. The printer does not know the FTP command `AVBL` (confirmed by spike B on 2026-12-16): the
+     free space comes from the report (`ipcam.tl_external_free_kb`, `tl_external_total_kb`).
    - *Check: AP-01; implementation AP-21.*
 4. **File format and print start**
    - Jobs are **`.gcode.3mf`** files sliced in OrcaSlicer, started with MQTT `project_file`:
-     `param: "Metadata/plate_N.gcode"`, `url: "ftp:///<file name>.gcode.3mf"` (URL form from version 1).
+     `param: "Metadata/plate_N.gcode"`, `url: "ftp:///<file name>.gcode.3mf"` (URL form from version 1; confirmed by spike B on 2026-12-16: a print with the AMS started this way).
    - **The plate is chosen, not fixed:** a file can hold several plates; `N` is the plate of the job. An upload
      from OrcaSlicer carries the G-code of one plate only (the thumbnails of all), and names it in the form field
      `plateindex`; the bridge takes `N` from there and from the file, never assumes plate 1 (AP-03, 2026-12-16).
