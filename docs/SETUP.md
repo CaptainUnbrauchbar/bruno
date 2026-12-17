@@ -5,7 +5,8 @@
 > installation with the answer file built into the image, the first boot, the playbook, the router and the VPN
 > (sections 3 to 8). The printer settings (section 2) are not tried yet. Sections 9 to 12 (the bridge, Tailscale
 > Serve, the camera, the backup) were written on 2026-12-17 with the roles of steps 1.11 and 1.12 of
-> `bonzai-backend`, tried in a Debian 13 container but *not yet on the server*.
+> `bonzai-backend` and *tried on the server on 2026-12-17*; untried are the camera through the bridge, a reboot
+> with the new services and restoring a backup.
 
 From unboxed hardware to a running bridge: the printer, the server with Debian, the router, the VPN, the bridge
 with its camera. It is written
@@ -183,7 +184,8 @@ At the end, remove the installer stick and let the server reboot.
 
 *Tried on 2026-12-16* with the roles `base` and `nfc`: check mode without failures (two expected "ignoring"
 lines), the real run without failures, a second run with `changed=0`. The roles `node`, `bridge`,
-`tailscale_serve`, `backup` and `go2rtc` (2026-12-17) are *not yet tried on the server*.
+`tailscale_serve`, `backup` and `go2rtc` were *tried on the server on 2026-12-17*: the whole playbook in check
+mode `failed=0`, then run by tag, then twice more with `changed=0`.
 
 Everything after the installation is done by the Ansible playbook in the `bonzai-backend` repository, in
 `deploy/ansible/`. It runs on the server itself: the development machine runs Windows, which cannot be an Ansible
@@ -280,7 +282,7 @@ section 10 publishes the bridge there with Tailscale Serve.
 
 ## 9. The bridge
 
-*Not yet tried on the server* (tried in a Debian 13 container on 2026-12-17).
+*Tried on the server on 2026-12-17* (also in a Debian 13 container). The journal showed "Printer connected" at attempt 1 and `/api/printer` answered with the live state of the printer.
 
 The role `bridge` installs the bridge as the systemd service `bonzai-bridge`, running as the account `bonzai` and
 listening on `127.0.0.1:8787` only. On its first run it creates the configuration file
@@ -325,7 +327,7 @@ backup from before the update (section 12).
 
 ## 10. The bridge in the tailnet (Tailscale Serve)
 
-*Not yet tried on the server.*
+*Tried on the server on 2026-12-17.* `tailscale serve status` showed the name proxying `/` to the bridge; over HTTPS from another machine `/api/health` without a token answered 401 and `/api/printer` with the admin token the live state.
 
 Needs section 8: Tailscale logged in, MagicDNS and HTTPS certificates on. The role `tailscale_serve` checks that
 and publishes the bridge with Tailscale Serve, which terminates HTTPS with a valid certificate on the server's
@@ -342,7 +344,7 @@ publishing: `sudo tailscale serve --https=443 off`.
 
 ## 11. Camera
 
-*Not yet tried on the server.* go2rtc itself was tried at the printer on 2026-12-16 ([HARDWARE.md](HARDWARE.md#printer)).
+*Tried on the server on 2026-12-17:* go2rtc listed the stream `printer` with the credentials hidden and 8 s of `stream.mp4` gave about 1.8 MB. *Not yet tried:* the camera through the bridge (the relay route is the to-do `camera-relay-route`). go2rtc itself was tried at the printer on 2026-12-16 ([HARDWARE.md](HARDWARE.md#printer)).
 
 The role `go2rtc` installs go2rtc 1.10.0 as the service `go2rtc`. It passes the printer's camera through without
 re-encoding. It takes the printer's address and access code from the bridge's file of section 9 – enter them there
@@ -362,7 +364,7 @@ part of the bridge is still to be written (`bonzai-backend`, `docs/ARCHITECTURE.
 
 ## 12. Backup
 
-*Not yet tried on the server.*
+*Tried on the server on 2026-12-17:* a backup started by hand wrote `bridge-<time>.sqlite.gz` into `/var/backups/bonzai-bridge`. *Not yet tried:* restoring a backup.
 
 The role `backup` copies the bridge's database every night at about 03:30 into `/var/backups/bonzai-bridge` and
 keeps the last 14 copies. If the server was off at that time, the copy is made at the next start.
