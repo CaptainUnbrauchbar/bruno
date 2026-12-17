@@ -1,0 +1,18 @@
+id: preflight-auto-recheck
+title: The bridge runs the release pre-flight of queued jobs again by itself when the plate type, the spools, the
+  nozzle or the printer change
+kind: task
+severity: info
+status: open
+area: backend
+next: 'Owner wish 2026-12-17: no more tapping "run pre-flight again". Re-check every QUEUED job (debounced) when
+  a fingerprint of the inputs changes (plate type; AMS and external spool trays: present, material, colour, filament
+  id; nozzle; printer model; printer back in sight), and once after the first fresh report after a start of the
+  bridge. Only while the printer is in sight (connected, fresh report), so that a printer switched off does not
+  take back releases. Existing rules apply (a released job that is blocked or whose mapping changes goes back on
+  hold).'
+source: owner, 2026-12-17
+refs:
+- '#14'
+- '#18'
+created: '2026-12-17'
