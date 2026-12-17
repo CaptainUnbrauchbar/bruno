@@ -11,3 +11,6 @@ source: docs/DEVELOPMENT_PLAN.md of bonzai-backend, section 6, phase 1, step 1.1
 refs:
 - '#8'
 created: '2026-12-17'
+claimed_by: Bent
+repo: bonzai-backend
+branch: feat/live-api
