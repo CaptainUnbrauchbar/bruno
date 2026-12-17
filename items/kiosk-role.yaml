@@ -1,0 +1,13 @@
+id: kiosk-role
+title: Ansible role kiosk for the touch display (cage, Chromium, loopback proxy with the panel token)
+kind: task
+severity: info
+status: open
+area: server
+next: Role is in the branch feat/kiosk-role of bonzai-backend. Merge it, then on the server run ansible-playbook
+  site.yml --tags kiosk --check --diff against the hand-made setup of 2026-12-17, explain the differences, apply,
+  and reboot once to see the kiosk come up by itself.
+source: owner and lead, conversation of 2026-12-17
+refs:
+- '#40'
+created: '2026-12-17'
