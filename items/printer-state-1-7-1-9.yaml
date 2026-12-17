@@ -5,10 +5,10 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'Three stacked branches in bonzai-backend, one pull request each (base main): feat/printer-state (1.7, the
-  model and the merge as pure functions tested against test/fixtures/printer), feat/printer-mqtt (1.8, connect,
-  pushall, reconnect with a growing delay, reachable since / unreachable since), feat/printer-replay (1.9, the mock
-  printer that replays recordings). 1.8 is confirmed at the printer by the coordinator afterwards.'
+next: 'Pull requests open in bonzai-backend, stacked, base main, not merged: #27 (1.7, feat/printer-state), #28
+  (1.8, feat/printer-mqtt), #29 (1.9, feat/printer-replay); all on top of #26 (the fixtures). Open: the owner merges
+  in order; the coordinator confirms 1.8 at the printer (connect, pushall, reconnect after a dropped connection,
+  the door bit of stat); afterwards todo done with the PR numbers.'
 when: now; the recordings of PR 26 are the test data
 source: docs/DEVELOPMENT_PLAN.md of bonzai-backend, section 6, phase 1
 refs:
