@@ -282,12 +282,11 @@ Findings (2026-12-16, spike B on the server, Debian 13 and Node 24; the findings
   about 1.8 Mbit/s, passed through without transcoding; WebRTC and MSE are both smooth with minimal delay in the
   browser. The load of go2rtc on the N150: about 3 % of one core idle, 4 % with one viewer, 6 % with two; 40 MB of
   memory. The report names the stream address itself (`ipcam.rtsp_url`).
-- **Unexplained:** during the print the reports carried `ledctrl` answers with `fail` for `chamber_light2` and
-  `column_light`. We did not send them; the source is unknown.
+- **Unexplained (resolved 2026-12-17/18):** during the print the reports carried `ledctrl` answers with `fail` for
+  `chamber_light2` and `column_light`. The plate-detection spike showed these come from the P2S's own camera
+  subsystem (`sequence_id` `"2209"`) switching chamber lights on before `M972` checks.
 - **Still open:** `extrusion_cali_sel` with a K profile of a third-party spool (and whether `cali_idx` -1 can be set
-  back), a plate-check mismatch with a file actually sliced for another plate (screen text, `print_error`, `hms`),
-  whether the `md5` is needed, what the screen says during pause, resume and stop, a second plate to confirm
-  `device.plate`.
+  back), whether the `md5` is needed, what the screen says during pause, resume and stop.
 
 Findings (2026-12-16/17, run 2 of spike B; the recordings are on the server, unscrubbed):
 
@@ -311,11 +310,35 @@ Findings (2026-12-16/17, run 2 of spike B; the recordings are on the server, uns
   the screen refuses a manual re-read. `tray_is_bbl_bits` mirrors `tray_read_done_bits` and is 1 for third-party
   spools too, so only a non-zero `tag_uid` or `tray_uuid` tells a Bambu spool. Our NTAG215 tag on the flange is
   invisible to the AMS in both orientations (0 and 180 degrees): the same as a spool without a tag.
-- **Plate check:** `xcam.buildplate_marker_detector` is a plain on/off checkbox on the screen. A start with
-  `--bed-type cool_plate` for a file sliced for a textured PEI plate ran the printer's plate detection, which
-  answered success with no warning, no pause and no `hms` entry: overriding only `bed_type` in `project_file` does
-  not trigger a mismatch. The report carries the detected plate in `device.plate` (`cur_id` `"P0101"`; one plate
-  seen only).
+- **Plate check (spike B run 2 + plate-detection spike on 2026-12-17/18, three original Bambu plates):**
+  `xcam.buildplate_marker_detector` is a plain on/off checkbox on the screen (`true` here). The camera reads a
+  front-left edge marker and compares it with the plate in the sliced G-code (not `project_file.bed_type`, which
+  explains why run 2's `--bed-type cool_plate` override on a Textured PEI file did not trigger a mismatch).
+  - **Detected `device.plate` values (`tar_id` and `cali2d_id` stayed `""` throughout):**
+    - Textured PEI Plate: `cur_id` `"P0101"`, `base` `4`, `mat` `1`.
+    - Engineering Plate: `cur_id` `"P0501"`, `base` `11`, `mat` `1`.
+    - Cool Plate SuperTack (also tried with a high-contrast sticker on the marker): `cur_id` `"00000"`, `base` `0`,
+      `mat` `0` (not recognised).
+  - **Idle behaviour:** swapping the plate and opening/closing the door while idle never updates `device.plate` on
+    its own.
+  - **Real mismatch (file sliced for Textured PEI, Engineering Plate on the bed):** at `stg_cur` `11` (*Identifying
+    build plate type*) the printer pauses (`gcode_state` `PAUSE`, `mc_print_stage` `"3"`, nozzle target `0`, bed
+    stays heated) and shows `Warning [0500-8051 202917]` (*Build plate mismatch with slicer settings*, buttons *Stop*,
+    *Ignore this Issue*, *Resume – Problem Solved*). **`hms` stays empty (`[]`)**; the code is reported only in
+    `print_error` and `fail_reason` as **`83918929`** (`0x05008051`). Stopping via hold-to-cancel on the touch panel
+    dismisses the popup and cancels cleanly.
+  - **Unrecognised plate (Cool Plate SuperTack):** resets `device.plate` to `cur_id` `"00000"` (`base` `0`, `mat` `0`),
+    pauses at `stg_cur` `11` with `Warning [0500-8062 203817]` (*The print plate marker was not detected*, buttons
+    *Resume – Problem Solved*, *Ignore this Issue*) and `print_error` / `fail_reason` **`83918946`** (`0x05008062`),
+    again with `hms` empty. *Resume* (`command: "resume"`) re-runs detection; *Ignore this Issue* sends
+    **`command: "ignore"`** (clears `print_error`, switches to `RUNNING` within `0.6 s`, moves on to `stg_cur` `4`,
+    leaves `buildplate_marker_detector` `true`).
+  - **Idle detection via `gcode_line`:** the P2S's own detection macro (captured from `source` `3072`) switches
+    `chamber_light` on and runs `G28 A`, `G90`, `M83`, `G1 Z50 F1800`, `M400 P400`, `M972 S19 P1 T50000`. Sending
+    `M972 S19 P1 T50000` alone over MQTT `gcode_line` updates `device.plate` in `2.5 s` only when the bed is already
+    near `Z = 50 mm`; lower down the marker lies outside the camera's field of view and `M972` returns `"00000"`.
+    Sending the full 6-line macro from halfway down homed and updated `device.plate` cleanly (`46 s`, `"00000"` →
+    `"P0501"`), so an idle scan must only ever run when the plate is confirmed `clear`.
 - **External spool:** with the external spool loaded `ams.tray_now` shows `"0"` and `device.extruder.info[0].snow`
   is `65280` (0xFF00). `project_file` with `use_ams` false, `ams_mapping` `[-1]` and `ams_mapping2` `{255, 0}` was
   answered with success, `RUNNING` after 1.5 s; the print ran from the external spool. A start sent during the load
