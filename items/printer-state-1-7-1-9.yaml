@@ -1,0 +1,16 @@
+id: printer-state-1-7-1-9
+title: 'Bridge steps 1.7 to 1.9: the typed printer state model from the reports, the MQTT adapter, the replay of
+  recordings'
+kind: task
+severity: info
+status: open
+area: backend
+next: 'Three stacked branches in bonzai-backend, one pull request each (base main): feat/printer-state (1.7, the
+  model and the merge as pure functions tested against test/fixtures/printer), feat/printer-mqtt (1.8, connect,
+  pushall, reconnect with a growing delay, reachable since / unreachable since), feat/printer-replay (1.9, the mock
+  printer that replays recordings). 1.8 is confirmed at the printer by the coordinator afterwards.'
+when: now; the recordings of PR 26 are the test data
+source: docs/DEVELOPMENT_PLAN.md of bonzai-backend, section 6, phase 1
+refs:
+- '#7'
+created: '2026-12-17'
