@@ -1,0 +1,13 @@
+id: machine-queue-api-ap22
+title: AP-22 (#14) - machine queue API, plate type on bed (B16), file intake and printer observation wiring
+kind: task
+severity: info
+status: open
+area: backend
+next: Add migration 0002 (plate_type + job metadata), queue/plate REST API with OpenAPI schemas and access control,
+  .gcode.3mf intake service, printer-to-queue wiring, tests and docs, then open PR.
+source: development plan phase 2 (AP-22)
+refs:
+- '#14'
+- AP-22
+created: '2026-12-17'
