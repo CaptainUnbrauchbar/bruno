@@ -3,7 +3,7 @@ title: 'Bridge steps 1.7 to 1.9: the typed printer state model from the reports,
   recordings'
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'Pull requests open in bonzai-backend, stacked, base main, not merged: #27 (1.7, feat/printer-state), #28
   (1.8, feat/printer-mqtt), #29 (1.9, feat/printer-replay); all on top of #26 (the fixtures). Open: the owner merges
@@ -22,6 +22,8 @@ source: docs/DEVELOPMENT_PLAN.md of bonzai-backend, section 6, phase 1
 refs:
 - '#7'
 created: '2026-12-17'
-claimed_by: Lasse
-repo: bonzai-backend
-branch: feat/printer-state
+branch: main
+done_at: '2026-12-17T02:38:05+01:00'
+done_by: Ilka
+resolution: 'bonzai-backend PRs 26-29, pinned in PR #72; confirmed at the printer'
+commit: 9740f56962dd2eef821ad4b43a0da915c7dfa054
