@@ -265,8 +265,45 @@ Findings (2026-12-16, spike B on the server, Debian 13 and Node 24; the findings
   memory. The report names the stream address itself (`ipcam.rtsp_url`).
 - **Unexplained:** during the print the reports carried `ledctrl` answers with `fail` for `chamber_light2` and
   `column_light`. We did not send them; the source is unknown.
-- **Still open:** `extrusion_cali_sel`, a start from the external spool, pause, resume and stop, a filament change,
-  spools pushed in (timing, our NFC tag, a Bambu spool), the plate check with a wrong bed type.
+- **Still open:** `extrusion_cali_sel` with a K profile of a third-party spool (and whether `cali_idx` -1 can be set
+  back), a plate-check mismatch with a file actually sliced for another plate (screen text, `print_error`, `hms`),
+  whether the `md5` is needed, what the screen says during pause, resume and stop, a second plate to confirm
+  `device.plate`.
+
+Findings (2026-12-16/17, run 2 of spike B; the recordings are on the server, unscrubbed):
+
+- **Pause, resume, stop:** all three were answered with success. After a pause the state is `PAUSE` within about
+  1.2 s and the nozzle target drops to 40 after 2.5 s while the bed stays heated; after a resume the state is
+  `RUNNING` within 0.8 s and the nozzle target is back at 255 after about 5 s. After a stop the state is `FAILED`
+  within 2.3 s, the heaters go off only after about 18 s, and after about 19 s `mc_percent` and `layer_num` are 0;
+  `print_error` and `fail_reason` then carry 50348044, the code of a stopped print. The filament stays loaded. A
+  transient `hms` entry during the nozzle cleaning stage cleared itself after about a minute.
+- **Filament change on the screen:** the normal load and unload assistant. Unloading slot 0 took about 65 s
+  (`ams_status` 258 to 260, then 0; `tray_now` 255), loading slot 3 about 155 s (261 to 263, then 768).
+  `ams_change_filament` answered success for the unload and `fail` for the load, which went on anyway. The print
+  state stayed `FAILED`.
+- **A spool pushed into a slot:** the tray's `state` runs 10 (empty), 1 or 17 (inserted), 5 or 21 (reading), 27
+  (read; the AMS rotates the spool to estimate the fill level), 11 (ready). A pulled slot is cleared at once. With
+  the extruder empty the read starts about 2.5 s after the push: a third-party spool is done after about 21 s and
+  keeps its manual settings (`tag_uid` zeros, `remain` -1); a Bambu spool is done after about 16 s with `tag_uid`,
+  `tray_uuid` and the filament filled in, `remain` stays -1 while the fill level is estimated and is 73 after about
+  34 s, `state` 11 after about 36 s. While another slot is loaded in the extruder, or while a print runs, no RFID
+  read happens at all: the slot is back with its old settings after about 1 s and `remain` is -1 after a few seconds;
+  the screen refuses a manual re-read. `tray_is_bbl_bits` mirrors `tray_read_done_bits` and is 1 for third-party
+  spools too, so only a non-zero `tag_uid` or `tray_uuid` tells a Bambu spool. Our NTAG215 tag on the flange is
+  invisible to the AMS in both orientations (0 and 180 degrees): the same as a spool without a tag.
+- **Plate check:** `xcam.buildplate_marker_detector` is a plain on/off checkbox on the screen. A start with
+  `--bed-type cool_plate` for a file sliced for a textured PEI plate ran the printer's plate detection, which
+  answered success with no warning, no pause and no `hms` entry: overriding only `bed_type` in `project_file` does
+  not trigger a mismatch. The report carries the detected plate in `device.plate` (`cur_id` `"P0101"`; one plate
+  seen only).
+- **External spool:** with the external spool loaded `ams.tray_now` shows `"0"` and `device.extruder.info[0].snow`
+  is `65280` (0xFF00). `project_file` with `use_ams` false, `ams_mapping` `[-1]` and `ams_mapping2` `{255, 0}` was
+  answered with success, `RUNNING` after 1.5 s; the print ran from the external spool. A start sent during the load
+  purge was refused (`result` FAIL, `reason` "ERROR STATE", `err_code` 84033549); the same start after the purge
+  worked.
+- **Air purification:** with "purify air at print end" on, the state stays `RUNNING` at 64 % for about 3 min
+  (`stg_cur` 66) after the heaters are off, and only then turns `FINISH` at 100 %.
 
 ## Sources
 

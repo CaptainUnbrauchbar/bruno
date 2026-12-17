@@ -152,13 +152,24 @@ found in a check is written back here.
    - The command carries `ams_mapping` (or `use_ams: false` for the external spool) and the options bed levelling,
      flow calibration and timelapse. With a **wrong `ams_mapping`** the printer pauses instead of starting, so the
      mapping comes from the pre-flight check.
+   - **External spool:** `use_ams: false`, `ams_mapping: [-1]`, `ams_mapping2: [{ams_id: 255, slot_id: 0}]` (confirmed
+     by spike B on 2026-12-16/17: accepted, the print ran).
+   - **No start during a filament load:** a `project_file` sent while a load purge was still running was refused
+     with `result` FAIL, `reason` "ERROR STATE" (confirmed by spike B on 2026-12-16/17); the same start worked once
+     the purge was over (`ams.ams_status` 768).
    - Raw `.gcode` (`gcode_file`) is not used: current firmware often ignores it, and it has no AMS mapping.
    - Single G-code lines: `gcode_line`, admin only. Skip objects: `skip_objects` with the object IDs from
      `Metadata/slice_info.config`.
    - *Check: AP-01 (one start with the AMS, one with the external spool).*
 5. **AMS, external spool and filament data**
    - The AMS's RFID reader accepts only signed Bambu tags (RSA-2048) and ignores others (`tag_uid` stays empty).
-     Third-party spools are identified only by the NFC reader on the server.
+     Third-party spools are identified only by the NFC reader on the server. Confirmed by spike B on 2026-12-16/17:
+     our NTAG215 tag on a spool's flange is invisible to the AMS, in both orientations.
+   - **Telling a Bambu spool from another in the reports:** a non-zero `tag_uid` (and `tray_uuid`) does.
+     `tray_is_bbl_bits` does not: it mirrors `tray_read_done_bits` and is 1 for third-party spools too (confirmed by
+     spike B on 2026-12-16/17).
+   - **External spool in the reports:** `ams.tray_now` shows `"0"` while it is loaded; `device.extruder.info[0].snow`
+     `65280` (0xFF00) identifies it (confirmed by spike B on 2026-12-16/17).
    - **`ams_filament_setting`** writes a slot. Its fields: `ams_id`, `tray_id`, `tray_info_idx`, `tray_color`
      (`RRGGBBAA`), `nozzle_temp_min`, `nozzle_temp_max`, `tray_type`. Nothing else.
    - **`tray_info_idx` is the Bambu filament ID** (for example `GFL99`, generic PLA). Without a matching ID printer
@@ -192,10 +203,14 @@ found in a check is written back here.
    - **Which plate lies on the bed** (textured PEI, smooth PEI …) is a second fact the bridge keeps per printer,
      next to the plate state. A person sets it on the touch panel (module 6); the bridge cannot read it. The P2S
      checks the plate itself at the start of a print – its chamber camera reads a marker that the newer plates
-     carry – but no field of its reports is known that says which plate it saw. The fact is unset until someone
+     carry. Spike B on 2026-12-16/17 saw the plate it detected in its reports (`device.plate`, `cur_id` `"P0101"`),
+     for one plate only: a finding to verify with a second plate, not yet a design (the open question is whether the
+     bridge may then read the plate instead of asking for it). The fact is unset until someone
      sets it and survives a restart. Setting it leaves the plate state as it is. It is not a confirmation: nothing
      but the confirmation above sets `clear`. And it takes none away: a plate that was `clear` stays `clear`,
      because a plate that was just laid on the bed is empty.
+   - Overriding only `bed_type` in `project_file` raised no warning and no error, although the printer's plate
+     detection ran (spike B, 2026-12-16/17); the file itself was sliced for another plate.
    - *Check: AP-22, with a test for every transition; AP-01 for what the printer's own plate check reports.*
 8. **NFC reader and tags**
    - **ACR1552U** over USB and PC/SC on the server. No other reader, no second driver (no PN532). The owner's
