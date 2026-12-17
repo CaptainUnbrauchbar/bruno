@@ -1,0 +1,14 @@
+id: threemf-parser-ap20
+title: AP-20 (#12) - parse .gcode.3mf files (plates, thumbnail, time, weight, filaments, objects, nozzle, printer
+  model, plate type, md5)
+kind: task
+severity: info
+status: open
+area: backend
+next: Implement random-access .gcode.3mf parser with yauzl and fast-xml-parser, fix canonical plate types (B7, B16),
+  add tests and docs, and open PR.
+source: development plan phase 2 (AP-20)
+refs:
+- '#12'
+- AP-20
+created: '2026-12-17'
