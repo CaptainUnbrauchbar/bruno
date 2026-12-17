@@ -52,6 +52,3 @@ refs:
 - orca-plugin-spike
 - bonzai-backend PR 24
 created: '2026-12-17'
-claimed_by: Ole
-repo: bonzai-backend
-branch: feat/orca-plugin-spike
