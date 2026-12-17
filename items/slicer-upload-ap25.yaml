@@ -12,3 +12,6 @@ refs:
 - '#17'
 - AP-25
 created: '2026-12-17'
+claimed_by: Arne
+repo: bonzai-backend
+branch: feat/slicer-upload
