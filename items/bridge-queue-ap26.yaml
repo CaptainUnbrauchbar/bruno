@@ -13,3 +13,6 @@ refs:
 - '#18'
 - AP-26
 created: '2026-12-17'
+claimed_by: Arne
+repo: printing-queue-app
+branch: feat/bridge-queue
