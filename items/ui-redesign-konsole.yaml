@@ -4,8 +4,8 @@ kind: task
 severity: info
 status: open
 area: docs
-next: 'On main and pinned (printing-queue-app #49-#51, umbrella #62 docs, #63 pin); not released, v1.3.1 still shows
-  Werkbank. Open: the release when the owner says so; the inventory texts in the same style (section Texts of docs/DESIGN.md).'
-when: the owner asks for the release, or someone works on the inventory texts
+next: 'Released in v1.4.0 on 2026-12-17 (printing-queue-app PR 52, tag v1.4.0). Open: the inventory texts in the
+  same style (section Texts of docs/DESIGN.md).'
+when: someone works on the inventory texts
 source: owner, conversation of 2026-12-16
 created: '2026-12-16'
