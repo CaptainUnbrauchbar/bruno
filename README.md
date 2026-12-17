@@ -63,7 +63,7 @@ node scripts/check-links.mjs           # relative links in the Markdown files re
 - [docs/SETUP.md](docs/SETUP.md) – setup guide: printer, server with Debian, router (a draft, not yet tried on the
   hardware)
 - [docs/HARDWARE.md](docs/HARDWARE.md) – the hardware: what each device needs, open questions, findings
-- [docs/DESIGN.md](docs/DESIGN.md) – the visual design of the app and the touch panel (“Konsole”): colours, type, texts,
+- [docs/DESIGN.md](docs/DESIGN.md) – the visual design of the app, the touch panel and the device page (“Konsole” in the OrcaSlicer look): colours, type, texts,
   building blocks, screens
 - [server/README.md](server/README.md) – installing Debian on the server with the answer file
   [server/preseed.cfg](server/preseed.cfg)
