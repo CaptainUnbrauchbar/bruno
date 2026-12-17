@@ -1,0 +1,15 @@
+id: plate-detection-pwa
+title: Show build plate warnings with ignore action and idle plate scan in the app
+kind: task
+severity: info
+status: open
+area: queue-app
+next: 'Use the new bridge snapshot fields (`print_error`, `detected_plate_id`, `detected_plate_type`) and endpoints
+  (`POST /api/printer/ignore`, `POST /api/plate/detect`) in printing-queue-app: surface paused build-plate warnings
+  (`0500-8051` mismatch, `0500-8062` unread marker) with an "Ignore issue" button, and offer "Detect plate" plus
+  the last camera-detected plate hint in the plate picker when the printer is idle and `plate.state === "clear"`.'
+source: owner, 2026-12-18
+refs:
+- '#22'
+- '#24'
+created: '2026-12-18'
