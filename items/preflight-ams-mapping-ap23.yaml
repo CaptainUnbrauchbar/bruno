@@ -4,8 +4,8 @@ kind: task
 severity: info
 status: open
 area: backend
-next: Implement pure pre-flight checks and material/colour AMS mapping (ignoring slicer filament ids), expose nozzle_diameter
-  in printer reading, document mapping rule in ARCHITECTURE.md, add tests and open PR.
+next: 'PR #37 open on feat/preflight-ams-mapping (npm run check green: 28 files / 1010 tests). Review and merge
+  PR #37 to main (alongside PR #36 AP-22 and AP-21), then proceed with AP-24 (#16).'
 source: development plan phase 2 (AP-23)
 refs:
 - '#15'
