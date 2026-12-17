@@ -1,0 +1,13 @@
+id: preflight-ams-mapping-ap23
+title: AP-23 (#15) - pre-flight check and AMS mapping as pure, tested functions
+kind: task
+severity: info
+status: open
+area: backend
+next: Implement pure pre-flight checks and material/colour AMS mapping (ignoring slicer filament ids), expose nozzle_diameter
+  in printer reading, document mapping rule in ARCHITECTURE.md, add tests and open PR.
+source: development plan phase 2 (AP-23)
+refs:
+- '#15'
+- AP-23
+created: '2026-12-17'
