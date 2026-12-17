@@ -1,0 +1,15 @@
+id: server-ops-1-11-1-12
+title: Ansible roles for Node, the bridge service, Tailscale Serve, backup and go2rtc (steps 1.11 and 1.12)
+kind: task
+severity: info
+status: open
+area: server
+next: Roles node, bridge, tailscale_serve, backup and go2rtc in bonzai-backend deploy/ansible with decisions B10
+  and B11, the camera access decision in docs/ARCHITECTURE.md, the operator's steps in docs/SETUP.md of the main
+  repository; then the coordinator applies the playbook to the server after the review
+when: now
+source: development plan of bonzai-backend, section 6, phase 1, steps 1.11 (AP-13) and 1.12 (AP-15)
+refs:
+- '#9'
+- '#11'
+created: '2026-12-17'
