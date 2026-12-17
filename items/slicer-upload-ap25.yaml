@@ -2,7 +2,7 @@ id: slicer-upload-ap25
 title: 'AP-25 (#17) - OrcaSlicer upload endpoint (OctoPrint subset: /api/version, /api/files/local)'
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'PR #40 open on feat/slicer-upload (33 test files / 1214 tests passed). Needs review, merge to main, and live
   test from OrcaSlicer 2.5.4 against the server.'
@@ -11,6 +11,9 @@ refs:
 - '#17'
 - AP-25
 created: '2026-12-17'
-claimed_by: Arne
 repo: bonzai-backend
-branch: feat/slicer-upload
+branch: review/print-control
+done_at: '2026-12-17T18:10:03+01:00'
+done_by: Ilka
+resolution: 'bonzai-backend PR #40 (2026-12-17); follow-ups in queue-runner-start'
+commit: aa904ce
