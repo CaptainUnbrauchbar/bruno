@@ -3,7 +3,7 @@ title: Every job carries its pre-flight result (blockers, warnings, mapping); a 
   re-runs it
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'Contract for the app (AP-26, Antigravity builds against it): job.preflight_result = null | { phase, status,
   checked_at, blockers [{code, scope, message}], warnings [{code, scope, message}], print_mapping | null }, messages
@@ -15,6 +15,9 @@ refs:
 - '#18'
 - '#14'
 created: '2026-12-17'
-claimed_by: Ilka
 repo: bonzai-backend
 branch: feat/job-preflight-result
+done_at: '2026-12-17T18:38:56+01:00'
+done_by: Ilka
+resolution: 'PR #42'
+commit: 8f058eccf64857985975aeabc97530067af083c6
