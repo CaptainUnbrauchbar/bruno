@@ -5,25 +5,13 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'Chosen by the owner on 2026-12-17 (way 1 of two). In OrcaSlicer 2.5.4 a Bambu printer preset with a third-party
-  print host shows the native Bambu Device tab only while the print host''s "Device UI" field (print_host_webui)
-  is empty (PresetBundle::use_bbl_device_tab); when it is set, the Device tab becomes a web view of that URL (MainFrame::show_device,
-  load_printer_url), and PrinterWebView adds the preset''s API key as an X-API-Key header to the page''s requests.
-  So the bridge serves one page - print status and the live camera (go2rtc, WebRTC), in the design of the app -
-  and the owner enters its URL as "Device UI". No Bambu plug-in, no change to OrcaSlicer. Way 2 (the printer agent
-  of spike E2 filling the native Device tab) was not chosen - the native camera needs Bambu''s own library, and
-  the tab''s control buttons would bypass the bridge''s rules. Open - which token the page uses (the OrcaSlicer
-  upload key may only upload today; same question as bridge-orca-preset-per-slot); whether the native AMS sync of
-  spike E2 still works while "Device UI" is set (check in the live test of orca-plugin-printer-agent-spike, once
-  with and once without); read-only page, no control buttons unless they go through the bridge''s rules. Confirmed
-  in the live test of 2026-12-17: "Device UI" turns the Device tab into a web view (seen); the top-level page load
-  carries no key, while the page''s own requests get X-API-Key; and the native AMS sync keeps working with "Device
-  UI" set. So the bridge serves the page itself without a token and accepts X-API-Key for a read-only key on the
-  data and camera requests. Camera relay (camera-relay-route, 2026-12-17): GET /api/camera, POST /api/camera/live/ticket
-  and the WebSocket GET /api/camera/live are for admin and panel only; the slicer token may not watch yet. This
-  page decides which key it gets (the read-only key above): add that kind to WATCHERS in src/routes/camera.ts and
-  to test/access.test.ts. A web view can send X-API-Key on the ticket request, not on the WebSocket, so the page
-  fetches a ticket first like the app.'
+next: 'Built on branch feat/orca-device-page of bonzai-backend (2026-12-17, not pushed) - GET /device (read-only
+  page, no token), X-API-Key accepted beside Authorization (both headers must carry the same token), the slicer
+  kind may read the printer and watch the camera (docs/ARCHITECTURE.md, ''Device page''). Open - try it in OrcaSlicer
+  on the server: APP_ORIGINS gets https://<server>.<tailnet>.ts.net, the bridge''s printer preset gets the slicer
+  token as API key and https://<server>.<tailnet>.ts.net/device as Device UI; check that WebRTC plays in WebView2
+  (go2rtc port 8555 from the desktop) and that MSE takes over where it does not; check the look in OrcaSlicer''s
+  dark mode.'
 when: the bridge has the printer's real state (phase 1, AP-11/AP-12) and the camera runs as a service (AP-15)
 source: the owner's question of 2026-12-17 - status and camera in OrcaSlicer without Bambu's network plug-in
 refs:
