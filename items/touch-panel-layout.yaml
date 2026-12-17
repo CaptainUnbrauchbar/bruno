@@ -1,0 +1,14 @@
+id: touch-panel-layout
+title: Touch panel layout for the 8 inch display (AP-45)
+kind: task
+severity: info
+status: open
+area: backend
+next: 'Facts from the display tried on 2026-12-17: landscape 1280x800 at output scale 1.5 (about 853x533 CSS pixels),
+  8 inch, capacitive 10-point touch mapped 1:1, no keyboard, the design of docs/DESIGN.md (dark values), large touch
+  targets, no text input. Until the panel page exists the display shows the device page (/device) through the kiosk
+  proxy. The scale is kiosk_scale of the kiosk role. Blanking or dimming at night is open (see docs/HARDWARE.md).'
+source: owner, conversation of 2026-12-17
+refs:
+- '#40'
+created: '2026-12-17'
