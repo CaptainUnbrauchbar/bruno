@@ -2,7 +2,7 @@ id: ftps-upload-ap21
 title: AP-21 (#13) - FTPS upload to the printer USB stick (basic-ftp, implicit TLS, verify size, cleanup)
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'PR #38 open on feat/ftps-upload (27 test files / 989 tests passed). Needs review, merge to main, and confirmation
   at the real printer.'
@@ -11,6 +11,9 @@ refs:
 - '#13'
 - AP-21
 created: '2026-12-17'
-claimed_by: Arne
 repo: bonzai-backend
-branch: feat/ftps-upload
+branch: review/print-control
+done_at: '2026-12-17T18:10:00+01:00'
+done_by: Ilka
+resolution: 'bonzai-backend PR #38, merged after review fixes (2026-12-17)'
+commit: f8e7cd5
