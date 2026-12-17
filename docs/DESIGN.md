@@ -86,7 +86,8 @@ GitHub `OrcaSlicer/OrcaSlicer`, main) and the theme of its own web dialogs (`res
 | Track | `#DFDFDF` | `#3E3E45` | progress and toggle track |
 | Rail | `#3B4446` (active `#4B5659`) | `#1B1B1E` (active `#2C2C31`) | navigation rail and tab bar, dark in both modes |
 | Rail text | `#FFFFFF`, muted `#C4C8C9` | `#EFEFF0`, muted `#B3B3B5` | |
-| Rail accent / mark | `#5FCDC1` / `#26A69A` | `#4DB6AC` / `#26A69A` | figures on the rail / the active-entry bar |
+| Rail accent / mark | `#80DBD1` / `#26A69A` | `#4DB6AC` / `#26A69A` | figures on the rail / the active-entry bar |
+| Rail states | ok `#62E294`, warn `#F5C470`, bad `#FFBAB4` | ok `#37C871`, warn `#F0B45A`, bad `#FF7B72` | state words and counts on the rail; light values lighter than the page's so they keep 4.5:1 on the active entry |
 
 - **One accent: OrcaSlicer's teal.** Orca's `#009688` carries white text at only 3.7:1, so filled controls use the
   next darker step (`#00786F` light, Orca's own `#00675B` dark) and `#009689` stays for non-text marks (progress,
@@ -116,7 +117,7 @@ GitHub `OrcaSlicer/OrcaSlicer`, main) and the theme of its own web dialogs (`res
 | Field border on surface (non-text, ≥ 3) | 3.2 | 3.2 |
 | Mark on surface (non-text) | 3.7 | 3.7 |
 | Focus ring on ground (non-text) | 3.3 | 5.2 |
-| Rail: text / muted / accent | 8.7 / 5.9 / 5.2 | 15.0 / 8.2 / 7.0 |
+| Rail: text / muted / accent | 8.7 / 5.9 / 6.2 (4.7 on the active entry) | 15.0 / 8.2 / 7.0 |
 
 Text meets 4.5:1 against its ground in both modes, labels included; colours that must be told apart also differ in
 lightness. Card hairlines (1.4–1.6:1) are decorative: cards differ from the ground by tone too.
