@@ -4,15 +4,15 @@ kind: task
 severity: info
 status: open
 area: backend
-next:
-  Implemented on bonzai-backend:feat/touch-panel (commit af2cd1c): GET /panel (public/panel/), dark Konsole layout
-    for 853x533 CSS px (kiosk_scale 1.5), EN/DE, deliberate 2-step plate clearance + outcome, plate picker, pause/resume,
-    1.5 s hold-to-cancel, chamber light, AMS + next job with pre-flight re-check; kiosk_url -> /panel?lang=de. npm
-    run check (1402 tests) and Chrome 853x533 live-proxy verification passed; waiting for owner OK to push/open
-    PR and confirm on the real display. Night blanking/dimming remains open (docs/HARDWARE.md).
+next: 'PR #44 open on bonzai-backend (feat/touch-panel, commit af2cd1c): GET /panel (public/panel/), dark Konsole
+  layout for 853x533 CSS px (kiosk_scale 1.5), EN/DE, deliberate 2-step plate clearance + outcome, plate picker,
+  pause/resume, 1.5 s hold-to-cancel, chamber light, AMS + next job with pre-flight re-check; kiosk_url -> /panel?lang=de.
+  Next: owner review/merge PR #44, pin submodule, deploy with --tags bridge,kiosk and verify on the real 8-inch
+  display. Night blanking/dimming remains open (docs/HARDWARE.md).'
 source: owner, conversation of 2026-12-17
 refs:
 - '#40'
+- bonzai-backend PR 44
 created: '2026-12-17'
 claimed_by: Tessa
 repo: bonzai-backend
