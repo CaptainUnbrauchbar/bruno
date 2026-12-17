@@ -2,7 +2,7 @@ id: bridge-queue-ap26
 title: AP-26 (#18) - Bridge print queue and plate clearance in the app
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: 'printing-queue-app PR #56 open (feat/bridge-queue): AP-26 print queue tab, plate clearance sheet, authenticated
   thumbnails, preflight_result + /preflight support, 794 tests + browser verified; awaiting lead review & merge.'
@@ -11,6 +11,9 @@ refs:
 - '#18'
 - AP-26
 created: '2026-12-17'
-claimed_by: Arne
 repo: printing-queue-app
-branch: feat/bridge-queue
+branch: review/bridge-queue
+done_at: '2026-12-17T19:27:49+01:00'
+done_by: Ilka
+resolution: 'printing-queue-app PR #56 after review fixes; released as v1.6.0 (2026-12-17)'
+commit: a73860f
