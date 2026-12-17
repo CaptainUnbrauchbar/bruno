@@ -13,3 +13,6 @@ refs:
 - '#9'
 - '#11'
 created: '2026-12-17'
+claimed_by: Svea
+repo: bonzai-backend
+branch: feat/server-ops
