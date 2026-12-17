@@ -2,7 +2,7 @@ id: live-api-1-10
 title: Step 1.10 (AP-12) - the printer snapshot over REST and its changes over a WebSocket, throttled (B4, B5)
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: A WebSocket route that sends the snapshot first and then its changes, throttled, with a heartbeat; a short-lived
   single-use ticket over REST for browsers; origin check on the handshake; a cap on connections; a clean close at
@@ -11,6 +11,8 @@ source: docs/DEVELOPMENT_PLAN.md of bonzai-backend, section 6, phase 1, step 1.1
 refs:
 - '#8'
 created: '2026-12-17'
-claimed_by: Bent
-repo: bonzai-backend
-branch: feat/live-api
+branch: main
+done_at: '2026-12-17T03:15:31+01:00'
+done_by: Ilka
+resolution: 'bonzai-backend PR 30, pinned in PR #74'
+commit: dfc1308f5e8e602670f9e9c7921e71292f2bd0f6
