@@ -2,7 +2,7 @@ id: ansible-role-node
 title: Ansible role for Node.js on the server, replacing the hand-installed Node 24 in /opt/node
 kind: task
 severity: info
-status: open
+status: done
 area: server
 next: Write the role (step 1.11, decision B10 - package source or official archive with a pinned checksum); on the
   server remove /opt/node and its links in /usr/local/bin, run the role, check that the spikes still run
@@ -10,6 +10,8 @@ source: server setup on 2026-12-16 - Node 24.24.0 installed by hand from the nod
 refs:
 - '#9'
 created: '2026-12-16'
-claimed_by: Svea
-repo: bonzai-backend
-branch: feat/server-ops
+branch: docs/setup-applied
+done_at: '2026-12-17T03:23:14+01:00'
+done_by: Ida
+resolution: bonzai-backend PR 31, applied to the server on 2026-12-17
+commit: dfc1308f5e8e602670f9e9c7921e71292f2bd0f6
