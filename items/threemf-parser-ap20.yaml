@@ -3,7 +3,7 @@ title: AP-20 (#12) - parse .gcode.3mf files (plates, thumbnail, time, weight, fi
   model, plate type, md5)
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'PR #35 open on feat/threemf-parser (npm run check green: 26 files / 981 tests). Review and merge PR #35 to
   main, then mark done and proceed with step 2: AP-22 (#14) machine queue API and wiring. Optional local check:
@@ -13,6 +13,8 @@ refs:
 - '#12'
 - AP-20
 created: '2026-12-17'
-claimed_by: Arne
-repo: bonzai-backend
-branch: feat/threemf-parser
+branch: main
+done_at: '2026-12-17T16:37:16+01:00'
+done_by: Arne
+resolution: 'PR #35'
+commit: 062446279c9c763579668467ee97cc98d037cc91
