@@ -5,8 +5,9 @@ kind: task
 severity: info
 status: open
 area: backend
-next: Implement random-access .gcode.3mf parser with yauzl and fast-xml-parser, fix canonical plate types (B7, B16),
-  add tests and docs, and open PR.
+next: 'PR #35 open on feat/threemf-parser (npm run check green: 26 files / 981 tests). Review and merge PR #35 to
+  main, then mark done and proceed with step 2: AP-22 (#14) machine queue API and wiring. Optional local check:
+  run parseThreeMf against real OrcaSlicer 2.5.4 .gcode.3mf exports (single/multi-plate, multi-filament).'
 source: development plan phase 2 (AP-20)
 refs:
 - '#12'
