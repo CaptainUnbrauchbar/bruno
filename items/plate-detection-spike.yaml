@@ -1,0 +1,53 @@
+id: plate-detection-spike
+title: 'Spike at the printer: can the bridge use the P2S''s own build plate detection (mismatch check, detected
+  plate type)?'
+kind: task
+severity: info
+status: open
+area: hardware
+evidence: "Desk research 2026-12-17 (owner's question: was the plate detection test of spike B flawed?):\n- Spike\
+  \ B's plate check was not conclusive. send.ts --bed-type cool_plate only changed bed_type in project_file; the\n\
+  \  file was sliced for Textured PEI and a Textured PEI plate lay on the bed, so file and plate matched. Forum\
+  \ users say\n  the printer compares the detected plate with the plate set in the slicer (the G-code), not with\
+  \ project_file's\n  bed_type - which explains the \"success, no warning\" of spike B.\n- Every one of 5512 recorded\
+  \ reports (test/fixtures/printer, idle, printing, paused, failed) carries the same\n  device.plate = {\"base\"\
+  :4,\"cali2d_id\":\"\",\"cur_id\":\"P0101\",\"mat\":1,\"tar_id\":\"\"}. Guess, unverified: cur_id = the\n  detected\
+  \ plate (P0101 = the owner's Textured PEI?), tar_id = the expected plate (always empty so far), base/mat\n  unknown.\
+  \ Not known whether cur_id changes while idle after a plate swap.\n- OrcaSlicer 2.5.4's P2S start G-code runs\
+  \ \"M972 S19 P0 T5000 ;plate type detection\" at every start (after homing);\n  \";M1002 set_flag build_plate_detect_flag=1\"\
+  \ is commented out: the firmware sets the flag (screen switch\n  xcam.buildplate_marker_detector, true on this\
+  \ printer).\n- Forum (user reports, not official): the camera reads a code on the plate; at first the P2S recognised\
+  \ only Textured\n  PEI, later updates more (Supertack); older and third-party plates often not; on a mismatch\
+  \ a warning, the user can\n  continue/ignore; detection can be switched off in the print options. Sources:\n \
+  \ forum.bambulab.com/t/p2s-only-identifies-the-textured-pei-buildplate/213570,\n  forum.bambulab.com/t/the-current-build-plate-is-not-the-same-as-in-g-code/36736,\n\
+  \  forum.bambulab.com/t/build-plate-detection/206297\n- Not the same topic: spike D's command-line problem (--curr_bed_type\
+  \ invalid, --curr-bed-type works) is about\n  slicing on the server (to-do spike-d-plate-type-correction).\n"
+next: "With the owner at the printer (about 30 min). Before: note which plates the owner has (type, generation,\
+  \ code on the\nrear tab yes/no). Record raw MQTT on the server the whole time (spikes: node printer/record.ts\
+  \ --label plate-detect,\nCtrl+C at the end); the bridge stays connected (check that the P2S accepts both clients).\n\
+  1. Mismatch through the real path (also the first print from afar): slice a small part (a few minutes) in OrcaSlicer\n\
+  \   for another plate than the one on the bed (e.g. Smooth PEI / High Temp while Textured PEI lies there), upload\
+  \ it to\n   the bridge. In the app set the bridge's plate type to the FILE's plate (simulates a person's wrong\
+  \ setting, else\n   the pre-flight blocks plate_type_mismatch), run the pre-flight again, release, confirm the\
+  \ plate clear. Watch and\n   record: does the printer pause, the screen text (photo), hms entries, print_error,\
+  \ gcode_state, stg_cur, and\n   device.plate (cur_id, tar_id, base, mat) before, during and after the check; what\
+  \ the bridge/queue shows (job\n   PAUSED? live view). Then stop (or resume once to see that it prints), and set\
+  \ the bridge's plate type back.\n2. Second plate (if there is one): lay it on, watch the reports 1-2 min without\
+  \ printing (does cur_id/base/mat change\n   while idle?). Then start a tiny print sliced for it and note cur_id/base/mat\
+  \ for that plate -> table cur_id ->\n   plate type. Repeat for each plate the owner has.\n3. Optional, only after\
+  \ 1 and 2: whether detection can be triggered while idle - send \"M972 S19 P0 T5000\" as a\n   gcode_line (spikes\
+  \ send.ts has no such command yet; ask first, unknown whether the toolhead moves, home first?).\nThen write the\
+  \ findings into docs/HARDWARE.md (Printer, Plate check), spikes/README.md (spike B plate check row,\ncorrect the\
+  \ conclusion) and docs/PROJECT_SCOPE.md 4/7 (the open question \"may the bridge read the plate\"), and\ndecide\
+  \ with the owner: (a) the printer's mismatch pause as a safety net the bridge shows (hms text in the app/panel),\n\
+  (b) the bridge takes the plate type from cur_id (when fresh) and the manual setting stays as fallback, or both.\
+  \ That\ndecision shapes preflight-auto-recheck and plate-confirm-and-start.\n"
+source: owner, 2026-12-17 (printer busy for about 1 h; test later the same day)
+refs:
+- '#14'
+- '#15'
+- printer-spike-b-writeup
+- spike-d-plate-type-correction
+- preflight-auto-recheck
+- plate-confirm-and-start
+created: '2026-12-17'
