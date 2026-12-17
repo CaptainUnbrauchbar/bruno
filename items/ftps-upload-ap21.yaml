@@ -1,0 +1,14 @@
+id: ftps-upload-ap21
+title: AP-21 (#13) - FTPS upload to the printer USB stick (basic-ftp, implicit TLS, verify size, cleanup)
+kind: task
+severity: info
+status: open
+area: backend
+next: Implement FTPS upload adapter with basic-ftp (implicit TLS 990, session reuse, no SNI, stick root only, streamed
+  with progress, free-space check from report, size verification, safe cleanup of old bridge files) plus mock adapter,
+  fake implicit-FTPS test server, en/de errors and docs, then open PR.
+source: development plan phase 2 (AP-21)
+refs:
+- '#13'
+- AP-21
+created: '2026-12-17'
