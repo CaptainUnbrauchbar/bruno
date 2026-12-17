@@ -1,0 +1,26 @@
+id: nfc-service-ap30
+title: NFC service in the bridge (AP-30 + AP-31) - tag placed/removed with UID, OpenSpool read and write, mock,
+  live events
+kind: task
+severity: info
+status: open
+area: backend
+next: 'Build in bonzai-backend (one PR): NfcService on nfc-pcsc (spike C showed it builds on Debian with Node 24),
+  the
+
+  contactless slot chosen by name ("PICC"), survives unplugging; events tag placed/removed with UID, tag kind
+
+  (openspool, empty NTAG, foreign, unreadable) and the parsed OpenSpool data; a write request ("write this OpenSpool
+
+  record onto the next tag", read back, never lock); GET state and the events on the live API; a mock for
+
+  MOCK_HARDWARE and tests. The spool flow (AP-32/33/35) builds on it; its open decisions do not change this layer.
+
+  '
+when: now (owner, 2026-12-18)
+source: owner, conversation of 2026-12-18 ("mit dem NFC reader anfangen")
+refs:
+- '#20'
+- '#21'
+- '#3'
+created: '2026-12-18'
