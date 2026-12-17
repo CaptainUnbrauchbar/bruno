@@ -1,0 +1,14 @@
+id: plate-confirm-and-start
+title: Confirm the plate clear and start a chosen job in one step in the app
+kind: task
+severity: info
+status: open
+area: queue-app
+next: 'Owner wish 2026-12-17: in the "plate is clear" sheet pick a queued job whose pre-flight passed (or only confirm
+  the plate). The app releases the job first; a refusal shows the blockers and leaves the plate unconfirmed; then
+  it confirms the plate and the bridge starts the job at once. When a job is released already, the sheet names it
+  as today.'
+source: owner, 2026-12-17
+refs:
+- '#18'
+created: '2026-12-17'
