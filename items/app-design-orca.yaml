@@ -13,3 +13,6 @@ refs:
 - ui-design-like-orcaslicer
 - orca-device-tab-page
 created: '2026-12-17'
+claimed_by: Tilo
+repo: printing-queue-app
+branch: feat/design-orca
