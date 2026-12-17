@@ -4,9 +4,8 @@ kind: task
 severity: info
 status: open
 area: backend
-next: Implement MQTT command builders (project_file, pause, resume, stop, print_speed, ledctrl), MQTT publish transport,
-  report-confirmed PrinterControlService with safety rules, HTTP control routes behind allow(...), mock support,
-  en/de errors, fake-printer MQTT tests and docs, then open PR.
+next: 'PR #39 open on feat/print-control (28 test files / 1029 tests passed). Needs review, merge to main, end-to-end
+  queue dispatcher wiring once PRs #36-#38 are merged, and confirmation at the real printer.'
 source: development plan phase 2 (AP-24)
 refs:
 - '#16'
