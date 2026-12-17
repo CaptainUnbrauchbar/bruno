@@ -1,0 +1,21 @@
+id: queue-runner-start
+title: The queue runner - a released job goes through pre-flight (phase start), the FTPS upload and project_file
+  to the printer
+kind: task
+severity: info
+status: open
+area: backend
+next: 'After bonzai-backend PRs 38 (AP-21) and 39 (AP-24) are on main: when the queue decides "start" for a released
+  job, run the pre-flight in phase start against the current snapshot, upload the file with the FTPS adapter (pass
+  the printer busy state and the active file; a fresh free-space value only), send project_file through AP-24 startPrint
+  with the mapping of that pre-flight and a task_id the printer echoes, and let the queue wiring follow STARTING
+  -> PRINTING. Also from the review of PR 40 (M1): re-run the release pre-flight when a job is released (or a route
+  to re-check it), store the release mapping for the comparison at the start (ARCHITECTURE item 7); L1: a disk error
+  during an upload is answered as 400 "could not be read" (multipart.ts) - rethrow non-AppError errors so they become
+  a logged 500. Confirm the whole path at the printer with the owner.'
+source: reviews of PRs 38, 39 and 40, 2026-12-17
+refs:
+- '#16'
+- '#17'
+- '#13'
+created: '2026-12-17'
