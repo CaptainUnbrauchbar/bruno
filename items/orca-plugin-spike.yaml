@@ -3,7 +3,7 @@ title: Spike E - an OrcaSlicer Python plug-in sets the filament list of the brid
   data of the bridge, live
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'Superseded by orca-plugin-printer-agent-spike (spike E2) for the live test of 2026-12-17: E2 includes this
   script capability, and E''s own preset sync was not tried separately. Done together with E2 when bonzai-backend
@@ -13,3 +13,8 @@ source: the owner's wish of 2026-12-16 - the filament list in OrcaSlicer follows
 refs:
 - '#64'
 created: '2026-12-16'
+branch: main
+done_at: '2026-12-17T01:48:26+01:00'
+done_by: Ilka
+resolution: bonzai-backend PR 24 (merged); its live test was done through spike E2
+commit: c80f0690054c20ad2ecfbd11132ce742e7d163b7
