@@ -1,0 +1,18 @@
+id: ap24-start-rules-from-reviews
+title: AP-24 must follow the start rules found in the reviews of AP-22 and AP-23
+kind: task
+severity: info
+status: open
+area: backend
+next: 'For the print start (AP-24, #16): send project_file only when the pre-flight result is passed in phase start
+  (it returns print_mapping even when blocked); compare the mapping with the one at release and block when it differs;
+  pass as task_id the string the printer echoes, so the queue wiring recognises its own print; confirm at the printer
+  how the P2S reports task_id/subtask_name for prints started from its screen, whether it accepts an ams_mapping
+  shorter than the project''s filament count, the padding {255,255} for unused filaments in ams_mapping2, [-1] for
+  an external-spool print of a file whose filament id is not 1, and the AMS HT index. Owner decision pending: two
+  identical spools block as ambiguous today; in spike E the owner said the bridge may pick the fuller one.'
+source: reviews of PR 36 and PR 37, 2026-12-17
+refs:
+- '#16'
+- '#15'
+created: '2026-12-17'
