@@ -3,7 +3,7 @@ title: Bridge route that relays go2rtc's WebSocket for the one camera stream, be
   check
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'Decided in step 1.12 (docs/ARCHITECTURE.md, "Camera"): the app reaches the camera only through the bridge.
   A WebSocket route (name to be fixed, e.g. /api/camera/ws) relays ws://127.0.0.1:1984/api/ws?src=<stream> for the
@@ -18,6 +18,9 @@ refs:
 - orca-device-tab-page
 - server-ops-1-11-1-12
 created: '2026-12-17'
-claimed_by: Moritz
-repo: bonzai-backend
-branch: feat/camera-relay
+branch: chore/pin-camera-relay
+done_at: '2026-12-17T03:45:12+01:00'
+done_by: Ilka
+resolution: 'bonzai-backend PR 33, pinned in PR #78; MSE through the relay tested on the server, WebRTC in a browser
+  comes with the app''s camera view'
+commit: 5dfc34ad3629cb10984024bb39833c7810eefeff
