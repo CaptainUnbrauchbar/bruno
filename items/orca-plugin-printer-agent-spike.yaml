@@ -38,9 +38,8 @@ next: 'Live test done on 2026-12-17 (OrcaSlicer 2.5.4, stealth mode, no Bambu pl
   and shifted numbers), and the upload is unchanged; results in spikes/README.md and docs/DECISIONS.md. Still open:
   (1) the upgrade to user presets and keeping the colours during it (needs a user preset with a spool''s filament
   id or a slicer_preset from the slots server); (2) a slot changed by hand stays; (3) projects with more and with
-  fewer filaments than spools (Overwrite / Map); (4) the time from a spool change to the list. bonzai-backend PR
-  #24 and the umbrella PR #69 are merged (2026-12-17). A spool change reached OrcaSlicer''s sync within about 2
-  s (owner, 2026-12-17).'
+  fewer filaments than spools (Overwrite / Map). bonzai-backend PR #24 and the umbrella PR #69 are merged (2026-12-17).
+  A spool change reached OrcaSlicer''s sync within about 2 s (owner, 2026-12-17).'
 source: owner's request of 2026-12-17 to check whether slot count and colour limits of spike E can be solved in
   OrcaSlicer 2.5.4; owner confirmed click-to-sync is sufficient and no upstream PR is needed for now
 refs:
