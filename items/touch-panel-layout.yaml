@@ -4,18 +4,16 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'Follow-up ready locally on bonzai-backend (feat/touch-panel-orca-idle, commit 2393f7b on top of merged PR
-  #44 f354aca): OrcaSlicer dark look matching printing-queue-app (Inter + JetBrains Mono, #242428/#2D2D31, teal
-  #00675B/#4DB6AC), AMS-management + full print-queue layout (thumbnails, badges, filament chips, blockers, slot
-  & job modals, 2-step plate clearance, compact active print bar), and bonzai-kiosk-idle.service (30 s dim to ~30%,
-  +60 s off via DDC/CI with automatic brightness-0 fallback + optional wlr-randr mode, touch wake, and /panel pure-black
-  wake shield). All 1,410 tests, format, typecheck, build and Chrome CDP visual/wake checks passed. Next: awaiting
-  owner OK to push feat/touch-panel-orca-idle and open PR, then deploy with --tags bridge,kiosk and verify DDC/CI
-  DPMS behavior on the real Waveshare 8DP-CAPLCD.'
+next: 'PR #45 open on bonzai-backend (feat/touch-panel-orca-idle, commit 2393f7b on top of merged PR #44 f354aca):
+  OrcaSlicer dark look matching printing-queue-app, AMS-management + full print-queue layout, and bonzai-kiosk-idle.service
+  (30 s dim to ~30%, +60 s off via DDC/CI with brightness-0 fallback + optional wlr-randr mode, touch wake, and
+  /panel wake shield). Next: owner review/merge PR #45, pin submodule, deploy with --tags bridge,kiosk and verify
+  DDC/CI dim/off & touch wake on the real Waveshare 8DP-CAPLCD.'
 source: owner, conversation of 2026-12-17
 refs:
 - '#40'
 - bonzai-backend PR 44
+- bonzai-backend PR 45
 created: '2026-12-17'
 claimed_by: Tessa
 repo: bonzai-backend
