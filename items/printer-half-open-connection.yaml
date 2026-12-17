@@ -1,0 +1,17 @@
+id: printer-half-open-connection
+title: The bridge treats a half-open MQTT connection as connected until the keepalive drops it (about 90 s)
+kind: finding
+severity: info
+status: open
+area: backend
+evidence: 'src/services/queue/wiring.ts on feat/queue-api: connected state comes from the MQTT connection events
+  only; MQTT.js keepalive 30 s detects a dead peer only after about three missed pings'
+next: From the review of bonzai-backend PR 36 (2026-12-17). While the TCP connection is half-open, the plate confirmation
+  and the queue decision see a printer they cannot see (the 30 s rule for the plate is unaffected, seenAt is not
+  refreshed). Consider "no report for N s" (the printer sends about one a second, a pushall answer at least) as
+  offline for those decisions, or a shorter keepalive. Before AP-24 starts prints on its own.
+source: review of PR 36, 2026-12-17
+refs:
+- '#14'
+- '#16'
+created: '2026-12-17'
