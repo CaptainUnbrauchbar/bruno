@@ -12,3 +12,6 @@ refs:
 - '#12'
 - AP-20
 created: '2026-12-17'
+claimed_by: Arne
+repo: bonzai-backend
+branch: feat/threemf-parser
