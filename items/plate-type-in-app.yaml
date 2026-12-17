@@ -6,7 +6,9 @@ severity: info
 status: open
 area: backend
 next: Allow the admin's token (not only the panel's) to set the plate type; add it to the printer view of the app
-  (AP-14/AP-22); amend docs/QUEUE.md and addition 20 in the development plan
+  (AP-14/AP-22); amend docs/QUEUE.md and addition 20 in the development plan. Spike B run 2 saw the detected plate
+  in the printer report (device.plate.cur_id), to be verified with a second plate - the bridge may then read the
+  plate instead of asking for it.
 source: owner, 2026-12-16 - full control from the PWA first; the display arrives later
 refs:
 - AP-22
