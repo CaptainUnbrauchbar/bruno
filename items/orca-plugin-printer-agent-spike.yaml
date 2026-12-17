@@ -33,22 +33,18 @@ evidence: 'Source analysis of OrcaSlicer v2.5.4 (read for API/behaviour only, AG
   preferred): built-in MoonrakerPrinterAgent (printer_agent="moonraker") calls GET /server/database/item?namespace=lane_data
   with X-Api-Key, but adds a foreign Moonraker endpoint to the bridge and maps the 5th (external) spool as lane
   B1 instead of Ext.'
-next: 'Follow-up after orca-plugin-spike (PR #24) live test. Implement Option A in a worktree on bonzai-backend:
-  register an orca.printer_agent.PrinterAgentBase capability alongside FilamentSync in spikes/orca-plugin/bonzai_filament_sync.py
-  using FilamentSyncMode.Subscription. Reuse the existing GET /api/printer poller to announce the bridge device
-  via on_ssdp_msg_fn (model_id from active preset / N7) and push Bambu-shaped print.ams + vir_slot JSON (including
-  colour, filament_id, material) plus a minimal info/ota version payload to on_local_message_fn so is_info_ready()
-  and load_ams_list() succeed. Verify live in OrcaSlicer 2.5.4 (stealth mode, no Bambu network plug-in): (1) select
-  the custom Printer Agent in the "Bambu Lab P2S Bridge" preset; (2) native AMS sync icon appears next to +/-; (3)
-  clicking Sync adds/removes slots (AMS + Ext) and sets exact slot colours; (4) the script capability then upgrades
-  slots to user presets / slicer_preset while preserving colours; (5) OctoPrint .gcode.3mf upload still works unchanged.
-  Fallback only if Python PrinterAgentBase hits an unexpected runtime issue: Option B (built-in Moonraker agent
-  + lane_data endpoint). Scope decision (2026-12-17): click-to-sync is sufficient; no upstream OrcaSlicer PR for
-  set_slot_color / add_slot / remove_slot is needed for now.'
+next: 'Live test done on 2026-12-17 (OrcaSlicer 2.5.4, stealth mode, no Bambu plug-in): the agent connects, OrcaSlicer''s
+  own sync button sets four slots with the right colours in one click (one entry per spool, the owner keeps duplicates
+  and shifted numbers), and the upload is unchanged; results in spikes/README.md and docs/DECISIONS.md. Still open:
+  (1) the upgrade to user presets and keeping the colours during it (needs a user preset with a spool''s filament
+  id or a slicer_preset from the slots server); (2) a slot changed by hand stays; (3) projects with more and with
+  fewer filaments than spools (Overwrite / Map); (4) the time from a spool change to the list. Then merge bonzai-backend
+  PR #24 (owner) and the umbrella PR #69.'
 source: owner's request of 2026-12-17 to check whether slot count and colour limits of spike E can be solved in
   OrcaSlicer 2.5.4; owner confirmed click-to-sync is sufficient and no upstream PR is needed for now
 refs:
 - '#64'
 - orca-plugin-spike
 - bonzai-backend PR 24
+- bye-bye-bambu PR 69
 created: '2026-12-17'
