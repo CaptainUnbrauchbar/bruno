@@ -2,7 +2,7 @@ id: print-start-control-ap24
 title: AP-24 (#16) - Print start (project_file) and basic control (pause, resume, stop, speed, light)
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'PR #39 open on feat/print-control (28 test files / 1029 tests passed). Needs review, merge to main, end-to-end
   queue dispatcher wiring once PRs #36-#38 are merged, and confirmation at the real printer.'
@@ -11,6 +11,9 @@ refs:
 - '#16'
 - AP-24
 created: '2026-12-17'
-claimed_by: Arne
 repo: bonzai-backend
-branch: feat/print-control
+branch: review/print-control
+done_at: '2026-12-17T18:10:06+01:00'
+done_by: Ilka
+resolution: 'bonzai-backend PR #39, reworked against the queue and pre-flight (2026-12-17); the runner is queue-runner-start'
+commit: d84e99e
