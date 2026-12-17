@@ -2,7 +2,7 @@ id: printer-spike-b-run2
 title: Spike B at the printer (AP-01) - run 2 findings (steps 7, 8, 9, 10, 5; 4b skipped)
 kind: finding
 severity: info
-status: open
+status: done
 area: hardware
 evidence: Live P2S + AMS 2 Pro hardware session (2026-12-16 23:12Z to 2026-12-17 00:29Z); raw MQTT recordings saved
   on the home server under spikes/printer/raw/ (2026-12-16T23-12-58-615Z-pause-resume-stop.ndjson, 2026-12-16T23-24-40-979Z-filament-change.ndjson,
@@ -111,3 +111,8 @@ source: spike B run 2 with the owner, 2026-12-16/17
 refs:
 - '#2'
 created: '2026-12-17'
+branch: docs/spike-b-run2-hw
+done_at: '2026-12-17T01:46:12+01:00'
+done_by: Paula
+resolution: 'written up in bonzai-backend PR 25 and PR #70'
+commit: cd8f4526c3ace6c3b3167f6fc30ad73324c9abcf
