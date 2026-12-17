@@ -4,10 +4,12 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'Facts from the display tried on 2026-12-17: landscape 1280x800 at output scale 1.5 (about 853x533 CSS pixels),
-  8 inch, capacitive 10-point touch mapped 1:1, no keyboard, the design of docs/DESIGN.md (dark values), large touch
-  targets, no text input. Until the panel page exists the display shows the device page (/device) through the kiosk
-  proxy. The scale is kiosk_scale of the kiosk role. Blanking or dimming at night is open (see docs/HARDWARE.md).'
+next:
+  Implemented on bonzai-backend:feat/touch-panel (commit af2cd1c): GET /panel (public/panel/), dark Konsole layout
+    for 853x533 CSS px (kiosk_scale 1.5), EN/DE, deliberate 2-step plate clearance + outcome, plate picker, pause/resume,
+    1.5 s hold-to-cancel, chamber light, AMS + next job with pre-flight re-check; kiosk_url -> /panel?lang=de. npm
+    run check (1402 tests) and Chrome 853x533 live-proxy verification passed; waiting for owner OK to push/open
+    PR and confirm on the real display. Night blanking/dimming remains open (docs/HARDWARE.md).
 source: owner, conversation of 2026-12-17
 refs:
 - '#40'
