@@ -1,0 +1,21 @@
+id: app-printer-view-live
+title: App - the printer view switches from polling to the bridge's live API (WebSocket with a ticket)
+kind: task
+severity: info
+status: open
+area: queue-app
+next: The bridge has the live API since bonzai-backend PR 30 (step 1.10). In the app, when the printer view is visible
+  - (1) POST {bridge}/api/printer/live/ticket with the existing bridgeRequest; (2) open new WebSocket(settings.url
+  with http replaced by ws + '/api/printer/live?ticket=' + encodeURIComponent(ticket)) - the bridge URL's path prefix
+  carries over; (3) parse every message; for type 'snapshot' run parsePrinterSnapshot(msg.snapshot) (same guard,
+  same unsupported_version handling) and write it with queryClient.setQueryData(bridgeKeys.printer(revision), ...),
+  so PrinterView and the navigation entry stay as they are; ignore other types; (4) 60 s without any message (snapshot
+  or heartbeat every 30 s) = dead connection; (5) on close or error (a refused handshake shows as 1006 without status)
+  fetch a new ticket and reconnect with a growing delay, meanwhile fall back to polling as the "connection lost"
+  state; on 1001 (bridge stopping) reconnect after a short delay; (6) close the socket when the page is hidden and
+  drop refetchInterval while it is open. Ask the owner first - another session works on the app's design.
+source: step 1.10 of the bridge (agent report), 2026-12-17
+refs:
+- '#10'
+- '#8'
+created: '2026-12-17'
