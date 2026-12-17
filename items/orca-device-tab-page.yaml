@@ -1,0 +1,25 @@
+id: orca-device-tab-page
+title: OrcaSlicer's Device tab shows a status and camera page of the bridge, through the "Device UI" URL of the
+  bridge's printer preset
+kind: task
+severity: info
+status: open
+area: backend
+next: Chosen by the owner on 2026-12-17 (way 1 of two). In OrcaSlicer 2.5.4 a Bambu printer preset with a third-party
+  print host shows the native Bambu Device tab only while the print host's "Device UI" field (print_host_webui)
+  is empty (PresetBundle::use_bbl_device_tab); when it is set, the Device tab becomes a web view of that URL (MainFrame::show_device,
+  load_printer_url), and PrinterWebView adds the preset's API key as an X-API-Key header to the page's requests.
+  So the bridge serves one page - print status and the live camera (go2rtc, WebRTC), in the design of the app -
+  and the owner enters its URL as "Device UI". No Bambu plug-in, no change to OrcaSlicer. Way 2 (the printer agent
+  of spike E2 filling the native Device tab) was not chosen - the native camera needs Bambu's own library, and the
+  tab's control buttons would bypass the bridge's rules. Open - which token the page uses (the OrcaSlicer upload
+  key may only upload today; same question as bridge-orca-preset-per-slot); whether the native AMS sync of spike
+  E2 still works while "Device UI" is set (check in the live test of orca-plugin-printer-agent-spike, once with
+  and once without); read-only page, no control buttons unless they go through the bridge's rules.
+when: the bridge has the printer's real state (phase 1, AP-11/AP-12) and the camera runs as a service (AP-15)
+source: the owner's question of 2026-12-17 - status and camera in OrcaSlicer without Bambu's network plug-in
+refs:
+- '#11'
+- '#17'
+- orca-plugin-printer-agent-spike
+created: '2026-12-17'
