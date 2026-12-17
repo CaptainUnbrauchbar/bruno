@@ -3,7 +3,7 @@ title: The queue runner - a released job goes through pre-flight (phase start), 
   to the printer
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'Build on bonzai-backend main (AP-21, AP-24, AP-25 merged 2026-12-17). When the queue decides start for a
   released job: upload with the FTPS adapter (printer {state, activeFile}, stick {usb_stick, free_bytes, reported_at}),
@@ -20,6 +20,9 @@ refs:
 - '#17'
 - '#13'
 created: '2026-12-17'
-claimed_by: Ilka
 repo: bonzai-backend
 branch: feat/queue-runner
+done_at: '2026-12-17T19:03:42+01:00'
+done_by: Ilka
+resolution: 'PR #43 (with #42); deployed 2026-12-17; to try at the printer with the owner'
+commit: 6a75ce4
