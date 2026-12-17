@@ -11,3 +11,6 @@ source: owner and lead, conversation of 2026-12-17
 refs:
 - '#40'
 created: '2026-12-17'
+claimed_by: Lio
+repo: bonzai-backend
+branch: feat/kiosk-role
