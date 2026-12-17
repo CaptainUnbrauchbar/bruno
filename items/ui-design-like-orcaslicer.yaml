@@ -5,15 +5,13 @@ kind: question
 severity: info
 status: open
 area: docs
-next: '2026-12-17 Mira: draft on the canvas https://claude.ai/artifact/TEEjkejFcVdCvkTQKhwHKt (private; 12 artboards:
-  rationale, tokens light/dark, printer desktop+phone, queue phone, device page in a suggested slicer window, variants
-  and before/after). Chosen variant A: OrcaSlicer greys and teal (fills #00786F/#00675B, marks #009689 = Tailwind
-  teal-600/700), Inter (OFL) for the UI, JetBrains Mono only for figures, codes and the [bracket] states, radii
-  4/6/8, round progress bar. HarmonyOS Sans (Orca''s face) is not usable: its licence forbids modification and is
-  revocable. Device page: ?theme=light|dark in the Device UI URL, else data-orca-theme, else prefers-color-scheme.
-  Spec in DESIGN.md format is in the session scratchpad (design-orca/DESIGN-orca-draft.md) and needs a durable home.
-  Next: the owner''s look review on the canvas; after approval rewrite docs/DESIGN.md from the spec, then one PR
-  in printing-queue-app (index.css, Inter, accentColor teal, icons) and one in bonzai-backend (device.css/device.js).'
+next: '2026-12-17 Pia: owner approved variant A. docs/DESIGN.md rewritten from the spec on docs/ui-design-orca (2
+  commits, not pushed; canvas copy re-themed in docs/design/canvas/assets/orca.css, all screens re-rendered, foundations
+  and device-page images from the approved draft). Device page implemented on bonzai-backend PR 34 (branch feat/orca-device-page,
+  +3 commits: bundled Inter and JetBrains Mono with font-src in the CSP, OrcaSlicer look with pickTheme (?theme=,
+  data-orca-theme, prefers-color-scheme), docs; not pushed). Next: owner reviews; push and merge both, then pin
+  the bonzai-backend pointer here; the app PR (index.css, Inter, accentColor teal, icons) is being built in .work/printing-queue-app-design-orca
+  by another agent.'
 source: the owner, 2026-12-17
 refs:
 - ui-redesign-konsole
