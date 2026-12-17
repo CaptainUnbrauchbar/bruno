@@ -2,7 +2,7 @@ id: preflight-ams-mapping-ap23
 title: AP-23 (#15) - pre-flight check and AMS mapping as pure, tested functions
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'PR #37 open on feat/preflight-ams-mapping (npm run check green: 28 files / 1010 tests). Review and merge
   PR #37 to main (alongside PR #36 AP-22 and AP-21), then proceed with AP-24 (#16).'
@@ -11,6 +11,8 @@ refs:
 - '#15'
 - AP-23
 created: '2026-12-17'
-claimed_by: Arne
-repo: bonzai-backend
-branch: feat/preflight-ams-mapping
+branch: main
+done_at: '2026-12-17T17:34:09+01:00'
+done_by: Arne
+resolution: 'PR #37'
+commit: a0bd6ab24d64eeb6bec5109b81b263a6b2776171
