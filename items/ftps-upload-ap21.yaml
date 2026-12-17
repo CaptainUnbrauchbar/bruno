@@ -4,9 +4,9 @@ kind: task
 severity: info
 status: open
 area: backend
-next: Implement FTPS upload adapter with basic-ftp (implicit TLS 990, session reuse, no SNI, stick root only, streamed
-  with progress, free-space check from report, size verification, safe cleanup of old bridge files) plus mock adapter,
-  fake implicit-FTPS test server, en/de errors and docs, then open PR.
+next: 'Branch feat/ftps-upload (commit c15b12d, npm run check passed: 27 files / 989 tests) pushed to origin. GitHub
+  returned HTTP 500 on PR creation (GraphQL and REST); open PR from feat/ftps-upload -> main using scratch/pr-ap21.md
+  once GitHub PR creation recovers, then confirm at the real printer.'
 source: development plan phase 2 (AP-21)
 refs:
 - '#13'
