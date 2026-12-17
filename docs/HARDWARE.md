@@ -1,8 +1,9 @@
 # Hardware
 
 > **Status:** Draft – written before the hardware was touched (2026-12-14). Steps marked *not tried* are from
-> documentation only. On 2026-12-16 the server was set up and the NFC reader tried on it; the findings are in the
-> sections below. Display, smart plug and printer are not tried yet.
+> documentation only. On 2026-12-16 the server was set up and the NFC reader tried on it; on 2026-12-17 the touch
+> display was tried (picture, touch, brightness, scale); the findings are in the sections below. Smart plug and
+> printer are not tried yet.
 
 One place for the facts about the hardware: what each device is, how it is attached, what Debian 13 needs for it
 and what is still open. Why this hardware was chosen is in
@@ -18,11 +19,11 @@ the device's section. **open question** – the documentation does not answer it
 | Device | What it is | Attached | What Debian 13 needs | State |
 | --- | --- | --- | --- | --- |
 | Server | MINIX Z150-0dB, fanless: Intel N150, 16 GB RAM, 512 GB NVMe (YEESTOR GMT1000, DRAM-less); AMI UEFI firmware | – | `intel-microcode` (non-free-firmware) | works |
-| Server graphics | Intel UHD Graphics of the N150 (Alder Lake-N, `8086:46d4`) | HDMI to the touch display | `firmware-intel-graphics` (non-free-firmware); kernel module `i915` | works (the display itself not tried) |
+| Server graphics | Intel UHD Graphics of the N150 (Alder Lake-N, `8086:46d4`) | HDMI to the touch display | `firmware-intel-graphics` (non-free-firmware); kernel module `i915` | works (picture on the display tried 2026-12-17) |
 | Server Ethernet | One 2.5 GbE port: Realtek RTL8125 (`10ec:8125`) | Not used: the server is on Wi-Fi | `firmware-realtek` (non-free-firmware); kernel module `r8169` | driver loaded, not used |
 | Server Wi-Fi | Wi-Fi 6: Intel CNVi (`8086:54f0`) | Wi-Fi to the router, 5 GHz – the server's network connection | `firmware-iwlwifi` (non-free-firmware); kernel module `iwlwifi` | works |
 | Server Bluetooth | Bluetooth 5.2 (MINIX manual): Intel, on USB (`8087:0026`) | Internal | `bluez` 5.82; firmware `intel/ibt-*` from `firmware-iwlwifi` | controller found (the plug not tried) |
-| Touch display | Waveshare 8DP-CAPLCD: 8 inches, capacitive touch, 1280 × 800, IPS, 10-point | HDMI for the picture; USB-C for touch and power | Picture: as server graphics. Touch: USB; kernel module `hid-multitouch` expected (not confirmed). Brightness: `ddcutil` 2.2.0, which needs the kernel module `i2c-dev` | not tried |
+| Touch display | Waveshare 8DP-CAPLCD: 8 inches, capacitive touch, 1280 × 800, IPS, 10-point | HDMI for the picture; USB-C for touch and power | Picture: as server graphics (1280 × 800 over HDMI). Touch: USB HID, kernel module `hid-multitouch`. Brightness: `ddcutil` with the kernel module `i2c-dev` (loaded at boot by the role `kiosk`) | works (tried 2026-12-17); blanking at night open |
 | NFC reader | ACS ACR1552U-M1, PC/SC | USB | `pcscd` 2.3.3 with the ACS driver `libacsccid1` 1.1.12 | works |
 | Smart plug | Voltcraft SEM6000, Bluetooth LE with energy meter; the printer is plugged into it | Bluetooth LE from the server, less than a metre away | `bluez` 5.82 | not tried |
 | Printer | Bambu Lab P2S with AMS 2 Pro; Wi-Fi only | Wi-Fi, home network only | Nothing on the server; ports and modes in [PROJECT_SCOPE.md, section 4](PROJECT_SCOPE.md#4-binding-hardware-and-protocol-constraints-must-read) | not tried |
@@ -138,19 +139,19 @@ Waveshare 8DP-CAPLCD, an 8-inch capacitive touch display. Vendor wiki:
 - The wiki names a touch port (USB-C) and a power port (5 V, USB-C). Whether these are one socket or two on this
   unit is not confirmed.
 
-Open questions (from [DECISIONS.md](DECISIONS.md#hardware-one-home-server-at-the-printer) and
-[PROJECT_SCOPE.md, section 4 item 10](PROJECT_SCOPE.md#4-binding-hardware-and-protocol-constraints-must-read)):
+Questions that were open (from [DECISIONS.md](DECISIONS.md#hardware-one-home-server-at-the-printer) and
+[PROJECT_SCOPE.md, section 4 item 10](PROJECT_SCOPE.md#4-binding-hardware-and-protocol-constraints-must-read)),
+tried on 2026-12-17 when the display arrived:
 
-The display arrives at the end of the week of 2026-12-16; nothing about it is tried yet.
-
-- **Orientation:** its native orientation under `cage`. The vendor's table gives the display area as 107.64 mm
-  (H) × 172.22 mm (V), taller than wide, while its timing table gives 1280 × 800 – whether the panel needs to be
-  rotated is open.
-- **Touch mapping** under `cage`: whether touch points land where the picture is, also after a rotation.
-- **Blanking:** whether the display goes dark when the system blanks it. `cage` has no idle handling of its own;
-  dimming or switching off may need a helper or a compositor such as `labwc`. DDC/CI brightness (above) is one
-  way to dim.
-- **Power from a USB port of the server.** The display needs at least 750 mA. By the USB specifications, a port
+- **Orientation:** answered, no rotation needed (see the findings). The vendor's table gives the display area as
+  107.64 mm (H) × 172.22 mm (V), taller than wide, while its timing table gives 1280 × 800; the picture is
+  1280 × 800 and the unit is mounted in landscape.
+- **Touch mapping** under `cage`: answered, 1:1 (see the findings).
+- **Blanking:** still open. Whether the display goes dark when the system blanks it: `cage` has no idle handling
+  of its own; dimming or switching off may need a helper or a compositor such as `labwc`. DDC/CI brightness
+  (above) is one way to dim.
+- **Power from a USB port of the server:** answered, it works without flicker (see the findings). The display
+  needs at least 750 mA. By the USB specifications, a port
   has to supply 500 mA to a USB 2.0 device and 900 mA to a device running at USB 3 (SuperSpeed) speed
   ([USB Type-C specification, release 2.0][usb-typec], section 4.6.2.1, which cites the USB 2.0 and USB 3.2
   specifications for these values). So:
@@ -162,9 +163,27 @@ The display arrives at the end of the week of 2026-12-16; nothing about it is tr
   Many ports deliver more than the specification requires, but nothing guarantees it. Plan for the 5 V / 1 A
   adapter the vendor names, and try the USB-A 3.2 ports first. Watch for flicker.
 
-Findings:
+Findings (tried on 2026-12-17 on the server, Debian 13, with `cage` 0.2.0 and Chromium):
 
-- (none yet)
+- **Picture:** over HDMI at 1280 × 800; the EDID names the maker HLT and the model WaveShare.
+- **Power:** from a USB port of the server alone, without flicker; the 5 V / 1 A adapter was not needed.
+- **Touch:** a USB HID input device (`hid-multitouch`), axes 0 to 1280 × 0 to 800. Under `cage` it maps 1:1 to the
+  picture, with no rotation or mirroring (checked with `evtest`). Scrolling and taps work. The device's name
+  contains "Waveshare"; match it by that or by vendor and product, never by a `by-id` path, which holds a serial
+  number.
+- **Brightness:** works over DDC/CI. `ddcutil` with the kernel module `i2c-dev` (the role `kiosk` loads it at
+  boot): VCP code 0x10, 0 to 100; it was at 80.
+- **Orientation:** mounted in landscape; the picture is landscape too, no rotation.
+- **Scale:** Chromium under `cage` at the output scale 1.5 (`wlr-randr --output <name> --scale 1.5`) gives about
+  853 × 533 CSS pixels; the owner judged it right ("like a tablet"). At scale 1 the text was too small.
+  **Chromium's `--force-device-scale-factor` is wrong under `cage`:** the page then filled only a quarter of the
+  screen. Set the scale on the output, not in Chromium.
+- **Chromium offered to translate** the German page: a managed policy (`TranslateEnabled` false) and
+  `--disable-features=Translate,TranslateUI` switch it off.
+- **Setup:** first by hand, then as the Ansible role `kiosk` (`bonzai-backend`, `deploy/ansible/README.md`): the
+  panel token stays in a loopback proxy, the page never holds it.
+- **Open:** blanking or dimming the display at night; the panel's own page and layout (AP-45, issue #40; until then
+  the display shows the bridge's device page, which is not made for this screen).
 
 ## NFC reader
 

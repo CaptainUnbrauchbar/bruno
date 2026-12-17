@@ -223,8 +223,9 @@ ansible-playbook site.yml --tags base,nfc  # only the roles named
 - If the playbook needs root rights and does not ask for the password itself, add `-K`
   (`--ask-become-pass`): Ansible then asks for the `sudo` password of `<user>`.
 - The roles: `base`, `nfc`, `node` (Node.js 24 from NodeSource's package source), `bridge` (the bridge as a
-  systemd service), `tailscale_serve`, `backup` and `go2rtc` (the camera). The kiosk follows with AP-45 (section
-  13). The documentation in `deploy/ansible/README.md` is authoritative for options, variables, what each role
+  systemd service), `tailscale_serve`, `backup`, `go2rtc` (the camera) and `kiosk` (the touch display: `cage`, Chromium and a loopback proxy that holds
+  the panel token; scale, console and details in the role's section of `deploy/ansible/README.md`; findings in
+  [HARDWARE.md](HARDWARE.md#touch-display)). The panel's own page follows with AP-45 (section 13). The documentation in `deploy/ansible/README.md` is authoritative for options, variables, what each role
   changes and how to undo it.
 - **Node.js:** Debian 13 ships Node 20, the bridge needs 24 or newer. For the spikes, Node 24 was installed by hand
   on 2026-12-16 from the nodejs.org archive into `/opt/node`, with links in `/usr/local/bin`. The role `node`
@@ -382,8 +383,8 @@ These parts are written when their work packages are done. Until then there are 
 
 - **Camera in the app:** the bridge relays the camera to the app's printer view – work package AP-15, after the
   bridge's live updates (AP-12).
-- **Kiosk:** `cage` with Chromium on the touch display, including orientation, touch mapping and blanking – work
-  package AP-45.
+- **Touch panel page:** the display itself runs (role `kiosk`, tried on 2026-12-17: picture, touch, scale) and shows
+  the bridge's device page for now. The panel's own page, and blanking or dimming at night – work package AP-45.
 - **Backup off the server:** a copy of the backups to another place.
 
 [bl-dev]: https://wiki.bambulab.com/en/knowledge-sharing/enable-developer-mode
