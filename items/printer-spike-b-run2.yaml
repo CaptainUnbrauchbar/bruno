@@ -1,0 +1,113 @@
+id: printer-spike-b-run2
+title: Spike B at the printer (AP-01) - run 2 findings (steps 7, 8, 9, 10, 5; 4b skipped)
+kind: finding
+severity: info
+status: open
+area: hardware
+evidence: Live P2S + AMS 2 Pro hardware session (2026-12-16 23:12Z to 2026-12-17 00:29Z); raw MQTT recordings saved
+  on the home server under spikes/printer/raw/ (2026-12-16T23-12-58-615Z-pause-resume-stop.ndjson, 2026-12-16T23-24-40-979Z-filament-change.ndjson,
+  2026-12-16T23-37-06-144Z-slot-insert.ndjson, 2026-12-16T23-54-58-575Z-plate-check.ndjson, 2026-12-17T00-04-34-470Z-print-external.ndjson,
+  plus individual send-* captures).
+next: 'Run 2 on 2026-12-16/17 UTC (recordings on the home server in spikes/printer/raw/, unscrubbed; all AMS slot
+  settings restored/unchanged and verified by final pushall; external slot left as PETG per owner because PETG is
+  now loaded there).
+
+  STEP 7 (pause / resume / stop): Started spike-cube.gcode.3mf (plate 1, AMS slot 0 PCTG, bed-leveling off, flow-cali
+  off, bed-type textured_plate) at 2026-12-16T23:13:01Z; reply 23:13:04Z result=SUCCESS reason=SUCCESS err_code=0.
+  Report order: gcode_state FINISH->PREPARE (23:13:05Z) -> RUNNING (23:13:06Z, mc_print_stage 1->2, layer_num 38->0);
+  bed_target_temper 0->70; stg_cur -1->2->13->11->4 (tray_now 255->0 at 23:14:20Z)->14->3->54->13->7->51->0 (layer
+  1 at 23:21:03Z, layer 2 at 23:21:12Z). During stg_cur=14 a transient hms entry (attr=50370048, code=196609) appeared
+  at 23:19:32Z and self-cleared at 23:20:28Z (screen showed normal nozzle-cleaning status). pause sent 23:21:25Z
+  (reply 23:21:26.5Z result=SUCCESS reason=SUCCESS err_code=0): +1.2s gcode_state RUNNING->PAUSE, mc_print_stage
+  2->3; +2.5s nozzle_target_temper 255->40 (bed stayed 70). resume sent 23:21:48Z (reply 23:21:49.8Z result=SUCCESS
+  reason=SUCCESS err_code=0): +0.8s gcode_state PAUSE->RUNNING; +1.8s mc_print_stage 3->2; +4.9s nozzle_target_temper
+  40->255. stop sent 23:22:29Z (reply 23:22:30.9Z result=SUCCESS reason=SUCCESS err_code=0): +1.1s mc_print_stage
+  2->1, mc_print_sub_stage 0->5, stg_cur 0->-1; +2.3s gcode_state RUNNING->FAILED; +17.9s nozzle_target_temper 255->0
+  and bed_target_temper 70->0; +18.9s mc_print_sub_stage 5->0, layer_num 3->0, mc_percent 33->0, print_error 0->50348044;
+  +20.1s fail_reason 0->50348044. tray_now stayed 0 (filament stays loaded after stop). Screen during pause/resume/stop
+  was not directly observed by the owner. Recordings: 2026-12-16T23-12-58-615Z-pause-resume-stop.ndjson (604 msgs),
+  2026-12-16T23-13-02-251Z-send-project-file.ndjson, 2026-12-16T23-21-26-287Z-send-pause.ndjson, 2026-12-16T23-21-49-424Z-send-resume.ndjson,
+  2026-12-16T23-22-30-798Z-send-stop.ndjson.
+
+  STEP 8 (filament change via screen): Unloaded slot 0 (PCTG), paused briefly, loaded slot 3 (Bambu PETG Matte).
+  Screen showed normal load/unload filament assistant stepping through the phases. Unload (23:26:29Z): ams_select_slot
+  result=success (slot_id=0), ams_change_filament result=success errno=0 (slot_id=255, target=255). Order: ams_status
+  0->258, tray_tar 0->255 (23:26:30Z); ams_status 258->259->258->259->260 and nozzle_target_temper 0->255 (23:26:52Z-23:27:25Z);
+  hw_switch_state 3->2 (23:27:29Z); nozzle_target_temper 255->0 (23:27:33Z); ams_status 260->0, tray_now 0->255,
+  tray_pre 0->255 (23:27:34Z, ~65s). Load slot 3 (23:28:53Z): ams_select_slot result=success (slot_id=3), ams_change_filament
+  result=fail errno=0 (slot_id=3, target=3, tar_temp=245 - load proceeded anyway). Order: tray_tar 255->3 (23:28:54Z);
+  ams_status 0->261, nozzle_target_temper 0->255 (23:28:55Z); tray_now 255->3, tray_pre 255->3 (23:28:58Z); ams_status
+  261->262, hw_switch_state 2->3 (23:29:04Z); ams_status 262->258->262->258->263 (nozzle_target_temper 255->250->255->245);
+  ams_status 263->768, nozzle_target_temper 245->0 (23:31:28Z, ~155s). gcode_state stayed FAILED and stg_cur stayed
+  -1 throughout. Recording: 2026-12-16T23-24-40-979Z-filament-change.ndjson (433 msgs).
+
+  STEP 9 (spool pushed into AMS slot, AP-33): Critical finding: tray_is_bbl_bits mirrors tray_read_done_bits and
+  turns 1 for third-party spools too - it CANNOT identify Bambu spools; use non-zero tag_uid (and tray_uuid) instead,
+  and do not use remain alone because Bambu spools report remain=-1 for ~18s after RFID read while rotating to estimate
+  fill. Per-tray state field transitions: 10 (empty) -> 1/17 (inserted) -> 5/21 (reading) -> 27 (post-read/fill
+  estimation) -> 11 (idle ready). Existing manual third-party slot settings are preserved across pull/re-insert.
+  (9.1a) Third-party spool in slot 0 while slot 3 was loaded in extruder (tray_now=3): pulled 23:37:46.8Z (tray_exist_bits/tray_read_done_bits/tray_is_bbl_bits
+  9->8, slot cleared); pushed 23:37:59.5Z (exist 8->9, bbl 8->9, NO RFID read, tray_reading_bits stayed 0); +1.2s
+  done 8->9 and old PCTG settings restored with remain=0; +2.2s remain 0->-1. Screen manual re-read showed error
+  that filament is loaded. After unloading slot 3 (tray_now=255 at 23:41:42Z): (9.1b) Third-party spool without
+  tag, extruder empty, slot 0 (PCTG): pulled 23:42:38.7Z (exist/done/bbl 9->8, state 11->10, slot cleared); pushed
+  23:42:50.1Z (exist 8->9, state 10->1->17); +2.5s tray_reading_bits 0->1 (state 5->21); +20.9s (23:43:11.0Z) reading
+  1->0, done 8->9, bbl 8->9, state 21->11, old PCTG settings restored (tag_uid all zeros, remain=-1). Manual re-read
+  via screen (ams_get_rfid result=success at 23:43:18.2Z): done/bbl 9->8, +2.3s reading 0->1, +18.2s reading 1->0,
+  done/bbl 8->9 (settings kept throughout). (9.2) Spool with our NTAG215 tag on flange, slot 1 (tested in both 0
+  deg and 180 deg orientations): first insert 23:45:19.0Z (exist 9->b, state 10->1->17), +2.6s reading 0->2 (state
+  5->21), +23.3s (23:45:42.4Z) reading 2->0, done/bbl 9->b, state 11, +24.6s old settings restored (tag_uid all
+  zeros, remain=-1). Flipped 180 deg: pulled 23:48:57.3Z (exist/done/bbl b->9, state 11->10), pushed 23:49:17.4Z
+  (exist 9->b, state 10->1), +2.3s reading 0->2 (state 5->21), +23.6s (23:49:41.0Z) reading 2->0, done/bbl 9->b,
+  state 11, tag_uid all zeros, remain=-1. Zero difference from a spool without tag. (9.3) Original Bambu spool (PETG
+  Matte), slot 3: pulled 23:50:36.0Z (exist/done/bbl b->3, state 11->10, slot cleared); pushed 23:50:49.0Z (exist
+  3->b, state 10->1->17); +2.3s reading 0->8 (state 5->21); +16.4s (23:51:05.3Z) reading 8->0, done/bbl 3->b, state
+  21->27, Bambu RFID data populated (non-zero 16-hex tag_uid, 32-hex tray_uuid, GFG03, PETG Matte, remain=-1); AMS
+  kept rotating (state 27->11->27, observed visually by owner as fill-level estimation); +34.4s (23:51:23.4Z) remain
+  -1->73; +36.5s (23:51:25.4Z) state 27->11. (9.1c) During running print (external PETG print in RUNNING, stg_cur=4),
+  slot 1: pulled 2026-12-17T00:15:04.3Z (exist/done/bbl b->9, state 11->10); pushed 00:15:12.3Z (exist 9->b, bbl
+  9->b, state 10->3, NO RFID read, tray_reading_bits stayed 0, manual re-read disabled on screen); +1.0s done 9->b,
+  state 3->27, old settings restored with remain=0; +2.0s state 27->11; +6.6s remain 0->-1. Recordings: 2026-12-16T23-37-06-144Z-slot-insert.ndjson
+  (814 msgs) and during-print event in 2026-12-17T00-04-34-470Z-print-external.ndjson.
+
+  STEP 10 (plate check with wrong --bed-type): xcam.buildplate_marker_detector=true; screen setting is a simple
+  on/off checkbox. Started spike-cube.gcode.3mf (sliced with curr_bed_type="Textured PEI Plate") at 23:55:01Z with
+  --bed-type cool_plate --bed-leveling off --flow-cali off --plate-clear; reply 23:55:02.9Z result=SUCCESS reason=SUCCESS
+  err_code=0 (echoed bed_type="cool_plate"). M972 S19 P0 (plate type detection, stg_cur=11) ran at 23:56:08Z (confirmed
+  visually on printer before filament change) and returned SUCCESS with NO warning, NO pause, hms=[], print_error=0.
+  Stopped print at 23:57:46Z (result=SUCCESS, RUNNING->FAILED, print_error=50348044). Conclusion: overriding only
+  project_file.bed_type did not trigger a mismatch when the 3MF itself had curr_bed_type="Textured PEI Plate". Bonus
+  finding: reports directly expose the detected plate in device.plate (base=4, cur_id="P0101", mat=1, tar_id="",
+  cali2d_id=""). Recordings: 2026-12-16T23-54-58-575Z-plate-check.ndjson (216 msgs), 2026-12-16T23-55-02-351Z-send-project-file.ndjson,
+  2026-12-16T23-57-47-016Z-send-stop.ndjson.
+
+  STEP 5 (print from external spool): Uploaded OrcaSlicer-sliced PETG cube (0.35g, 1022s, plate 1, N7) via FTPS
+  as spike-cube-petg.gcode.3mf (64458 bytes, 0.1s, size check OK). Owner unloaded AMS slot 0 (00:04:56Z-00:06:05Z),
+  switched vir_slot (id 255) from PPA-CF to PETG (GFG03, 230-270C) on screen (00:07:02Z; screen emitted ams_filament_setting
+  with ams_id=255, slot_id=0, tray_id=0 and extrusion_cali_sel with ams_id=255, slot_id=0, tray_id=254, cali_idx=-1,
+  filament_id=GFG03 -> result=success), and fed PETG through the second filament-buffer port (00:07:06Z-00:12:12Z;
+  screen wizard closed automatically after purging). Report note: with external spool loaded, ams.tray_now reports
+  "0" (lower byte only) while device.extruder.info[0].snow=65280 (0xFF00) identifies the external spool. First project_file
+  --external at 00:11:01Z during ongoing load purge (ams_status=263) failed with result=FAIL reason="ERROR STATE"
+  err_code=84033549. Second attempt at 00:12:34Z (ams_status=768, url="ftp:///spike-cube-petg.gcode.3mf", md5 from
+  Metadata/plate_1.gcode.md5, use_ams=false, ams_mapping=[-1], ams_mapping2=[{ams_id:255,slot_id:0}], bed-leveling
+  auto, flow-cali off, bed-type textured_plate): reply 00:12:36.7Z result=SUCCESS reason=SUCCESS err_code=0. Order:
+  FAILED->RUNNING (00:12:38Z, +1.5s), mc_print_stage 1->2 (00:12:39Z), bed_target_temper 0->70 (00:12:41Z), stg_cur
+  -1->13->11->4->14->3->54->1->13->7->51->0 (layer 1 at 00:20:19Z, layer 38/38 at 00:25:39Z), heaters off (00:25:55Z-00:25:57Z),
+  post-print air purification ("purify air at print end", enabled by owner) stg_cur 0->66 (00:26:03Z-00:29:07Z,
+  ~3 min in RUNNING at 64%), then RUNNING->FINISH, mc_print_stage 2->1, stg_cur 66->-1, mc_percent 64->100 at 00:29:07.4Z
+  (~16.5 min total). Recordings: 2026-12-17T00-04-34-470Z-print-external.ndjson (1391 msgs), 2026-12-17T00-11-02-056Z-send-project-file.ndjson,
+  2026-12-17T00-12-35-369Z-send-project-file.ndjson.
+
+  STEP 4b (cali-sel): Skipped per instructions; cali-get (00:13:05Z) showed only 1 profile (cali_idx=0, GFG00, "Bambu
+  PETG Basic", k_value=0.029000, 0.4 mm) and owner has no third-party spool with its own K profile. Note: screen-emitted
+  extrusion_cali_sel with cali_idx=-1 answered result=success (recorded in print-external at 00:07:02Z).
+
+  STILL OPEN: (1) extrusion_cali_sel over MQTT with a non-negative cali_idx on a third-party spool; (2) plate-check
+  mismatch test using a .gcode.3mf actually sliced for a mismatched curr_bed_type (to capture screen text and print_error/hms);
+  (3) whether project_file md5 is enforced; (4) pause/resume/stop screen text; (5) step 13 scrub into fixtures and
+  doc writeup (tracked in printer-spike-b-writeup).'
+source: spike B run 2 with the owner, 2026-12-16/17
+refs:
+- '#2'
+created: '2026-12-17'
