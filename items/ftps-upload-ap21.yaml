@@ -12,3 +12,6 @@ refs:
 - '#13'
 - AP-21
 created: '2026-12-17'
+claimed_by: Arne
+repo: bonzai-backend
+branch: feat/ftps-upload
