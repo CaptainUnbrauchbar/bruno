@@ -19,7 +19,11 @@ next: 'Chosen by the owner on 2026-12-17 (way 1 of two). In OrcaSlicer 2.5.4 a B
   in the live test of 2026-12-17: "Device UI" turns the Device tab into a web view (seen); the top-level page load
   carries no key, while the page''s own requests get X-API-Key; and the native AMS sync keeps working with "Device
   UI" set. So the bridge serves the page itself without a token and accepts X-API-Key for a read-only key on the
-  data and camera requests.'
+  data and camera requests. Camera relay (camera-relay-route, 2026-12-17): GET /api/camera, POST /api/camera/live/ticket
+  and the WebSocket GET /api/camera/live are for admin and panel only; the slicer token may not watch yet. This
+  page decides which key it gets (the read-only key above): add that kind to WATCHERS in src/routes/camera.ts and
+  to test/access.test.ts. A web view can send X-API-Key on the ticket request, not on the WebSocket, so the page
+  fetches a ticket first like the app.'
 when: the bridge has the printer's real state (phase 1, AP-11/AP-12) and the camera runs as a service (AP-15)
 source: the owner's question of 2026-12-17 - status and camera in OrcaSlicer without Bambu's network plug-in
 refs:
