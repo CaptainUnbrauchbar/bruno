@@ -301,13 +301,19 @@ AP-03 (spike), AP-25, AP-06 (spike), AP-37.
   upload carries one plate, named in the form field `plateindex` (section 4 item 4). The slicer shows no AMS or
   device information this way.
 - **The filament list follows the AMS** (decided on 2026-12-16, [DECISIONS.md](DECISIONS.md#orcaslicer-without-bambus-network-plug-in-the-filament-list-through-our-own-plug-in-2026-12-16)):
-  picking the filaments by hand is too cumbersome for the owner, and Bambu's network plug-in and a "virtual
-  printer" are ruled out. Instead an own OrcaSlicer plug-in (Python, AP-37) asks the bridge for the slots and sets
-  the filament preset per slot for the bridge's printer preset, and the colour if 2.5.4 allows it. It syncs when
-  the printer preset is selected, when a new project starts and when the AMS changes. A filament type in the
-  inventory carries the name of the OrcaSlicer filament preset for third-party spools. **Pending the spike AP-06**;
-  if that fails, a helper writes the selection into `OrcaSlicer.conf` before OrcaSlicer starts. The pre-flight
-  (AP-23) stays the safety net.
+  picking the filaments by hand is too cumbersome for the owner, and Bambu's network plug-in and a "virtual printer"
+  are ruled out. Instead an own OrcaSlicer plug-in (Python, AP-37) registers a printer agent that reports the bridge's
+  slots, so OrcaSlicer's own AMS sync button sets the slot count and colours for the bridge's printer preset (live
+  test 2026-12-17: one entry per spool, an empty slot skipped, duplicates accepted by the owner), and its script part
+  upgrades the filament presets per slot (not yet tested). The list follows when the button is pressed and, for the
+  script part, when the printer preset is selected, a new project starts and the AMS changes. A filament type in the
+  inventory carries the name of the OrcaSlicer filament preset for third-party spools. **Pending the spike AP-06**; if
+  that fails, a helper writes the selection into `OrcaSlicer.conf` before OrcaSlicer starts. The pre-flight (AP-23)
+  stays the safety net.
+- **A page of the bridge in OrcaSlicer's Device tab** (to-do `orca-device-tab-page`): the print host's "Device UI"
+  field turns the Device tab into a web view of that URL (seen 2026-12-17). The top-level page load carries no API
+  key; OrcaSlicer adds the preset's key only to the requests the page itself makes, as the header `X-API-Key`. The
+  AMS sync keeps working with "Device UI" set.
 
 ### Module 5: Camera and push notifications
 

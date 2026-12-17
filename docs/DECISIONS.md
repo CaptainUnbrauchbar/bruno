@@ -324,3 +324,16 @@ set in 2.5.4. Whether it works with a Bambu preset that uses a third-party print
 
 **When.** The spike AP-06 belongs to phase 0 and does not hold up phase 1. The plug-in itself is AP-37 in phase 3,
 because it needs the slot data and the filament-preset names of the spools (AP-33).
+
+**Result of the spikes (2026-12-17).** The live test of spikes E and E2 (OrcaSlicer 2.5.4 in stealth mode, no Bambu
+network plug-in) changed the way, not the aim. The plug-in registers its own printer agent, "Bonzai Bridge", next to
+the script part, and in the bridge's Bambu printer preset (third-party print host on) it is chosen as the Printer
+Agent. OrcaSlicer's own AMS sync button then sets the number of filament slots and their colours from the bridge's
+slot data, which a script plug-in cannot do in 2.5.4; the script part only upgrades the presets afterwards (not yet
+tested, see the to-do `orca-plugin-printer-agent-spike`). It works in stealth mode and without Bambu's network
+plug-in, and the upload is unchanged (`.gcode.3mf` to the bridge's OctoPrint-style endpoint). The sync lists one
+entry per spool: an empty slot is skipped, so the project's numbers do not match the AMS slots, and identical spools
+appear twice. The owner decided to keep it that way: the pre-flight (AP-23) maps the file's filaments to slots by
+material and colour, so the number chosen in OrcaSlicer does not matter; the duplicates are OrcaSlicer's normal
+behaviour, and merging them would mean showing OrcaSlicer an AMS that does not exist; with two identical spools the
+bridge can pick the fuller one. Details: `spikes/README.md` of bonzai-backend.
