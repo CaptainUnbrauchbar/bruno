@@ -1,0 +1,20 @@
+id: camera-relay-route
+title: Bridge route that relays go2rtc's WebSocket for the one camera stream, behind the bridge's token and Origin
+  check
+kind: task
+severity: info
+status: open
+area: backend
+next: 'Decided in step 1.12 (docs/ARCHITECTURE.md, "Camera"): the app reaches the camera only through the bridge.
+  A WebSocket route (name to be fixed, e.g. /api/camera/ws) relays ws://127.0.0.1:1984/api/ws?src=<stream> for the
+  configured stream only (WebRTC signalling and the MSE fallback); go2rtc''s API is never published. New variables
+  GO2RTC_URL (default http://127.0.0.1:1984) and GO2RTC_STREAM (default printer) in src/config.ts, .env.example
+  and test/config.test.ts; token kinds that may watch (admin; the OrcaSlicer page''s key per orca-device-tab-page);
+  the snapshot or a small route tells the app whether a camera is configured'
+when: after step 1.10 (WebSocket support, B4) and B5 (token on a WebSocket)
+source: step 1.12 of the development plan, the camera access decision of 2026-12-17
+refs:
+- '#11'
+- orca-device-tab-page
+- server-ops-1-11-1-12
+created: '2026-12-17'
