@@ -4,8 +4,9 @@ kind: task
 severity: info
 status: open
 area: backend
-next: Add migration 0002 (plate_type + job metadata), queue/plate REST API with OpenAPI schemas and access control,
-  .gcode.3mf intake service, printer-to-queue wiring, tests and docs, then open PR.
+next: 'PR #36 open on feat/queue-api (npm run check green: 28 files / 1044 tests). Review and merge PR #36 to main,
+  then mark done and proceed with step 3: AP-23 (#15) pre-flight check and AMS mapping. Note: backend part of plate-type-in-app
+  (PUT /api/plate/type for admin + panel) is included in PR #36.'
 source: development plan phase 2 (AP-22)
 refs:
 - '#14'
