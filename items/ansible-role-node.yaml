@@ -10,3 +10,6 @@ source: server setup on 2026-12-16 - Node 24.24.0 installed by hand from the nod
 refs:
 - '#9'
 created: '2026-12-16'
+claimed_by: Svea
+repo: bonzai-backend
+branch: feat/server-ops
