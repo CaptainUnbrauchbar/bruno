@@ -8,7 +8,15 @@ area: backend
 next: 'Pull requests open in bonzai-backend, stacked, base main, not merged: #27 (1.7, feat/printer-state), #28
   (1.8, feat/printer-mqtt), #29 (1.9, feat/printer-replay); all on top of #26 (the fixtures). Open: the owner merges
   in order; the coordinator confirms 1.8 at the printer (connect, pushall, reconnect after a dropped connection,
-  the door bit of stat); afterwards todo done with the PR numbers.'
+  the door bit of stat); afterwards todo done with the PR numbers. CONFIRMED AT THE PRINTER (coordinator, 2026-12-17,
+  branch feat/printer-replay on the server): connected at attempt 1, snapshot right (firmware of all modules, temperatures,
+  stick space, AMS trays with filament_id, external spool in use, job); ran beside two other MQTT clients; traffic
+  to the printer blocked for 67 s - lost after 36 s (keepalive), waits 1/2/4 s plus the 10 s connect timeout, reconnected
+  within 1 s of unblocking with data at once; the log held no address, serial or access code. Small follow-up: keepalive
+  and connect timeouts log code ''unknown'' (MQTT.js gives them no code). OPEN: the door bit (open and close the
+  door while watching door_open); merge PR 26-29 after the owner''s OK. For AP-37: the bridge reports the external
+  spool present only while loaded (null otherwise) - the plug-in should include it when material is set and present
+  is not false.'
 when: now; the recordings of PR 26 are the test data
 source: docs/DEVELOPMENT_PLAN.md of bonzai-backend, section 6, phase 1
 refs:
