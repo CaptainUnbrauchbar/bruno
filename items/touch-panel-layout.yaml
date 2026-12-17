@@ -4,11 +4,14 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'PR #44 open on bonzai-backend (feat/touch-panel, commit af2cd1c): GET /panel (public/panel/), dark Konsole
-  layout for 853x533 CSS px (kiosk_scale 1.5), EN/DE, deliberate 2-step plate clearance + outcome, plate picker,
-  pause/resume, 1.5 s hold-to-cancel, chamber light, AMS + next job with pre-flight re-check; kiosk_url -> /panel?lang=de.
-  Next: owner review/merge PR #44, pin submodule, deploy with --tags bridge,kiosk and verify on the real 8-inch
-  display. Night blanking/dimming remains open (docs/HARDWARE.md).'
+next: 'Follow-up ready locally on bonzai-backend (feat/touch-panel-orca-idle, commit 2393f7b on top of merged PR
+  #44 f354aca): OrcaSlicer dark look matching printing-queue-app (Inter + JetBrains Mono, #242428/#2D2D31, teal
+  #00675B/#4DB6AC), AMS-management + full print-queue layout (thumbnails, badges, filament chips, blockers, slot
+  & job modals, 2-step plate clearance, compact active print bar), and bonzai-kiosk-idle.service (30 s dim to ~30%,
+  +60 s off via DDC/CI with automatic brightness-0 fallback + optional wlr-randr mode, touch wake, and /panel pure-black
+  wake shield). All 1,410 tests, format, typecheck, build and Chrome CDP visual/wake checks passed. Next: awaiting
+  owner OK to push feat/touch-panel-orca-idle and open PR, then deploy with --tags bridge,kiosk and verify DDC/CI
+  DPMS behavior on the real Waveshare 8DP-CAPLCD.'
 source: owner, conversation of 2026-12-17
 refs:
 - '#40'
@@ -16,4 +19,4 @@ refs:
 created: '2026-12-17'
 claimed_by: Tessa
 repo: bonzai-backend
-branch: feat/touch-panel
+branch: feat/touch-panel-orca-idle
