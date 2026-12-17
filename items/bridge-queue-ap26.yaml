@@ -1,0 +1,15 @@
+id: bridge-queue-ap26
+title: AP-26 (#18) - Bridge print queue and plate clearance in the app
+kind: task
+severity: info
+status: open
+area: queue-app
+next: Implement bridge print queue tab/section on PrinterPage (plate card with clear confirmation and plate type
+  selector, queue decision, job cards with authenticated thumbnails, filament/slot mapping, preflight blockers/warnings,
+  state-gated actions, 3 s visibility-aware polling) with EN/DE i18n, pure helper and API tests, browser verification
+  against mock bridge, and open PR.
+source: development plan phase 2 (AP-26)
+refs:
+- '#18'
+- AP-26
+created: '2026-12-17'
