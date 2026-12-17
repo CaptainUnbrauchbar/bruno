@@ -3,7 +3,7 @@ title: The owner wants the PWA to follow the look of OrcaSlicer - decide what th
   the design "Konsole"
 kind: question
 severity: info
-status: open
+status: done
 area: docs
 next: '2026-12-17 Pia: owner approved variant A. docs/DESIGN.md rewritten from the spec on docs/ui-design-orca (2
   commits, not pushed; canvas copy re-themed in docs/design/canvas/assets/orca.css, all screens re-rendered, foundations
@@ -17,5 +17,9 @@ refs:
 - ui-redesign-konsole
 - orca-device-tab-page
 created: '2026-12-17'
-claimed_by: Pia
-branch: docs/ui-design-orca
+branch: main
+done_at: '2026-12-17T05:15:00+01:00'
+done_by: Ilka
+resolution: 'Variant A approved by the owner; docs/DESIGN.md in PR #79, the app in printing-queue-app PR 54 (v1.5.0);
+  the device page in bonzai-backend PR 34 (to-do orca-device-tab-page)'
+commit: d24ae00e43d881fc7d3ddd32634d979b63672c82
