@@ -3,9 +3,12 @@
 > **Status:** Draft – written before the hardware was touched (2026-12-14). Steps marked *not tried* are from
 > documentation only. *Tried on 2026-12-16* means: done on the owner's server – the firmware setup, the
 > installation with the answer file built into the image, the first boot, the playbook, the router and the VPN
-> (sections 3 to 8). The printer settings (section 2) are not tried yet.
+> (sections 3 to 8). The printer settings (section 2) are not tried yet. Sections 9 to 12 (the bridge, Tailscale
+> Serve, the camera, the backup) were written on 2026-12-17 with the roles of steps 1.11 and 1.12 of
+> `bonzai-backend`, tried in a Debian 13 container but *not yet on the server*.
 
-From unboxed hardware to "the playbook has run": the printer, the server with Debian, the router. It is written
+From unboxed hardware to a running bridge: the printer, the server with Debian, the router, the VPN, the bridge
+with its camera. It is written
 for anyone who owns the same hardware ([HARDWARE.md](HARDWARE.md)). Why the setup looks like this:
 [DECISIONS.md](DECISIONS.md) and [ARCHITECTURE.md](ARCHITECTURE.md). This guide is part of work package AP-13.
 
@@ -179,44 +182,56 @@ At the end, remove the installer stick and let the server reboot.
 ## 6. Provisioning with Ansible
 
 *Tried on 2026-12-16* with the roles `base` and `nfc`: check mode without failures (two expected "ignoring"
-lines), the real run without failures, a second run with `changed=0`.
+lines), the real run without failures, a second run with `changed=0`. The roles `node`, `bridge`,
+`tailscale_serve`, `backup` and `go2rtc` (2026-12-17) are *not yet tried on the server*.
 
 Everything after the installation is done by the Ansible playbook in the `bonzai-backend` repository, in
 `deploy/ansible/`. It runs on the server itself: the development machine runs Windows, which cannot be an Ansible
 control node. `git` and `ansible-core` are already installed by the answer file.
 
 ```bash
-git clone <bonzai-backend-repository-url>
-cd bonzai-backend/deploy/ansible
+cd ~/bonzai-backend/deploy/ansible
+ansible-playbook site.yml --check --diff   # look first, change nothing
 ansible-playbook site.yml                  # all roles
 ansible-playbook site.yml --tags base,nfc  # only the roles named
 ```
 
-- The repository address is in the table "Parts" of the [README](../README.md#parts). While `bonzai-backend` is
-  private, cloning needs a GitHub account with access to it. **Without a token on the server,** bring the
-  repository over as a git bundle. On the development machine, in a clone:
+- **Getting the repository onto the server.** The repository address is in the table "Parts" of the
+  [README](../README.md#parts). While `bonzai-backend` is private, cloning needs a GitHub account with access to
+  it, and the server gets no GitHub credentials. Bring the repository over as a git bundle instead. On the
+  development machine, in a clone of this repository:
 
   ```bash
+  git -C bonzai-backend fetch origin
   git -C bonzai-backend bundle create bb.bundle origin/main
-  scp bb.bundle <user>@<server-address>:/tmp/
+  scp bonzai-backend/bb.bundle <user>@<server-address>:/tmp/
   ```
 
-  On the server:
+  On the server, the first time:
 
   ```bash
-  git init -b main bonzai-backend
-  git -C bonzai-backend fetch --update-head-ok /tmp/bb.bundle refs/remotes/origin/main:refs/heads/main
-  git -C bonzai-backend reset --hard main
+  git init -b main ~/bonzai-backend
+  git -C ~/bonzai-backend fetch --update-head-ok /tmp/bb.bundle refs/remotes/origin/main:refs/heads/main
+  git -C ~/bonzai-backend reset --hard main
   ```
+
+  **For every update** the same: a new bundle, then on the server only the `fetch` and the `reset`, then the
+  playbook. The bridge is built from this checkout (decision B11 in `bonzai-backend`): the version installed is
+  the commit the checkout stands on, unless `-e bridge_version=<commit or tag>` names another.
 - If the playbook needs root rights and does not ask for the password itself, add `-K`
   (`--ask-become-pass`): Ansible then asks for the `sudo` password of `<user>`.
-- The roles that exist today are `base` and `nfc`. The rest – the bridge and go2rtc as systemd services,
-  Tailscale, the kiosk, backups – follows with work package AP-13 and the packages named in section 9. The
-  documentation in `deploy/ansible/` is authoritative for options and variables.
-- **Node.js for the spikes (provisional):** Debian 13 ships Node 20, the spikes and the bridge need 24 or newer.
-  On 2026-12-16 Node 24 was installed by hand from the official archive of nodejs.org (the SHA-256 checksum
-  checked) into `/opt/node`, with links in `/usr/local/bin`. The Ansible role for Node replaces this (step 1.11
-  of the development plan in `bonzai-backend`).
+- The roles: `base`, `nfc`, `node` (Node.js 24 from NodeSource's package source), `bridge` (the bridge as a
+  systemd service), `tailscale_serve`, `backup` and `go2rtc` (the camera). The kiosk follows with AP-45 (section
+  13). The documentation in `deploy/ansible/README.md` is authoritative for options, variables, what each role
+  changes and how to undo it.
+- **Node.js:** Debian 13 ships Node 20, the bridge needs 24 or newer. For the spikes, Node 24 was installed by hand
+  on 2026-12-16 from the nodejs.org archive into `/opt/node`, with links in `/usr/local/bin`. The role `node`
+  installs Node 24 from NodeSource instead and removes `/opt/node` and those links. Afterwards `node --version`
+  shows `v24.…` and `command -v node` shows `/usr/bin/node`.
+- **Order on a server set up before 2026-12-17** (`base` and `nfc` applied, Node in `/opt/node`, Tailscale
+  logged in): `--tags node`, then `--tags bridge` and the printer's values (section 9), then
+  `--tags tailscale_serve` (section 10), then `--tags backup,go2rtc` (sections 11 and 12), then the whole playbook
+  once more – it must report `changed=0`.
 
 ## 7. Router
 
@@ -239,8 +254,8 @@ The printer's address goes into the bridge's `.env` together with the access cod
 ## 8. VPN (Tailscale)
 
 *Tried on 2026-12-16* with Tailscale 1.106.6. The bridge is reached over the VPN only
-([DECISIONS.md, E3](DECISIONS.md#e3--connectivity)). Publishing the bridge with Tailscale Serve comes with the
-bridge's role (work package AP-13); this section only brings the server into the tailnet.
+([DECISIONS.md, E3](DECISIONS.md#e3--connectivity)). This section only brings the server into the tailnet;
+section 10 publishes the bridge there with Tailscale Serve.
 
 1. **Install Tailscale from its package source for Debian 13 ("trixie")** – Debian has no package of it. On the
    server:
@@ -263,16 +278,111 @@ bridge's role (work package AP-13); this section only brings the server into the
    address, for example with `ssh`. `tailscale status` on either side shows the connection; on 2026-12-16 it was
    a direct connection, not relayed.
 
-## 9. Still to come
+## 9. The bridge
+
+*Not yet tried on the server* (tried in a Debian 13 container on 2026-12-17).
+
+The role `bridge` installs the bridge as the systemd service `bonzai-bridge`, running as the account `bonzai` and
+listening on `127.0.0.1:8787` only. On its first run it creates the configuration file
+`/etc/bonzai-bridge/bridge.env` with three random tokens and `MOCK_HARDWARE=true`, so the bridge starts with a
+simulated printer. It never overwrites the file afterwards.
+
+1. **Enter the printer's values** – the address, the serial number and the access code from section 2 and the
+   fixed address from section 7 – and the app's origin:
+
+   ```bash
+   sudo nano /etc/bonzai-bridge/bridge.env
+   ```
+
+   Set `MOCK_HARDWARE=false`, `PRINTER_HOST=<printer-address>` (the IP address, not a name), `PRINTER_SERIAL=…`,
+   `PRINTER_ACCESS_CODE=…`, and `APP_ORIGINS=https://<app-domain>`. One `KEY=value` per line, without spaces
+   around `=`. Leave `HOST`, `PORT` and `DATA_DIR` as they are: the playbook keeps them. The file is readable by
+   root and the bridge only; its values go nowhere else – not into a repository, an issue or a screenshot.
+2. **Restart and check:**
+
+   ```bash
+   sudo systemctl restart bonzai-bridge
+   systemctl status bonzai-bridge
+   journalctl -u bonzai-bridge -n 20
+   ```
+
+   The journal shows `"msg":"Listening"`. A wrong or missing value stops the start with a message that names the
+   variable; systemd tries again every minute until the file is fixed.
+3. **The tokens** for the app (admin), the touch panel and OrcaSlicer are in the same file:
+   `sudo grep _TOKEN= /etc/bonzai-bridge/bridge.env`. A quick test on the server:
+
+   ```bash
+   curl -s -H "Authorization: Bearer $(sudo sed -n 's/^ADMIN_TOKEN=//p' /etc/bonzai-bridge/bridge.env)" http://127.0.0.1:8787/api/health
+   ```
+
+   answers `{"status":"ok",…}`.
+
+The bridge comes back by itself after a power cut (the service is enabled), and so do Tailscale Serve, the camera
+and the backup timer. **Update:** a new bundle (section 6), then `ansible-playbook site.yml --tags bridge`.
+**Back to the previous version:** `ansible-playbook site.yml --tags bridge -e bridge_version=<commit>`; the
+release is still on the server and is only switched back. If the newer version changed the database, restore the
+backup from before the update (section 12).
+
+## 10. The bridge in the tailnet (Tailscale Serve)
+
+*Not yet tried on the server.*
+
+Needs section 8: Tailscale logged in, MagicDNS and HTTPS certificates on. The role `tailscale_serve` checks that
+and publishes the bridge with Tailscale Serve, which terminates HTTPS with a valid certificate on the server's
+tailnet name and passes requests to `127.0.0.1:8787`. No auth key is needed, and nothing is opened to the internet.
+
+1. `ansible-playbook site.yml --tags tailscale_serve` prints the address, `https://<server>.<tailnet>.ts.net/`.
+2. Check on the server: `tailscale serve status` shows the address pointing to `http://127.0.0.1:8787`.
+3. Check from the development machine, with Tailscale running there: the address with `/api/health` answers 401
+   without a token, and with the admin token (as in section 9) `{"status":"ok",…}`. The first request after the
+   setup may take a few seconds while Tailscale fetches the certificate.
+
+This address is the one the app is given for the bridge; it is reachable only from devices in the tailnet. To stop
+publishing: `sudo tailscale serve --https=443 off`.
+
+## 11. Camera
+
+*Not yet tried on the server.* go2rtc itself was tried at the printer on 2026-12-16 ([HARDWARE.md](HARDWARE.md#printer)).
+
+The role `go2rtc` installs go2rtc 1.10.0 as the service `go2rtc`. It passes the printer's camera through without
+re-encoding. It takes the printer's address and access code from the bridge's file of section 9 – enter them there
+first. The printer needs "LAN Only Liveview" (section 2).
+
+1. `ansible-playbook site.yml --tags go2rtc`. Run it again whenever the printer's address or access code changes
+   in the bridge's file.
+2. Check on the server: `systemctl status go2rtc`, and `curl -s http://127.0.0.1:1984/api/streams` lists the
+   stream `printer`.
+3. See the picture from the development machine: `ssh -L 1984:127.0.0.1:1984 <user>@<server-address>`, then open
+   `http://localhost:1984/stream.html?src=printer` in the browser. The video comes over WebRTC on port 8555 of the
+   server.
+
+go2rtc's own web page and API (port 1984) have no password, so they listen on the server itself only; never open
+that port to the network. The app will show the camera through the bridge, with the bridge's token check – that
+part of the bridge is still to be written (`bonzai-backend`, `docs/ARCHITECTURE.md`, "Camera").
+
+## 12. Backup
+
+*Not yet tried on the server.*
+
+The role `backup` copies the bridge's database every night at about 03:30 into `/var/backups/bonzai-bridge` and
+keeps the last 14 copies. If the server was off at that time, the copy is made at the next start.
+
+- Make one now and look at it: `sudo systemctl start bonzai-bridge-backup`, then
+  `journalctl -u bonzai-bridge-backup -n 5` and `sudo ls /var/backups/bonzai-bridge`.
+- Restore: the steps are in `deploy/ansible/README.md` of `bonzai-backend`, role `backup`.
+
+**The copies stay on the server.** If its disk fails, they are gone with it. A copy to another place (a USB disk, a
+second machine) is not set up yet.
+
+## 13. Still to come
 
 These parts are written when their work packages are done. Until then there are no steps for them.
 
-- **VPN, the bridge:** the bridge published with Tailscale Serve (HTTPS with a valid certificate) – work package
-  AP-13.
-- **Camera:** go2rtc passing the printer's camera through without re-encoding – work package AP-15.
+- **Camera in the app:** the bridge relays the camera to the app's printer view – work package AP-15, after the
+  bridge's live updates (AP-12).
 - **Kiosk:** `cage` with Chromium on the touch display, including orientation, touch mapping and blanking – work
   package AP-45.
-- **Backup:** a backup of the bridge's database – work package AP-13.
+- **Backup off the server:** a copy of the backups to another place.
 
 [bl-dev]: https://wiki.bambulab.com/en/knowledge-sharing/enable-developer-mode
 [bl-lan]: https://wiki.bambulab.com/en/knowledge-sharing/enable-lan-mode
