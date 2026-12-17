@@ -2,7 +2,7 @@ id: ap24-start-rules-from-reviews
 title: AP-24 must follow the start rules found in the reviews of AP-22 and AP-23
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'For the print start (AP-24, #16): send project_file only when the pre-flight result is passed in phase start
   (it returns print_mapping even when blocked); compare the mapping with the one at release and block when it differs;
@@ -16,3 +16,9 @@ refs:
 - '#16'
 - '#15'
 created: '2026-12-17'
+repo: bonzai-backend
+branch: review/print-control
+done_at: '2026-12-17T18:10:08+01:00'
+done_by: Ilka
+resolution: 'bonzai-backend PR #39: start only from a passed start-phase pre-flight with the released mapping'
+commit: d84e99e
