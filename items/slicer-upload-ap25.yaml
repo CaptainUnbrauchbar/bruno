@@ -4,9 +4,8 @@ kind: task
 severity: info
 status: open
 area: backend
-next: Implement OctoPrint API subset (GET /api/version, POST /api/files/local multipart with plateindex and print
-  flag, size cap, streaming to disk, parsing via AP-20, queueing on hold + pre-flight evaluation, never auto-starting
-  even when print=true), tests, OpenAPI, i18n and docs, then open PR.
+next: 'PR #40 open on feat/slicer-upload (33 test files / 1214 tests passed). Needs review, merge to main, and live
+  test from OrcaSlicer 2.5.4 against the server.'
 source: development plan phase 2 (AP-25)
 refs:
 - '#17'
