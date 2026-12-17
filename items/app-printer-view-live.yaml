@@ -19,3 +19,6 @@ refs:
 - '#10'
 - '#8'
 created: '2026-12-17'
+claimed_by: Lene
+repo: printing-queue-app
+branch: feat/printer-view-live
