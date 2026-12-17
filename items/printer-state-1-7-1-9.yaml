@@ -14,3 +14,6 @@ source: docs/DEVELOPMENT_PLAN.md of bonzai-backend, section 6, phase 1
 refs:
 - '#7'
 created: '2026-12-17'
+claimed_by: Lasse
+repo: bonzai-backend
+branch: feat/printer-state
