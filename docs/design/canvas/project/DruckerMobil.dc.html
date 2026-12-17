@@ -9,7 +9,7 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;family=JetBrains+Mono:wght@400..700&amp;display=swap">
 <style>
 body{margin:0}
 .cam-btn{background:rgba(0,0,0,.55);color:#F1F1EC;border:0}
@@ -29,7 +29,7 @@ body{margin:0}
 
   <section aria-label="Kamera" style="position: relative; width: 100%; aspect-ratio: 16 / 9; background: #0E1110">
     <div data-picture-slot style="position: absolute; inset: 0; background: #0E1110; color: #9A9B96; display: flex; align-items: center; justify-content: center; font: 500 13px var(--f-text)">Kamerabild</div>
-    <span class="led live" style="position: absolute; left: 12px; top: 12px; padding: 6px 10px; border-radius: 0; background: rgba(0,0,0,.55); color: #F1F1EC">live</span>
+    <span class="led live" style="position: absolute; left: 12px; top: 12px; padding: 6px 10px; border-radius: 6px; background: rgba(0,0,0,.55); color: #F1F1EC">live</span>
     <button class="btn btn-icon cam-btn" type="button" aria-label="Kamera im Vollbild" style="position: absolute; right: 8px; bottom: 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"></path></svg></button>
     <button class="btn btn-icon cam-btn" type="button" aria-label="Standbild speichern" style="position: absolute; right: 60px; bottom: 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"></path><circle cx="12" cy="13" r="3"></circle></svg></button>
   </section>
@@ -53,9 +53,9 @@ body{margin:0}
         <dd class="mono" style="margin: 0; font-size: 15px; font-weight: 500">141 / 220</dd>
       </dl>
       <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
-        <div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 0; background: var(--sunk)"><span class="lbl">Düse</span><span class="mono" style="font-size: 15px; font-weight: 500">245 °C</span></div>
-        <div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 0; background: var(--sunk)"><span class="lbl">Bett</span><span class="mono" style="font-size: 15px; font-weight: 500">75 °C</span></div>
-        <div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 0; background: var(--sunk)"><span class="lbl">Kammer</span><span class="mono" style="font-size: 15px; font-weight: 500">38 °C</span></div>
+        <div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 6px; background: var(--sunk)"><span class="lbl">Düse</span><span class="mono" style="font-size: 15px; font-weight: 500">245 °C</span></div>
+        <div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 6px; background: var(--sunk)"><span class="lbl">Bett</span><span class="mono" style="font-size: 15px; font-weight: 500">75 °C</span></div>
+        <div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 6px; background: var(--sunk)"><span class="lbl">Kammer</span><span class="mono" style="font-size: 15px; font-weight: 500">38 °C</span></div>
       </div>
       <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
         <button class="btn btn-line" type="button">Pausieren</button>
@@ -76,19 +76,19 @@ body{margin:0}
         <span class="lbl">Feuchte 18 %</span>
       </div>
       <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-        <button type="button" style="display: flex; gap: 10px; align-items: center; min-height: 64px; padding: 10px; border-radius: 0; border: 2px solid var(--accent); background: var(--accent-soft); color: inherit; font: inherit; text-align: left">
+        <button type="button" style="display: flex; gap: 10px; align-items: center; min-height: 64px; padding: 10px; border-radius: 6px; border: 2px solid var(--accent); background: var(--accent-soft); color: inherit; font: inherit; text-align: left">
           <span class="spool" style="--c: #1A1A1A; width: 36px; height: 36px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.3)"></span>
           <span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span class="lbl" style="color: var(--accent-text)">A1 · aktiv</span><span style="font-weight: 600; font-size: 13px">PETG Schwarz</span><span class="mono muted" style="font-size: 12px">930 g</span></span>
         </button>
-        <button type="button" style="display: flex; gap: 10px; align-items: center; min-height: 64px; padding: 10px; border-radius: 0; border: 1px solid var(--line); background: var(--card); color: inherit; font: inherit; text-align: left">
+        <button type="button" style="display: flex; gap: 10px; align-items: center; min-height: 64px; padding: 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: inherit; font: inherit; text-align: left">
           <span class="spool" style="--c: #F2F1EC; width: 36px; height: 36px"></span>
           <span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span class="lbl">A2</span><span style="font-weight: 600; font-size: 13px">PLA Weiß</span><span class="mono muted" style="font-size: 12px">610 g</span></span>
         </button>
-        <button type="button" style="display: flex; gap: 10px; align-items: center; min-height: 64px; padding: 10px; border-radius: 0; border: 1px solid var(--line); background: var(--card); color: inherit; font: inherit; text-align: left">
+        <button type="button" style="display: flex; gap: 10px; align-items: center; min-height: 64px; padding: 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: inherit; font: inherit; text-align: left">
           <span class="spool" style="--c: #F57C00; width: 36px; height: 36px"></span>
           <span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span class="lbl">A3</span><span style="font-weight: 600; font-size: 13px">PLA Orange</span><span class="mono" style="font-size: 12px; color: var(--bad)">165 g</span></span>
         </button>
-        <button type="button" style="display: flex; gap: 10px; align-items: center; min-height: 64px; padding: 10px; border-radius: 0; border: 1px dashed var(--line-2); background: none; color: inherit; font: inherit; text-align: left">
+        <button type="button" style="display: flex; gap: 10px; align-items: center; min-height: 64px; padding: 10px; border-radius: 6px; border: 1px dashed var(--line-2); background: none; color: inherit; font: inherit; text-align: left">
           <span class="spool empty" style="width: 36px; height: 36px"></span>
           <span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span class="lbl">A4</span><span style="font-weight: 600; font-size: 13px">Leer</span><span class="muted" style="font-size: 12px">Spule laden</span></span>
         </button>
@@ -100,7 +100,7 @@ body{margin:0}
         <h2 id="dm-next" class="h" style="font-size: 15px">Als Nächstes</h2>
         <button class="btn btn-line btn-sm" type="button" style="min-height: 44px">Hochladen</button>
       </div>
-      <p style="margin: 0; padding: 10px 12px; border-radius: 0; background: var(--sunk); font-size: 13px; line-height: 1.4">Der nächste Druck startet nach der Plattenfreigabe, auch von unterwegs per Kamerabild.</p>
+      <p style="margin: 0; padding: 10px 12px; border-radius: 6px; background: var(--sunk); font-size: 13px; line-height: 1.4">Der nächste Druck startet nach der Plattenfreigabe, auch von unterwegs per Kamerabild.</p>
       <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
         <li style="display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line)">
           <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">

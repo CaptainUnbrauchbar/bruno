@@ -9,7 +9,7 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;family=JetBrains+Mono:wght@400..700&amp;display=swap">
 <style>
 body{margin:0}
 .cam-btn{background:rgba(0,0,0,.55);color:#F1F1EC;border:0}
@@ -28,14 +28,14 @@ body{margin:0}
       <p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-2)">Handyhalterung ist fertig. Im Livebild prüfen: Platte leer und sauber? Erst dann startet der nächste Druck.</p>
     </div>
 
-    <section aria-label="Livebild der Platte" style="position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 0; overflow: hidden; background: #0E1110">
+    <section aria-label="Livebild der Platte" style="position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: #0E1110">
       <div data-picture-slot style="position: absolute; inset: 0; background: #0E1110; color: #9A9B96; display: flex; align-items: center; justify-content: center; font: 500 13px var(--f-text)">Livebild der Platte</div>
-      <span class="led live" style="position: absolute; left: 10px; top: 10px; padding: 6px 10px; border-radius: 0; background: rgba(0,0,0,.55); color: #F1F1EC">live 14:52</span>
+      <span class="led live" style="position: absolute; left: 10px; top: 10px; padding: 6px 10px; border-radius: 6px; background: rgba(0,0,0,.55); color: #F1F1EC">live 14:52</span>
       <button class="btn btn-icon cam-btn" type="button" aria-label="Licht" aria-pressed="true" style="position: absolute; right: 8px; top: 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path></svg></button>
       <button class="btn btn-icon cam-btn" type="button" aria-label="Kamera im Vollbild" style="position: absolute; right: 8px; bottom: 8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"></path></svg></button>
     </section>
 
-    <label style="display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 0; border: 1px solid var(--line-2); background: var(--card); cursor: pointer">
+    <label style="display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 6px; border: 1px solid var(--line-2); background: var(--card); cursor: pointer">
       <input type="checkbox" checked style="flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--accent)">
       <span style="font-size: 14px; line-height: 1.4">Im Bild geprüft: Die Platte ist leer.</span>
     </label>

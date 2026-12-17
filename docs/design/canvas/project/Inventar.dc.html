@@ -9,7 +9,7 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;family=JetBrains+Mono:wght@400..700&amp;display=swap">
 <style>
 body{margin:0}
 .subnav a{display:flex;align-items:center;min-height:44px;padding:0 2px;color:var(--muted);text-decoration:none;font-weight:500;border-bottom:2px solid transparent}
@@ -29,13 +29,13 @@ body{margin:0}
     <nav aria-label="Hauptnavigation">
       <ul style="list-style: none; margin: 0; padding: 0 0 0 12px; display: flex; flex-direction: column; gap: 2px">
         <li><a class="nav-a" href="Warteschlange.dc.html"><span style="flex: 1">Warteschlange</span><span class="count">5</span></a></li>
-        <li><a class="nav-a" href="Drucker.dc.html"><span style="flex: 1">Drucker</span><span class="led live mono" style="color: color-mix(in oklab, var(--accent) 55%, white); font-size: 12px; letter-spacing: 0">64 %</span></a></li>
+        <li><a class="nav-a" href="Drucker.dc.html"><span style="flex: 1">Drucker</span><span class="led live mono" style="color: var(--rail-accent); font-size: 12px; letter-spacing: 0">64 %</span></a></li>
         <li><a class="nav-a" href="Inventar.dc.html" aria-current="page"><span style="flex: 1">Inventar</span></a></li>
         <li><a class="nav-a" href="MeineAuftraege.dc.html"><span style="flex: 1">Meine Aufträge</span></a></li>
         <li><a class="nav-a" href="#personen"><span style="flex: 1">Personen</span></a></li>
       </ul>
     </nav>
-    <a href="#mehr" style="margin-top: auto; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 4px 8px; border-radius: 0; color: inherit; text-decoration: none; border-top: 1px solid var(--rail-2)">
+    <a href="#mehr" style="margin-top: auto; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 4px 8px; border-radius: 6px; color: inherit; text-decoration: none; border-top: 1px solid var(--rail-2)">
       <span class="mono" style="width: 36px; height: 36px; border-radius: 50%; background: var(--rail-2); display: flex; align-items: center; justify-content: center; font-weight: 600">A</span>
       <span style="display: flex; flex-direction: column"><span style="font-weight: 600">Admin</span><span style="font-size: 13px; color: var(--rail-muted)">Einstellungen</span></span>
     </a>
@@ -102,35 +102,35 @@ body{margin:0}
             <td class="mono muted" style="text-align: right">200 g</td>
           </tr>
           <tr>
-            <th scope="row"><a href="#teil-1" style="display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none"><span style="width: 36px; height: 36px; border-radius: 0; background: var(--sunk); display: flex; align-items: center; justify-content: center; color: var(--ink-2)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7.5v9L12 21.5l-8.5-5v-9z"></path><circle cx="12" cy="12" r="3.2"></circle></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Zylinderschraube M3×10</span><span class="muted" style="font-size: 13px"><span class="mono">#1</span> · ISO 4762 · Edelstahl A2</span></span></a></th>
+            <th scope="row"><a href="#teil-1" style="display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none"><span style="width: 36px; height: 36px; border-radius: 6px; background: var(--sunk); display: flex; align-items: center; justify-content: center; color: var(--ink-2)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7.5v9L12 21.5l-8.5-5v-9z"></path><circle cx="12" cy="12" r="3.2"></circle></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Zylinderschraube M3×10</span><span class="muted" style="font-size: 13px"><span class="mono">#1</span> · ISO 4762 · Edelstahl A2</span></span></a></th>
             <td>Schrauben</td>
             <td>Schraubensortiment</td>
             <td class="mono" style="font-weight: 500">180 Stk</td>
             <td class="mono muted" style="text-align: right">50</td>
           </tr>
           <tr>
-            <th scope="row"><a href="#teil-2" style="display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none"><span style="width: 36px; height: 36px; border-radius: 0; background: var(--sunk); display: flex; align-items: center; justify-content: center; color: var(--ink-2)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7.5v9L12 21.5l-8.5-5v-9z"></path><circle cx="12" cy="12" r="3.2"></circle></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Einschmelzmutter M3</span><span class="muted" style="font-size: 13px"><span class="mono">#2</span> · 5,7 mm · Messing</span></span></a></th>
+            <th scope="row"><a href="#teil-2" style="display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none"><span style="width: 36px; height: 36px; border-radius: 6px; background: var(--sunk); display: flex; align-items: center; justify-content: center; color: var(--ink-2)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7.5v9L12 21.5l-8.5-5v-9z"></path><circle cx="12" cy="12" r="3.2"></circle></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Einschmelzmutter M3</span><span class="muted" style="font-size: 13px"><span class="mono">#2</span> · 5,7 mm · Messing</span></span></a></th>
             <td>Einschmelzmuttern</td>
             <td>Schraubensortiment</td>
             <td class="mono" style="font-weight: 600; color: var(--bad)">35 Stk</td>
             <td class="mono muted" style="text-align: right">50</td>
           </tr>
           <tr>
-            <th scope="row"><a href="#teil-3" style="display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none"><span style="width: 36px; height: 36px; border-radius: 0; background: var(--sunk); display: flex; align-items: center; justify-content: center; color: var(--ink-2)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7.5v9L12 21.5l-8.5-5v-9z"></path><circle cx="12" cy="12" r="3.2"></circle></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Neodym-Scheibenmagnet 6×3 mm</span><span class="muted" style="font-size: 13px"><span class="mono">#3</span> · N52 · 1,0 kg</span></span></a></th>
+            <th scope="row"><a href="#teil-3" style="display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none"><span style="width: 36px; height: 36px; border-radius: 6px; background: var(--sunk); display: flex; align-items: center; justify-content: center; color: var(--ink-2)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7.5v9L12 21.5l-8.5-5v-9z"></path><circle cx="12" cy="12" r="3.2"></circle></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Neodym-Scheibenmagnet 6×3 mm</span><span class="muted" style="font-size: 13px"><span class="mono">#3</span> · N52 · 1,0 kg</span></span></a></th>
             <td>Magnete</td>
             <td>Schraubensortiment</td>
             <td class="mono" style="font-weight: 500">40 Stk</td>
             <td class="mono muted" style="text-align: right">10</td>
           </tr>
           <tr>
-            <th scope="row"><a href="#teil-6" style="display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none"><span style="width: 36px; height: 36px; border-radius: 0; background: var(--sunk); display: flex; align-items: center; justify-content: center; color: var(--ink-2)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7.5v9L12 21.5l-8.5-5v-9z"></path><circle cx="12" cy="12" r="3.2"></circle></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Kugellager 608ZZ</span><span class="muted" style="font-size: 13px"><span class="mono">#6</span> · 8 × 22 × 7 mm</span></span></a></th>
+            <th scope="row"><a href="#teil-6" style="display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none"><span style="width: 36px; height: 36px; border-radius: 6px; background: var(--sunk); display: flex; align-items: center; justify-content: center; color: var(--ink-2)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7.5v9L12 21.5l-8.5-5v-9z"></path><circle cx="12" cy="12" r="3.2"></circle></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Kugellager 608ZZ</span><span class="muted" style="font-size: 13px"><span class="mono">#6</span> · 8 × 22 × 7 mm</span></span></a></th>
             <td>Kugellager</td>
             <td>Werkstattregal</td>
             <td class="mono" style="font-weight: 500">12 Stk</td>
             <td class="mono muted" style="text-align: right">4</td>
           </tr>
           <tr>
-            <th scope="row"><a href="#teil-5" style="display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none"><span style="width: 36px; height: 36px; border-radius: 0; background: var(--sunk); display: flex; align-items: center; justify-content: center; color: var(--ink-2)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7.5v9L12 21.5l-8.5-5v-9z"></path><circle cx="12" cy="12" r="3.2"></circle></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Trapezgewindespindel TR8×8, 300 mm</span><span class="muted" style="font-size: 13px"><span class="mono">#5</span> · Edelstahl · Messing-Flanschmutter</span></span></a></th>
+            <th scope="row"><a href="#teil-5" style="display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none"><span style="width: 36px; height: 36px; border-radius: 6px; background: var(--sunk); display: flex; align-items: center; justify-content: center; color: var(--ink-2)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7.5v9L12 21.5l-8.5-5v-9z"></path><circle cx="12" cy="12" r="3.2"></circle></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Trapezgewindespindel TR8×8, 300 mm</span><span class="muted" style="font-size: 13px"><span class="mono">#5</span> · Edelstahl · Messing-Flanschmutter</span></span></a></th>
             <td>Gewindespindeln</td>
             <td>Werkstattregal</td>
             <td class="mono" style="font-weight: 500">2 Stk</td>

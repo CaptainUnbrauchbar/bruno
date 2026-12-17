@@ -32,13 +32,6 @@
       "x": 3040,
       "y": 4140
     },
-    "Main.dc.html": {
-      "h": 1090,
-      "title": "Grundlagen: Farben, Schrift, Bausteine",
-      "w": 1440,
-      "x": 0,
-      "y": 0
-    },
     "MeineAuftraege.dc.html": {
       "h": 1010,
       "title": "Meine Aufträge (Telefon)",
@@ -153,7 +146,6 @@
     }
   },
   "order": [
-    "Main.dc.html",
     "Anmelden.dc.html",
     "MeineAuftraege.dc.html",
     "NeuerAuftrag.dc.html",
