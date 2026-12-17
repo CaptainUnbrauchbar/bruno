@@ -200,18 +200,21 @@ found in a check is written back here.
    - The next job starts only if the plate is `clear`, the printer is ready and the pre-flight check passed. A
      failed print is never repeated automatically. Nothing bypasses this, not even a slicer upload asking for
      "print now".
-   - **Which plate lies on the bed** (textured PEI, smooth PEI …) is a second fact the bridge keeps per printer,
-     next to the plate state. A person sets it on the touch panel (module 6); the bridge cannot read it. The P2S
-     checks the plate itself at the start of a print – its chamber camera reads a marker that the newer plates
-     carry. Spike B on 2026-12-16/17 saw the plate it detected in its reports (`device.plate`, `cur_id` `"P0101"`),
-     for one plate only: a finding to verify with a second plate, not yet a design (the open question is whether the
-     bridge may then read the plate instead of asking for it). The fact is unset until someone
-     sets it and survives a restart. Setting it leaves the plate state as it is. It is not a confirmation: nothing
-     but the confirmation above sets `clear`. And it takes none away: a plate that was `clear` stays `clear`,
-     because a plate that was just laid on the bed is empty.
-   - Overriding only `bed_type` in `project_file` raised no warning and no error, although the printer's plate
-     detection ran (spike B, 2026-12-16/17); the file itself was sliced for another plate.
-   - *Check: AP-22, with a test for every transition; AP-01 for what the printer's own plate check reports.*
+   - **Which plate lies on the bed** (textured PEI, engineering, super tack …) is a second fact the bridge keeps per
+     printer, next to the plate state. A person can always set it on the touch panel or in the app (module 6), and
+     it survives a restart. The P2S also checks the front-left plate marker with its chamber camera at every print
+     start (`stg_cur` `11`) and reports `device.plate.cur_id` (`"P0101"` Textured PEI, `"P0501"` Engineering Plate,
+     `"00000"` when unreadable such as Cool Plate SuperTack; `plate-detection-spike`, 2026-12-17/18). Swapping the
+     plate while idle never updates `device.plate` by itself, though an explicit idle scan (`G28 A` + `G1 Z50` +
+     `M972 S19 P1 T50000`, allowed only when the plate is `clear`) does. **Design (decided 2026-12-18):**
+     1. When the printer reports a fresh known `cur_id` (not `"00000"`), the bridge updates `plate_type` from it;
+        the manual selection remains authoritative for unrecognised / third-party plates (like Cool Plate SuperTack).
+        Neither changes `plate.state` (setting or detecting the plate type is never a `clear` confirmation and never
+        revokes one).
+     2. On a plate mismatch (`print_error` `0x05008051` / `83918929`) or unread marker (`0x05008062` / `83918946`),
+        the P2S pauses (`gcode_state` `PAUSE`, `hms` empty) as a second safety net; the bridge surfaces `print_error`
+        and exposes `ignore` (`command: "ignore"`) alongside `resume` (re-check) and `stop`.
+   - *Check: AP-22, with a test for every transition; AP-01 / `plate-detection-spike` for what the printer's own plate check reports.*
 8. **NFC reader and tags**
    - **ACR1552U** over USB and PC/SC on the server. No other reader, no second driver (no PN532). The owner's
      reader is the ACR1552U-M1, which the ACS driver shows as two slots; the bridge uses the contactless one.
