@@ -9,7 +9,7 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;family=JetBrains+Mono:wght@400..700&amp;display=swap">
 <style>
 body{margin:0}
 .radio-tile input{position:absolute;opacity:0;pointer-events:none}
@@ -18,7 +18,7 @@ body{margin:0}
 .costrow[aria-pressed="true"]{border:2px solid var(--accent);padding:0 11px;background:var(--accent-soft);font-weight:600}
 .costrow .b{height:8px;border-radius:2px;background:var(--sunk);overflow:hidden}
 .costrow .b>i{display:block;height:100%;background:var(--muted)}
-.costrow[aria-pressed="true"] .b>i{background:repeating-linear-gradient(90deg,var(--accent) 0 4px,transparent 4px 6px)}
+.costrow[aria-pressed="true"] .b>i{background:var(--mark)}
 </style>
 </helmet>
 <div class="wb {{mode}}" style="--accent: {{accent}}; width: 390px; min-height: 844px; display: flex; flex-direction: column">
@@ -33,7 +33,7 @@ body{margin:0}
     <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
       <legend class="lbl" style="padding: 0 0 10px; color: var(--ink)">Drucker</legend>
       <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
-        <label class="radio-tile card" style="position: relative; display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 2px solid var(--ink); cursor: pointer">
+        <label class="radio-tile card" style="position: relative; display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1.5px solid var(--mark); background: var(--accent-soft); cursor: pointer">
           <input type="radio" name="printer" value="3d" checked>
           <svg class="i l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16"></path><path d="M2.5 21h19"></path><path d="M4 7.5h16"></path><path d="M10.5 7.5h3l-.5 2.5h-2z"></path><path d="M12 10v1"></path><path d="M7 17.5h10"></path><path d="M9.5 17.5v-3.5h5v3.5"></path></svg>
           <span style="font-weight: 600; font-size: 14px">3D-Druck</span>
@@ -67,7 +67,7 @@ body{margin:0}
 
       <div class="field">
         <span class="flabel" id="l-qty">Anzahl</span>
-        <div role="group" aria-labelledby="l-qty" style="display: flex; align-items: center; gap: 0; align-self: flex-start; border: 1px solid var(--line-2); border-radius: 0; background: var(--card)">
+        <div role="group" aria-labelledby="l-qty" style="display: flex; align-items: center; gap: 0; align-self: flex-start; border: 1px solid var(--line-2); border-radius: 6px; background: var(--card)">
           <button class="btn btn-ghost btn-icon" type="button" aria-label="Eins weniger"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
           <span class="mono" style="min-width: 48px; text-align: center; font-size: 17px; font-weight: 500">1</span>
           <button class="btn btn-ghost btn-icon" type="button" aria-label="Eins mehr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
@@ -119,7 +119,7 @@ body{margin:0}
 
     <section style="display: flex; flex-direction: column; gap: 12px" aria-labelledby="h-files">
       <h2 id="h-files" class="h" style="font-size: 16px">Dateien und Links</h2>
-      <button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 16px; border: 1.5px dashed var(--line-2); border-radius: 0; background: none; color: var(--ink); font: inherit; cursor: pointer">
+      <button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 16px; border: 1.5px dashed var(--line-2); border-radius: 6px; background: none; color: var(--ink); font: inherit; cursor: pointer">
         <svg class="i l" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"></path></svg>
         <span style="font-weight: 600">Dateien wählen</span>
         <span class="hint">STL, 3MF, OBJ, Fotos oder PDF</span>

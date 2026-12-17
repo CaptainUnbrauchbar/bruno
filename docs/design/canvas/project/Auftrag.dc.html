@@ -9,7 +9,7 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;family=JetBrains+Mono:wght@400..700&amp;display=swap">
 <style>
 body{margin:0}
 </style>
@@ -37,10 +37,10 @@ body{margin:0}
     </div>
 
     <ol aria-label="Ablauf" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px">
-      <li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 0; background: var(--ink)"></span><span class="lbl" style="color: var(--ink)">Eingereicht</span></li>
-      <li aria-current="step" style="display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 0; background: var(--accent)"></span><span class="lbl" style="color: var(--accent-text)">Wartet</span></li>
-      <li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 0; background: var(--line)"></span><span class="lbl">Im Druck</span></li>
-      <li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 0; background: var(--line)"></span><span class="lbl">Abholbereit</span></li>
+      <li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 6px; background: var(--ink)"></span><span class="lbl" style="color: var(--ink)">Eingereicht</span></li>
+      <li aria-current="step" style="display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 6px; background: var(--accent)"></span><span class="lbl" style="color: var(--accent-text)">Wartet</span></li>
+      <li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 6px; background: var(--line)"></span><span class="lbl">Im Druck</span></li>
+      <li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 6px; background: var(--line)"></span><span class="lbl">Abholbereit</span></li>
     </ol>
 
     <section class="card" aria-labelledby="h-details" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
@@ -58,7 +58,7 @@ body{margin:0}
       <h2 id="h-files" class="lbl" style="margin: 0; padding: 0 4px; color: var(--ink)">Dateien und Links</h2>
       <div class="card" style="display: flex; flex-direction: column">
         <a href="#vorschau" style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 14px; color: inherit; text-decoration: none; border-bottom: 1px solid var(--line)">
-          <span class="layers-bg" style="width: 44px; height: 44px; border-radius: 0; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; background-color: var(--sunk)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"></path><path d="m3 8 9 5 9-5M12 13v8"></path></svg></span>
+          <span class="layers-bg" style="width: 44px; height: 44px; border-radius: 6px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; background-color: var(--sunk)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"></path><path d="m3 8 9 5 9-5M12 13v8"></path></svg></span>
           <span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
             <span style="font-weight: 500">kabelhalter.stl</span>
             <span class="mono muted" style="font-size: 12px">3D-Vorschau · 84 KB</span>
@@ -82,11 +82,11 @@ body{margin:0}
         </li>
         <li style="display: flex; flex-direction: column; gap: 6px; max-width: 300px">
           <span style="display: flex; gap: 8px; align-items: baseline; padding: 0 4px"><span style="font-weight: 600; font-size: 13px">Admin</span><span class="mono muted" style="font-size: 12px">12.12. · 09:14</span></span>
-          <p class="card" style="margin: 0; padding: 12px 14px; line-height: 1.45; border-radius: 0">Passt Weiß statt „egal“? Dann drucke ich alle fünf in einem Rutsch.</p>
+          <p class="card" style="margin: 0; padding: 12px 14px; line-height: 1.45; border-radius: 6px">Passt Weiß statt „egal“? Dann drucke ich alle fünf in einem Rutsch.</p>
         </li>
         <li style="display: flex; flex-direction: column; gap: 6px; max-width: 300px; align-self: flex-end; align-items: flex-end">
           <span style="display: flex; gap: 8px; align-items: baseline; padding: 0 4px"><span style="font-weight: 600; font-size: 13px">Du</span><span class="mono muted" style="font-size: 12px">12.12. · 09:30</span></span>
-          <p style="margin: 0; padding: 12px 14px; line-height: 1.45; border-radius: 0; background: var(--ink); color: var(--card)">Weiß ist super, danke!</p>
+          <p style="margin: 0; padding: 12px 14px; line-height: 1.45; border-radius: 6px; background: var(--ink); color: var(--card)">Weiß ist super, danke!</p>
         </li>
       </ol>
       <form style="display: flex; flex-direction: column; gap: 6px">
@@ -105,7 +105,7 @@ body{margin:0}
   <nav aria-label="Hauptnavigation" style="background: var(--rail); padding-bottom: 20px">
     <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
       <li><a class="tab" href="MeineAuftraege.dc.html" aria-current="page">Eigene</a></li>
-      <li><a class="tab" href="NeuerAuftrag.dc.html" style="color: var(--rail-ink)"><span style="display: flex; align-items: center; justify-content: center; width: 52px; height: 28px; border-radius: 0; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 18px">+</span>Neu</a></li>
+      <li><a class="tab" href="NeuerAuftrag.dc.html" style="color: var(--rail-ink)"><span style="display: flex; align-items: center; justify-content: center; width: 52px; height: 28px; border-radius: 6px; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 18px">+</span>Neu</a></li>
       <li><a class="tab" href="#mehr">Mehr</a></li>
     </ul>
   </nav>
