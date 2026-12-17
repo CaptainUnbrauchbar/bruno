@@ -5,13 +5,14 @@ kind: question
 severity: info
 status: open
 area: docs
-next: The owner's wish of 2026-12-17 - the app should look like OrcaSlicer, the desktop tool it now works beside
-  (and whose Device tab will show a page of the bridge, see orca-device-tab-page). To settle with the owner before
-  any code - which parts (colours, dark and light theme, tab layout, density, typography); whether it replaces the
-  design "Konsole" (on main, not released) or changes it; the touch panel too. Licence - OrcaSlicer's icons, images
-  and other resources are AGPL-3.0 and must not be copied into the MIT app; colour values, layout and spacing principles
-  may be taken over, icons come from the app's own icon set. Record the result in docs/DESIGN.md, which every UI
-  follows.
+next: The owner decided on 2026-12-17 - the app (dark and light mode) takes over OrcaSlicer's colour scheme, typefaces
+  and design language; the layout stays as it is, and the general style of the design "Konsole" pleases the owner.
+  The device page of the bridge for OrcaSlicer's Device tab (bonzai-backend PR 34) follows the same, so that it
+  fits in better. A subagent builds a draft on the Claude canvas and takes the design decisions itself, working
+  by the agent-kit design skills; the owner looks at the draft before any code. Licence - OrcaSlicer's icons, images
+  and other resources are AGPL-3.0 and must not be copied into the MIT app; colour values and principles may be
+  taken over; a typeface only under a licence that allows bundling it. Record the result in docs/DESIGN.md, which
+  every UI follows.
 source: the owner, 2026-12-17
 refs:
 - ui-redesign-konsole
