@@ -1,0 +1,21 @@
+id: smart-plug-sem6000
+title: Smart plug Voltcraft SEM6000 (AP-44) - spike from the server over Bluetooth LE, then switching and energy
+  per print in the bridge and the app
+kind: task
+severity: info
+status: open
+area: backend
+next: 'The owner asked on 2026-12-17 to put the plug on the list. First the spike of AP-44 (bonzai-backend docs/DEVELOPMENT_PLAN.md,
+  phase 4 and B9): from the server (Bluetooth 5.2, bluez 5.82, controller found, the plug not tried - docs/HARDWARE.md)
+  find the plug, sign in with its PIN, read state, power and energy, switch it only while the printer is off or
+  idle and cold. Decide B9 (our own client over BlueZ''s D-Bus interface or the MIT Python library sem6000 as a
+  helper service; protocol reference Heckie75/voltcraft-sem-6000, MIT; sem6000-mqtt is GPL - read only) and with
+  it B8 (one Python helper could serve NFC and the plug). Then in steps: reading the plug in the bridge (state,
+  power, energy, reachable since), switching from the app with the rule "never off while printing or hot" (docs/DECISIONS.md,
+  "Smart plug"), energy and cost per print (B13: price per kWh, kept with each record), later switching on at "Print
+  now" (AP-62). Needs the owner at the printer for the first switching test; the plug''s PIN stays on the server,
+  never in a repository.'
+source: the owner, 2026-12-17; roadmap issue
+refs:
+- '#39'
+created: '2026-12-17'
