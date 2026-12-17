@@ -1,0 +1,15 @@
+id: app-design-orca
+title: App - the design "Konsole" in OrcaSlicer's look (variant A of the canvas draft), dark and light
+kind: task
+severity: info
+status: open
+area: queue-app
+next: The owner approved variant A on 2026-12-17 (to-do ui-design-like-orcaslicer, the canvas draft and its spec
+  docs/design/orca-draft/DESIGN-orca-draft.md on branch docs/ui-design-orca). Layout unchanged; OrcaSlicer's colours
+  (teal accent, grey surfaces), radii 4/6/8/12, Inter for the interface, JetBrains Mono for figures, codes and the
+  bracket states only. Worktree .work/printing-queue-app-design-orca, branch feat/design-orca.
+source: the owner, 2026-12-17
+refs:
+- ui-design-like-orcaslicer
+- orca-device-tab-page
+created: '2026-12-17'
