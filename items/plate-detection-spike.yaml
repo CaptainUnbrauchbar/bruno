@@ -3,7 +3,7 @@ title: 'Spike at the printer: can the bridge use the P2S''s own build plate dete
   plate type)?'
 kind: task
 severity: info
-status: open
+status: done
 area: hardware
 evidence: "Desk research 2026-12-17 (owner's question: was the plate detection test of spike B flawed?):\n- Spike\
   \ B's plate check was not conclusive. send.ts --bed-type cool_plate only changed bed_type in project_file; the\n\
@@ -51,3 +51,8 @@ refs:
 - preflight-auto-recheck
 - plate-confirm-and-start
 created: '2026-12-17'
+branch: main
+done_at: '2026-12-18T00:31:59+01:00'
+done_by: Maren
+resolution: 'PR #86 (docs/HARDWARE.md, docs/PROJECT_SCOPE.md) + bonzai-backend spikes/README.md; owner chose a+b'
+commit: c135ff7
