@@ -24,3 +24,6 @@ refs:
 - '#21'
 - '#3'
 created: '2026-12-18'
+claimed_by: Ilka
+repo: bonzai-backend
+branch: feat/nfc-service
