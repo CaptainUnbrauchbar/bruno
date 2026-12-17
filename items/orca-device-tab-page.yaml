@@ -5,13 +5,10 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'bonzai-backend PR 34 (open, 2026-12-17) - GET /device (read-only page, no token), X-API-Key accepted beside
-  Authorization (both headers must carry the same token), the slicer kind may read the printer and watch the camera
-  (docs/ARCHITECTURE.md, ''Device page''). Tried on the server in a browser on 2026-12-17: the camera plays over
-  WebRTC from go2rtc, status and AMS match; the server runs the branch and APP_ORIGINS has the tailnet address.
-  Open - the owner tries it in OrcaSlicer: the printer preset gets the slicer token as API key and https://<server>.<tailnet>.ts.net/device
-  as Device UI; check that WebRTC plays in WebView2 and the look in OrcaSlicer''s dark mode; then merge PR 34, deploy
-  main, pin it in the main repository.'
+next: 'Merged in bonzai-backend PR 34 (2026-12-17, main 51a2b44, pinned in PR #81); the device page in the OrcaSlicer
+  look with ?theme=light|dark. Open - the owner confirms it inside OrcaSlicer (Device UI https://<server>.<tailnet>.ts.net/device,
+  the slicer token as the preset''s API key): WebRTC in WebView2 and the look in OrcaSlicer''s theme; the server
+  runs the branch commit 61f0d91 until main is deployed.'
 when: the bridge has the printer's real state (phase 1, AP-11/AP-12) and the camera runs as a service (AP-15)
 source: the owner's question of 2026-12-17 - status and camera in OrcaSlicer without Bambu's network plug-in
 refs:
