@@ -1,0 +1,14 @@
+id: slicer-upload-ap25
+title: 'AP-25 (#17) - OrcaSlicer upload endpoint (OctoPrint subset: /api/version, /api/files/local)'
+kind: task
+severity: info
+status: open
+area: backend
+next: Implement OctoPrint API subset (GET /api/version, POST /api/files/local multipart with plateindex and print
+  flag, size cap, streaming to disk, parsing via AP-20, queueing on hold + pre-flight evaluation, never auto-starting
+  even when print=true), tests, OpenAPI, i18n and docs, then open PR.
+source: development plan phase 2 (AP-25)
+refs:
+- '#17'
+- AP-25
+created: '2026-12-17'
