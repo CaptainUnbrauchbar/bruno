@@ -2,7 +2,7 @@ id: machine-queue-api-ap22
 title: AP-22 (#14) - machine queue API, plate type on bed (B16), file intake and printer observation wiring
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'PR #36 open on feat/queue-api (npm run check green: 28 files / 1044 tests). Review and merge PR #36 to main,
   then mark done and proceed with step 3: AP-23 (#15) pre-flight check and AMS mapping. Note: backend part of plate-type-in-app
@@ -12,6 +12,8 @@ refs:
 - '#14'
 - AP-22
 created: '2026-12-17'
-claimed_by: Arne
-repo: bonzai-backend
-branch: feat/queue-api
+branch: main
+done_at: '2026-12-17T17:34:06+01:00'
+done_by: Arne
+resolution: 'PR #36'
+commit: 0424458ea67b603def9bb75ee866b1d3a5b8fbcf
