@@ -5,17 +5,19 @@ kind: task
 severity: info
 status: open
 area: hardware
-next: Spike B findings of 2026-12-16 are written up and merged (bonzai-backend PR 23, PR 67 of this repo). STILL
-  OPEN - step 4 cali-sel (only with a third-party spool that has a fitting K profile of its own; whether cali_idx
-  -1 can be set back); step 5 start from the external spool; step 7 pause/resume/stop; step 8 filament change; step
-  9 spool pushed in with times, with our NFC tag, with a Bambu spool; step 10 plate check with a wrong bed type;
-  step 11 is void without Bambu's network plug-in; step 13 scrub the recordings into fixtures; whether the md5 is
-  needed. Then write the new results into the findings list of spike B and into docs/HARDWARE.md, and deviations
-  back into the scope (step 0.6). CLEAN UP on the server at the end - ~/go2rtc-spike (binary and a config with the
-  access code), the test endpoint on port 5000, /etc/sudoers.d/90-bringup.
+next: Spike B findings of runs 1 and 2 are written up; merge the two run-2 PRs (bonzai-backend PR 25, PR 70 of this
+  repo). STILL OPEN - extrusion_cali_sel with a non-negative cali_idx on a third-party spool that has a K profile
+  of its own (and whether cali_idx -1 can be set back); a plate-check mismatch with a .gcode.3mf actually sliced
+  for another plate (screen text, print_error, hms); whether the project_file md5 is enforced; what the screen says
+  during pause, resume and stop; a second plate to confirm device.plate; step 11 is void without Bambu's network
+  plug-in; step 13 scrub the recordings into fixtures. Then write deviations back into the scope (step 0.6). CLEAN
+  UP on the server at the end - ~/go2rtc-spike (binary and a config with the access code), the test endpoint on
+  port 5000, /etc/sudoers.d/90-bringup.
 source: spike B with the owner, 2026-12-16
 refs:
 - '#2'
 - bonzai-backend PR 23
 - '#67'
+- bonzai-backend PR 25
+- '#70'
 created: '2026-12-17'
