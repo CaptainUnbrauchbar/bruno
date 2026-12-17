@@ -5,14 +5,15 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'After bonzai-backend PRs 38 (AP-21) and 39 (AP-24) are on main: when the queue decides "start" for a released
-  job, run the pre-flight in phase start against the current snapshot, upload the file with the FTPS adapter (pass
-  the printer busy state and the active file; a fresh free-space value only), send project_file through AP-24 startPrint
-  with the mapping of that pre-flight and a task_id the printer echoes, and let the queue wiring follow STARTING
-  -> PRINTING. Also from the review of PR 40 (M1): re-run the release pre-flight when a job is released (or a route
-  to re-check it), store the release mapping for the comparison at the start (ARCHITECTURE item 7); L1: a disk error
-  during an upload is answered as 400 "could not be read" (multipart.ts) - rethrow non-AppError errors so they become
-  a logged 500. Confirm the whole path at the printer with the owner.'
+next: 'Build on bonzai-backend main (AP-21, AP-24, AP-25 merged 2026-12-17). When the queue decides start for a
+  released job: upload with the FTPS adapter (printer {state, activeFile}, stick {usb_stick, free_bytes, reported_at}),
+  build the input with startInputForJob(job, remoteFileNameForJob(...), newTaskId()), call control.startPrint(input,
+  beforeSend) with queue.startSent(id, taskId) in the hook; startTimedOut; a stop after a cancel. From the review
+  of PR 39: the simulation watcher identifies a print as name|started_at while the runner passes the task_id - reconcile;
+  until the runner exists a stop from the panel ends a queue job as FAILED instead of CANCELLED. From the review
+  of PR 40: re-run the release pre-flight when a job is released (or a route to re-check it; a job blocked at upload
+  stays blocked today); a disk error during an upload is answered as 400 (multipart.ts) - rethrow non-AppError errors.
+  Confirm the whole path at the printer with the owner.'
 source: reviews of PRs 38, 39 and 40, 2026-12-17
 refs:
 - '#16'
