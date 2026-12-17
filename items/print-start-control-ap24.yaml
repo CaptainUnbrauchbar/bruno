@@ -1,0 +1,14 @@
+id: print-start-control-ap24
+title: AP-24 (#16) - Print start (project_file) and basic control (pause, resume, stop, speed, light)
+kind: task
+severity: info
+status: open
+area: backend
+next: Implement MQTT command builders (project_file, pause, resume, stop, print_speed, ledctrl), MQTT publish transport,
+  report-confirmed PrinterControlService with safety rules, HTTP control routes behind allow(...), mock support,
+  en/de errors, fake-printer MQTT tests and docs, then open PR.
+source: development plan phase 2 (AP-24)
+refs:
+- '#16'
+- AP-24
+created: '2026-12-17'
