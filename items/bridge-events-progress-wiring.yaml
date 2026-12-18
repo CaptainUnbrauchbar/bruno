@@ -2,7 +2,7 @@ id: bridge-events-progress-wiring
 title: Bridge - send job events and progress snapshots to the app through the outbox
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: Events from the queue's transitions, slot assignments kept at the start, progress every 30 s while an active
   job has a request
@@ -13,6 +13,9 @@ refs:
 - '#42'
 - bridge-app-contract
 created: '2026-12-18'
-claimed_by: Levke
-repo: bruno-bridge
-branch: feat/events-progress-wiring
+branch: main
+done_at: '2026-12-18T21:50:04+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 85 (merged 2026-12-18 after the end-to-end review by agent Vera and its three fixes;
+  after v0.4.0)
+commit: e7ae43c81afcadfa86350a7d5c8e71b0a4857b76
