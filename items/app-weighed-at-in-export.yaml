@@ -1,0 +1,14 @@
+id: app-weighed-at-in-export
+title: App - the time of a spool's last weighing (items.weighed_at) is not in the inventory export or backup
+kind: task
+severity: info
+status: open
+area: queue-app
+next: Add weighed_at to the Item schema, the export and INSERT_ITEMS of the import, so that after a restore the
+  assign dialog still knows that a spool was weighed after a print and asks before deducting twice
+when: after spool-usage-view is merged
+source: review fixes of bruno-workshop PR 86 by agent Finja, 2026-12-18
+refs:
+- spool-usage-view
+created: '2026-12-18'
+repo: bruno-workshop
