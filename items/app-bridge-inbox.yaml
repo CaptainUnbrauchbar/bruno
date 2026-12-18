@@ -1,0 +1,16 @@
+id: app-bridge-inbox
+title: 'App - intake for the bridge: idempotent events, usage bookings, progress snapshots, a token scope for the
+  bridge'
+kind: task
+severity: info
+status: open
+area: queue-app
+next: API, data and docs by the contract (bridge-app-contract); no UI yet
+when: now
+source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete)
+refs:
+- '#19'
+- '#24'
+- '#42'
+- bridge-app-contract
+created: '2026-12-18'
