@@ -1,0 +1,15 @@
+id: app-german-text-bugs
+title: 'App - two small German layout and grammar bugs: "Nachricht an dem Admin" and the "Druck starten" button
+  overflowing'
+kind: task
+severity: info
+status: open
+area: queue-app
+next: 'Found in the review of bruno-workshop PR 85 (agent Wim), both older than it: de.ts admin "dem Admin" is put
+  into "Nachricht an ${partner}" (from 8808e4b) - use the accusative or reword; in JobCard.tsx the "Druck starten"
+  button is 49 px wide while its text needs 84 px and runs 13 px into "Einen Platz nach vorne" at a 1265 px viewport.'
+source: agent Wim, 2026-12-18
+refs:
+- '#18'
+created: '2026-12-18'
+repo: bruno-workshop
