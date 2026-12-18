@@ -3,7 +3,7 @@ title: AP-40 bridge - detect and report the push events (finished, pause or fila
   to live
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: Events into the outbox; an old event is dropped instead of arriving hours late
 when: after bridge-events-progress-wiring and the HMS catalogue
@@ -11,6 +11,9 @@ source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete
 refs:
 - '#27'
 created: '2026-12-18'
-claimed_by: Levke
-repo: bruno-bridge
-branch: feat/push-notices
+branch: main
+done_at: '2026-12-18T21:51:12+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 89 (merged 2026-12-18 after reviews by agents Tjark and Malte; migration 0012; new type
+  print_failed - the app lists it with its next change; after v0.4.0)
+commit: dbe83aae42574183ca216dc429f9c7849f20f432
