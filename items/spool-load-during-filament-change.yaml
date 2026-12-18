@@ -1,0 +1,17 @@
+id: spool-load-during-filament-change
+title: Load window - a spool pushed in during a filament change fails the window instead of waiting for the change
+  to end
+kind: task
+severity: info
+status: open
+area: backend
+next: 'src/services/spool-load/service.ts waits only for a busy control; writeSlot refuses filament_changing, the
+  window ends write_failed and nothing is sent (safe). The slot is full then, so only a new scan and a choice by
+  hand help: wait for the change to end with a limit, or let the panel dialog say what to do'
+when: with panel-spool-dialogs
+source: review of bruno-bridge PR 70 by agent Tjark, 2026-12-18
+refs:
+- '#23'
+- spool-load-ap33
+- panel-spool-dialogs
+created: '2026-12-18'
