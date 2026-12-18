@@ -2,7 +2,7 @@ id: plate-type-stale-detection
 title: The bridge takes a stale camera plate detection when its plate type is unset (wiring.ts auto-sync)
 kind: finding
 severity: info
-status: open
+status: done
 area: backend
 evidence: 'Review of bonzai-backend PR #47 (merged 2026-12-18): src/services/queue/wiring.ts updates plate.type
   from
@@ -22,6 +22,9 @@ refs:
 - '#14'
 - plate-detection-spike
 created: '2026-12-18'
-claimed_by: Arne
 repo: bruno-bridge
-branch: fix/plate-type-stale-detection
+branch: HEAD
+done_at: '2026-12-18T15:52:44+01:00'
+done_by: Kalle
+resolution: 'bruno-bridge PR #62 (reviewed and merged by Kalle)'
+commit: 110f22b417951fd0c7e4720860c7620c3b8680a6
