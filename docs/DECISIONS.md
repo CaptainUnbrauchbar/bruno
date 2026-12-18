@@ -337,8 +337,8 @@ because it needs the slot data and the filament-preset names of the spools (AP-3
 network plug-in) changed the way, not the aim. The plug-in registers its own printer agent, "Bonzai Bridge", next to
 the script part, and in the bridge's Bambu printer preset (third-party print host on) it is chosen as the Printer
 Agent. OrcaSlicer's own AMS sync button then sets the number of filament slots and their colours from the bridge's
-slot data, which a script plug-in cannot do in 2.5.4; the script part only upgrades the presets afterwards (not yet
-tested, see the to-do `orca-plugin-printer-agent-spike`). It works in stealth mode and without Bambu's network
+slot data, which a script plug-in cannot do in 2.5.4; the script part only upgrades the presets afterwards (remaining
+edge-case checks moved to AP-37; `orca-plugin-printer-agent-spike` done 2026-12-18). It works in stealth mode and without Bambu's network
 plug-in, and the upload is unchanged (`.gcode.3mf` to the bridge's OctoPrint-style endpoint). The sync lists one
 entry per spool: an empty slot is skipped, so the project's numbers do not match the AMS slots, and identical spools
 appear twice. The owner decided to keep it that way: the pre-flight (AP-23) maps the file's filaments to slots by
