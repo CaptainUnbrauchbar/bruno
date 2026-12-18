@@ -214,7 +214,9 @@ found in a check is written back here.
      next job by itself. Only a person's explicit, deliberate confirmation (in the app or on the touch panel, not a
      single accidental tap) sets `clear`.
    - In the app the admin can confirm from afar: the confirmation dialog shows the live camera image (decided on
-     2026-12-15). The bridge still refuses a confirmation while it cannot see the printer.
+     2026-12-15) and asks in two steps. On the touch panel, which stands at the printer, holding the button for
+     about 2 s is the confirmation, without a second question (decided on 2026-12-18). The bridge still refuses a
+     confirmation while it cannot see the printer.
    - After a restart of the bridge the plate is `unknown` and the queue is locked until someone confirms.
    - The next job starts only if the plate is `clear`, the printer is ready and the pre-flight check passed. A
      failed print is never repeated automatically. Nothing bypasses this, not even a slicer upload asking for
