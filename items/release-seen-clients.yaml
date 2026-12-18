@@ -3,7 +3,7 @@ title: Panel and app - send the job's preflight_fingerprint with every release a
   at once
 kind: task
 severity: warn
-status: open
+status: done
 area: queue-app
 next: 'Since release-seen-mapping (bruno-bridge branch feat/release-seen-mapping) every job carries preflight_fingerprint,
   and POST /api/jobs/{id}/release takes the body {"preflight_fingerprint": "<value>"} (Content-Type application/json).
@@ -22,3 +22,9 @@ refs:
 - '#15'
 - release-seen-mapping
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-18T22:53:06+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 94 (panel, merged 2026-12-18 after the review by agent Soenke and its fixes) and bruno-workshop
+  PR 87 (app)
+commit: 23fd9110b82f3f934b5c0511c8b6abcc7afe5021
