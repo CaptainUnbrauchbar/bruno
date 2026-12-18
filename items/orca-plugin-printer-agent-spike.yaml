@@ -3,7 +3,7 @@ title: Spike E2 - OrcaSlicer PrinterAgent capability in the filament-sync plug-i
   and colours on click
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 target: 'bonzai-backend spikes/orca-plugin/bonzai_filament_sync.py (building on orca-plugin-spike / PR #24)'
 evidence: 'Source analysis of OrcaSlicer v2.5.4 (read for API/behaviour only, AGPL-3.0, nothing copied): (1) Script
@@ -48,3 +48,10 @@ refs:
 - bonzai-backend PR 24
 - bye-bye-bambu PR 69
 created: '2026-12-17'
+branch: docs/todo-sweep-2026-12-18
+done_at: '2026-12-18T14:43:02+01:00'
+done_by: Klara
+resolution: 'bruno-bridge PR #24 and bruno PR #69 merged; native AMS sync via the PrinterAgent confirmed live in
+  OrcaSlicer 2.5.4 (2026-12-17). The three remaining edge-case checks (user-preset upgrade keeping colours, manual
+  slot override, Overwrite/Map) belong to AP-37 (#65)'
+commit: e896303099233105b28d62332ecb26fa8a612ee3
