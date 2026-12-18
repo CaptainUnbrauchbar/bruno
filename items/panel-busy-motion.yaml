@@ -1,0 +1,15 @@
+id: panel-busy-motion
+title: Touch panel - some motion on a busy button when the bridge takes longer than a second to answer
+kind: task
+severity: info
+status: open
+area: backend
+next: While a job action waits for the bridge the button says what it does and is dimmed, and only Close stays live
+  - readable, but at 3 s it looks frozen. A small motion (a pulsing dot or a moving fill) for waits over 1 s. A
+  visible change - show the owner the variants first
+when: with panel-swallowed-tap-hint
+source: third review round of bruno-bridge PR 69 by agent Soenke, 2026-12-18
+refs:
+- '#40'
+- panel-queue-control
+created: '2026-12-18'
