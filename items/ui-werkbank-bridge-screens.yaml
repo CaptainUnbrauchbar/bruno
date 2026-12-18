@@ -5,9 +5,10 @@ kind: task
 severity: info
 status: open
 area: queue-app
-next: Drafts are on the design canvas (docs/DESIGN.md, screens table; admin phone views with camera, touch panel
-  artboards). Build them in printing-queue-app once the bridge offers printer state, camera and AMS; the touch panel
-  in bonzai-backend from the same tokens in their dark values.
+next: 'State 2026-12-18 (Ilka): built in the OrcaSlicer look that replaced Werkbank/Konsole for these screens -
+  the printer view live with AMS (app v1.5.0), the bridge queue and plate clearance (app v1.6.0), the touch panel
+  (bonzai-backend PRs 44-52). Still open: the camera in the app (AP-15, issue #11) and the spool screens (panel-spool-dialogs,
+  AP-35 AMS view). Close this when those are built or tracked on their own.'
 when: the bridge offers printer state, camera and AMS to the app
 source: owner, conversation of 2026-12-15 (follow-up of ui-redesign-werkbank)
 created: '2026-12-15'
