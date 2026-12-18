@@ -2,7 +2,7 @@ id: pwa-no-pinch-zoom
 title: App - no pinch or double-tap zoom in the installed PWA on phones; a browser tab keeps zoom
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: 'Owner, 2026-12-18: zooming into every tab is untypical for a phone app. Today the viewport meta has width=device-width,
   initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content and nothing limits zoom. Only in the installed
@@ -15,6 +15,9 @@ source: owner, 2026-12-18
 refs:
 - '#18'
 created: '2026-12-18'
-claimed_by: Lotta
-repo: bruno-workshop
-branch: fix/pwa-no-pinch-zoom
+branch: main
+done_at: '2026-12-18T22:45:49+01:00'
+done_by: Frieda
+resolution: bruno-workshop PR 90 (merged 2026-12-18; built by agent Lotta, reviewed by agent Frieda; the owner checks
+  on an installed Android and iPhone app)
+commit: 118c406584eb8e70c140b3c3a76f296df47e0933
