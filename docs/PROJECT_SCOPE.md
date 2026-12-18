@@ -168,6 +168,11 @@ found in a check is written back here.
    - **Telling a Bambu spool from another in the reports:** a non-zero `tag_uid` (and `tray_uuid`) does.
      `tray_is_bbl_bits` does not: it mirrors `tray_read_done_bits` and is 1 for third-party spools too (confirmed by
      spike B on 2026-12-16/17).
+   - **A Bambu spool carries two tags**, one in each side of its hub, each with its own UID. `tag_uid` is the
+     4-byte UID of the tag facing the AMS's reader followed by `00000100` (16 hex digits); the NFC reader on the
+     server reads the same 4 bytes (confirmed with one spool on 2026-12-18). A spool fits into a slot one way only,
+     so the AMS always reads the same one of its two tags. `tray_uuid` identifies the spool and stayed the same
+     after reinserting it; the bridge keys Bambu spools on it, not on a tag UID.
    - **External spool in the reports:** `ams.tray_now` shows `"0"` while it is loaded; `device.extruder.info[0].snow`
      `65280` (0xFF00) identifies it (confirmed by spike B on 2026-12-16/17).
    - **`ams_filament_setting`** writes a slot. Its fields: `ams_id`, `tray_id`, `tray_info_idx`, `tray_color`
@@ -224,7 +229,9 @@ found in a check is written back here.
    - Writable **NTAG215** stickers (NTAG216 alike). The **UID** identifies the spool; the master data is also on
      the tag as NDEF `application/json` in the **OpenSpool** format (`protocol`, `version`, `type`, `color_hex`,
      `brand`, `min_temp`, `max_temp`). Tags are **never locked**.
-   - *Check: AP-02.*
+   - **Tags of original Bambu spools** (MIFARE Classic 1K, 4-byte UID) are read for their UID only: never written,
+     never authenticated, no keys. A connect can fail once ("card is unpowered"); the next placement reads it.
+   - *Check: AP-02; the Bambu tags on 2026-12-18.*
 9. **Smart plug**
    - Voltcraft SEM6000 over Bluetooth LE from the server; protocol reference `voltcraft-sem-6000`.
    - Switching off is refused while a print is running or the nozzle is hot, and never automatic in those states.
@@ -291,20 +298,34 @@ AP-30, AP-31, AP-32, AP-33, AP-34, AP-35, AP-36.
 
 - **Spools belong to the app** (inventory items of type filament). The bridge keeps a read-only copy so that
   scanning and printing work without internet; it has no spool model of its own.
-- **New spool fields in the app** (AP-32): NFC UID (unique), filament ID (default from the material, changeable),
-  K profile, nozzle temperature from/to.
+- **New spool fields in the app** (AP-32): NFC UID (unique), the Bambu spool ID (`tray_uuid`, unique, Bambu spools
+  only), filament ID (default from the material, changeable), K profile, nozzle temperature from/to.
 - **Tags:** the UID points to one spool (identical spools stay apart, each with its own remaining weight); the
   master data is also on the tag in the OpenSpool format.
-- **Scan at the reader:** an unknown UID opens a dialog in the app to create or link a spool and optionally write
-  the tag. A known spool can be loaded into a chosen slot or in automatic mode – from the app or the touch panel.
-- **Automatic slot detection:** a scan opens a short window (for example 30–60 s). If the AMS reports filament
-  pushed into a slot during it, the bridge assigns the spool there, sends `ams_filament_setting` and selects the K
-  profile. The assignment survives a restart; an emptied slot releases it.
+- **Scans are handled on the touch panel only** (decided 2026-12-18): the owner stands at the printer anyway. The
+  app does not react to scans and does not write tags.
+- **A blank tag on the reader:** the panel asks whether to create a new spool, or to link a spool the inventory
+  already has (search). Creating uses a form like the app's, built for little typing: "like spool …" copies an
+  existing spool, material, maker and colour are choices, the name is built from them, and a keyboard inside the
+  page covers the rest. On confirm the bridge creates the spool in the app's inventory (with the tag's UID),
+  then asks for the tag again – or uses it at once if it still lies on the reader – and writes it. Needs the
+  internet; without it the panel says so.
+- **A known tag on the reader:** the panel shows the spool and a dialog that waits 60 s for it to be pushed into
+  a slot, with a cancel button. A slot can also be chosen on the panel; the external spool only that way (it
+  reports no insertion). After 60 s without an insertion the spool counts as put aside.
+- **Automatic slot detection:** if the AMS reports filament pushed into a slot during the 60 s, the bridge assigns
+  the spool there, waits until the AMS has finished reading the slot, sends `ams_filament_setting`, selects the K
+  profile and reads both back. The assignment survives a restart; an emptied slot releases it.
+- **Original Bambu spools** need no scan and are never written (neither tag nor slot): the AMS reads them and the
+  bridge keys them on `tray_uuid`. The first time an unknown one shows up in a slot, the panel offers to create it
+  in the inventory – prefilled with what the AMS reports (material, colour, filament ID, weight, fill level) – or
+  to link an existing spool. Scanning one at the reader shows the spool if its tag UID is known, otherwise asks to
+  push it into the AMS; a scan followed by an insertion within the window teaches the bridge that tag UID.
 - **Usage:** after each print the grams per filament from the file are deducted from the spools in the assigned
   slots, proportionally after a cancel. **Only the bridge deducts**, by a booking in the app that waits while the
   internet is down and is never made twice. A slot without a spool gives a visible hint.
-- In the app's inventory section: link and write tags, load into a slot, an AMS view (AP-35). Optional: Web NFC on
-  Android (AP-36); on iOS the reader at the printer or a QR code remains.
+- In the app's inventory section: the spool fields and an AMS view – which spool is in which slot (AP-35).
+  Optional: Web NFC on Android (AP-36); on iOS the reader at the printer or a QR code remains.
 
 ### Module 4: OrcaSlicer integration
 
@@ -351,7 +372,8 @@ AP-45.
 - A page on the server's touch display, shown by Chromium in `cage` and served by the bridge on the same machine
   (loopback); works without internet and without the app.
 - Shows status and progress, AMS slots, current and next job, plate state. Actions: "plate is clear" (deliberate),
-  pause, resume, cancel, light, power (module 7), loading a scanned spool into a slot (module 3).
+  pause, resume, cancel, light, power (module 7), loading a scanned spool into a slot, creating or linking a spool
+  for a blank tag and for a new Bambu spool (module 3).
 - **The plate on the bed** is a field of the start screen, always visible. A tap opens the list of plate types:
   that is how the owner tells the bridge about a plate change. It is a fact like the plate state, not a setting,
   so the panel's token may write it. The app's printer view shows it; changing it there is not planned.
@@ -421,7 +443,7 @@ Every kind of data has exactly one owner; the other side queries it or keeps at 
 | Entity | Owner | Core fields / note |
 | --- | --- | --- |
 | **Request** | App | Unchanged, `queued → printing → done → picked_up`; follows the reports of its jobs and keeps the latest progress snapshot of its running job. Users and push subscriptions stay in the app too. Its model files stay in the app; the bridge fetches a copy to slice one (module 8) |
-| **Spool** | App | Inventory item of type filament: material, colour, remaining weight (`quantity`). New in its `attributes` (AP-32): `nfc_uid` (unique), filament ID (`tray_info_idx`), K profile, nozzle temperature from/to |
+| **Spool** | App | Inventory item of type filament: material, colour, remaining weight (`quantity`). New in its `attributes` (AP-32): `nfc_uid` (unique), `bambu_tray_uuid` (unique, Bambu spools), filament ID (`tray_info_idx`), K profile, nozzle temperature from/to |
 | **`Job`** | Bridge | `id`, `request_id` (nullable), `filename`, `file_path`, `plate`, `thumbnail_path`, `queue_position`, `status` (`QUEUED`, `UPLOADING`, `PRINTING`, `PAUSED`, `COMPLETED`, `FAILED`, `CANCELLED`; the full state machine is AP-22's), `estimated_time_s`, `required_filaments_json`, `ams_mapping_json`, `bed_leveling`, `flow_cali`, `timelapse`, `created_at`, `started_at`, `finished_at` |
 | **`PlateState`** | Bridge | `state` (`clear`, `occupied`, `unknown`), `since`; one per printer, `unknown` after every start of the bridge. Next to it the plate on the bed (`plate_type`, unset until set on the touch panel), which a start of the bridge keeps |
 | **`AmsAssignment`** | Bridge | `ams_id`, `tray_id` (external spool `255` / `254`), `spool_id` (→ spool in the app) |

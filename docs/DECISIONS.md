@@ -337,3 +337,20 @@ appear twice. The owner decided to keep it that way: the pre-flight (AP-23) maps
 material and colour, so the number chosen in OrcaSlicer does not matter; the duplicates are OrcaSlicer's normal
 behaviour, and merging them would mean showing OrcaSlicer an AMS that does not exist; with two identical spools the
 bridge can pick the fuller one. Details: `spikes/README.md` of bonzai-backend.
+
+## Spools at the touch panel (2026-12-18)
+
+The owner decided how spools are set up and loaded (details in
+[module 3](PROJECT_SCOPE.md#module-3-nfc-spools-and-filament)):
+
+- **Scans belong to the touch panel only.** The owner stands at the printer when scanning; the app has no use for
+  a scan. So the app neither reacts to scans nor writes tags; the inventory section keeps the spool fields and an
+  AMS view (AP-35).
+- **A new spool is set up at the panel:** stick an unused tag on it, scan it; the panel offers to create a spool
+  in the inventory (a form like the app's, with little typing) or to link one the inventory already has; after the
+  confirmation the bridge asks for the tag again and writes it.
+- **Loading:** after a scan the panel shows a dialog that waits 60 s for an insertion and can be cancelled; after
+  the time the spool counts as put aside.
+- **Original Bambu spools:** the reader on the server reads the UIDs of their tags (tried on 2026-12-18), so they
+  can be told apart at the reader as well. In the AMS the bridge keys them on the spool ID the AMS reports
+  (`tray_uuid`), because a spool has two tags with different UIDs; they are never written.
