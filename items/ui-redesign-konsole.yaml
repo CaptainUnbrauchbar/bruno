@@ -2,10 +2,17 @@ id: ui-redesign-konsole
 title: 'UI redesign "Konsole": one monospaced face, short console-style texts, same colours and layout as "Werkbank"'
 kind: task
 severity: info
-status: open
+status: done
 area: docs
 next: 'Released in v1.4.0 on 2026-12-17 (printing-queue-app PR 52, tag v1.4.0). Open: the inventory texts in the
   same style (section Texts of docs/DESIGN.md).'
 when: someone works on the inventory texts
 source: owner, conversation of 2026-12-16
 created: '2026-12-16'
+branch: docs/todo-sweep-2026-12-18
+done_at: '2026-12-18T14:43:00+01:00'
+done_by: Klara
+resolution: 'Visual Konsole redesign released in v1.4.0 (PR #52) and superseded by the OrcaSlicer look in v1.5.0
+  (app-design-orca). Closed per owner (2026-12-18); remaining verbose inventory i18n strings in bruno-workshop can
+  be tidied opportunistically'
+commit: e896303099233105b28d62332ecb26fa8a612ee3
