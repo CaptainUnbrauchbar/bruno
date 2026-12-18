@@ -3,7 +3,7 @@ title: Bridge - retention and a size cap for the files of ended jobs on the serv
   can print again
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: Files of ended jobs go only when the job is deleted today
 when: after panel-queue-control is merged
@@ -11,6 +11,9 @@ source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete
 refs:
 - '#9'
 created: '2026-12-18'
-claimed_by: Malte
-repo: bruno-bridge
-branch: feat/job-file-retention
+branch: main
+done_at: '2026-12-18T20:20:40+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 83 (merged 2026-12-18 after the review by agent Tjark; after v0.4.0, goes out with the
+  next bridge release)
+commit: c6af6a2309ac89ee5b5946101ec92244fa3e4b06
