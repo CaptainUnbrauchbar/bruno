@@ -22,3 +22,6 @@ refs:
 - '#14'
 - plate-detection-spike
 created: '2026-12-18'
+claimed_by: Arne
+repo: bruno-bridge
+branch: fix/plate-type-stale-detection
