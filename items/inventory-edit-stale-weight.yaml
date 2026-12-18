@@ -1,0 +1,13 @@
+id: inventory-edit-stale-weight
+title: App - an open edit form can still overwrite a newer weight of a spool (updated_at as If-Match would catch
+  it)
+kind: task
+severity: info
+status: open
+area: queue-app
+next: The spool fields are safe since bruno-workshop PR 70; quantities and the gross weight are not
+when: later
+source: review of bruno-workshop PR 70 by agent Finja, 2026-12-18
+refs:
+- spool-id-patch-wipe
+created: '2026-12-18'
