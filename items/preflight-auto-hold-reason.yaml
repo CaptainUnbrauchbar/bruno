@@ -1,0 +1,18 @@
+id: preflight-auto-hold-reason
+title: A job that the automatic pre-flight re-check takes off its release shows no reason for being on hold
+kind: question
+severity: info
+status: open
+area: backend
+next: 'Review of bruno-bridge PR #61 (2026-12-18): when the automatic re-check blocks a released job, or its filament
+  mapping shifts, the job goes back on hold by the rule setPreflight with holdReason unchanged (null). A blocked
+  job shows its blockers, but one that passes with another mapping looks like any job waiting for its first release;
+  only the log line "Re-checked pre-flight of queued jobs" (put_on_hold) tells. Decide with the owner whether such
+  a job gets a hold reason of its own (machine.ts, its tests and docs/QUEUE.md together) that the panel and the
+  app show.'
+source: Kalle, review of bruno-bridge PR 61, 2026-12-18
+refs:
+- '#14'
+- '#18'
+created: '2026-12-18'
+repo: bruno-bridge
