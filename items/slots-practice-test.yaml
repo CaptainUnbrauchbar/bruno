@@ -1,0 +1,35 @@
+id: slots-practice-test
+title: Practical test at the printer - spools in the AMS slots, slot feed check and tag re-read, the runner waiting
+  for a busy control (bruno-bridge PR
+kind: task
+severity: info
+status: open
+area: hardware
+next: "Owner at the printer, with the bridge release that contains PR #60 on the server (the agent deploys it after\
+  \ the\nmerge; the running commit: basename of /opt/bruno-bridge/current). The printer idle and the extruder empty\
+  \ unless\na step says otherwise. Use the touch panel (and the app's printer view once bruno-workshop PR #63 is\
+  \ released).\nNote for each step what happened; the agent turns the findings into docs/HARDWARE.md and fixes.\n\
+  1. Assign a third-party spool by hand to a loaded AMS slot (panel: slot -> Assign spool). The printer's screen\n\
+  \   shows material, colour and temperatures; the panel names the K profile (set / printer default).\n2. K profile:\
+  \ with a K profile on the printer whose filament ID matches a third-party spool (calibrate one if\n   none), assign\
+  \ that spool: the result says \"set\" with the profile's name, the screen shows the profile on the\n   slot. Untested\
+  \ so far: extrusion_cali_sel on an AMS slot and whether the report shows the new cali_idx.\n3. External holder:\
+  \ assign a spool to it; the screen shows its values (ams_filament_setting 255/0/0).\n4. Pull an assigned spool:\
+  \ the assignment is released at once. Push it back in (idle, extruder empty): the AMS\n   reads it; assign again.\n\
+  5. Original Bambu spool known in the inventory (Bambu spool ID set): push it in, the bridge assigns it by itself\n\
+  \   after the read. Unknown one: the panel shows \"new spool\"; link a spool -> assigned. Never written: the screen\n\
+  \   keeps the tag's values.\n6. During a print (or with another slot loaded) swap a spool in an idle slot: the\
+  \ slot shows \"unverified\" and no\n   Bambu spool is assigned there by itself. After the print: Re-read tag ->\
+  \ verified (and assigned if known).\n7. Check feed (ams_select_slot) on a loaded, not feeding slot: the feeder\
+  \ wiggles and the panel says done. If it\n   times out though the feeder moved: the reports did not show the hall\
+  \ bit / state 27 (a recording of\n   2026-12-16 showed none) - note it.\n8. Re-read tag (ams_get_rfid) with the\
+  \ extruder empty: third-party about 21 s, Bambu about 37 s (fill level\n   re-estimated). With filament loaded\
+  \ the panel refuses it.\n9. Queue: release a job and start a slot write or a re-read right before the start: the\
+  \ job waits and starts\n   afterwards (no hold, no second upload).\n"
+source: owner, 2026-12-18
+refs:
+- '#23'
+- spool-load-ap33
+- ams-slot-check-and-reread
+- runner-retry-command-in-progress
+created: '2026-12-18'
