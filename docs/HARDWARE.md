@@ -210,6 +210,14 @@ Findings (tried on 2026-12-17 on the server, Debian 13, with `cage` 0.2.0 and Ch
   output switched off (`wlr-randr`) while it is not; after 1 h of standby the display is switched off as well. A
   touch wakes it. DDC/CI's own power-off (VCP `0xD6`) alone did not hold: the display woke after about a second
   while HDMI stayed active. The standby image is part of the role.
+- **Memory and load** (measured over SSH on 2026-12-18, the display in standby, the printer idle, the bridge a few
+  fixes after v0.3.3): the kiosk account's session takes about 600 MiB (proportional set size summed over its
+  processes: Chromium about 485 MiB in 10 processes, `cage` 45 MiB). `systemctl` shows almost nothing for the unit
+  `bruno-kiosk` itself, because Chromium runs in the account's login session and not in the unit's control group.
+  Beside it: the bridge 78 MiB, go2rtc 57 MiB, the idle helper 40 MiB, the kiosk proxy 30 MiB, Tailscale 88 MiB.
+  The machine used 3.6 of 15.4 GiB with nothing swapped, the load average was 0.1 on four threads, the CPU package
+  stood at 42 °C and drew about 0.4 W over 10 s by its own counter (RAPL). That counter covers the CPU package
+  only: what the server draws at the wall socket is not measured yet (it needs a meter).
 - **Chromium offered to translate** the German page: a managed policy (`TranslateEnabled` false) and
   `--disable-features=Translate,TranslateUI` switch it off.
 - **Setup:** first by hand, then as the Ansible role `kiosk` (`bruno-bridge`, `deploy/ansible/README.md`): the
