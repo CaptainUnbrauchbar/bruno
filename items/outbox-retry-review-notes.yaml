@@ -1,0 +1,16 @@
+id: outbox-retry-review-notes
+title: Bridge - three small points of the outbox retry from the review of bruno-bridge PR 80
+kind: task
+severity: info
+status: open
+area: backend
+next: (1) a parked entry past its time to live counts as parked until the next round of the worker - count it as
+  expired in status(); (2) retry of a parked entry past its time to live calls store.expire for every overdue entry,
+  also one under delivery - expire only that entry; (3) a delivered entry keeps last_error and app_error of an earlier
+  refusal - clear them in store.delivered or show them as history
+when: with the next change of src/services/outbox/
+source: review of bruno-bridge PR 80 by agent Tjark, 2026-12-18
+refs:
+- '#19'
+- outbox-retry-parked
+created: '2026-12-18'
