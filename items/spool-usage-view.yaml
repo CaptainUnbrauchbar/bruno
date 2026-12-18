@@ -3,7 +3,7 @@ title: 'App - a usage view per spool: bookings without a request (the owner''s o
   bookings are shown nowhere'
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: A list of the bookings on a spool's page and a place for bookings that named no spool or a spool that no longer
   exists, so that a missing deduction is seen
@@ -14,6 +14,9 @@ refs:
 - '#25'
 - app-bridge-inbox
 created: '2026-12-18'
-claimed_by: Finja
-repo: bruno-workshop
-branch: feat/spool-usage-view
+branch: main
+done_at: '2026-12-18T21:23:50+01:00'
+done_by: Frieda
+resolution: bruno-workshop PR 86 (merged 2026-12-18 after the review by agent Gerrit and its fixes; migration 0013;
+  ships with the next app release)
+commit: f9b0e6ed75c50bcf092c038fc4fe2cf2106a5252
