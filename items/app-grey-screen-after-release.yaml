@@ -15,4 +15,6 @@ next: 'Measured on the live app (2026-12-18): a missing file under /assets/ answ
   repairs without a new release.'
 source: owner, 2026-12-18
 created: '2026-12-18'
+claimed_by: Kalle
 repo: bruno-workshop
+branch: fix/asset-404-sw-repair
