@@ -6,15 +6,18 @@ over NFC – without Bambu Cloud and without the Bambu phone app (currently bein
 This repository is the umbrella of the project. It contains no runtime code; it includes the parts as Git
 submodules and holds everything that concerns more than one of them.
 
-> **Status:** planning. 
-> The app is live (v1.3.1, in the design [Werkbank](docs/DESIGN.md)): print requests for friends/guests and workshop inventory access for admins. Backend is a skeleton and work in progress.
+> **Status (2026-12-18):** v0.3.0 – the bridge v0.3.0 and the app v1.7.1 are live. Phases 1 (read) and 2 (print)
+> are in: printer state and control, the machine queue with plate clearance, the slicer upload and the touch panel
+> at the printer; the first print sent from afar is still to come. Phase 3 (filament) has begun: the NFC reader and
+> the bridge's access to the app's spools. The app (design [Konsole in the OrcaSlicer look](docs/DESIGN.md)): print
+> requests for friends, the workshop inventory and the printer view for admins.
 
 ## Parts
 
 | Folder | Repo | Role |
 | --- | --- | --- |
 | [`bonzai-backend/`](https://github.com/CaptainUnbrauchbar/bonzai-backend) | Backend | Bridge on the home server at the printer: MQTT/FTPS to the printer, NFC reader, smart plug, touch panel, API for the app |
-| [`printing-queue-app/`](https://github.com/CaptainUnbrauchbar/printing-queue-app) | Frontend | The app: print requests from API, admins, friends. For admins access to workshop inventory with filament spools, parts, later printer view |
+| [`printing-queue-app/`](https://github.com/CaptainUnbrauchbar/printing-queue-app) | Frontend | The app: print requests from API, admins, friends. For admins access to workshop inventory with filament spools, parts, and the printer view with the bridge's queue |
 
 What belongs in which repo and who owns which data: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -40,6 +43,10 @@ git commit -m "chore: update submodules"
 Dependabot opens the same kind of update as a pull request once a week for the public app. The pin of the private
 `bonzai-backend` is moved by hand.
 
+**Versions:** this repo and `bonzai-backend` are tagged `v0.x.y`, each tag with a GitHub release; the minor number
+follows the phase (`v0.3.0`: phase 3 has begun). A release here pins both submodules at released tags. The app keeps
+its own line (`v1.x.y`).
+
 ## Checks
 
 Two scripts without dependencies, run with Node 24 or newer. The CI workflow that runs them is switched off on
@@ -60,8 +67,8 @@ node scripts/check-links.mjs           # relative links in the Markdown files re
   phases (applied in the current scope)
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) – repo layout, data ownership, connections
 - [docs/OPEN_SOURCE.md](docs/OPEN_SOURCE.md) – work packages and what already exists as open source
-- [docs/SETUP.md](docs/SETUP.md) – setup guide: printer, server with Debian, router (a draft, not yet tried on the
-  hardware)
+- [docs/SETUP.md](docs/SETUP.md) – setup guide: printer, server with Debian, router, VPN, the bridge with camera
+  and backup (tried on the hardware; each section says what was tried)
 - [docs/HARDWARE.md](docs/HARDWARE.md) – the hardware: what each device needs, open questions, findings
 - [docs/DESIGN.md](docs/DESIGN.md) – the visual design of the app, the touch panel and the device page (“Konsole” in the OrcaSlicer look): colours, type, texts,
   building blocks, screens
