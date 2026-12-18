@@ -3,7 +3,7 @@ title: Camera for friends without the VPN - the bridge sends the stream out to t
   friends' stream is open
 kind: question
 severity: info
-status: open
+status: done
 area: backend
 next: 'The way is decided by the owner on 2026-12-18: the bridge sends the stream out to the app (Durable Object),
   no Funnel. Still to write into docs/DECISIONS.md, "Camera for friends outside the VPN", which calls the way open.
@@ -26,5 +26,9 @@ refs:
 - '#19'
 - '#42'
 created: '2026-12-16'
-claimed_by: Merle
 branch: docs/camera-frame-rate
+done_at: '2026-12-18T16:07:01+01:00'
+done_by: Merle
+resolution: 'PR #101, PR #102: the owner decided on 2026-12-18 - the bridge sends the stream out to the app, the
+  size follows the layout; follow-ups camera-out-stream-spike, camera-for-friends, camera-phone-stream-720p'
+commit: 54fa35e6cb0450e74132798187ae0ec5f4c1f80d
