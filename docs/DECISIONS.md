@@ -1,6 +1,6 @@
 # Decisions
 
-As of 2026-12-15. The numbers (E1–E6) come from the scope review. All six are decided.
+As of 2026-12-18. The numbers (E1–E6) come from the scope review. All six are decided.
 
 | # | Question | Decision |
 | --- | --- | --- |
@@ -9,7 +9,7 @@ As of 2026-12-15. The numbers (E1–E6) come from the scope review. All six are 
 | E3 | How does the app reach the bridge? | The browser talks to the bridge directly over the VPN; the bridge reports status outbound to the app. |
 | E4 | Who owns which data – and should the two apps be merged? | Merge `inventory-app` into `printing-queue-app` as an admin-only section. Plan: [MIGRATION.md](MIGRATION.md) |
 | E5 | Licence and visibility | MIT. The two new repos stay private for now. |
-| E6 | NFC reader | ACR1552U over PC/SC, nothing else |
+| E6 | NFC reader | ACR1552U over PC/SC, nothing else; from the bridge with `nfc-pcsc` (2026-12-18, AP-30) |
 
 ## Constraints set by the owner
 
@@ -143,11 +143,12 @@ What follows for the project:
   Bluetooth through BlueZ) and go2rtc's networking passed through, for no gain on a single host. The owner had
   first proposed Docker as part of the stack; Docker can still be installed later for other services.
 
-Not known yet about the display, to be checked in AP-45: its native orientation and the touch mapping under
-`cage`; whether it goes dark when the system blanks it – `cage` itself has no idle handling, so dimming or
-switching off when idle may need a helper or a slightly larger compositor such as `labwc`; whether a USB port of
-the server can power it or it needs its own supply. The panel page must get by without text input, because `cage`
-brings no on-screen keyboard.
+The open points about the display were answered on 2026-12-17/18 ([HARDWARE.md](HARDWARE.md#touch-display)):
+landscape without rotation, touch 1:1 under `cage`, power from a USB port of the server; dimming and switching off
+when idle are done by a small helper of the kiosk role (DDC/CI and `wlr-randr`), without a larger compositor. The
+size of the UI comes from Chromium's page zoom, not from the output scale, which gives blurry text under `cage` 0.2.
+`cage` brings no on-screen keyboard: the panel page gets by without text input, except for the spool form, which
+brings a keyboard inside the page ("Spools at the touch panel" below).
 
 ## Smart plug (Voltcraft SEM6000)
 
@@ -189,7 +190,10 @@ known to say which plate it saw, and owners report plates it does not recognise.
 the panel, and the printer's check stays a second net. According to its FAQ the printer also looks for objects
 on the bed before a print; that never replaces the confirmation of a clear plate. Setting another plate leaves
 the plate state as it is: it confirms nothing, and a plate that was confirmed clear does not have to be confirmed
-again, because a plate that was just laid on the bed is empty.
+again, because a plate that was just laid on the bed is empty. *Later finding (2026-12-17/18):* the reports do name
+the plate the printer recognised (`device.plate.cur_id`); the bridge takes it over when it is a known one, and the
+manual setting stays for plates without a readable marker ([PROJECT_SCOPE.md, section 4 item
+7](PROJECT_SCOPE.md#4-binding-hardware-and-protocol-constraints-must-read)).
 
 **Declined** on the same day: a second order for the automatic slot detection (insert first, scan afterwards).
 One order stays: scan the spool, then push it in.
@@ -248,7 +252,11 @@ maintainer cannot carry, the same reason as for Bambuddy in E1. What the command
 worked around in the bridge instead: a 3MF with the plate type as its input, `--ensure-on-bed` with every turn,
 and the printer's model id, which 2.5.4 leaves empty (spike D in `bonzai-backend/spikes/README.md`). The two gaps
 are proposed upstream as pull requests, which the owner makes. A workaround goes once a release has the fix – if
-ever.
+ever. *Correction of the 2026-12-15 measurements:* the command line does take the plate type, as
+`--curr-bed-type "Textured PEI Plate"` (every setting key is an option with hyphens for underscores; spike D had
+only tried `--curr_bed_type`). So only one gap is left, the printer's model id; AP-60 passes the option and needs
+no 3MF around the STL for the plate type. Without the option the command line still takes Cool Plate, whatever the
+printer (upstream PR 15598 would change that default).
 
 **When.** The slicing view builds on nearly everything else – the printer state, the queue and the print start,
 the spools in the slots, the plug, the camera – so it comes as phase 5, after phase 4: AP-60 (slicing in the

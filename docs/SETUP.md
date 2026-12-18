@@ -3,10 +3,10 @@
 > **Status:** Draft – written before the hardware was touched (2026-12-14). Steps marked *not tried* are from
 > documentation only. *Tried on 2026-12-16* means: done on the owner's server – the firmware setup, the
 > installation with the answer file built into the image, the first boot, the playbook, the router and the VPN
-> (sections 3 to 8). The printer settings (section 2) are not tried yet. Sections 9 to 12 (the bridge, Tailscale
-> Serve, the camera, the backup) were written on 2026-12-17 with the roles of steps 1.11 and 1.12 of
-> `bonzai-backend` and *tried on the server on 2026-12-17*; untried are the camera through the bridge, a reboot
-> with the new services and restoring a backup.
+> (sections 3 to 8). The printer settings (section 2) were made for the printer spike on 2026-12-16. Sections 9 to
+> 12 (the bridge, Tailscale Serve, the camera, the backup) were written on 2026-12-17 with the roles of steps 1.11
+> and 1.12 of `bonzai-backend` and *tried on the server on 2026-12-17*; untried are a reboot with the new services
+> and restoring a backup.
 
 From unboxed hardware to a running bridge: the printer, the server with Debian, the router, the VPN, the bridge
 with its camera. It is written
@@ -39,8 +39,9 @@ account you create in the installer.
 
 ## 2. Printer
 
-*Not tried.* The menu paths are from Bambu Lab's wiki, in the parts that name the P2S; the labels on your screen
-may differ with the firmware. Why each setting is needed: [PROJECT_SCOPE.md, section 4, item
+*Tried on 2026-12-16* (for the printer spike: LAN Only, developer mode and the liveview on, a stick formatted by
+the printer, [HARDWARE.md](HARDWARE.md#printer)). The menu paths are from Bambu Lab's wiki, in the parts that name
+the P2S; the labels on your screen may differ with the firmware. Why each setting is needed: [PROJECT_SCOPE.md, section 4, item
 1](PROJECT_SCOPE.md#4-binding-hardware-and-protocol-constraints-must-read).
 
 1. **Wi-Fi:** connect the printer to the home network under Settings → "Wi-Fi" ([P2S screen guide][bl-screen]).
@@ -225,7 +226,7 @@ ansible-playbook site.yml --tags base,nfc  # only the roles named
 - The roles: `base`, `nfc`, `node` (Node.js 24 from NodeSource's package source), `bridge` (the bridge as a
   systemd service), `tailscale_serve`, `backup`, `go2rtc` (the camera) and `kiosk` (the touch display: `cage`, Chromium and a loopback proxy that holds
   the panel token; scale, console and details in the role's section of `deploy/ansible/README.md`; findings in
-  [HARDWARE.md](HARDWARE.md#touch-display)). The panel's own page follows with AP-45 (section 13). The documentation in `deploy/ansible/README.md` is authoritative for options, variables, what each role
+  [HARDWARE.md](HARDWARE.md#touch-display)); it shows the bridge's panel page (`/panel`, AP-45). The documentation in `deploy/ansible/README.md` is authoritative for options, variables, what each role
   changes and how to undo it.
 - **Node.js:** Debian 13 ships Node 20, the bridge needs 24 or newer. For the spikes, Node 24 was installed by hand
   on 2026-12-16 from the nodejs.org archive into `/opt/node`, with links in `/usr/local/bin`. The role `node`
@@ -319,6 +320,11 @@ simulated printer. It never overwrites the file afterwards.
    ```
 
    answers `{"status":"ok",…}`.
+4. **The app's spools** (optional, for the NFC spool flow): the bridge reads and creates spools in the app with an
+   admin API token of the app. Create the token in the app, then run `sudo bash set-app-access.sh` in
+   `deploy/ansible/` on the server; it asks for the app's address and the token and never shows the token. Steps
+   and check: `deploy/ansible/README.md` of `bonzai-backend`, "Connect the bridge to the app". Tried on 2026-12-18:
+   the first sync read the spools.
 
 The bridge comes back by itself after a power cut (the service is enabled), and so do Tailscale Serve, the camera
 and the backup timer. **Update:** a new bundle (section 6), then `ansible-playbook site.yml --tags bridge`.
@@ -345,7 +351,7 @@ publishing: `sudo tailscale serve --https=443 off`.
 
 ## 11. Camera
 
-*Tried on the server on 2026-12-17:* go2rtc listed the stream `printer` with the credentials hidden and 8 s of `stream.mp4` gave about 1.8 MB. *Not yet tried:* the camera through the bridge (the relay route is the to-do `camera-relay-route`). go2rtc itself was tried at the printer on 2026-12-16 ([HARDWARE.md](HARDWARE.md#printer)).
+*Tried on the server on 2026-12-17:* go2rtc listed the stream `printer` with the credentials hidden and 8 s of `stream.mp4` gave about 1.8 MB; the same day the camera played through the bridge's relay route (MSE). go2rtc itself was tried at the printer on 2026-12-16 ([HARDWARE.md](HARDWARE.md#printer)). *Not yet:* the camera in the app's printer view (AP-15).
 
 The role `go2rtc` installs go2rtc 1.10.0 as the service `go2rtc`. It passes the printer's camera through without
 re-encoding. It takes the printer's address and access code from the bridge's file of section 9 – enter them there
@@ -360,8 +366,8 @@ first. The printer needs "LAN Only Liveview" (section 2).
    server.
 
 go2rtc's own web page and API (port 1984) have no password, so they listen on the server itself only; never open
-that port to the network. The app will show the camera through the bridge, with the bridge's token check – that
-part of the bridge is still to be written (`bonzai-backend`, `docs/ARCHITECTURE.md`, "Camera").
+that port to the network. The app reaches the camera only through the bridge's relay route, with the bridge's token
+check (`bonzai-backend`, `docs/ARCHITECTURE.md`, "Camera relay").
 
 ## 12. Backup
 
@@ -381,10 +387,10 @@ second machine) is not set up yet.
 
 These parts are written when their work packages are done. Until then there are no steps for them.
 
-- **Camera in the app:** the bridge relays the camera to the app's printer view – work package AP-15, after the
-  bridge's live updates (AP-12).
-- **Touch panel page:** the display itself runs (role `kiosk`, tried on 2026-12-17: picture, touch, scale) and shows
-  the bridge's device page for now. The panel's own page, and blanking or dimming at night – work package AP-45.
+- **Camera in the app:** the bridge's relay route is there; the app's printer view still shows a placeholder –
+  work package AP-15.
+- **Touch panel:** the kiosk runs with the panel's own page, dimming and standby (role `kiosk`); still to come there
+  are loading a scanned spool (AP-33) and the power switch (AP-44) – work package AP-45.
 - **Backup off the server:** a copy of the backups to another place.
 
 [bl-dev]: https://wiki.bambulab.com/en/knowledge-sharing/enable-developer-mode

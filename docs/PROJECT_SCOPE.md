@@ -8,9 +8,10 @@ Version 2, as of 2026-12-14; slicing on the server (module 8) added on 2026-12-1
 ownership and connections in [ARCHITECTURE.md](ARCHITECTURE.md); work packages (AP-xx, the issues of this repo) and
 their building blocks in [OPEN_SOURCE.md](OPEN_SOURCE.md); the app merge in [MIGRATION.md](MIGRATION.md).
 
-**Not yet tested on the owner's hardware.** The hardware and protocol statements are backed by public
-documentation and by other people's projects, several of them tested on a P2S. Section 4 names the work package
-that checks each item on the owner's printer, reader, plug and server.
+**Tested on the owner's hardware in part.** The hardware and protocol statements were first backed by public
+documentation and by other people's projects, several of them tested on a P2S. Since 2026-12-16 the spikes and the
+bridge have checked many of them on the owner's printer, reader, server and display; an item says so where it was
+confirmed. Section 4 names the work package that checks each item; the smart plug is not tried yet.
 
 ## 1. Vision and goals
 
@@ -96,7 +97,7 @@ available.
 | App (PWA) | `printing-queue-app`: Cloudflare Worker with a Hono API and a React SPA, D1 and R2. Stays on Cloudflare |
 | Bridge | Node.js LTS (24 or newer), TypeScript (strict), Hono, zod, SQLite with migrations, Vitest – the conventions of the app. REST and WebSocket API, described by OpenAPI from the zod schemas |
 | Printer protocols | `mqtt` (MQTT.js), `basic-ftp`; a ZIP reader with random access and `fast-xml-parser` for `.gcode.3mf` |
-| NFC | `pcscd` with the ACS driver `acsccid`; from Node with `nfc-pcsc` or through a small `pyscard` helper service – decided by AP-02/AP-30 |
+| NFC | `pcscd` with the ACS driver `acsccid`; from Node with `nfc-pcsc` in the bridge's own process (decided in AP-30, 2026-12-18; `bonzai-backend` choice B8) |
 | Smart plug | BlueZ; our own small client after the protocol of `voltcraft-sem-6000`, or `sem6000` (Python) as a service – decided in AP-44 |
 | Camera proxy | go2rtc, unmodified |
 | Operating system | Minimal Debian without a desktop, current stable, amd64 – the only target. It replaces the Windows 11 Pro the server ships with |
@@ -248,11 +249,14 @@ found in a check is written back here.
     - One server, minimal Debian on **amd64**. Native modules only have to build there.
     - Low power draw and little heat are the aim: no transcoding (item 6), and no live camera on the panel by
       default (possible later).
-    - The panel page needs **no text input**: `cage` brings no on-screen keyboard.
-    - Not known yet about the display under `cage`: its native orientation and the touch mapping; whether it goes
-      dark when the system blanks it (`cage` itself has no idle handling, so dimming or switching off when idle may
-      need a helper or a slightly larger compositor such as `labwc`); whether a USB port of the server can power it
-      or it needs its own supply.
+    - `cage` brings **no on-screen keyboard**: the panel page needs no text input, except where a keyboard inside
+      the page covers it (the spool form of module 3, decided 2026-12-18).
+    - The display under `cage` (tried 2026-12-17/18, [HARDWARE.md](HARDWARE.md#touch-display)): landscape, touch
+      maps 1:1, a USB port of the server powers it. `cage` has no idle handling; the kiosk role's own helper dims and
+      switches it off (DDC/CI and `wlr-randr`), no larger compositor needed.
+    - **The size of the UI comes from Chromium's page zoom** (1.5), the output scale stays 1: `cage` 0.2 has no
+      fractional-scale protocol, so a fractional output scale gives blurry text. `cage` resets the output scale
+      after an HDMI hotplug, so the kiosk role checks and restores it.
     - *Check: AP-13 (provisioning and operation on the server), AP-45 (display, kiosk and the open points above).*
 
 ## 5. Functional scope (modules)
@@ -384,8 +388,9 @@ AP-45.
   for a blank tag and for a new Bambu spool (module 3).
 - **The plate on the bed** is a field of the start screen, always visible. A tap opens the list of plate types:
   that is how the owner tells the bridge about a plate change. It is a fact like the plate state, not a setting,
-  so the panel's token may write it. The app's printer view shows it; changing it there is not planned.
-- Its own token: no file upload, no G-code, no settings. No text input (no on-screen keyboard in `cage`).
+  so the panel's token may write it. The app's printer view shows it and can set it as well.
+- Its own token: no file upload, no G-code, no settings. No on-screen keyboard in `cage`: text only through a
+  keyboard inside the page (the spool form of module 3).
 - No live camera by default, for power and heat (the printer is right there); possible later.
 - The status parts can come with phase 1; the plate clearance needs AP-22.
 
@@ -453,7 +458,7 @@ Every kind of data has exactly one owner; the other side queries it or keeps at 
 | **Request** | App | Unchanged, `queued → printing → done → picked_up`; follows the reports of its jobs and keeps the latest progress snapshot of its running job. Users and push subscriptions stay in the app too. Its model files stay in the app; the bridge fetches a copy to slice one (module 8) |
 | **Spool** | App | Inventory item of type filament: material, colour, remaining weight (`quantity`). New in its `attributes` (AP-32): `nfc_uid` (unique), `bambu_tray_uuid` (unique, Bambu spools), filament ID (`tray_info_idx`), K profile, nozzle temperature from/to |
 | **`Job`** | Bridge | `id`, `request_id` (nullable), `filename`, `file_path`, `plate`, `thumbnail_path`, `queue_position`, `status` (`QUEUED`, `UPLOADING`, `PRINTING`, `PAUSED`, `COMPLETED`, `FAILED`, `CANCELLED`; the full state machine is AP-22's), `estimated_time_s`, `required_filaments_json`, `ams_mapping_json`, `bed_leveling`, `flow_cali`, `timelapse`, `created_at`, `started_at`, `finished_at` |
-| **`PlateState`** | Bridge | `state` (`clear`, `occupied`, `unknown`), `since`; one per printer, `unknown` after every start of the bridge. Next to it the plate on the bed (`plate_type`, unset until set on the touch panel), which a start of the bridge keeps |
+| **`PlateState`** | Bridge | `state` (`clear`, `occupied`, `unknown`), `since`; one per printer, `unknown` after every start of the bridge. Next to it the plate on the bed (`plate_type`, unset until set on the touch panel or in the app, or taken from the printer's plate detection – section 4 item 7), which a start of the bridge keeps |
 | **`AmsAssignment`** | Bridge | `ams_id`, `tray_id` (external spool `255` / `254`), `spool_id` (→ spool in the app) |
 | **`PrintRecord`** | Bridge | `job_id`, `started_at`, `finished_at`, `result`, grams per spool, energy |
 | **`SpoolCopy`** | Bridge (copy) | What scanning and printing need from the app's spools; refreshed from the app, never edited in the bridge |
@@ -596,4 +601,5 @@ a phase is done when the following holds.
   the kiosk come back by themselves after a power cut; `GET /api/health`; rotated logs; a backup of the bridge
   database; size limits and cleanup for uploaded files on the server and on the printer's USB stick; a setup guide
   for printer, server and VPN in this repo (`docs/SETUP.md`). Bridge and go2rtc run as systemd services, without
-  containers (section 3). Not settled yet: how the bridge itself is updated.
+  containers (section 3). The bridge is updated by the playbook, which builds the commit of a checkout brought to
+the server as a git bundle (`bonzai-backend` choice B11, [SETUP.md](SETUP.md#6-provisioning-with-ansible)).

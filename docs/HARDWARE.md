@@ -1,9 +1,10 @@
 # Hardware
 
 > **Status:** Draft – written before the hardware was touched (2026-12-14). Steps marked *not tried* are from
-> documentation only. On 2026-12-16 the server was set up and the NFC reader tried on it; on 2026-12-17 the touch
-> display was tried (picture, touch, brightness, scale); the findings are in the sections below. Smart plug and
-> printer are not tried yet.
+> documentation only. On 2026-12-16 the server was set up and the NFC reader tried on it, and the printer spikes
+> began (2026-12-16 to 2026-12-18); on 2026-12-17 the touch display was tried (picture, touch, brightness, scale),
+> on 2026-12-18 the kiosk's scale and standby and the bridge's NFC service; the findings are in the sections below.
+> The smart plug is not tried yet.
 
 One place for the facts about the hardware: what each device is, how it is attached, what Debian 13 needs for it
 and what is still open. Why this hardware was chosen is in
@@ -23,10 +24,10 @@ the device's section. **open question** – the documentation does not answer it
 | Server Ethernet | One 2.5 GbE port: Realtek RTL8125 (`10ec:8125`) | Not used: the server is on Wi-Fi | `firmware-realtek` (non-free-firmware); kernel module `r8169` | driver loaded, not used |
 | Server Wi-Fi | Wi-Fi 6: Intel CNVi (`8086:54f0`) | Wi-Fi to the router, 5 GHz – the server's network connection | `firmware-iwlwifi` (non-free-firmware); kernel module `iwlwifi` | works |
 | Server Bluetooth | Bluetooth 5.2 (MINIX manual): Intel, on USB (`8087:0026`) | Internal | `bluez` 5.82; firmware `intel/ibt-*` from `firmware-iwlwifi` | controller found (the plug not tried) |
-| Touch display | Waveshare 8DP-CAPLCD: 8 inches, capacitive touch, 1280 × 800, IPS, 10-point | HDMI for the picture; USB-C for touch and power | Picture: as server graphics (1280 × 800 over HDMI). Touch: USB HID, kernel module `hid-multitouch`. Brightness: `ddcutil` with the kernel module `i2c-dev` (loaded at boot by the role `kiosk`) | works (tried 2026-12-17); blanking at night open |
+| Touch display | Waveshare 8DP-CAPLCD: 8 inches, capacitive touch, 1280 × 800, IPS, 10-point | HDMI for the picture; USB-C for touch and power | Picture: as server graphics (1280 × 800 over HDMI). Touch: USB HID, kernel module `hid-multitouch`. Brightness: `ddcutil` with the kernel module `i2c-dev` (loaded at boot by the role `kiosk`) | works (tried 2026-12-17/18), dimming and switching off included |
 | NFC reader | ACS ACR1552U-M1, PC/SC | USB | `pcscd` 2.3.3 with the ACS driver `libacsccid1` 1.1.12 | works |
 | Smart plug | Voltcraft SEM6000, Bluetooth LE with energy meter; the printer is plugged into it | Bluetooth LE from the server, less than a metre away | `bluez` 5.82 | not tried |
-| Printer | Bambu Lab P2S with AMS 2 Pro; Wi-Fi only | Wi-Fi, home network only | Nothing on the server; ports and modes in [PROJECT_SCOPE.md, section 4](PROJECT_SCOPE.md#4-binding-hardware-and-protocol-constraints-must-read) | not tried |
+| Printer | Bambu Lab P2S with AMS 2 Pro; Wi-Fi only | Wi-Fi, home network only | Nothing on the server; ports and modes in [PROJECT_SCOPE.md, section 4](PROJECT_SCOPE.md#4-binding-hardware-and-protocol-constraints-must-read) | works (spikes from 2026-12-16; the bridge reads it since 2026-12-17) |
 
 "Expected" means: the usual Linux driver for this kind of device, not yet seen on this unit. The chips were read
 on the unit on 2026-12-16 (section [Server](#server)).
@@ -147,9 +148,8 @@ tried on 2026-12-17 when the display arrived:
   107.64 mm (H) × 172.22 mm (V), taller than wide, while its timing table gives 1280 × 800; the picture is
   1280 × 800 and the unit is mounted in landscape.
 - **Touch mapping** under `cage`: answered, 1:1 (see the findings).
-- **Blanking:** still open. Whether the display goes dark when the system blanks it: `cage` has no idle handling
-  of its own; dimming or switching off may need a helper or a compositor such as `labwc`. DDC/CI brightness
-  (above) is one way to dim.
+- **Blanking:** answered, by a helper of the role `kiosk` instead of a larger compositor (see the findings).
+  `cage` has no idle handling of its own.
 - **Power from a USB port of the server:** answered, it works without flicker (see the findings). The display
   needs at least 750 mA. By the USB specifications, a port
   has to supply 500 mA to a USB 2.0 device and 900 mA to a device running at USB 3 (SuperSpeed) speed
@@ -174,16 +174,26 @@ Findings (tried on 2026-12-17 on the server, Debian 13, with `cage` 0.2.0 and Ch
 - **Brightness:** works over DDC/CI. `ddcutil` with the kernel module `i2c-dev` (the role `kiosk` loads it at
   boot): VCP code 0x10, 0 to 100; it was at 80.
 - **Orientation:** mounted in landscape; the picture is landscape too, no rotation.
-- **Scale:** Chromium under `cage` at the output scale 1.5 (`wlr-randr --output <name> --scale 1.5`) gives about
-  853 × 533 CSS pixels; the owner judged it right ("like a tablet"). At scale 1 the text was too small.
-  **Chromium's `--force-device-scale-factor` is wrong under `cage`:** the page then filled only a quarter of the
-  screen. Set the scale on the output, not in Chromium.
+- **Scale:** a UI scale of 1.5 gives about 853 × 533 CSS pixels; the owner judged it right ("like a tablet"). At
+  scale 1 the text was too small. First set as the output scale (`wlr-randr --output <name> --scale 1.5`, 2026-12-17);
+  that made the text blurry: `cage` 0.2 has no fractional-scale protocol, so Chromium rendered at 2 and `cage`
+  scaled the picture down. **Since 2026-12-18 the output stays at scale 1 and the 1.5 is Chromium's default page
+  zoom**, written into the kiosk profile before every start: sharp text, the same size (tried on the display, the
+  owner: sharp, layout fine). **Chromium's `--force-device-scale-factor` is wrong under `cage`:** the page then
+  filled only a quarter of the screen.
+- **Hotplug:** after the display was briefly disconnected (2026-12-18), `cage` recreated the output at scale 1.
+  The role's idle helper now checks the output scale every 15 s and on every wake and restores it.
+- **Dimming and switching off** (the role's idle helper, `bonzai-kiosk-idle`): dimmed over DDC/CI after 30 s
+  without a touch; after another 60 s a standby image at about 10 % brightness while the printer is reachable, or the
+  output switched off (`wlr-randr`) while it is not; after 1 h of standby the display is switched off as well. A
+  touch wakes it. DDC/CI's own power-off (VCP `0xD6`) alone did not hold: the display woke after about a second
+  while HDMI stayed active. The standby image is part of the role.
 - **Chromium offered to translate** the German page: a managed policy (`TranslateEnabled` false) and
   `--disable-features=Translate,TranslateUI` switch it off.
 - **Setup:** first by hand, then as the Ansible role `kiosk` (`bonzai-backend`, `deploy/ansible/README.md`): the
   panel token stays in a loopback proxy, the page never holds it.
-- **Open:** blanking or dimming the display at night; the panel's own page and layout (AP-45, issue #40; until then
-  the display shows the bridge's device page, which is not made for this screen).
+- **The panel's own page** (`/panel`, AP-45) runs on the display since 2026-12-17; what it still lacks is in issue
+  #40.
 
 ## NFC reader
 
@@ -220,6 +230,13 @@ Findings (2026-12-16, on the server; the details and the Windows pre-run are in 
   on Windows) and Node 24 with `nfc-pcsc` (readers, UID, writing and reading); a record written with Node read
   back correctly with Python. `nfc-pcsc` builds after `apt install build-essential python3 libpcsclite-dev`.
   The bridge uses `nfc-pcsc` (AP-30, bonzai-backend PR 48).
+
+Findings (2026-12-18, the bridge's NFC service on the server with the real reader, `bonzai-backend` PR 48):
+
+- Tags of original Bambu spools are reported as foreign (MIFARE Classic) with their UID; nothing else is read.
+- OpenSpool data and a blank NTAG215 are read; an OpenSpool record is written and read back (about 0.3 s), and the
+  tag stays writable.
+- Unplugging and replugging the reader, and restarting `pcscd`, recover without restarting the bridge.
 
 Findings (2026-12-18, original Bambu spools at the reader, `openspool.py watch` of spike C, with a recording of the
 printer's reports alongside):

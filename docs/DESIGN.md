@@ -17,8 +17,8 @@ like one family with the slicer.
 - **Screens:** [design/screens](design/screens), made with [design/render.mjs](design/render.mjs) (headless Chrome)
   from the canvas copy in [design/canvas](design/canvas): one `.dc.html` file per screen and
   [orca.css](design/canvas/assets/orca.css), the tokens and building blocks in plain CSS. See [Screens](#screens).
-- **Open work:** the to-do items `ui-design-like-orcaslicer` (this decision and its implementation), `ui-redesign-konsole`
-  and `orca-device-tab-page`.
+- **Open work:** the to-do items `ui-redesign-konsole` and `orca-device-tab-page`. Variant A is built in the app (since
+  v1.5.0), the device page and the touch panel (`ui-design-like-orcaslicer`, done).
 
 ## The idea
 
@@ -342,7 +342,7 @@ screens are the "Konsole" layouts in the new look. Their details follow this doc
 | [Admin: printer, phone](design/screens/31-admin-printer-phone.png) | The camera at full width on top, then progress, controls, AMS, next files. |
 | [Admin: plate clearance, phone](design/screens/32-admin-plate-clearance-phone.png) | Live image of the plate, an explicit "seen it" check, then "Plate is clear". |
 | [Admin: inventory, phone](design/screens/33-admin-inventory-phone.png) | The inventory as a list. |
-| [Panel: printing](design/screens/40-panel-printing.png) | 1280 × 800, dark, no text input: progress, temperatures, pause and cancel (hold), AMS, the next job. |
+| [Panel: printing](design/screens/40-panel-printing.png) | 1280 × 800, dark, touch only (text input only in the spool form, with a keyboard inside the page): progress, temperatures, pause and cancel (hold), AMS, the next job. |
 | [Panel: plate clearance](design/screens/41-panel-plate-clearance.png) | The safety gate: the large "Plate is clear" button, the checks of the next job. |
 | [Foundations, dark](design/screens/00-foundations-dark.png), [light](design/screens/00-foundations-light.png) | Tokens, type, radii, buttons, inputs, choices, progress, states, spools, empty state. |
 | [Device page, dark](design/screens/50-device-page-dark.png), [light](design/screens/50-device-page-light.png) | A suggested slicer window with the device page in it; the slicer's chrome is only hinted at. |
