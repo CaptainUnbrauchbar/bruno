@@ -1,0 +1,10 @@
+id: label-avery-l4731
+title: App - label format Avery Zweckform L4731REV (25.4 x 10 mm, 7 x 27 on A4) for the shelf boxes
+kind: task
+severity: info
+status: open
+area: queue-app
+next: build it
+source: owner, 2026-12-18
+created: '2026-12-18'
+repo: bruno-workshop
