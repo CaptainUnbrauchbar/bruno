@@ -119,10 +119,28 @@ Findings (2026-12-16, Debian 13.8, kernel 6.12):
 - **Firmware messages:** the only "failed to load" line is `iwl-debug-yoyo.bin`, a debug file of the Wi-Fi driver
   that Debian does not ship – harmless. The installer installed `firmware-iwlwifi`, `firmware-realtek`,
   `firmware-intel-graphics` and `intel-microcode` by itself. No backports kernel is needed.
-- **Video encoding** (looked at on 2026-12-18, nothing installed or tried): the graphics has a render node
-  (`/dev/dri/renderD128`). Neither `ffmpeg` nor a VA-API driver is installed; Debian 13 offers `ffmpeg`,
-  `intel-media-va-driver` and `vainfo` in `main`. The account of go2rtc is not in the group `render`. Whether the
-  driver encodes H.264 on this chip is not checked (to-do `camera-phone-stream-720p`).
+- **Video encoding** (tried on 2026-12-18, to-do `camera-phone-stream-720p`): the graphics encodes H.264. With
+  Debian's free driver `vainfo` lists decoding and low-power encoding (`VAEntrypointEncSliceLP`) for the profiles
+  Main, High and Constrained Baseline on the render node `/dev/dri/renderD128`. Installed by hand for this, with
+  the owner's OK and not yet by the playbook: `vainfo` 2.22.0, `intel-media-va-driver` 25.2.3 and `ffmpeg` 7.1.6
+  from Debian 13 `main` (78 packages with their dependencies, none upgraded).
+
+  The camera's stream re-encoded to 1280 × 720 at 30 frames a second, during a print, as root with `ffmpeg`
+  (decoding, scaling and encoding on the graphics: `scale_vaapi`, `h264_vaapi`, VBR with a target of
+  1.1 Mbit/s):
+
+  | | Power of the processor (RAPL, package) | All four cores busy | `ffmpeg` itself |
+  | --- | --- | --- | --- |
+  | Idle, 60 s | 0.28 W | 1.9 % | – |
+  | One viewer of the 1080p stream, passed through, 60 s | 0.31 W | 3.0 % | – |
+  | 720p with the hardware encoder, 3 min | 0.46 W | 4.9 % | 8 % of one core |
+  | 720p with `libx264` `veryfast` in software, 1 min | 1.48 W | 31.8 % | 118 % of one core |
+
+  The result of the hardware encoder: 1280 × 720, 30.00 frames a second, High level 3.1, 1.17 Mbit/s; a frame
+  taken from it is clean (sharp lettering, no artefacts). The processor stayed at 40 °C over the three minutes
+  (42 °C at most). RAPL counts the processor with its graphics, not the machine at the wall. Not tried: go2rtc
+  starting `ffmpeg` itself, a run of an hour (heat in the fanless case), the delay the encoder adds. The account
+  of go2rtc is not in the group `render` yet.
 - **Memory and disk:** 16 GB RAM; about 452 GB for the root file system.
 - **Network: Wi-Fi, not a cable** (the owner's choice). At the final place next to the router: 5 GHz (5200 MHz),
   Wi-Fi 6, link 490 Mbit/s, signal −36 dBm. 5 GHz keeps the 2.4 GHz band free for Bluetooth (the smart plug).
