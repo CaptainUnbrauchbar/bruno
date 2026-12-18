@@ -10,7 +10,7 @@ next: 'printing-queue-app, one PR: in a filament item''s attributes nfc_uid (uni
 
   Bambu spools only), tray_info_idx (Bambu filament ID, default derived from the material, changeable), the K profile
 
-  (only if the owner uses his own K calibrations - asked 2026-12-18, answer pending); the temperatures exist already
+  (only if the owner uses their own K calibrations - asked 2026-12-18, answer pending); the temperatures exist already
 
   (temp_duese range). Uniqueness enforced by the API (409 with the spool that holds the value). An admin API lookup
   by
