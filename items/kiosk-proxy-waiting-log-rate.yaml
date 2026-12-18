@@ -1,0 +1,15 @@
+id: kiosk-proxy-waiting-log-rate
+title: The kiosk proxy rate-limits its log lines while the bridge stays down
+kind: task
+severity: info
+status: open
+area: server
+next: 'From the second review of bruno-bridge PR 82: while the bridge stays down the proxy logs about two lines
+  every 3 s (the waiting page retries), about 140 lines a minute. Log the first failure and then at most one line
+  a minute until the bridge answers again. Also noted: a kiosk without its idle helper reports active for ever,
+  so the panel never reloads after a deploy there (the safe direction).'
+source: agent Soenke, 2026-12-18
+refs:
+- '#40'
+created: '2026-12-18'
+repo: bruno-bridge
