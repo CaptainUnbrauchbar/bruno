@@ -3,7 +3,7 @@ title: AP-33 step 3 - the bridge selects the K profile of the used slots again b
   can lose it, e.g. after a restart)
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'In bruno-bridge, before project_file: for every AMS slot and the external holder the print''s mapping uses
   that
@@ -31,6 +31,9 @@ refs:
 - spool-load-ap33
 - slots-practice-test
 created: '2026-12-18'
-claimed_by: Imke
-repo: bruno-bridge
-branch: feat/kprofile-reselect
+branch: main
+done_at: '2026-12-18T21:55:44+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 90 (merged 2026-12-18 after reviews by agents Hanno and Jorid; after v0.4.0; the nozzle
+  with the choice is kprofile-nozzle-with-choice)
+commit: 77a1bb5b43fcdb425a1885d64a5ae18d56db8c17
