@@ -3,7 +3,7 @@ title: App - an open edit form can still overwrite a newer weight of a spool (up
   it)
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: The spool fields are safe since bruno-workshop PR 70; quantities and the gross weight are not
 when: later
@@ -11,6 +11,8 @@ source: review of bruno-workshop PR 70 by agent Finja, 2026-12-18
 refs:
 - spool-id-patch-wipe
 created: '2026-12-18'
-claimed_by: Finja
-repo: bruno-workshop
-branch: fix/inventory-stale-weight
+branch: main
+done_at: '2026-12-18T20:36:15+01:00'
+done_by: Frieda
+resolution: bruno-workshop PR 79 (merged 2026-12-18 after the review by agent Wim; ships with the next app release)
+commit: ac76344c2e5b671531570ab74c9ebf7d632d4bd7
