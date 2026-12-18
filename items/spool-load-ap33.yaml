@@ -5,24 +5,7 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'bonzai-backend, then a test at the printer. A scan of a known tag opens a 60 s window (cancellable; a chosen
-  slot
-
-  or the external spool instead); an insertion in that window assigns the spool, the bridge waits for the AMS read
-  to
-
-  finish (tray state 11), sends ams_filament_setting, selects the K profile (extrusion_cali_sel, untested for
-
-  third-party spools) and reads both back. Assignment in SQLite, survives a restart, released when the slot empties.
-
-  Original Bambu spools: never written (tag or slot), keyed by tray_uuid; an unknown one in a slot raises a panel
-
-  prompt (create prefilled from the AMS data, or link); a scan followed by an insertion teaches the bridge that
-  tag
-
-  UID. Window and expiry: after 60 s the spool counts as put aside. Umbrella PROJECT_SCOPE module 3 is the spec.
-
-  '
+next: Step 1 built in bruno-bridge PR
 when: after nfc-service-ap30 and bridge-app-access
 source: owner, conversation of 2026-12-18
 refs:
