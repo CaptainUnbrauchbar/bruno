@@ -1,0 +1,15 @@
+id: hms-catalogue-ap43
+title: AP-43 step 1 - HMS and print_error codes as English and German text in the printer snapshot
+kind: task
+severity: info
+status: open
+area: backend
+next: In the bridge, a catalogue of HMS and print_error codes with English and German texts, loaded without network
+  at runtime; a pure lookup with tests; the texts in the printer snapshot (REST in the language of Accept-Language,
+  the live WebSocket in the language of the ticket request); unknown codes keep only their code. HMS actions and
+  the HMS history are later steps.
+when: now
+source: Frieda (orchestrator), 2026-12-18
+refs:
+- '#30'
+created: '2026-12-18'
