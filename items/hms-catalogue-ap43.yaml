@@ -13,3 +13,6 @@ source: Frieda (orchestrator), 2026-12-18
 refs:
 - '#30'
 created: '2026-12-18'
+claimed_by: Carl
+repo: bruno-bridge
+branch: feat/hms-catalogue
