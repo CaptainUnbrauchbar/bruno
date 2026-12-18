@@ -2,7 +2,7 @@ id: inventory-orca-preset-name
 title: A filament type in the inventory gets the name of the OrcaSlicer filament preset that belongs to it
 kind: task
 severity: info
-status: waiting
+status: done
 area: queue-app
 next: Add the field to the filament type of the inventory (admin section) and show it in the type's editor, in English
   and German. Design with AP-32/AP-33 in mind, since the bridge passes it on per slot.
@@ -11,6 +11,8 @@ source: the owner's decision of 2026-12-16 (docs/DECISIONS.md, OrcaSlicer withou
 refs:
 - '#65'
 created: '2026-12-16'
-claimed_by: Finja
-repo: bruno-workshop
-branch: feat/inventory-orca-preset-name
+branch: main
+done_at: '2026-12-18T20:36:19+01:00'
+done_by: Frieda
+resolution: bruno-workshop PR 80 (merged 2026-12-18; migration 0011; ships with the next app release)
+commit: 3ca5658aa343bd543f4c96916f4cc0af3a8f4171
