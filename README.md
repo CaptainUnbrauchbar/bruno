@@ -1,4 +1,4 @@
-# To-do list of bye-bye-bambu (ref `todo`)
+# To-do list of bruno (ref `todo`)
 
 One YAML file per item in `items/`. Do not edit this ref by hand: use `todo` (agent-kit) (see its --help), which
 writes every change as one commit with a compare-and-swap and pushes it. The history of this ref is the activity log.
