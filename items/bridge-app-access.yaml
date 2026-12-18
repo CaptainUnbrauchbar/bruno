@@ -1,0 +1,27 @@
+id: bridge-app-access
+title: The bridge talks to the app - admin API token, spool copy for offline use, creating spools, a booking outbox
+kind: task
+severity: info
+status: open
+area: backend
+next: 'bonzai-backend: config APP_URL + APP_API_TOKEN (an admin API token the owner creates in the app under More
+  > For
+
+  scripts and AI agents and enters on the server himself - nobody else sees it; give him the exact command). A small
+
+  client with timeouts and retries that never logs the token. SpoolCopy: the filament items the bridge needs,
+
+  refreshed from the app and kept in SQLite so scanning and loading work offline. Creating a spool (for the panel''s
+
+  "new spool" dialog) and an outbox for later bookings (AP-34) and events (AP-27): each delivered exactly once.
+
+  Shared foundation of the spool flow and of the print history.
+
+  '
+when: after spool-fields-ap32 (the lookup fields)
+source: plan of 2026-12-18 (NFC and spool flow)
+refs:
+- '#24'
+- '#19'
+- spool-fields-ap32
+created: '2026-12-18'
