@@ -68,7 +68,7 @@ The bridge is MIT, like the apps. From that follows:
 | AP-26 | UI: queue, mapping, plate clearance, link to requests | – | Own code |
 | AP-27 | Print history and status reports to the app | The app's existing API | Own code |
 | AP-47 | Live progress of a request for its owner: the bridge sends a snapshot, the app shows it to the friend | The channel of AP-27 | Own code |
-| AP-45 | Touch panel at the printer: kiosk page on the server's touch display for plate clearance, pause, spool loading, AMS, power | Chromium under `cage`, `wlr-randr` and `ddcutil` (programs; no `labwc` needed: the idle helper is ours); the page itself is ours | Program + own code |
+| AP-45 | Touch panel at the printer: kiosk page on the server's touch display for the queue (release, hold, move, delete, print again), plate clearance, pause, spool loading, AMS, power | Chromium under `cage`, `wlr-randr` and `ddcutil` (programs; no `labwc` needed: the idle helper is ours); the page itself is ours | Program + own code |
 
 ### Phase 3 – filament
 

@@ -218,7 +218,8 @@ What follows for the project:
   development machine runs Windows, which cannot be an Ansible control node.
 - **A touch panel at the printer** (work package AP-45). The kiosk is `cage`, a Wayland compositor for one
   application, running Chromium with a small page for what is done standing at the machine: confirming that the
-  plate is clear, pause and cancel, loading a scanned spool into a slot, the AMS, light and power. The bridge
+  plate is clear, pause and cancel, loading a scanned spool into a slot, the AMS, light and power – and, since
+  2026-12-18, running the queue ([below](#the-queue-at-the-touch-panel-2026-12-18)). The bridge
   serves the page on the same machine (loopback), so it works without internet and without the app on
   Cloudflare. It gets its own token with few rights: no file upload, no G-code, no settings. English and German
   like every other screen.
@@ -457,3 +458,22 @@ The owner decided how spools are set up and loaded (details in
   (`extrusion_cali_get`) and selects the one with the spool's filament ID and the current nozzle; with none or
   several it leaves the printer's default (`cali_idx` -1). The spool in the app gets no K-profile field, so AP-32
   stays as released.
+
+## The queue at the touch panel (2026-12-18)
+
+The owner decided that the queue is run from the touch panel: "at the kiosk one cannot start print jobs; that is
+wrong – I will use the queue from there most of the time." Until then the panel could only look at the queue and
+confirm the plate; releasing a job needed the app.
+
+- **The panel's token gets the queue:** releasing a job (which starts it once the plate is clear), putting it on
+  hold, moving it, deleting it, and queueing an ended job again. The first reading of "a token with few rights"
+  had kept all of that with the admin.
+- **What stays with the admin:** file upload, G-code, settings and the speed level. Files reach the queue from
+  OrcaSlicer or the app, never from the panel.
+- **The safety rules do not move:** a release needs a passed pre-flight, the panel shows the filament mapping and
+  the warnings before it, and nothing starts unless the plate is confirmed clear
+  ([scope, section 4 item 7](PROJECT_SCOPE.md#4-binding-hardware-and-protocol-constraints-must-read)). Whoever
+  stands at the panel stands at the printer, so a release there is at least as deliberate as one from afar.
+- **Deleting** asks once more; cancelling a running print keeps its hold gesture.
+
+To-do `panel-queue-control`; module 6 of the [scope](PROJECT_SCOPE.md#module-6-touch-panel-at-the-printer-new).

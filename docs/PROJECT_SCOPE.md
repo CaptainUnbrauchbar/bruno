@@ -307,7 +307,8 @@ AP-20, AP-21, AP-22, AP-23, AP-24, AP-26, AP-27.
 - **Reports to the app** (started, finished, failed; idempotent): the request status follows, and the app marks a
   request done without a deduction of its own (AP-27).
 - **Print history** in the bridge: duration, result, usage per spool, energy (module 7).
-- In the app: job list, mapping dialog, plate clearance, linking a job to a request (AP-26).
+- In the app: job list, mapping dialog, plate clearance, linking a job to a request (AP-26). On the touch panel:
+  the same queue without the upload and the link to a request (module 6).
 
 ### Module 3: NFC spools and filament
 
@@ -398,11 +399,16 @@ AP-45.
 - Shows status and progress, AMS slots, current and next job, plate state. Actions: "plate is clear" (deliberate),
   pause, resume, cancel, light, power (module 7), loading a scanned spool into a slot, creating or linking a spool
   for a blank tag and for a new Bambu spool (module 3).
+- **The queue is run from the panel** (decided by the owner on 2026-12-18: it is where the queue is used most of
+  the time): releasing a job – which starts it once the plate is clear –, putting it on hold, moving it, deleting
+  it, and queueing an ended job again from a short history. The rules are the queue's own (module 2, section 4
+  item 7): a release needs a passed pre-flight and shows its filament mapping and warnings first, and nothing
+  starts unless the plate is confirmed clear. Files still come from OrcaSlicer or the app, never from the panel.
 - **The plate on the bed** is a field of the start screen, always visible. A tap opens the list of plate types:
   that is how the owner tells the bridge about a plate change. It is a fact like the plate state, not a setting,
   so the panel's token may write it. The app's printer view shows it and can set it as well.
-- Its own token: no file upload, no G-code, no settings. No on-screen keyboard in `cage`: text only through a
-  keyboard inside the page (the spool form of module 3).
+- Its own token: the queue and the plate, but no file upload, no G-code, no settings. No on-screen keyboard in
+  `cage`: text only through a keyboard inside the page (the spool form of module 3).
 - No live camera by default, for power and heat (the printer is right there); possible later.
 - The status parts can come with phase 1; the plate clearance needs AP-22.
 
@@ -542,6 +548,8 @@ a phase is done when the following holds.
 - A file for another printer model, nozzle or plate type is blocked; a wrong material blocks.
 - A linked request follows its job in the app.
 - The touch panel shows the state and confirms the plate without internet; its token cannot upload or send G-code.
+- A job is released at the touch panel and starts once the plate is clear; the panel also holds, moves, deletes
+  and queues a job again.
 - The plate on the bed is set on the touch panel's start screen; a job whose file asks for another plate does not
   start and says which plate it needs.
 
@@ -597,8 +605,8 @@ a phase is done when the following holds.
   state machine has a test for every transition.
 - **Access control:** the bridge is reachable from the tailnet (Tailscale Serve), the home network and, for the
   panel, loopback – never from the internet. Every request needs a token; CORS admits only the app's origins.
-  Tokens by purpose: admin (app), touch panel (no file upload, no G-code, no settings), OrcaSlicer upload. A free
-  `gcode_line` is for the admin only.
+  Tokens by purpose: admin (app), touch panel (the queue and the plate; no file upload, no G-code, no settings),
+  OrcaSlicer upload. A free `gcode_line` is for the admin only.
 - **Secrets:** printer address, serial number, access code and all tokens come from `.env` only (with a
   `.env.example` in the repo), never from code, a repo or a database.
 - **Resilience:** after a Wi-Fi dropout or a printer restart the bridge reconnects with a growing delay and
