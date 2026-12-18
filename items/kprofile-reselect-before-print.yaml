@@ -31,3 +31,6 @@ refs:
 - spool-load-ap33
 - slots-practice-test
 created: '2026-12-18'
+claimed_by: Imke
+repo: bruno-bridge
+branch: feat/kprofile-reselect
