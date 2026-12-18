@@ -14,3 +14,6 @@ refs:
 - '#42'
 - app-bridge-inbox
 created: '2026-12-18'
+claimed_by: Finja
+repo: bruno-workshop
+branch: fix/late-event-push-bound
