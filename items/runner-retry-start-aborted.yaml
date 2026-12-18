@@ -1,0 +1,16 @@
+id: runner-retry-start-aborted
+title: The runner retries a failed startAborted, so a job cannot stay UPLOADING with the queue blocked
+kind: task
+severity: warn
+status: open
+area: backend
+next: 'Found in the review of the transaction fix (bruno-bridge PR 96): when startSent fails inside the queue hook
+  (a database error), nothing is sent, but the startAborted that follows can fail too; the job then stays UPLOADING
+  with its file on the stick, plate clear, and the queue blocked until a cancel or a restart (bridge_restarted).
+  The runner should retry startAborted. Minor, same review: a slicer upload whose job was added but whose checkPreflight
+  failed answers 500 although the job exists; an upload sent again makes a duplicate job on hold.'
+source: agent Malte, 2026-12-18
+refs:
+- '#14'
+created: '2026-12-18'
+repo: bruno-bridge
