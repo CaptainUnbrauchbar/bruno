@@ -1,0 +1,12 @@
+id: snapshot-completion
+title: Printer snapshot - fans, stage, airduct mode (read only), a firmware guard against the tested firmware
+kind: task
+severity: info
+status: open
+area: backend
+next: From the recordings; additive fields
+when: after the HMS catalogue is merged (same files)
+source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete)
+refs:
+- '#7'
+created: '2026-12-18'
