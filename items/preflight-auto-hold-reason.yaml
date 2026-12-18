@@ -2,7 +2,7 @@ id: preflight-auto-hold-reason
 title: A job that the automatic pre-flight re-check takes off its release shows no reason for being on hold
 kind: question
 severity: info
-status: open
+status: done
 area: backend
 next: 'Review of bruno-bridge PR #61 (2026-12-18): when the automatic re-check blocks a released job, or its filament
   mapping shifts, the job goes back on hold by the rule setPreflight with holdReason unchanged (null). A blocked
@@ -15,6 +15,8 @@ refs:
 - '#14'
 - '#18'
 created: '2026-12-18'
-claimed_by: Enno
-repo: bruno-bridge
-branch: fix/hold-reason-recheck
+branch: main
+done_at: '2026-12-18T17:37:14+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 64
+commit: 66dac7c7df24626874f81127148668ffe5f6c5e3
