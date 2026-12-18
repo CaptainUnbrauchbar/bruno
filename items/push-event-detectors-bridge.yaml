@@ -1,0 +1,13 @@
+id: push-event-detectors-bridge
+title: AP-40 bridge - detect and report the push events (finished, pause or filament change, HMS error) with a time
+  to live
+kind: task
+severity: info
+status: open
+area: backend
+next: Events into the outbox; an old event is dropped instead of arriving hours late
+when: after bridge-events-progress-wiring and the HMS catalogue
+source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete)
+refs:
+- '#27'
+created: '2026-12-18'
