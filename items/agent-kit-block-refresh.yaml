@@ -9,3 +9,5 @@ next: kit init in a worktree, review the diff, commit, merge
 when: now (owner, 2026-12-18)
 source: owner, conversation of 2026-12-18 - "use the newest version of agent kit"
 created: '2026-12-18'
+claimed_by: Frieda
+branch: chore/kit-refresh
