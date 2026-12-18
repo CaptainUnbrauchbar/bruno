@@ -1,0 +1,21 @@
+id: camera-phone-stream-720p
+title: 720p camera stream for the phone layout of the app - re-encoded on the server's hardware encoder, only while
+  someone watches it
+kind: task
+severity: info
+status: open
+area: backend
+next: 'Set by the owner on 2026-12-18: the phone layout of the app shows a smooth 720p stream, the desktop layout
+  and OrcaSlicer''s Device tab keep the camera''s 1080p stream (docs/DECISIONS.md, "Camera for friends outside the
+  VPN"). First on the server, with the owner''s OK for the packages: install `vainfo`, `intel-media-va-driver` and
+  `ffmpeg` (Debian main), see with `vainfo` whether H.264 encoding is offered, encode the stream to 720p for some
+  minutes and note the load and the power in docs/HARDWARE.md. If it works: a second go2rtc stream in the role `go2rtc`
+  (ffmpeg source with the hardware encoder, started by its first viewer; the account of go2rtc into the group `render`),
+  and the bridge''s camera relay lets the viewer choose between the two streams by a fixed name, never by a go2rtc
+  source. If it does not: the phone layout keeps the 1080p stream. To confirm with the owner: 30 frames a second
+  (recommended, the camera sends 30; an estimated 1.1 Mbit/s) or 15; the owner''s 23 would drop frames unevenly.'
+source: owner, 2026-12-18
+refs:
+- AP-15
+- '#11'
+created: '2026-12-18'
