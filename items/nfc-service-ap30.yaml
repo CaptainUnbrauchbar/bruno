@@ -3,7 +3,7 @@ title: NFC service in the bridge (AP-30 + AP-31) - tag placed/removed with UID, 
   live events
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'Build in bonzai-backend (one PR): NfcService on nfc-pcsc (spike C showed it builds on Debian with Node 24),
   the
@@ -24,6 +24,10 @@ refs:
 - '#21'
 - '#3'
 created: '2026-12-18'
-claimed_by: Ilka
-repo: bonzai-backend
-branch: feat/nfc-service
+branch: chore/pin-backend-nfc-plate
+done_at: '2026-12-18T01:25:20+01:00'
+done_by: Ilka
+resolution: 'bonzai-backend PR #48 (with review fixes); deployed 2026-12-18 (89f9627, pinned in umbrella PR #89);
+  tested on the real reader: Bambu tags foreign with UID, OpenSpool and blank NTAG215 read, unplug/replug and pcscd
+  restart recover, write + read-back in 0.3 s, tag stays writable'
+commit: ce9753d0684b3e3677ffd840a9c8c54e059568bd
