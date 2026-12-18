@@ -3,13 +3,14 @@ title: Spike D on the server and at the printer (AP-05, second half) - time on t
   CLI-sliced file started on the P2S
 kind: task
 severity: info
-status: waiting
+status: open
 area: hardware
 next:
   Still open after 2026-12-16 (setup.sh and the test models on the N150 done): slice the owner's own presets and
     two real models on the server; upload and start a CLI-sliced file with spike B; tick the rest of the list "Still
     open" in spikes/README.md
-when: The printer spike B is set up (step 0.3)
+when:
+  now: spike B is done (2026-12-16/17); needs the owner's presets and real models
 source: spike D in WSL, 2026-12-15
 refs:
 - '#46'
