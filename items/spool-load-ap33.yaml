@@ -30,3 +30,6 @@ refs:
 - nfc-service-ap30
 - panel-spool-dialogs
 created: '2026-12-18'
+claimed_by: Bodo
+repo: bruno-bridge
+branch: feat/slot-assign
