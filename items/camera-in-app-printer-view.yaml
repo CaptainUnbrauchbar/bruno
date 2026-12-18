@@ -11,8 +11,10 @@ next: 'In bruno-workshop replace `CameraPlaceholder` in `components/printer/Prin
   no ICE servers. States: live, connecting, no camera, away (close 1014), busy (1013). The stream ends when the
   view closes or the tab is hidden. The steps are in bruno-bridge docs/ARCHITECTURE.md, "Camera in the app". The
   frame follows docs/DESIGN.md ("Camera frame"), [live] as device-camera-live-badge-red sets it; texts in English
-  and German. Afterwards update docs/SETUP.md (sections 11 and 13) and tick the boxes of #11. The player is the
-  one the friends'' view will reuse (camera-sharing-without-vpn).'
+  and German. The size follows the layout (owner, 2026-12-18): the desktop layout plays the camera''s 1080p stream;
+  the phone layout plays the 720p stream once the bridge offers it (camera-phone-stream-720p) and the 1080p stream
+  until then. Afterwards update docs/SETUP.md (sections 11 and 13) and tick the boxes of #11. The player is the
+  one the friends'' view reuses (camera-for-friends).'
 source: AP-15 - the bridge's relay route is there since 2026-12-17, the app still shows a placeholder
 refs:
 - AP-15
