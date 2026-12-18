@@ -299,7 +299,9 @@ AP-20, AP-21, AP-22, AP-23, AP-24, AP-26, AP-27.
 - **Metadata** from the file, read without loading it whole: per plate thumbnail, print time, filaments (material,
   colour, grams) and objects; printer model, nozzle diameter, plate type.
 - **Pre-flight check:** printer model, nozzle and plate type must match, otherwise no start. A proposed mapping
-  filament → slot, changeable by hand: a wrong material blocks, a different colour or too little filament warns.
+  filament → slot, changeable by hand: a wrong material blocks and cannot be waved through; a colour of the same
+  family fits (a dark green for a green), a strongly different colour (blue for white) or too little filament
+  warns ([decision](DECISIONS.md#filament-colour-in-the-pre-flight-2026-12-18)).
   Result: the `ams_mapping` or a start with the external spool.
 - **The plate type** of the file is compared with the plate set on the touch panel (section 4, item 7). While
   none is set the check fails and says so. The printer's own plate check stays a second net, as far as it knows

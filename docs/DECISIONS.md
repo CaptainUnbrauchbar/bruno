@@ -481,3 +481,24 @@ confirm the plate; releasing a job needed the app.
   are deliberate confirmations in the sense of the scope; the bridge's rule for the plate is the same for both.
 
 To-do `panel-queue-control`; module 6 of the [scope](PROJECT_SCOPE.md#module-6-touch-panel-at-the-printer-new).
+
+## Filament colour in the pre-flight (2026-12-18)
+
+The owner decided how the bridge treats a filament's colour: "when slicing, the colour is set for aesthetic reasons
+only and changes nothing about the print settings." Until then the automatic mapping wanted the same RGB value:
+any other colour warned, and several slots of the material without an equal value blocked the job until a person
+chose.
+
+- **A colour that fits in general is accepted:** matching a green on a green is fine. The bridge judges by colour
+  family (and white, grey and black by lightness), not by equal values, and picks the slot of the right material
+  whose colour is nearest when one is clearly nearest.
+- **A warning only for a strong deviation** (sliced with blue, the slot holds white), shown in the app and on the
+  touch panel. A warning never blocks.
+- **A wrong material is an error that cannot be ignored** (sliced for PETG, the slot holds PLA). When the slot's
+  data is wrong and it does hold the right material, the assignment is corrected by hand first, in the app or on
+  the touch panel; the bridge then writes the slot in the AMS as well, so that both stay the same.
+- **The bridge never guesses between slots that fit equally well or not at all:** such a job waits for a person to
+  choose, as before.
+
+To-do `preflight-colour-hue-matching` (work package AP-23); module 2 of the
+[scope](PROJECT_SCOPE.md#module-2-machine-queue-and-file-pipeline).
