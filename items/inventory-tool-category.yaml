@@ -2,12 +2,14 @@ id: inventory-tool-category
 title: Add Tool (Werkzeug) as a third top-level inventory category alongside Filament and Part
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: Add third inventory item kind 'tool' (DE Werkzeug, EN Tool) with practical tool attributes, location assignment,
   filters, forms, API/schema validation, tests, docs, and deploy as patch release v1.7.2.
 source: owner, 2026-12-18
 created: '2026-12-18'
-claimed_by: Felix
-repo: bruno-workshop
-branch: feat/inventory-tools
+branch: main
+done_at: '2026-12-18T15:41:34+01:00'
+done_by: Felix
+resolution: 'bruno-workshop PR #64, release PR #65, deployed v1.7.2'
+commit: a6c6460
