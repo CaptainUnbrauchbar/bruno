@@ -15,3 +15,6 @@ refs:
 - kiosk-wake-on-events
 - panel-queue-control
 created: '2026-12-18'
+claimed_by: Levke
+repo: bruno-bridge
+branch: feat/live-queue-message
