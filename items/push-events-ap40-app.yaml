@@ -2,7 +2,7 @@ id: push-events-ap40-app
 title: AP-40 app - push per event with a switch each, which also governs the existing status pushes
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: Mapping of bridge events to pushes in the recipient's language; no duplicate of notifyStatus
 when: after app-bridge-inbox
@@ -10,6 +10,9 @@ source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete
 refs:
 - '#27'
 created: '2026-12-18'
-claimed_by: Finja
-repo: bruno-workshop
-branch: feat/push-events
+branch: main
+done_at: '2026-12-18T20:36:26+01:00'
+done_by: Frieda
+resolution: bruno-workshop PR 83 (merged 2026-12-18 after the review by agent Gerrit; migration 0012; ships with
+  the next app release; the bridge's notices are bruno-bridge PR 89)
+commit: 96f08cf1df99b3836a735f94af6d1ff283432a53
