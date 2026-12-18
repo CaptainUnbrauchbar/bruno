@@ -1,0 +1,18 @@
+id: panel-queue-control
+title: Touch panel - run the queue from the kiosk (release/start, hold, move, print again, delete a job); the panel
+  token gets queue management
+kind: task
+severity: warn
+status: open
+area: backend
+next: Bridge - allow the panel kind on release, hold, move, requeue and delete (never upload, G-code or settings),
+  then the panel UI for them; docs in the umbrella (scope module 6, section 9, DECISIONS) and in bruno-bridge (QUEUE.md,
+  ARCHITECTURE.md)
+when: now (owner, 2026-12-18 - top priority)
+source: owner, conversation of 2026-12-18 - "at the kiosk one cannot start print jobs; that is wrong, I will use
+  the queue from there most of the time"
+refs:
+- '#40'
+- '#18'
+- touch-panel-layout
+created: '2026-12-18'
