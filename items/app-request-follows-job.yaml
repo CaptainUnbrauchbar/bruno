@@ -1,0 +1,13 @@
+id: app-request-follows-job
+title: 'App - a request follows its machine job: status, live progress for its owner'
+kind: task
+severity: info
+status: open
+area: queue-app
+next: UI on the request pages from the inbox data
+when: after app-bridge-inbox
+source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete)
+refs:
+- '#19'
+- '#42'
+created: '2026-12-18'
