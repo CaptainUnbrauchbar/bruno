@@ -1,0 +1,20 @@
+id: preflight-colour-at-printer
+title: Pre-flight colour judgement - check it against the real spools and what the AMS reports for clear, translucent
+  and silk filament
+kind: task
+severity: info
+status: open
+area: hardware
+next: 'The judgement of preflight-colour-hue-matching (src/services/preflight/color.ts, table of pairs in test/preflight/color.test.ts)
+  rests on named colours and on the recordings (161616FF, FFFFFFFF, FFAA00FF). Not seen on the printer yet: the
+  tray_color the AMS reports for a clear or translucent spool (is the alpha below 0x20, so that it counts as clear,
+  or 80 for translucent?), for silk and metallic spools, and whether an unset colour is 00000000. At the printer:
+  load the spools the owner has, read the slots (GET /api/slots), compare each spool with the colours OrcaSlicer
+  gives the same filament, and add the pairs to the table; adjust a threshold only with a pair that shows why.'
+when: when spools of these kinds are at hand
+source: Yara, preflight-colour-hue-matching, 2026-12-18
+refs:
+- '#15'
+- preflight-colour-hue-matching
+created: '2026-12-18'
+repo: bruno-bridge
