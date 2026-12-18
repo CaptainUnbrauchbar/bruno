@@ -1,0 +1,16 @@
+id: request-progress-in-lists
+title: App - the cards of a printing request in My jobs and in the admin queue show its live progress
+kind: task
+severity: info
+status: open
+area: queue-app
+next: Only the request page shows the live progress. The cards in the lists still show the build plate filling in
+  a loop. To show percent and time left there without one call per card, the lists would carry the latest snapshot
+  of printing requests (one join in listJobs, stale by the same 120 s rule) - decide with the owner whether the
+  lists need it
+when: after app-request-follows-job, if wanted
+source: built with app-request-follows-job by agent Keno, 2026-12-18
+refs:
+- '#42'
+- app-request-follows-job
+created: '2026-12-18'
