@@ -8,10 +8,12 @@ area: backend
 next: 'The way is decided by the owner on 2026-12-18: the bridge sends the stream out to the app (Durable Object),
   no Funnel. Still to write into docs/DECISIONS.md, "Camera for friends outside the VPN", which calls the way open.
   Open with the owner: the size of the friends'' stream (the camera''s 1080p as it is, or a smaller one re-encoded
-  on the server only while a friend watches; the owner finds 720p or less enough on a phone). After that answer:
-  amend E3 and item 6 of section 4 in docs/PROJECT_SCOPE.md, then split the work into tasks - half a day with the
-  simulated camera to measure the delay and the use at Cloudflare, the camera permission per user in the app, the
-  stream from the bridge, the friend''s view.'
+  on the server only while a friend watches; the owner finds 720p or less enough on a phone). The frame rate of
+  the camera''s stream was never recorded (H.264 level 4.1 allows 30 at 1080p at most): measure it and write it
+  into docs/HARDWARE.md before the friends'' profile is fixed. After the owner''s answer: amend E3 and item 6 of
+  section 4 in docs/PROJECT_SCOPE.md, then split the work into tasks - half a day with the simulated camera to measure
+  the delay and the use at Cloudflare, the camera permission per user in the app, the stream from the bridge, the
+  friend''s view.'
 when: the owner answers the size of the friends' stream
 source: owner, 2026-12-16 - wants to share the camera with selected users who have no Tailscale; requirements set
   on 2026-12-18 (camera permission per user and a request of their own printing; live video, not still images; printing
