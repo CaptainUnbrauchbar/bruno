@@ -3,7 +3,7 @@ title: Bridge - a queue message on the live WebSocket, so that the touch panel a
   polling GET /api/queue
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: src/shared/live.ts and src/services/printer/live.ts send the queue's changes (admin and panel only); the panel
   and display-idle.mjs follow it and keep the poll as the fallback. Until then the helper asks every 15 s while
@@ -15,6 +15,9 @@ refs:
 - kiosk-wake-on-events
 - panel-queue-control
 created: '2026-12-18'
-claimed_by: Levke
-repo: bruno-bridge
-branch: feat/live-queue-message
+branch: main
+done_at: '2026-12-18T21:57:44+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 98 (squash-merged 2026-12-18 after the review by agent Rieke and its fix; the panel
+  and the kiosk helper do not use the message yet)
+commit: 7ba1d4dc14aa1cfe8f7fb56d04485868a7ba3483
