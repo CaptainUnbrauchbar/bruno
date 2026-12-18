@@ -15,4 +15,6 @@ refs:
 - '#14'
 - '#18'
 created: '2026-12-18'
+claimed_by: Enno
 repo: bruno-bridge
+branch: fix/hold-reason-recheck
