@@ -1,6 +1,7 @@
 # Work packages and existing open-source building blocks
 
-As of 2026-12-13, phase 5 added on 2026-12-15. Licences and activity are taken from GitHub on those days. The
+As of 2026-12-13, phase 5 added on 2026-12-15; the building blocks actually used were filled in on 2026-12-18 from
+the `package.json` files of the bridge and the app. Licences and activity are taken from GitHub on those days. The
 numbers (AP-xx) match the issues in the main repo.
 
 ## The result in one sentence
@@ -49,7 +50,7 @@ The bridge is MIT, like the apps. From that follows:
 | --- | --- | --- | --- |
 | AP-10 | Bridge skeleton: server, configuration, token check, database, CI | Hono, zod, SQLite – as in the apps | Library |
 | AP-11 | Printer connection and state model, reconnect, mock | `mqtt` (MIT); field meanings from ha-bambulab (MIT) and OpenBambuAPI | Library + template |
-| AP-12 | Live API (WebSocket, snapshot over REST) | Hono | Library |
+| AP-12 | Live API (WebSocket, snapshot over REST) | Hono, `@hono/node-server` with `ws` (MIT) | Library |
 | AP-13 | Connectivity and operation: HTTPS over the VPN, provisioning of the server with Ansible (run on the server itself), systemd services without containers ([DECISIONS.md](DECISIONS.md)), backup | Tailscale Serve, Ansible, systemd | Program |
 | AP-14 | Printer view in the app | – | Own code |
 | AP-15 | Camera | go2rtc (MIT): pass RTSPS through as WebRTC/MSE without re-encoding | Program |
@@ -58,24 +59,24 @@ The bridge is MIT, like the apps. From that follows:
 
 | AP | Content | Building block | Kind |
 | --- | --- | --- | --- |
-| AP-20 | Parse `.gcode.3mf`: plates, thumbnail, time, filaments, objects, nozzle, plate type | ZIP reader, `fast-xml-parser` | Library + own code |
+| AP-20 | Parse `.gcode.3mf`: plates, thumbnail, time, filaments, objects, nozzle, plate type | `yauzl` (MIT, random access), `fast-xml-parser` (MIT) | Library + own code |
 | AP-21 | FTPS upload with session reuse, streamed, verified, with cleanup | `basic-ftp` (MIT) | Library |
 | AP-22 | Machine queue, state machine, plate clearance | – (safety-critical core logic) | Own code |
 | AP-23 | Pre-flight and AMS mapping | Rules from OpenBambuAPI | Own code |
 | AP-24 | Print start and basic control (pause, resume, cancel, speed, light) | Commands from OpenBambuAPI | Own code |
-| AP-25 | Upload endpoint for OrcaSlicer (subset of the OctoPrint API) | – | Own code |
+| AP-25 | Upload endpoint for OrcaSlicer (subset of the OctoPrint API) | `busboy` (MIT) for the streamed form upload | Own code + library |
 | AP-26 | UI: queue, mapping, plate clearance, link to requests | – | Own code |
 | AP-27 | Print history and status reports to the app | The app's existing API | Own code |
 | AP-47 | Live progress of a request for its owner: the bridge sends a snapshot, the app shows it to the friend | The channel of AP-27 | Own code |
-| AP-45 | Touch panel at the printer: kiosk page on the server's touch display for plate clearance, pause, spool loading, AMS, power | Chromium under `cage` (programs; `labwc` if blanking when idle needs it); the page itself is ours | Program + own code |
+| AP-45 | Touch panel at the printer: kiosk page on the server's touch display for plate clearance, pause, spool loading, AMS, power | Chromium under `cage`, `wlr-randr` and `ddcutil` (programs; no `labwc` needed: the idle helper is ours); the page itself is ours | Program + own code |
 
 ### Phase 3 – filament
 
 | AP | Content | Building block | Kind |
 | --- | --- | --- | --- |
-| AP-30 | NFC service for PC/SC readers, mock | `nfc-pcsc` (MIT, no commit since 2024) or a small Python service with `pyscard` | Library, possibly fork |
+| AP-30 | NFC service for PC/SC readers, mock | `nfc-pcsc` (MIT, no commit since 2024) with its native part `@pokusew/pcsclite` (ISC), unchanged, as an optional dependency (decided 2026-12-18) | Library |
 | AP-31 | Read and write OpenSpool tags | OpenSpool format (specification) | Own code |
-| AP-32 | Spool fields in the inventory: NFC UID, filament ID, K profile | The existing `attributes` | Own code |
+| AP-32 | Spool fields in the inventory: NFC UID, filament ID, K profile | The existing `attributes`; the default filament IDs per material checked against `filaments.json` of ha-bambulab (MIT) | Own code + data |
 | AP-33 | Slot assignment, `ams_filament_setting`, K profile, automatic slot detection | Procedure from OpenSpoolMan (MIT); idea from SpoolEase | Template |
 | AP-34 | Deduct usage per spool, also after a cancelled print, with a buffer | Calculation from OpenSpoolMan (MIT) | Template |
 | AP-35 | UI in the inventory section: link a tag, load into a slot, AMS view | – | Own code |
@@ -121,9 +122,10 @@ was our own code moving between our own repos; nothing to reuse from outside.
 
 ## Fork candidates
 
-- **`nfc-pcsc`** (AP-30): the only likely fork. The package depends on a native module and has not been touched
-  since the end of 2024. If it does not build on current Node on the server, a small Python service with `pyscard`
-  is an easier way out than a fork.
+- **`nfc-pcsc`** (AP-30): was the only likely fork. The package depends on a native module and has not been touched
+  since the end of 2024, but it builds with Node 24 on the server and runs unchanged (spike C, 2026-12-16; the
+  bridge since 2026-12-18). Should that change, a small Python service with `pyscard` is an easier way out than a
+  fork.
 - **Bambuddy:** not forked. The reasoning with figures is in [DECISIONS.md](DECISIONS.md) (E1).
 - Everything else runs unchanged as a program or a library.
 
@@ -147,7 +149,7 @@ the backend (Git URL in `package.json`), not as another submodule in the main fo
 | Project | Licence | For us |
 | --- | --- | --- |
 | [OpenBambuAPI](https://github.com/Doridian/OpenBambuAPI) | GFDL-1.3 | Best command reference (`mqtt.md`). |
-| [ha-bambulab](https://github.com/greghesp/ha-bambulab) | MIT | Best-maintained state model (Python), plus the HMS catalogue. Template for AP-11 and AP-43. |
+| [ha-bambulab](https://github.com/greghesp/ha-bambulab) | MIT | Best-maintained state model (Python), plus the HMS catalogue and `filaments.json` (Bambu filament IDs). Template for AP-11 and AP-43; source the app's filament-ID defaults were checked against (AP-32). |
 | [open-bamboo-networking](https://github.com/ClusterM/open-bamboo-networking) | AGPL-3.0 | Tested by its author on a P2S; also documents port 6000. Read only. |
 | [bambu-printer-mcp](https://github.com/DMontgomery40/bambu-printer-mcp) | GPL-2.0 | TypeScript, FTPS and print start. Read only. |
 
@@ -166,7 +168,7 @@ the backend (Git URL in `package.json`), not as another submodule in the main fo
 | Project | Licence | For us |
 | --- | --- | --- |
 | [voltcraft-sem-6000](https://github.com/Heckie75/voltcraft-sem-6000) | MIT | Shell tool; its README is the protocol reference everyone else builds on. |
-| [sem6000](https://github.com/trimm-b/sem6000) | MIT | Async Python API: switch, live power, energy. Candidate if a Python hardware service is used anyway (see AP-30). |
+| [sem6000](https://github.com/trimm-b/sem6000) | MIT | Async Python API: switch, live power, energy. Candidate for a Python helper service; the NFC side (AP-30) needs none, it runs in the bridge. |
 | [HA integration](https://github.com/Anty0/homeassistant-voltcraft_sem6000_spb012ble-integration) | MIT | Python, also covers the newer SEM6000 SE. Second reference. |
 | [sem6000-mqtt](https://github.com/magcode/sem6000-mqtt) | GPL-3.0 | Java bridge to MQTT. Read only. |
 
@@ -179,7 +181,10 @@ No Node.js library exists for this plug.
 | [go2rtc](https://github.com/AlexxIT/go2rtc) | MIT | Camera proxy, finished program (AP-15). |
 | [MQTT.js](https://github.com/mqttjs/MQTT.js) | MIT | MQTT client (AP-11). |
 | [basic-ftp](https://github.com/patrickjuchli/basic-ftp) | MIT | FTPS client (AP-21). |
-| [nfc-pcsc](https://github.com/pokusew/nfc-pcsc) | MIT | NFC over PC/SC (AP-30), barely maintained. |
+| [nfc-pcsc](https://github.com/pokusew/nfc-pcsc) | MIT | NFC over PC/SC (AP-30), barely maintained; used unchanged, with `@pokusew/pcsclite` (ISC). |
+| [yauzl](https://github.com/thejoshwolfe/yauzl) | MIT | ZIP reader with random access for `.gcode.3mf` (AP-20). |
+| [fast-xml-parser](https://github.com/NaturalIntelligence/fast-xml-parser) | MIT | The XML metadata of `.gcode.3mf` (AP-20). |
+| [busboy](https://github.com/mscdex/busboy) | MIT | Streams the slicer's form upload to disk (AP-25). |
 | [OrcaSlicer](https://github.com/SoftFever/OrcaSlicer) | AGPL-3.0 | The desktop slicer; its command line slices on the server (AP-05, AP-60), unmodified, as a program. No fork (2026-12-15): what 2.5.4 lacks is worked around in the bridge and proposed upstream ([DECISIONS.md](DECISIONS.md#slicing-on-the-server-2026-12-15)). |
 | [gcode-preview](https://github.com/remcoder/gcode-preview) | MIT | Draws G-code with three.js; a candidate for the check step of the slicing view (AP-61). |
 | [orca-creality-cfs-sync](https://github.com/Ruivalim/orca-creality-cfs-sync) | MIT | An OrcaSlicer plug-in that syncs the filaments of a Klipper printer in the background; template for AP-06/AP-37. |
