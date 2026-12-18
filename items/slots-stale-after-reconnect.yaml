@@ -3,7 +3,7 @@ title: Bridge - after a reconnect the first status report makes the old slot lis
   report is partial
 kind: task
 severity: warn
-status: open
+status: done
 area: backend
 next: 'src/services/slots/source.ts (about 36-39) and src/services/printer/state.ts (about 70-73): the merged report
   is not reset at a reconnect, so a partial first report would pass slot values from before the outage off as fresh.
@@ -20,6 +20,9 @@ refs:
 - spool-load-ap33
 - printer-half-open-connection
 created: '2026-12-18'
-claimed_by: Hauke
-repo: bruno-bridge
-branch: fix/slots-fresh-after-reconnect
+branch: main
+done_at: '2026-12-18T19:24:13+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 76 (merged 2026-12-18; reviewed by agent Tjark; the deploy follows while the printer
+  is idle)
+commit: 8567b3800f5fbcfd072b3da6432bd84d80618efa
