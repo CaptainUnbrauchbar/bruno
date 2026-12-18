@@ -1,0 +1,14 @@
+id: plug-off-during-firmware-update
+title: Plug off during a firmware update is not guarded - the bridge does not read upgrade_state
+kind: task
+severity: info
+status: open
+area: backend
+next: 'The safety rule of the smart plug (src/services/plug/safety.ts) refuses an off under a print, a hot printer
+  and a high draw, but a firmware update of the printer or the AMS (upgrade_state in the push_status report) is
+  not looked at: a person could switch the plug off in the middle of one. Read upgrade_state into the state store
+  and refuse with plug.off_updating while an update runs (from the review of bruno-bridge PR 99).'
+source: review of bruno-bridge PR 99 (Tamme), 2026-12-18
+refs:
+- '#39'
+created: '2026-12-18'
