@@ -2,7 +2,7 @@ id: user-permissions
 title: 'PWA: per-user permissions – read-only inventory (parts and/or filament) and creating API tokens'
 kind: task
 severity: info
-status: waiting
+status: done
 area: queue-app
 next:
   PR 37 merged into main (abe08c8) on 2026-12-15. Release later, only after the owner's OK: tag v1.3.0 (deploys;
@@ -12,3 +12,9 @@ source: owner, conversation of 2026-12-15
 refs:
 - printing-queue-app#37
 created: '2026-12-15'
+branch: docs/sweep-2026-12-18
+done_at: '2026-12-18T02:21:33+01:00'
+done_by: Ilka
+resolution: printing-queue-app PR 37, released in v1.3.0 on 2026-12-15 (the to-do was left waiting); live since,
+  now in v1.7.1
+commit: 806a658a57ead65cce49d2b110dff8070d77748a
