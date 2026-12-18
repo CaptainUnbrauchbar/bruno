@@ -3,7 +3,7 @@ title: Bridge - say when the slots stay not fresh after a connect, ask the print
   own text
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: Since bruno-bridge PR 76 the slot values count as fresh only once this connection's reports have carried every
   piece. If a piece the merged report holds is never sent again (a printer firmware update while the bridge runs)
@@ -18,6 +18,9 @@ refs:
 - '#23'
 - slots-stale-after-reconnect
 created: '2026-12-18'
-claimed_by: Hauke
-repo: bruno-bridge
-branch: fix/slots-not-fresh-visible
+branch: main
+done_at: '2026-12-18T20:23:51+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 88 (merged 2026-12-18, reviewed by agent Tjark; after v0.4.0; the panel and the app
+  do not mark the stale list yet)
+commit: 36a09b2a40023eab253ea9a85d75e310242a484e
