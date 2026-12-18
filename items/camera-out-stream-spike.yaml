@@ -1,0 +1,19 @@
+id: camera-out-stream-spike
+title: Spike - the bridge sends the camera stream out to a Durable Object of the app; measure the delay and the
+  use at Cloudflare
+kind: task
+severity: info
+status: open
+area: backend
+next: 'Half a day, with the simulated camera and without the real app: a WebSocket from the bridge''s side to a
+  Durable Object (SQLite storage, Workers Free plan) that passes go2rtc''s MSE video (fMP4, several frames bundled
+  into one message) on to a viewer''s WebSocket. Measure the delay end to end, the requests and GB-s counted at
+  Cloudflare for ten minutes of video, and what happens to a slow viewer. Compare with the figures in docs/DECISIONS.md
+  ("Camera for friends outside the VPN": 720 requests and about 461 GB-s an hour at four messages a second). Write
+  the result there and say whether camera-for-friends can be built this way.'
+source: the owner's decision of 2026-12-18 for this way (docs/DECISIONS.md, E3)
+refs:
+- AP-15
+- AP-27
+- '#11'
+created: '2026-12-18'
