@@ -7,7 +7,8 @@ status: open
 area: backend
 next: services/spools/service.ts link(), adapters/app/client.ts setSpoolFields, the fake app; closes the read-modify-write
   window that can undo a weigh or an edit
-when: after the app release that carries bruno-workshop PR 70
+when: now - the app's key-only route is live since v1.8.1 (2026-12-18); start it once bruno-bridge PR 71 is merged
+  (the same files of the app client)
 source: review of bruno-workshop PR 70 by agent Finja, 2026-12-18
 refs:
 - '#23'
