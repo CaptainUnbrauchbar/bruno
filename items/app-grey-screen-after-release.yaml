@@ -2,7 +2,7 @@ id: app-grey-screen-after-release
 title: The installed app shows only its background after the release v1.7.2 on the owner's phone (nothing renders)
 kind: finding
 severity: blocker
-status: open
+status: done
 area: queue-app
 evidence: 'Live app, 2026-12-18: GET of a made-up name under /assets/ (index-AAAAAAAA.js) answers "200 text/html";
   the deployed sw.js precaches 32 files and has a CacheFirst rule "inventory-code" for /assets/*.js with statuses
@@ -15,6 +15,9 @@ next: 'Measured on the live app (2026-12-18): a missing file under /assets/ answ
   repairs without a new release.'
 source: owner, 2026-12-18
 created: '2026-12-18'
-claimed_by: Kalle
-repo: bruno-workshop
-branch: fix/asset-404-sw-repair
+branch: chore/pin-workshop-1.7.3
+done_at: '2026-12-18T16:21:08+01:00'
+done_by: Kalle
+resolution: 'bruno-workshop PR #66, released as v1.7.3 (2026-12-18); the owner''s confirmation on the phone is still
+  open, reopen if the app stays grey'
+commit: 14971bd5e8c4c24c3fe8f5c3e0721d1b32167ad5
