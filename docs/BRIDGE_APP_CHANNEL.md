@@ -61,9 +61,9 @@ request (`request_id`), a request can have several jobs.
 - **The status of the answer says everything** ([section 7](#7-what-the-bridge-does-with-an-answer)): `2xx` –
   every item of the call is done with; `5xx` – send the same call again; `401` and `403` – the token is wrong,
   wait; any other `4xx` – it will never succeed. The body of a `200` tells what became of each item; the bridge
-  may read it for its history and need not. The app
-  therefore never answers `2xx` for something that should be sent again, and never `4xx` for a state that can
-  still change: a request it does not have is a `200` with `ignored`, not a `404`.
+  may read it for its history and need not. The app therefore never answers `2xx` for something that should be
+  sent again, and never `4xx` for a state that can still change: a request it does not have is a `200` with
+  `ignored`, not a `404`.
 - **Errors:** the app's usual body, `{ "error": { "code", "message", "details"? } }`; `message` follows
   `Accept-Language` (`en`, `de`). The bridge acts on the HTTP status, never on a text.
 - **Versions:** this is contract 1. A change that an older side survives keeps the number: a new optional field,
