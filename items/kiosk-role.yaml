@@ -11,7 +11,7 @@ source: owner and lead, conversation of 2026-12-17
 refs:
 - '#40'
 created: '2026-12-17'
-repo: bonzai-backend
+repo: bruno-bridge
 branch: feat/kiosk-role
 done_at: '2026-12-17T19:20:12+01:00'
 done_by: Ilka
