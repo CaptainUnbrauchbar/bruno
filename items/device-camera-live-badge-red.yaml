@@ -2,7 +2,7 @@ id: device-camera-live-badge-red
 title: Red [live] on every camera frame - the Device tab page and the app's camera, light red on an opaque chip
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'Decided by the owner on 2026-12-18: red on every camera frame, not only in the Device tab. In `public/device/device.css`
   of bruno-bridge `.cam-state.s-print` takes the light red `#FF7B72` (the rail''s bad tone of docs/DESIGN.md), not
@@ -15,6 +15,8 @@ refs:
 - AP-15
 - '#11'
 created: '2026-12-18'
-claimed_by: Momme
-repo: bruno-bridge
-branch: fix/device-live-badge
+branch: main
+done_at: '2026-12-18T19:46:05+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 73 (deployed) and bruno-workshop PR 74, released as v1.9.0 (2026-12-18)
+commit: 3ce6f4d660ca7c8ba274f4202d547fd5995aed4e
