@@ -1,0 +1,15 @@
+id: orphan-job-files
+title: Bridge - files under DATA_DIR/files and thumbnails without any job row (a crash between saving an upload
+  and queueing it) are never removed
+kind: task
+severity: info
+status: open
+area: backend
+next: 'The retention looks only at files of job rows. A sweep of files older than a day that no job references (never
+  one younger: an upload in progress has no row yet), logged like the retention'
+when: low priority
+source: agent Malte on server-job-file-retention, 2026-12-18
+refs:
+- '#9'
+- server-job-file-retention
+created: '2026-12-18'
