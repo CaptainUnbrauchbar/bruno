@@ -41,7 +41,7 @@ and its address redirects to the app ([MIGRATION.md](MIGRATION.md)).
 - Configuration for go2rtc; installation and operation on the server with an Ansible playbook
 - REST and WebSocket API with an OpenAPI description – the contract for the app
 - The touch panel: a small page for the display at the printer, served by the bridge itself and shown by Chromium
-  in `cage`
+  in `cage`; the queue is run from there as well (release, hold, move, delete, print again – no upload)
 
 It runs on a minimal Debian (amd64) on the home server, which stands at the printer; the NFC reader, Bluetooth and
 the touch display are attached to it. One host, one process setup. Hardware access sits behind interfaces with
