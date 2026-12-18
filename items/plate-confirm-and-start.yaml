@@ -12,3 +12,6 @@ source: owner, 2026-12-17
 refs:
 - '#18'
 created: '2026-12-17'
+claimed_by: Arne
+repo: bruno-workshop
+branch: feat/plate-confirm-and-start
