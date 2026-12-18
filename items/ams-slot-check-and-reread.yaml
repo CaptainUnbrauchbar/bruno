@@ -16,3 +16,6 @@ refs:
 - '#29'
 - '#40'
 created: '2026-12-18'
+claimed_by: Bodo
+repo: bruno-bridge
+branch: feat/slot-assign
