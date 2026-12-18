@@ -5,7 +5,11 @@ kind: task
 severity: info
 status: open
 area: hardware
-next: Script in spikes/plug of bruno-bridge with a findings template; decides B9
+next:
+  On hold (owner, 2026-12-18): the plug is controlled by an existing MQTT bridge on the server, and bruno talks
+    to it over MQTT (to-do smart-plug-sem6000); a direct Bluetooth connection from bruno would take the plug's one
+    connection away. Do not run the spike against the plug; the Bluetooth role must not disturb the existing bridge's
+    BlueZ. Close when the owner confirms.
 when: now
 source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete)
 refs:
