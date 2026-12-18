@@ -3,7 +3,7 @@ title: 'Bridge - edit a queued job: a filament mapping chosen by hand, print opt
   timelapse), the link to a request'
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: The pre-flight already takes overrides, no caller passes them; a route and columns on the job
 when: after panel-queue-control and the hold-reason fix are merged
@@ -13,6 +13,9 @@ refs:
 - '#16'
 - '#18'
 created: '2026-12-18'
-claimed_by: Yara
-repo: bruno-bridge
-branch: feat/job-edit-api
+branch: main
+done_at: '2026-12-18T22:02:16+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 97 (merged 2026-12-18 after the review by agent Ansgar and its fixes; migration 0014;
+  no panel or app screen yet)
+commit: ae68efb66d71a6ffb964dd1e371ede937f22469e
