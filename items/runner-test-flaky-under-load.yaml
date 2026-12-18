@@ -1,0 +1,13 @@
+id: runner-test-flaky-under-load
+title: Bridge - a wait in test/queue/runner.test.ts (about line 517) timed out once under load
+kind: task
+severity: info
+status: open
+area: backend
+next: Seen once in a full check while many agents ran checks on the same machine; 3 of 3 alone and the next full
+  run were green. Find the real-time wait and move it to fake timers or a condition
+when: when the runner's tests are touched next
+source: review of bruno-bridge PRs 79 and 80 by agent Tjark, 2026-12-18
+refs:
+- '#18'
+created: '2026-12-18'
