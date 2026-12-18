@@ -3,7 +3,7 @@ title: 'Pre-flight - match filament colours by hue instead of equal RGB: a simil
   warns; a wrong material stays a blocker'
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'Owner''s rule (2026-12-18): the colour of a sliced filament is aesthetic only and changes no print setting.
   The bridge checks whether the hue fits in general (a green on a green is fine) and warns only on a strong deviation
@@ -29,6 +29,9 @@ refs:
 - '#18'
 - bridge-job-edit-api
 created: '2026-12-18'
-claimed_by: Yara
-repo: bruno-bridge
-branch: feat/preflight-colour-hue
+branch: main
+done_at: '2026-12-18T21:15:43+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 77 (merged 2026-12-18 after two reviews by agent Vera and the additions; a green for
+  a green maps by itself; after v0.4.0; the check at the printer is preflight-colour-at-printer)
+commit: ae6099a239ed5dd0188aaea5a2977801ae2c342e
