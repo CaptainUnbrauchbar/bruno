@@ -15,7 +15,7 @@ refs:
 - '#18'
 - '#14'
 created: '2026-12-17'
-repo: bonzai-backend
+repo: bruno-bridge
 branch: feat/job-preflight-result
 done_at: '2026-12-17T18:38:56+01:00'
 done_by: Ilka
