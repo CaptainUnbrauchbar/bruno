@@ -2,7 +2,7 @@ id: hms-catalogue-ap43
 title: AP-43 step 1 - HMS and print_error codes as English and German text in the printer snapshot
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: In the bridge, a catalogue of HMS and print_error codes with English and German texts, loaded without network
   at runtime; a pure lookup with tests; the texts in the printer snapshot (REST in the language of Accept-Language,
@@ -13,6 +13,8 @@ source: Frieda (orchestrator), 2026-12-18
 refs:
 - '#30'
 created: '2026-12-18'
-claimed_by: Carl
-repo: bruno-bridge
-branch: feat/hms-catalogue
+branch: main
+done_at: '2026-12-18T19:21:23+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 67 (merged 2026-12-18; deployed without the texts until the owner has chosen their source)
+commit: a89087583d0a3c60b729c727a853c6abdfec7bed
