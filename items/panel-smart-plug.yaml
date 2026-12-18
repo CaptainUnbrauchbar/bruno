@@ -1,0 +1,16 @@
+id: panel-smart-plug
+title: Touch panel - the smart plug (AP-44) - printer off with a switch-on button, the power reading in the top
+  bar, switching off by a 2 s hold with the reason when refused
+kind: task
+severity: info
+status: open
+area: backend
+next: Panel UI on feat/panel-smart-plug against GET /api/plug, POST /api/plug/switch and the live plug message (Malte's
+  smart-plug-sem6000); screenshots for the owner's approval
+when: now (owner, 2026-12-18 - finish the smart plug, with UI at the kiosk)
+source: owner via the orchestrator, 2026-12-18
+refs:
+- '#39'
+- '#40'
+- smart-plug-sem6000
+created: '2026-12-18'
