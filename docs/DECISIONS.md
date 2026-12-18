@@ -94,15 +94,19 @@ is the next section.
 
 ### Camera for friends outside the VPN
 
-The requirements are set, the way is open (to-do `camera-sharing-without-vpn`).
+The requirements and the way are set; nothing of it is built or tried (to-dos `camera-out-stream-spike`,
+`camera-for-friends`, `camera-phone-stream-720p`).
 
 Set by the owner on 2026-12-18:
 
 - **Who:** a user who is not an admin sees the camera when an admin gave that user the camera permission (a
   setting per user in the app) and a request of their own is printing. Both must hold, and the picture ends when
   the print ends. Admins keep the camera in the printer view over the VPN (AP-15).
-- **What:** live video, not still images. The camera's stream is compressed already (H.264, 1080p, about
-  1.8 Mbit/s, [HARDWARE.md](HARDWARE.md#printer)).
+- **What:** live video, not still images. The camera's stream is compressed already (H.264, 1080p, 30 frames a
+  second, 1.8 to 2.0 Mbit/s, [HARDWARE.md](HARDWARE.md#printer)).
+- **The size follows the layout,** for admins and friends alike: the desktop layout of the app and the page in
+  OrcaSlicer's Device tab show the camera's 1080p stream as it is. The phone layout of the app shows a 720p stream
+  that still looks smooth.
 - **"Printing" comes from the bridge:** the requests are to follow their jobs by themselves (AP-27), so that the
   camera opens and closes with the print. Until AP-27 is built an admin sets the status of a request by hand.
 
@@ -150,14 +154,22 @@ Weighed on 2026-12-18, nothing tried or measured. Terms and prices were read on 
 For both ways with video an iPhone needs Safari 17 or newer (`ManagedMediaSource`, as the header of go2rtc's
 player says).
 
-Recommended: the bridge sends the stream out to the app. Before E3 changes, half a day with the simulated camera
-to measure the delay and what it uses at Cloudflare. Not decided: before this comparison the owner leaned to
-Funnel.
+Decided by the owner on 2026-12-18: the bridge sends the stream out to the app. Before it is built, half a day
+with the simulated camera to measure the delay and what it uses at Cloudflare.
 
-Open besides the way: whether friends get the camera's stream as it is. A smaller one (lower resolution or bit
-rate) needs re-encoding on the server, which section 4 of
-[PROJECT_SCOPE.md](PROJECT_SCOPE.md#4-binding-hardware-and-protocol-constraints-must-read) rules out today
-(item 6).
+The 720p stream for the phone layout needs re-encoding on the server, which section 4 of
+[PROJECT_SCOPE.md](PROJECT_SCOPE.md#4-binding-hardware-and-protocol-constraints-must-read) ruled out until
+2026-12-18 (item 6). Planned so that the aim behind that rule holds, low power draw and little heat:
+
+- go2rtc starts the re-encoding when the first viewer of the 720p stream comes and ends it with the last one.
+  Nothing runs while nobody watches on a phone.
+- It uses the hardware encoder of the server's graphics, not the processor. If that encoder cannot be used
+  ([HARDWARE.md](HARDWARE.md#server), "Video encoding"), the phone layout keeps the 1080p stream.
+- The 1080p stream stays untouched.
+
+Open: the frame rate of the 720p stream. The owner estimated about 23 frames a second. The camera sends 30, and a
+rate that does not divide 30 drops frames unevenly, which shows as judder. So it is 30 (every frame, an estimated
+1.1 Mbit/s) or 15 (every second frame, an estimated 0.7 Mbit/s); recommended: 30.
 
 Sources: [Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel),
 [the measurement of Funnel](https://github.com/ericmasiello/skills/issues/107),
@@ -211,7 +223,8 @@ What follows for the project:
   like every other screen.
 - **Low power draw and little heat** are the owner's aim with this setup, without giving up Chromium. No live
   camera on the panel by default (the printer is right there); it would be possible later. The camera stream is
-  passed through without re-encoding, because re-encoding is not needed.
+  passed through without re-encoding. One exception since 2026-12-18: a 720p stream for the phone layout of the
+  app, re-encoded only while someone watches it ([E3](#camera-for-friends-outside-the-vpn)).
 - **No containers for the bridge.** Decided by the owner on 2026-12-14: the bridge and go2rtc run as plain
   systemd services set up by Ansible. Containers would need both hardware paths (the USB reader through `pcscd`,
   Bluetooth through BlueZ) and go2rtc's networking passed through, for no gain on a single host. The owner had

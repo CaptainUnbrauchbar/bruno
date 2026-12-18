@@ -119,6 +119,10 @@ Findings (2026-12-16, Debian 13.8, kernel 6.12):
 - **Firmware messages:** the only "failed to load" line is `iwl-debug-yoyo.bin`, a debug file of the Wi-Fi driver
   that Debian does not ship – harmless. The installer installed `firmware-iwlwifi`, `firmware-realtek`,
   `firmware-intel-graphics` and `intel-microcode` by itself. No backports kernel is needed.
+- **Video encoding** (looked at on 2026-12-18, nothing installed or tried): the graphics has a render node
+  (`/dev/dri/renderD128`). Neither `ffmpeg` nor a VA-API driver is installed; Debian 13 offers `ffmpeg`,
+  `intel-media-va-driver` and `vainfo` in `main`. The account of go2rtc is not in the group `render`. Whether the
+  driver encodes H.264 on this chip is not checked (to-do `camera-phone-stream-720p`).
 - **Memory and disk:** 16 GB RAM; about 452 GB for the root file system.
 - **Network: Wi-Fi, not a cable** (the owner's choice). At the final place next to the router: 5 GHz (5200 MHz),
   Wi-Fi 6, link 490 Mbit/s, signal −36 dBm. 5 GHz keeps the 2.4 GHz band free for Bluetooth (the smart plug).
@@ -314,7 +318,9 @@ Findings (2026-12-16, spike B on the server, Debian 13 and Node 24; the findings
 - **Camera:** `rtsps` on port 322, path `/streaming/live/1`, through go2rtc 1.10.0 (`rtspx`). H.264 High 4.1, 1080p,
   about 1.8 Mbit/s, passed through without transcoding; WebRTC and MSE are both smooth with minimal delay in the
   browser. The load of go2rtc on the N150: about 3 % of one core idle, 4 % with one viewer, 6 % with two; 40 MB of
-  memory. The report names the stream address itself (`ipcam.rtsp_url`).
+  memory. The report names the stream address itself (`ipcam.rtsp_url`). Measured on the server on 2026-12-18
+  from 14 s of go2rtc's MP4 output: 1920 × 1080, 30 frames a second, a keyframe every 30 frames (1 s), about
+  2.0 Mbit/s; a keyframe is about 64 kB, another frame about 6 kB. What the printer was doing then was not noted.
 - **Unexplained (resolved 2026-12-17/18):** during the print the reports carried `ledctrl` answers with `fail` for
   `chamber_light2` and `column_light`. The plate-detection spike showed these come from the P2S's own camera
   subsystem (`sequence_id` `"2209"`) switching chamber lights on before `M972` checks.
