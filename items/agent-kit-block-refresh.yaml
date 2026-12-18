@@ -3,11 +3,14 @@ title: Bring the project's agent-kit parts up to the current kit (kit doctor - t
   is not current)
 kind: task
 severity: info
-status: open
+status: done
 area: tools
 next: kit init in a worktree, review the diff, commit, merge
 when: now (owner, 2026-12-18)
 source: owner, conversation of 2026-12-18 - "use the newest version of agent kit"
 created: '2026-12-18'
-claimed_by: Frieda
 branch: chore/kit-refresh
+done_at: '2026-12-18T17:07:19+01:00'
+done_by: Frieda
+resolution: 'PR #107'
+commit: b51fbd0643bc9bb222063c41108c9f5fd2f95e26
