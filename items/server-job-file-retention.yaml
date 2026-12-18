@@ -1,0 +1,13 @@
+id: server-job-file-retention
+title: Bridge - retention and a size cap for the files of ended jobs on the server, keeping what the panel's history
+  can print again
+kind: task
+severity: info
+status: open
+area: backend
+next: Files of ended jobs go only when the job is deleted today
+when: after panel-queue-control is merged
+source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete)
+refs:
+- '#9'
+created: '2026-12-18'
