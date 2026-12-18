@@ -13,3 +13,6 @@ refs:
 - '#16'
 - '#18'
 created: '2026-12-18'
+claimed_by: Yara
+repo: bruno-bridge
+branch: feat/job-edit-api
