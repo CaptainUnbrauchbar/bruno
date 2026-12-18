@@ -1,0 +1,17 @@
+id: job-print-error-code
+title: Keep the printer's print_error on a failed job, so its card and details name why it failed after the printer
+  clears it
+kind: task
+severity: info
+status: open
+area: backend
+next: Bridge - store the print_error code (and its text by the reader's language) on a job that ends FAILED, add
+  it to the job answer additively; then the panel's job card and details and the app's job card show it with its
+  code
+when: after the panel's HMS display (AP-43 step 2) is merged
+source: agent Ansgar, 2026-12-18 - the job answer carries only failure_reason, so the panel shows the printer's
+  code only while the printer still reports it
+refs:
+- '#30'
+- hms-display-history-actions
+created: '2026-12-18'
