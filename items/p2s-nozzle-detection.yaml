@@ -1,0 +1,16 @@
+id: p2s-nozzle-detection
+title: Verify P2S nozzle detection and integrate it into the bridge
+kind: task
+severity: info
+status: open
+area: backend
+next: 'Check on the P2S (LAN Only / developer mode) how nozzle detection works: MQTT report fields (nozzle_diameter,
+  nozzle_type, device.nozzle.info[]), xcam flags, print_error / hms mismatch warnings and pause/ignore/resume behaviour,
+  and whether an idle detection macro exists (analogous to build-plate detection). Record findings in docs/HARDWARE.md
+  and integrate nozzle detection/type and mismatch handling into bruno-bridge (state model, pre-flight and control/UI
+  as needed).'
+source: owner, 2026-12-18
+refs:
+- '#7'
+- '#15'
+created: '2026-12-18'
