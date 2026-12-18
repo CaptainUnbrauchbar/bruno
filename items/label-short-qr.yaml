@@ -7,4 +7,6 @@ area: queue-app
 next: build it
 source: owner, 2026-12-18
 created: '2026-12-18'
+claimed_by: Wiebke
 repo: bruno-workshop
+branch: feat/label-short-qr
