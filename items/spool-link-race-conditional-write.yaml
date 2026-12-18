@@ -1,0 +1,15 @@
+id: spool-link-race-conditional-write
+title: App and bridge - two links racing for one spool with two tags both answer ok and the later write wins
+kind: task
+severity: info
+status: open
+area: queue-app
+next: The bridge reads the item (already_linked check) and then writes the key; two links for one spool at once
+  both pass the check. Two links racing for one tag are fine (one 409). Closing it needs a conditional write in
+  the app's spool-fields route (write only if the key still has the value read) and the bridge sending that condition
+when: when the spool-fields route is changed next
+source: review of bruno-bridge PR 79 by agent Tjark, 2026-12-18
+refs:
+- '#23'
+- bridge-link-via-spool-fields
+created: '2026-12-18'
