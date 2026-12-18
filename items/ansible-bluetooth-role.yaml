@@ -1,0 +1,13 @@
+id: ansible-bluetooth-role
+title: Server - Ansible role for Bluetooth (BlueZ), the base of the smart plug
+kind: task
+severity: info
+status: open
+area: server
+next: Role bluetooth in bruno-bridge deploy/ansible; applied to the server by the orchestrator after a review
+when: now
+source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete)
+refs:
+- '#39'
+- '#9'
+created: '2026-12-18'
