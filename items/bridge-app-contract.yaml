@@ -1,0 +1,16 @@
+id: bridge-app-contract
+title: Contract for the bridge-to-app channel (events, usage bookings, progress, a token scope for the bridge) as
+  a shared document
+kind: task
+severity: info
+status: open
+area: docs
+next: Write docs/BRIDGE_APP_CHANNEL.md in the umbrella; both sides build against it
+when: now
+source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete)
+refs:
+- '#19'
+- '#24'
+- '#42'
+- '#27'
+created: '2026-12-18'
