@@ -2,7 +2,7 @@ id: rename-ui-titles-to-bruno
 title: Replace old UI names and headings ("Print Queue" / "Druckwarteschlange") with "bruno" / "bruno workshop"
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: Update remaining legacy app names, page titles, headings and defaults in bruno-workshop (such as "Print Queue"
   / "Druckwarteschlange" in src/shared/i18n/appNames.ts, src/client/i18n/{en,de}.ts, app.config.ts, PWA manifest
@@ -11,6 +11,9 @@ next: Update remaining legacy app names, page titles, headings and defaults in b
   (APP_CONFIG_JSON / app.config.local.json) if it overrides appName/shortName/loginTitle.
 source: owner, 2026-12-18
 created: '2026-12-18'
-claimed_by: Gesa
-repo: bruno-workshop
-branch: chore/rename-ui-titles
+branch: main
+done_at: '2026-12-18T18:45:00+01:00'
+done_by: Frieda
+resolution: bruno-workshop PR 72, released as v1.8.1 (2026-12-18); the instance still overrides the short name and
+  the sign-in heading, and the heading of the app's CLAUDE.md is the owner's call
+commit: 7d418e847caf2f56ac3b7568b3003090a2a62bcb
