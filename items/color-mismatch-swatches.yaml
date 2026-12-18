@@ -1,0 +1,17 @@
+id: color-mismatch-swatches
+title: Panel and app - show the two colours of a color_mismatch warning as swatches beside the text
+kind: task
+severity: info
+status: open
+area: queue-app
+next: 'Since preflight-colour-hue-matching a color_mismatch warning means a strong deviation; its text names the
+  two colours as hex codes ("Filament 1 asks for #0000FF, but the chosen slot has #FFFFFF, a clearly different colour."),
+  which a person reads badly. The warning carries `expected` and `actual` (`#RRGGBB`): the panel (job card line,
+  details checklist) and the app (BridgeJobCard warning list) could put a swatch of each beside the bridge''s message,
+  with the existing spool-swatch styles. Visible change: the owner approves the look first.'
+when: with the next panel or app UI step
+source: Yara, preflight-colour-hue-matching, 2026-12-18
+refs:
+- '#15'
+- preflight-colour-hue-matching
+created: '2026-12-18'
