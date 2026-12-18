@@ -2,7 +2,7 @@ id: printer-half-open-connection
 title: The bridge treats a half-open MQTT connection as connected until the keepalive drops it (about 90 s)
 kind: finding
 severity: info
-status: open
+status: done
 area: backend
 evidence: 'src/services/queue/wiring.ts on feat/queue-api: connected state comes from the MQTT connection events
   only; MQTT.js keepalive 30 s detects a dead peer only after about three missed pings'
@@ -15,6 +15,9 @@ refs:
 - '#14'
 - '#16'
 created: '2026-12-17'
-claimed_by: Enno
-repo: bruno-bridge
-branch: fix/half-open-connection
+branch: main
+done_at: '2026-12-18T21:19:55+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 66 (merged 2026-12-18 after the review by agent Malte; brought up to date by agent Rieke;
+  after v0.4.0)
+commit: 4c684d486ddcbc14acb3b92855c2e7689a119bf8
