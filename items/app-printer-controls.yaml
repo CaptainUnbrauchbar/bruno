@@ -2,7 +2,7 @@ id: app-printer-controls
 title: App - pause, resume, stop, speed level and light in the printer view
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: The bridge routes exist; a PrinterControls component with one insertion in the printer view
 when: now
@@ -11,6 +11,8 @@ refs:
 - '#18'
 - '#16'
 created: '2026-12-18'
-claimed_by: Neele
-repo: bruno-workshop
-branch: feat/printer-controls
+branch: main
+done_at: '2026-12-18T19:45:57+01:00'
+done_by: Frieda
+resolution: bruno-workshop PR 76, released as v1.9.0 (2026-12-18)
+commit: e996f0a25d24f412480be983f07c0e17360f5dc1
