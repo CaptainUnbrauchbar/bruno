@@ -2,7 +2,7 @@ id: filament-id-cf-defaults
 title: Default Bambu filament ID for carbon-fibre variants (PETG-CF, PA-CF) falls back to the base material
 kind: finding
 severity: info
-status: open
+status: done
 area: queue-app
 evidence: 'printing-queue-app v1.7.0, src/shared/inventory/spoolFields.ts defaultFilamentId: an unknown material
   falls back to
@@ -17,6 +17,8 @@ source: review of PR
 refs:
 - '#22'
 created: '2026-12-18'
-claimed_by: Finja
-repo: bruno-workshop
-branch: fix/filament-id-cf-defaults
+branch: main
+done_at: '2026-12-18T18:44:57+01:00'
+done_by: Frieda
+resolution: bruno-workshop PR 71, released as v1.8.1 (2026-12-18)
+commit: be52327c2dabd950143575f11a159063212fb786
