@@ -1,0 +1,12 @@
+id: preflight-spool-remaining
+title: Pre-flight - the remaining weight of the assigned spools feeds the low-filament warning
+kind: task
+severity: info
+status: open
+area: backend
+next: The pre-flight takes spools, the runner and the release pass none today
+when: after spool-load-ap33
+source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete)
+refs:
+- '#15'
+created: '2026-12-18'
