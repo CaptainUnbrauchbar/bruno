@@ -504,3 +504,27 @@ chose.
 
 To-do `preflight-colour-hue-matching` (work package AP-23); module 2 of the
 [scope](PROJECT_SCOPE.md#module-2-machine-queue-and-file-pipeline).
+
+## The smart plug through the existing MQTT bridge (2026-12-18)
+
+The owner decided how bruno reaches the printer's plug (Voltcraft SEM6000, work package AP-44): an MQTT bridge that
+already runs on the home server controls the plug, because Home Assistant uses the plug as well and the plug accepts
+only one Bluetooth connection at a time. **bruno never connects to the plug over Bluetooth**; the bridge is an MQTT
+client of the server's local broker (port 1883), with the existing `mqtt` library. The contract, as the owner gave
+it:
+
+| Topic | Direction | Payload |
+| --- | --- | --- |
+| `sem6000/printer/state` | read, retained, every 10 s and right after each switch | `{"state": "ON", "power_w": 13.22, "voltage_v": 230, "current_a": 0.185, "freq_hz": 49}` |
+| `sem6000/printer/energy` | read, retained, every 60 s | `{"today_kwh": 0.483}` – the plug's counter of today |
+| `sem6000/printer/set` | written, **not retained** | `ON` or `OFF` |
+| `sem6000/bridge/status`, `sem6000/printer/availability` | read, retained | `online` / `offline` |
+
+The owner asked for the whole package: switching on and off at the touch panel and in the app, the plug's state and
+power on both, and the energy of each print beside its filament cost. Switching on is always allowed; switching off
+is refused while a print runs, a queue job is active, the nozzle or bed is hot, or the plug draws power while the
+printer is out of sight. The earlier plan – a Bluetooth spike from the server and an Ansible role for BlueZ – is on
+hold (to-dos `plug-spike-script`, `ansible-bluetooth-role`): either would take the plug's one connection from the
+existing bridge.
+
+To-do `smart-plug-sem6000` (work package AP-44, issue #39).

@@ -98,7 +98,7 @@ available.
 | Bridge | Node.js LTS (24 or newer), TypeScript (strict), Hono, zod, SQLite with migrations, Vitest – the conventions of the app. REST and WebSocket API, described by OpenAPI from the zod schemas |
 | Printer protocols | `mqtt` (MQTT.js), `basic-ftp`; a ZIP reader with random access and `fast-xml-parser` for `.gcode.3mf` |
 | NFC | `pcscd` with the ACS driver `acsccid`; from Node with `nfc-pcsc` in the bridge's own process (decided in AP-30, 2026-12-18; `bruno-bridge` choice B8) |
-| Smart plug | BlueZ; our own small client after the protocol of `voltcraft-sem-6000`, or `sem6000` (Python) as a service – decided in AP-44 |
+| Smart plug | The MQTT bridge that already runs on the server for the plug (Home Assistant uses it too); bruno is an MQTT client of the local broker with `mqtt` (MQTT.js) – decided 2026-12-18 ([decision](DECISIONS.md#the-smart-plug-through-the-existing-mqtt-bridge-2026-12-18)) |
 | Camera proxy | go2rtc, unmodified |
 | Operating system | Minimal Debian without a desktop, current stable, amd64 – the only target. It replaces the Windows 11 Pro the server ships with |
 | Touch panel | `cage` (a Wayland compositor for one application) running Chromium, which shows the panel page served by the bridge |

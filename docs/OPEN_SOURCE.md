@@ -92,7 +92,7 @@ The bridge is MIT, like the apps. From that follows:
 | AP-42 | Extended control: temperatures, fans, axes, `gcode_line` | Commands from OpenBambuAPI; command strings and fields as in ha-bambulab (MIT) | Own code |
 | AP-43 | HMS messages in plain text, English and German | Error catalogue from ha-bambulab (MIT) | Template (data) |
 | AP-46 | AMS drying: start, stop, state, humidity warning | Recordings of AP-01 and the protocol references; an existing MIT implementation first | Template, own code |
-| AP-44 | Smart plug Voltcraft SEM6000: switch the printer, energy per print | Protocol from Heckie75/voltcraft-sem-6000 (MIT); `trimm-b/sem6000` (MIT, Python) as a ready service or as the model for our own client | Template, possibly program |
+| AP-44 | Smart plug Voltcraft SEM6000: switch the printer, energy per print | The MQTT bridge that already runs on the server for the plug (Home Assistant uses it too), read and switched over the local broker with `mqtt` (MQTT.js); no Bluetooth from bruno (decided 2026-12-18) | Own code |
 
 ### Phase 5 – slice
 
