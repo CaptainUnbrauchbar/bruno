@@ -1,0 +1,24 @@
+id: release-seen-clients
+title: Panel and app - send the job's preflight_fingerprint with every release and show the job of a refused release
+  at once
+kind: task
+severity: warn
+status: open
+area: queue-app
+next: 'Since release-seen-mapping (bruno-bridge branch feat/release-seen-mapping) every job carries preflight_fingerprint,
+  and POST /api/jobs/{id}/release takes the body {"preflight_fingerprint": "<value>"} (Content-Type application/json).
+  Send the value of the job exactly as the card or the details show it (the same object the chips and warnings come
+  from), for the panel''s start and release alike, and for the app''s release and its plate-confirm-and-start sheet.
+  A 409 conflict that carries `job` (schema ReleaseConflict) means the fresh pre-flight maps the filaments differently
+  or has a new warning: replace the job in the view with `job` at once (new chips, new warnings, new value), keep
+  the details open, show the bridge''s error.message as the note, and offer the release again; a second release
+  sends the new value. A 409 with `details` as preflight.<code> stays the blocked case; a 409 without either the
+  gone or other case as today. Panel: jobActionRequest sends the body, releaseRefusal reads body.job as mapping_changed
+  (today it infers it from the refetched queue). App: bridgeApi.releaseJob takes the value, the mutation passes
+  it, the error guard keeps body.job.'
+when: next panel and app step, after release-seen-mapping is merged and deployed
+source: Yara, release-seen-mapping, 2026-12-18
+refs:
+- '#15'
+- release-seen-mapping
+created: '2026-12-18'
