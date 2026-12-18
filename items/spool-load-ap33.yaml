@@ -5,7 +5,7 @@ kind: task
 severity: info
 status: open
 area: backend
-next: Step 1 built in bruno-bridge PR
+next: Step 1 merged and deployed (bruno-bridge PR
 when: after nfc-service-ap30 and bridge-app-access
 source: owner, conversation of 2026-12-18
 refs:
