@@ -17,3 +17,6 @@ refs:
 - panel-queue-control
 - preflight-colour-hue-matching
 created: '2026-12-18'
+claimed_by: Yara
+repo: bruno-bridge
+branch: feat/release-seen-mapping
