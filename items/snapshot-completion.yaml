@@ -2,7 +2,7 @@ id: snapshot-completion
 title: Printer snapshot - fans, stage, airduct mode (read only), a firmware guard against the tested firmware
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: From the recordings; additive fields
 when: after the HMS catalogue is merged (same files)
@@ -10,6 +10,9 @@ source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete
 refs:
 - '#7'
 created: '2026-12-18'
-claimed_by: Jorid
-repo: bruno-bridge
-branch: feat/snapshot-completion
+branch: main
+done_at: '2026-12-18T20:13:49+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 84 (merged 2026-12-18 after the review by agent Gerrit; after v0.4.0, goes out with
+  the next bridge release; the airduct mode stays unknown until compared with the printer's screen)
+commit: 61ca173487a340427fae0036f361f432a3981377
