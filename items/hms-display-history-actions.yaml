@@ -1,0 +1,13 @@
+id: hms-display-history-actions
+title: AP-43 steps 2 to 4 - HMS texts in the app and on the panel, the HMS history, the actions resume, retry and
+  ignore
+kind: task
+severity: info
+status: open
+area: backend
+next: Display first (app printer view, panel), then a history table with GET /api/hms, then the actions
+when: after the HMS catalogue and panel-queue-control are merged
+source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete)
+refs:
+- '#30'
+created: '2026-12-18'
