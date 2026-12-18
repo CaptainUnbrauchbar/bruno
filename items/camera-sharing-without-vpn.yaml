@@ -26,3 +26,5 @@ refs:
 - '#19'
 - '#42'
 created: '2026-12-16'
+claimed_by: Merle
+branch: docs/camera-frame-rate
