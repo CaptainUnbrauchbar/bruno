@@ -1,0 +1,18 @@
+id: pwa-no-pinch-zoom
+title: App - no pinch or double-tap zoom in the installed PWA on phones; a browser tab keeps zoom
+kind: task
+severity: info
+status: open
+area: queue-app
+next: 'Owner, 2026-12-18: zooming into every tab is untypical for a phone app. Today the viewport meta has width=device-width,
+  initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content and nothing limits zoom. Only in the installed
+  app (display-mode standalone; a browser tab keeps zoom for accessibility): set maximum-scale=1, user-scalable=no
+  at runtime when matchMedia("(display-mode: standalone)") matches (Android Chrome honours it); for iOS, which ignores
+  user-scalable=no, touch-action: pan-x pan-y on the root under @media (display-mode: standalone) and preventDefault
+  on gesturestart; every input at least 16 px so iOS does not zoom on focus. Check on an Android phone and an iPhone
+  with the app installed.'
+source: owner, 2026-12-18
+refs:
+- '#18'
+created: '2026-12-18'
+repo: bruno-workshop
