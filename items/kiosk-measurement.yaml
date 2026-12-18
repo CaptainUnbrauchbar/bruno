@@ -2,7 +2,7 @@ id: kiosk-measurement
 title: Measure the kiosk's memory and the server's load and record them in HARDWARE.md
 kind: task
 severity: info
-status: open
+status: done
 area: server
 next: Read-only over SSH by the orchestrator
 when: now
@@ -10,5 +10,8 @@ source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete
 refs:
 - '#40'
 created: '2026-12-18'
-claimed_by: Frieda
-branch: docs/kiosk-measurement
+branch: main
+done_at: '2026-12-18T18:58:53+01:00'
+done_by: Frieda
+resolution: PR 111; the draw at the wall socket is still not measured (it needs a meter)
+commit: bc2ec92445bbc8237289590bfd97fea30612e7a2
