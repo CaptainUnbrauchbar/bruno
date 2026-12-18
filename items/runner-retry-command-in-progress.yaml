@@ -17,3 +17,6 @@ refs:
 - '#23'
 - spool-load-ap33
 created: '2026-12-18'
+claimed_by: Bodo
+repo: bruno-bridge
+branch: feat/runner-retry
