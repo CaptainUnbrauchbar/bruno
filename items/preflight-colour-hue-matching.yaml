@@ -1,0 +1,31 @@
+id: preflight-colour-hue-matching
+title: 'Pre-flight - match filament colours by hue instead of equal RGB: a similar colour fits, only a strong deviation
+  warns; a wrong material stays a blocker'
+kind: task
+severity: info
+status: open
+area: backend
+next: 'Owner''s rule (2026-12-18): the colour of a sliced filament is aesthetic only and changes no print setting.
+  The bridge checks whether the hue fits in general (a green on a green is fine) and warns only on a strong deviation
+  (sliced with blue, the slot holds white), on the touch panel and in the app. A material mismatch (sliced for PETG,
+  the slot holds PLA) stays an error that cannot be ignored; if the assignment in the bridge is wrong, a person
+  corrects it first on the panel or in the app, and the bridge then writes the slot in the AMS where it may, so
+  that both stay in step.
+
+  Today (src/services/preflight/mapping.ts): the automatic mapping matches by material and then by equal RGB; any
+  other colour gives color_mismatch, and with several slots of the material and no equal RGB the job is ambiguous
+  and blocked.
+
+  To build: among the slots with the right material choose the nearest colour (a perceptual distance, with rules
+  for black, white, grey and transparent); a near colour maps without a warning; a strong deviation maps and warns;
+  ambiguous only when two slots are equally near (then the fuller spool, as DECISIONS says for identical spools,
+  or a person chooses). Thresholds from a table of test pairs with the owner''s examples. The warning in the panel''s
+  job card and details and in the app''s queue view, English and German. Material and the other blockers unchanged;
+  the released-mapping rule (mapping_changed) unchanged. Then the scope''s module 2 and a note in DECISIONS.md.'
+when: next wave, after the touch-panel release is deployed (owner - when there is an opportunity)
+source: owner, conversation of 2026-12-18
+refs:
+- '#15'
+- '#18'
+- bridge-job-edit-api
+created: '2026-12-18'
