@@ -475,5 +475,9 @@ confirm the plate; releasing a job needed the app.
   ([scope, section 4 item 7](PROJECT_SCOPE.md#4-binding-hardware-and-protocol-constraints-must-read)). Whoever
   stands at the panel stands at the printer, so a release there is at least as deliberate as one from afar.
 - **Deleting** asks once more; cancelling a running print keeps its hold gesture.
+- **Confirming the clear plate at the panel is one hold of about 2 s, without a second question** (owner,
+  2026-12-18): the panel stands at the printer, so whoever holds the button sees the plate. In the app the
+  confirmation keeps its two steps, later with the live camera image, because it can be given from afar. Both
+  are deliberate confirmations in the sense of the scope; the bridge's rule for the plate is the same for both.
 
 To-do `panel-queue-control`; module 6 of the [scope](PROJECT_SCOPE.md#module-6-touch-panel-at-the-printer-new).
