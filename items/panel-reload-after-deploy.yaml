@@ -1,0 +1,17 @@
+id: panel-reload-after-deploy
+title: Touch panel - the page reloads by itself when the bridge runs a new release; today the kiosk keeps showing
+  the old page until it is restarted
+kind: task
+severity: info
+status: open
+area: backend
+next: The panel's files are served no-store and no-cache, but nothing tells the open page that the bridge was updated
+  (checkVersion only looks at the snapshot's schema_version). Let the bridge name its release (the commit of /opt/bruno-bridge/current,
+  or a build id) to the panel, and let the page reload once when it changes, not while a sheet is open or a hold
+  is under way. Until then - sudo systemctl restart bruno-kiosk after a deploy that changes public/panel
+when: after the touch-panel release
+source: deploy of 2026-12-18 by agent Frieda
+refs:
+- '#40'
+- panel-queue-control
+created: '2026-12-18'
