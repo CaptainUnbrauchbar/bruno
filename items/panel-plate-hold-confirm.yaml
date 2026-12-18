@@ -3,7 +3,7 @@ title: Touch panel - confirm the clear plate by holding the button for about 2 s
   step
 kind: task
 severity: warn
-status: open
+status: done
 area: backend
 next: Panel only (public/panel) - the plate gate's buttons act on a 2 s hold with a fill, the confirm sheet goes,
   the warm-bed alert moves into the gate; the app keeps its two-step dialog (later with the camera image); the bridge's
@@ -15,6 +15,9 @@ refs:
 - '#40'
 - panel-queue-control
 created: '2026-12-18'
-claimed_by: Ansgar
-repo: bruno-bridge
-branch: feat/panel-plate-hold
+branch: main
+done_at: '2026-12-18T20:08:07+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 69 (merged 2026-12-18; the hold also works on the dimmed display; the deploy follows
+  while the printer is idle)
+commit: 5103137ff494161c9be202492df2bc8cdd0aac93
