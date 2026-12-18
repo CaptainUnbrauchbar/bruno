@@ -3,7 +3,7 @@ title: Bridge - link a tag or a Bambu spool through the app's key-only route (PA
   of rewriting all attributes
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: services/spools/service.ts link(), adapters/app/client.ts setSpoolFields, the fake app; closes the read-modify-write
   window that can undo a weigh or an edit
@@ -14,6 +14,9 @@ refs:
 - '#23'
 - spool-id-patch-wipe
 created: '2026-12-18'
-claimed_by: Levke
-repo: bruno-bridge
-branch: fix/link-via-spool-fields
+branch: main
+done_at: '2026-12-18T19:45:36+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 79 (merged 2026-12-18, reviewed by agent Tjark against the real app; needs app v1.8.1,
+  which is live)
+commit: 60152176de49a9b51282e6013a5200d35f2cdb06
