@@ -2,7 +2,7 @@ id: ams-slot-check-and-reread
 title: Trigger AMS slot feed check (ams_select_slot) and manual RFID re-read (ams_get_rfid) from the bridge
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'Implement MQTT command builders, report-confirmed control methods and REST routes (admin + panel) for the
   two P2S + AMS 2 Pro commands confirmed live on 2026-12-18 (see docs/HARDWARE.md): (1) `ams_select_slot` (active
@@ -16,6 +16,9 @@ refs:
 - '#29'
 - '#40'
 created: '2026-12-18'
-claimed_by: Bodo
 repo: bruno-bridge
 branch: feat/slot-assign
+done_at: '2026-12-18T16:07:37+01:00'
+done_by: Bodo
+resolution: 'bruno-bridge PR #60 (commits 1767458, 5a5318d), deployed 2026-12-18; practical test in slots-practice-test'
+commit: cb3f8bd
