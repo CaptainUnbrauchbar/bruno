@@ -20,3 +20,6 @@ refs:
 - spool-load-ap33
 - printer-half-open-connection
 created: '2026-12-18'
+claimed_by: Hauke
+repo: bruno-bridge
+branch: fix/slots-fresh-after-reconnect
