@@ -1,0 +1,24 @@
+id: plate-type-stale-detection
+title: The bridge takes a stale camera plate detection when its plate type is unset (wiring.ts auto-sync)
+kind: finding
+severity: info
+status: open
+area: backend
+evidence: 'Review of bonzai-backend PR #47 (merged 2026-12-18): src/services/queue/wiring.ts updates plate.type
+  from
+
+  device.plate.cur_id when the ID changed, during stage 11, or when the bridge''s plate type is null. The last case
+
+  takes the cur_id the printer reports right after a (re)connect, which can be the plate of an earlier print, while
+
+  umbrella PROJECT_SCOPE 4/7 says only a fresh known cur_id updates plate_type. Low risk: the printer''s own mismatch
+
+  pause stays the second net, and a set plate type is never overwritten by a stale ID.
+
+  '
+next: Drop the "plate type null" trigger (or require a fresh report since the connect), with a test.
+source: review of PR
+refs:
+- '#14'
+- plate-detection-spike
+created: '2026-12-18'
