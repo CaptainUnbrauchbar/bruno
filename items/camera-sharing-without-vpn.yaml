@@ -12,3 +12,5 @@ source: owner, 2026-12-16 - wants to share the camera with selected users who ha
 refs:
 - AP-15
 created: '2026-12-16'
+claimed_by: Merle
+branch: docs/camera-sharing-findings
