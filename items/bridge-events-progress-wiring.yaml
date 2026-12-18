@@ -1,0 +1,15 @@
+id: bridge-events-progress-wiring
+title: Bridge - send job events and progress snapshots to the app through the outbox
+kind: task
+severity: info
+status: open
+area: backend
+next: Events from the queue's transitions, slot assignments kept at the start, progress every 30 s while an active
+  job has a request
+when: after bridge-print-records-outbox and app-bridge-inbox
+source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete)
+refs:
+- '#19'
+- '#42'
+- bridge-app-contract
+created: '2026-12-18'
