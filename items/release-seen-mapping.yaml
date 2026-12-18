@@ -1,0 +1,19 @@
+id: release-seen-mapping
+title: Bridge - a release applies only to the filament mapping the person saw, also for a job that was on hold
+kind: task
+severity: warn
+status: open
+area: backend
+next: Today the automatic pre-flight re-check rewrites the kept mapping of an on-hold job after a spool swap, and
+  a release right afterwards passes without the 409, although the panel or the app may still show the old chips.
+  The release should name what was shown (the result's checked_at or a fingerprint of the mapping) and be refused
+  when it is no longer the current one; the panel and the app send it. Until then the panel refreshes the queue
+  when the AMS trays change
+when: with bridge-job-edit-api or preflight-colour-hue-matching (the same routes and the same question)
+source: review of bruno-bridge PR 68 by agent Soenke, 2026-12-18
+refs:
+- '#15'
+- '#18'
+- panel-queue-control
+- preflight-colour-hue-matching
+created: '2026-12-18'
