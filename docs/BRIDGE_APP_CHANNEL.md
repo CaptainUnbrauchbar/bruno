@@ -36,12 +36,42 @@ request (`request_id`), a request can have several jobs.
 - **Bodies:** JSON in snake_case with `Content-Type: application/json`, at most 64 KiB. The app ignores fields it
   does not know and never stores them. The bridge ignores fields of an answer it does not know.
 - **Timestamps:** ISO 8601 in UTC with `Z`, to the second (`2026-12-18T14:03:00Z`). Fractions of a second are
-  accepted and cut off. They come from the bridge's clock. The app compares them in two places only: the
-  progress snapshots of one request with each other and with the start of a job
-  ([section 6](#6-put-apibridgerequestsrequest_idprogress)), and the `occurred_at` of a job event with the moment
-  a person last set the status of its request ([4.2](#42-what-a-job-event-does-to-its-request)). So the bridge's
-  clock has to be right: `hello` carries the app's clock, and the bridge warns when the two differ by more than
-  5 minutes.
+  accepted and cut off. They come from the bridge's clock. The app compares them in these places and no others:
+  - **The bridge's clock with itself:** the progress snapshots of one request with each other and with the start
+    of a job ([section 6](#6-put-apibridgerequestsrequest_idprogress)); and the jobs of one request with each
+    other, when the app asks which of them were queued after a loss
+    ([4.2](#42-what-a-job-event-does-to-its-request)) – every one of them by the same kind of time, a removal like
+    a start or an end, so that neither the cap nor the correction below puts one before another.
+  - **The bridge's clock with the app's, corrected** by the offset of the next rule: the `occurred_at` of a job
+    event with the moment a person last set the status of its request (4.2, rule 2); the moment a job was lost
+    with that same moment (a person who set the status after a loss has decided, 4.2); and the `expires_at` of a
+    notice with the app's clock at its arrival, for the answer `expired` and for the time to live of its push
+    ([4.3](#43-notices), [4.4](#44-the-answer)).
+  - **The cap, uncorrected:** a time of a job event that is ahead of the app's clock at its arrival is stored as
+    that clock (4.2, the timestamps of the request and of its jobs), so that nothing shows as happening in the
+    future.
+- **The bridge's clock travels with every call:** every request to `/api/bridge/*` carries the header
+  `X-Bridge-Time`, the bridge's clock at the moment **this attempt** is sent, as a timestamp
+  (`X-Bridge-Time: 2026-12-18T14:03:00Z`). It is made anew for every attempt, also for a repeat, and never stored
+  with an outbox entry. The app takes the difference to its own clock at the arrival of the call as the offset of
+  the bridge's clock and adds it to the bridge's times before every comparison with its own clock (the list
+  above). An offset is that of the clock, not of the event: an event that waited for hours in the outbox is
+  judged as rightly as a fresh one. So a bridge that is three minutes behind does not have its fresh events
+  thrown away as late, and one that is ahead does not push a late event past a person's decision.
+  - **The offset assumes that the clock was not set between the writing of an entry and its sending.** A clock
+    that was stepped in between – by NTP after a start without the right time, or by hand – has that entry
+    judged off by the size of the step. The app cannot see that. A step larger than 5 minutes shows in the
+    warning of `hello` ([section 3](#3-get-apibridgehello)).
+  - Without the header, or with a value that is no timestamp, the app compares the times as they are – never an
+    error.
+  - An offset of more than **24 hours** is not believed: the app ignores the header for that call, compares the
+    times as they are and logs it once (once per running Worker).
+  - The time a call is on its way counts into the offset: a few seconds at most, within the 10 s of a call.
+  - The header corrects only those comparisons. Every time the app stores (`occurred_at`, the times of a job, of
+    a request and of a snapshot) is the bridge's own, never corrected – with the one cap above: a time of a job
+    event ahead of the app's clock at its arrival is stored as that clock. `hello` still carries the app's clock,
+    and the bridge still warns when the two differ by more than 5 minutes: a clock that far off shows in every
+    time a person reads.
 - **Ids:** every event and every booking has an id, a UUID (RFC 9562, version 4 or 7; the app compares it without
   regard to case) that the bridge makes **when it writes the outbox entry**, never when it sends. It is the id of
   the outbox entry. It travels as `id` in the item and as the header `Idempotency-Key`, which the outbox sends
@@ -61,7 +91,9 @@ request (`request_id`), a request can have several jobs.
 - **Order:** one call at a time, events in the order of the outbox. The outbox sends one item per call; the app
   takes up to the limits below and applies the items of a call in the order of the array. Bookings are
   independent of each other and of the events. A call that got no answer is repeated with the same items before
-  anything newer is sent.
+  anything newer is sent. The one exception: a parked entry that an admin sends again
+  ([section 7](#7-what-the-bridge-does-with-an-answer)) arrives after the entries that went out while it was
+  parked.
 - **The status of the answer says everything** ([section 7](#7-what-the-bridge-does-with-an-answer)): `2xx` –
   every item of the call is done with; `5xx` – send the same call again; `401` and `403` – the token is wrong,
   wait; `404` on `events` or `bookings` – this app has no such endpoint, keep everything and wait; any other
@@ -90,8 +122,9 @@ More items than the limit are a `400` for the whole call.
 
 ## 3. `GET /api/bridge/hello`
 
-The gate of the channel. The bridge calls it after every start, after a change of its app settings and before it
-sends again after a `401`, `403` or `404`. **Without a `200` from it whose `contracts` contains `1` the bridge
+The gate of the channel. The bridge asks it only while an entry waits in its outbox: for the first waiting entry
+after its start or after a change of its app settings, and before it sends again after a `401`, `403` or `404`.
+A bridge with an empty outbox asks nothing. **Without a `200` from it whose `contracts` contains `1` the bridge
 sends nothing else** – no event, no booking, no progress – and its outbox is paused: every entry is kept, none is
 parked, none is dropped except a notice at its `expires_at`.
 
@@ -131,8 +164,8 @@ What closes the gate, and what the bridge does then:
 | `hello` answers | It means | The bridge |
 | --- | --- | --- |
 | `404` | An app from before this contract (or the address is not the app) | Pauses the outbox, keeps every entry, asks `hello` again once an hour at most |
-| `200` without `1` in `contracts` | This app no longer speaks contract 1: the bridge is too old for it | The same: pauses, keeps every entry, asks once an hour at most, and shows “update the bridge” as the reason in its `GET /api/app-access`. It never sends contract 1 calls to such an app and never parks an entry because of it |
-| `401`, `403` | The token is wrong or of the wrong kind | Pauses the outbox ([section 7](#7-what-the-bridge-does-with-an-answer)) and asks `hello` again before it sends |
+| `200` without `1` in `contracts` | This app no longer speaks contract 1: the bridge is too old for it | The same: pauses, keeps every entry, asks once an hour at most, and gives the reason in its `GET /api/app-access` (“The app does not speak the bridge's contract 1.”). It never sends contract 1 calls to such an app and never parks an entry because of it |
+| `401`, `403` | The token is wrong or of the wrong kind | Pauses the outbox ([section 7](#7-what-the-bridge-does-with-an-answer)) and asks `hello` again before it sends: after 15 minutes, or at once when another request of the bridge reaches the app |
 | No answer, `5xx` | The app cannot be reached | Asks again with the growing delay of the outbox |
 
 The gate opens with the first `hello` that is a `200` with `1` in `contracts`; the outbox then goes on with the
@@ -143,7 +176,8 @@ a request or a spool it does not have is a `200` with a `result`. So a `404` on 
 “this app has no such endpoint”: it was rolled back to a version from before this contract, or the address points
 somewhere else. **The bridge keeps the entry (it does not park it), pauses the outbox, and asks `hello` once an
 hour at most until the gate opens.** This is the one `4xx` besides `401` and `403` that never parks: a parked
-entry is never sent again and is deleted after 30 days, so parking on a `404` would lose the prints of an outage.
+entry is not sent again unless an admin does it by hand, and it is deleted 30 days after its last try, so parking
+on a `404` would lose the prints of an outage.
 
 ## 4. `POST /api/bridge/events`
 
@@ -158,7 +192,7 @@ entry is never sent again and is deleted after 30 days, so parking on a `404` wo
 | `occurred_at` | timestamp | When it happened on the machine |
 | `expires_at` | timestamp \| null, optional | After this moment the event is worth nothing: the bridge drops it instead of sending it (the time to live of its outbox entry), and the app answers `expired`. Required for a notice. A `job_…` event never expires: the bridge leaves the field out or sends `null`, and the app ignores whatever comes in it |
 | `job` | object \| null | The job the event is about; required for `job_…`, `null` or left out for a notice without a job |
-| `job.id` | integer ≥ 1 | The bridge's job id |
+| `job.id` | integer ≥ 1 | The bridge's job id. Ids grow in the order in which jobs are queued; a job that is queued again is a new job with a new id |
 | `job.request_id` | integer ≥ 1 \| null | The request the job points to. Required (not `null`) for `job_…` |
 | `job.filename` | string, 1–255 | The original file name, for display |
 | `job.plate` | integer ≥ 1 | The plate in the file |
@@ -195,34 +229,46 @@ the job. A job without a request sends none.
 **The request of a job is fixed once the job is past the queue:** the bridge lets a request be set on a job at any
 time before it ends, and changed or taken away only while the job is `QUEUED`.
 
+**A job never starts again after its end:** `COMPLETED`, `FAILED` and `CANCELLED` are final in the bridge, and a
+job that is queued again is a new job with a new id. So a `job_started` that arrives after an end of the same job
+is late – an entry an admin sent again ([section 7](#7-what-the-bridge-does-with-an-answer)). The app stores it
+(its id is known from then on, and its answer is a `200` like any event's) and changes nothing: neither the request
+nor what it keeps about the job.
+
 ### 4.2 What a job event does to its request
 
 A request is `queued` → `printing` → `done` → `picked_up`, or `rejected`. Three rules come before the table:
 
 1. **A closed request never changes.** `picked_up` and `rejected` are closed (`ignored`, `request_closed`).
-2. **A person decides last.** A job event whose `occurred_at` is older than the last status change a person made
-   on the request changes no status, writes no line and sends no push: `ignored`, `superseded`. It is stored (its
-   id is known from then on), and what it says about the job itself is kept for display. An event from the same
+2. **A person decides last.** A job event whose `occurred_at` – corrected by the offset of section 2 – is older
+   than the last status change a person made on the request changes no status, writes no line and sends no
+   push: `ignored`, `superseded`. It is stored (its id is known from then on), and what it says about the job
+   itself is kept for display. An event from the same
    second as the person's change, or later, runs the table on the status it finds. A status change made by an
    event is not a person's: the app marks the lines it writes for an event with that event's id. A message
    without a status change does not count either.
-3. **A job that never printed takes nothing back.** `job_failed` and `job_cancelled` run the failed-job rule only
-   when the app got a `job_started` for that job. A job whose upload or start failed, or that was cancelled before
-   it printed, is recorded and leaves the request as it is – also a request that is `done` or `printing` because
-   of another plate.
+3. **A job that never printed takes nothing back – but it does not leave a request `printing` with nothing
+   printing.** `job_failed` and `job_cancelled` run the failed-job rule only when the app got a `job_started` for
+   that job. A job whose upload or start failed, or that was cancelled before it printed, is recorded and leaves
+   the request as it is – a request that is `done`, one that waits, and one that is `printing` while other jobs
+   of it are still queued or running (`open_jobs` > 0). The one exception: when such a job ends with `open_jobs`
+   = 0 and its request is `printing`, the bridge has just said that nothing is queued or running for it any
+   more. The request then goes to `queued`, at the front of the app's queue, with the line “A print did not
+   start, and nothing else is queued at the printer.” (with the failed-job rule set to `keep`: only the line).
 
 For an open request (`queued`, `printing`, `done`) that no person has set since the event:
 
 | Event | The request becomes |
 | --- | --- |
 | `job_started` | `printing` |
-| `job_completed`, `open_jobs` = 0 | `done` – unless a plate is still missing (below): then `queued` |
+| `job_completed`, `open_jobs` = 0 | `done` – unless a part is still missing (below): then `queued` |
 | `job_completed`, `open_jobs` > 0 | `printing`: it is in production and more plates follow |
 | `job_failed`, `job_cancelled` of a job that had started | **the failed-job rule:** `queued`, at the front of the app's queue, with a line in its history that says why. A request that is `queued` anyway is left alone |
-| `job_failed`, `job_cancelled` of a job that never started | unchanged (rule 3) |
+| `job_failed`, `job_cancelled` of a job that never started, `open_jobs` = 0, the request is `printing` | `queued`, with the line that nothing is printing or queued for it any more (rule 3) |
+| `job_failed`, `job_cancelled` of a job that never started, otherwise | unchanged (rule 3) |
 | `job_outcome` `bad` | the failed-job rule, as if the job had failed |
 | `job_outcome` `good` | unchanged |
-| `job_removed`, `open_jobs` = 0, the request is `printing` | `done` if a job of it has completed (and was not called `bad`) – unless a plate is still missing: then `queued`; `queued` as well if none has completed |
+| `job_removed`, `open_jobs` = 0, the request is `printing` | `done` if a job of it has completed (and was not called `bad`) – unless a part is still missing: then `queued`; `queued` as well if none has completed |
 | `job_removed` otherwise | unchanged |
 
 A request that already has the status stays as it is: no second line in the history, no push.
@@ -233,27 +279,40 @@ A request that already has the status stays as it is: no second line in the hist
   nothing else is queued or running for it. `job_started` opens a `done` request again, which makes the rule
   right when a further plate is queued later (a reprint, a second upload): the request goes `printing` and `done`
   once more.
-- **`done` is held back while a plate is missing.** `open_jobs` counts what is still to come, not what went wrong
-  before. So when the table says `done`, the app looks at its own record of the request's jobs: if a job that
-  printed gave no good part – it failed or was cancelled after its start, or was called `bad` – and no job of the
-  same `filename` and `plate` has completed since, the request goes back to `queued` instead, with the line “Not
-  complete yet: a part that failed still has to be printed again.” The job that completes now counts as the
-  reprint of its own file and plate, and a failed job that is started again under its own id clears its own
-  failure. A person who sets the status after the failure has decided (rule 2): older failures hold nothing back
-  any more.
-- **The limit of that rule:** the app knows a reprint only by the same file name and plate. A part that is printed
-  again from a newly sliced file with another name leaves the request `queued` when its last job completes; a
-  person sets it to `done` then. The bridge therefore keeps `filename` and `plate` of a reprint as they were
-  wherever it can (a job that is run again keeps both).
+- **`done` is held back while a part is missing.** `open_jobs` counts what is still to come, not what went wrong
+  before. So when the table says `done`, the app looks at its own record of the request's jobs. A job that
+  printed and gave no good part – it failed or was cancelled after its start, or was called `bad` – is **lost**,
+  and a lost job needs a replacement of its own: a completed job of the same `filename` and `plate` (not called
+  `bad`) that was **queued after the loss**. One replacement makes good one lost job. While a lost job has none,
+  the request goes back to `queued` instead of `done`, with the line “Not complete yet: a part that failed still
+  has to be printed again.”
+  - **A job that was queued anyway is no replacement.** Two copies of a plate queued as two jobs, the first fails,
+    the second completes: one copy is missing, the request is not `done`. Three copies, two fail: two more jobs
+    have to complete.
+  - **How the app knows which jobs were queued after a loss**, from what the events carry: the event that ends a
+    job says in `open_jobs` how many other jobs of the request were queued at that moment, and job ids grow in
+    the order in which jobs are queued. So of the jobs of the request that start, end without a start or are
+    removed after the loss, the `open_jobs` with the lowest ids were queued before it – planned anyway – and only
+    a job beyond them can be a replacement. For a job called `bad` the loss is the end of its print, with the
+    `open_jobs` of its `job_completed`. “After the loss” compares the times of the jobs with each other, every
+    one by the same kind of time, a removal like a start or an end ([section 2](#2-rules-for-every-call)).
+  - The job that completes now counts as completed. A lost job stays lost: a job never starts again after its end
+    (4.1), and a reprint is a new job. A person who sets the status after a loss has decided (rule 2, by the
+    corrected time of section 2): older losses hold nothing back any more.
+- **The limit of that rule:** the app knows a replacement only by the same file name and plate. A part that is
+  printed again from a newly sliced file with another name leaves the request `queued` when its last job
+  completes; a person sets it to `done` then. The bridge therefore keeps `filename` and `plate` of a reprint as
+  they were wherever it can (a job that is queued again keeps both).
 - **The failed-job rule is one switch** in the app (`FAILED_JOB_POLICY` in `src/shared/bridgeRules.ts`): `requeue`
-  as above, or `keep` (the status stays, only the line is written; a missing plate then keeps the request
+  as above, or `keep` (the status stays, only the line is written; a missing part then keeps the request
   `printing` instead of `done`). It is the owner's decision ([section 10](#10-decisions)).
-- **Timestamps of the request:** `started_at` and `finished_at` take `occurred_at` (never later than the app's
-  clock); back to `queued` clears both.
+- **Timestamps of the request:** `started_at` and `finished_at` take `occurred_at` – the bridge's own time, never
+  later than the app's clock at the arrival (the cap of section 2); back to `queued` clears both. The times the
+  app keeps of a job are capped the same way.
 - **Filament:** the app marks a request `done` without a deduction of its own. Grams and cost come from the
   bookings ([section 5](#5-post-apibridgebookings)).
 - **The app keeps what it heard about each job** (state, times, reason, outcome, energy) to show it with the
-  request, and to know which plates failed. That is a copy; the bridge stays the owner of its jobs.
+  request, and to know which parts were lost. That is a copy; the bridge stays the owner of its jobs.
 - **Progress:** an event that ends a job also ends the stored progress of that job, and a `job_started` clears
   the progress captured before it ([section 6](#6-put-apibridgerequestsrequest_idprogress)).
 
@@ -263,27 +322,46 @@ A request that already has the status stays as it is: no second line in the hist
 | --- | --- |
 | One plate | `job_started` → `printing`; `job_completed` (`open_jobs` 0) → `done` |
 | Two plates | plate 1 `job_started` → `printing`; `job_completed` (1) → `printing`; plate 2 `job_started` → `printing`; `job_completed` (0) → `done` |
-| Plate 1 fails, plate 2 is fine, plate 1 is printed again | plate 1 `job_started` → `printing`; `job_failed` (1) → `queued`; plate 2 `job_started` → `printing`; `job_completed` (0) → `queued` (plate 1 is missing); plate 1 again `job_started` → `printing`; `job_completed` (0) → `done` |
-| Plate 1 is finished, the job of plate 2 fails before it prints | plate 1 `job_started` → `printing`; `job_completed` (1) → `printing`; plate 2 `job_failed` (0, `start_timeout`, no `job_started` before) → `printing`, unchanged: plate 2 is still to print. Its job started again: `job_started` → `printing`; `job_completed` (0) → `done` |
+| Plate 1 fails, plate 2 is fine, plate 1 is printed again | plate 1 `job_started` → `printing`; `job_failed` (1) → `queued`; plate 2 `job_started` → `printing`; `job_completed` (0) → `queued` (the part of plate 1 is missing); plate 1 queued again, a new job: `job_started` → `printing`; `job_completed` (0) → `done` |
+| Plate 1 is finished, the job of plate 2 fails before it prints | plate 1 `job_started` → `printing`; `job_completed` (1) → `printing`; plate 2 `job_failed` (0, `start_timeout`, no `job_started` before) → `queued`: nothing is printing or queued for it any more (rule 3). Plate 2 queued again: `job_started` → `printing`; `job_completed` (0) → `done` |
+| Plate 1 prints, the job of plate 2 is cancelled in the bridge's queue | plate 1 `job_started` → `printing`; plate 2 `job_cancelled` (1, no `job_started` before) → `printing`, unchanged: plate 1 is still running |
+| Two copies of a plate as two jobs, the first fails | copy 1 `job_started` → `printing`; `job_failed` (1) → `queued`; copy 2 `job_started` → `printing`; `job_completed` (0) → `queued`: copy 2 was queued anyway, the failed copy has no replacement. A third job, queued after the failure: `job_started` → `printing`; `job_completed` (0) → `done` |
 | “Failed” at the plate | `job_completed` (0) → `done`; `job_outcome` `bad` → `queued`; the reprint `job_started` → `printing`; `job_completed` (0) → `done` |
 | The app was unreachable; the print ran, and a person set the request to `done` by hand at 15:00 | Delivered afterwards: `job_started` (14:03) → `ignored`, `superseded`; `job_completed` (14:50) → `ignored`, `superseded`. The request stays `done` as the person set it |
 | A person put the request back to `queued` at 15:00; the outbox then delivers the print before | `job_completed` (14:50) → `ignored`, `superseded`: it stays `queued`. The next print, `job_started` (15:30) → `printing` |
+| The `job_started` of a print was parked; an admin sends it again after the job ended | `job_completed` (0) → `done`; the `job_started` sent again → a `200`, nothing changes (4.1): it stays `done` |
 
 ### 4.3 Notices
 
-Events that change no request and exist to become push messages (AP-40, module 5 of the scope). The bridge sends
-them for every print, with or without a job or a request. The app of this contract stores them (`recorded`) and
-sends nothing yet; the push per event and its switches come with AP-40 and need no change here.
+Events that change no request and exist to become push messages for the admins (AP-40, module 5 of the scope).
+The bridge sends them for every print, with or without a job or a request, and only what a person wants to hear
+about: nothing a person did, and each one once its cause is known. The app stores each one (`recorded`) and turns
+a fresh one into a push to the admins whose switch for it is on ([4.5](#45-pushes)).
 
 | `type` | When | `expires_at` | `data` |
 | --- | --- | --- | --- |
-| `print_finished` | A print ended as finished: the plate has to be cleared | `occurred_at` + 6 h | `name`: string ≤ 255 \| null, what was printed, when there is no job; `data` may be left out |
-| `print_paused` | The printer paused: filament ran out, a filament change, an error, or a person | `occurred_at` + 1 h | `cause`: `filament_runout` \| `filament_change` \| `error` \| `user` \| `unknown`; `print_error`: integer \| null, the printer's code |
-| `hms_error` | A new HMS error | `occurred_at` + 1 h | `code`: string ≤ 40, as the printer writes it (`0700-2000-0002-0001`); `message`: `{ "en": string, "de": string }` \| null, the text of the bridge's catalogue |
+| `print_finished` | A print the bridge saw running or paused ended as finished – or one whose job the queue completed just now, so that every `job_completed` has its notice: the plate has to be cleared. For a job of the queue it goes after that job's `job_completed`, or 60 s after the finish when the queue cannot end the job | `occurred_at` + 6 h | `name`: string ≤ 255 \| null, what was printed, `null` when there is a job; `data` may be left out |
+| `print_failed` | A print the bridge saw running or paused ended failed, and no person stopped it. A stop is the printer's code `0300-400C`, a `stop` the printer confirmed at most 30 s before, or the cancel of the job in the bridge's queue: then nothing is sent. The bridge waits up to 30 s for those signs, and sends at once when another code names the failure. `occurred_at` is when the bridge saw the failure. For a job of the queue it goes after that job's `job_failed`, or 60 s after the failure when the queue cannot end the job | `occurred_at` + 6 h | `reason`: `filament_runout` \| `error` \| `unknown`; `print_error`: integer \| null, the printer's code; `message`: `{ "en": string, "de": string }` \| null, the text of the bridge's catalogue for the code or for the HMS entry behind the failure; `name`: string ≤ 255 \| null, what was printed, `null` when there is a job |
+| `print_paused` | The printer paused a print by itself: filament ran out, a filament change, an error. Never a pause a person made: the bridge leaves out a pause that follows a `pause` the printer confirmed. Sent once the cause is known – at once when the printer names a code, otherwise 20 s after the pause began, with what is known then; a pause that ends within those 20 s without a code is not sent. `occurred_at` is when the pause began | `occurred_at` + 1 h | `cause`: `filament_runout` \| `filament_change` \| `error` \| `unknown` (below); `print_error`: integer \| null, the printer's code; `message`, optional: `{ "en": string, "de": string }` \| null, the text of the bridge's catalogue for the code or for the HMS entry behind the pause |
+| `hms_error` | An HMS error of the severity fatal or serious appears, only while the printer prepares, prints or is paused: once per code while it lasts, again after it was gone for a minute. Never for a code that explains the pause just reported, while that pause lasts | `occurred_at` + 1 h | `code`: string ≤ 40, as the printer writes it (`0700-2000-0002-0001`); `message`: `{ "en": string, "de": string }` \| null, the text of the bridge's catalogue |
 
-The other events of AP-40 (failed or cancelled, a job that cannot start, a slot without a spool, started, first
-layer, bed cooled down, AMS humidity and drying, the printer out of reach) get their `type` when they are built;
-until an app knows a type it answers `unsupported` and the bridge is done with the event.
+**The causes** of a pause, and the `reason` of a failure the same way:
+
+- `filament_runout`: the printer's runout code, or an HMS runout entry.
+- `filament_change` (a pause only): a prompt to load or unload a filament – a code `xxxx-C0xx` of the AMS or of
+  the external spool – or, without a code, the AMS in the middle of a change. A jam or any other fault of the AMS
+  is `error`.
+- `error`: any other code; without a code, an active HMS error.
+- `unknown`: none of these.
+- `user` is still a value the app accepts for `cause`; the bridge does not send it.
+
+**`print_failed` is a new type in contract 1** (a new type keeps the number, section 2). Until the app lists it in
+`event_types` of `hello`, it answers `unsupported` and the bridge is done with the event; the request learns of
+the failure from `job_failed` anyway. A text in `message` is at most 500 characters in each language.
+
+The other events of AP-40 (cancelled, a job that cannot start, a slot without a spool, started, first layer, bed
+cooled down, AMS humidity and drying, the printer out of reach) get their `type` when they are built; until an app
+knows a type it answers `unsupported` and the bridge is done with the event.
 
 ### 4.4 The answer
 
@@ -304,7 +382,7 @@ event.
 | `applied` | A job event; its row of 4.2 ran. `request` tells the status afterwards and whether this event changed it | Yes |
 | `recorded` | A notice was stored | Yes |
 | `ignored` | Understood, no effect on the request. `reason`: `request_not_found` (no such request, or it was deleted), `request_not_3d` (a request for the paper printer), `request_closed`, `superseded` (a person set the status after the event happened, 4.2) | Yes |
-| `expired` | It arrived after `expires_at` | No |
+| `expired` | It arrived after `expires_at`, by the app's clock with the offset of section 2 | No |
 | `unsupported` | This app does not know the `type` | No |
 
 - `duplicate: true` says that the id was stored before: `result`, `reason` and `request` – its `status` and its
@@ -319,9 +397,14 @@ event.
 
 A status change caused by an event sends the app's existing status push to the owner of the request, **at most
 once**: after the call, one push per request whose status differs from the one before the call, for the status
-it has now, with the line of the history as its text. A repeat sends none, and an event sends no push of its own
-besides. With one event per call every status change gives its push; they share a tag, so on the device a newer
-one replaces the one before. A push that the push service loses is not sent again.
+it has now, with the line of the history as its text. A repeat sends none. With one event per call every status
+change gives its push; they share a tag, so on the device a newer one replaces the one before. A push that the
+push service loses is not sent again.
+
+A fresh notice (4.3) sends one push to the admins whose switch for its type is on, never to the owner of the
+request as such, with a time to live up to its `expires_at`. An admin who owns the request and has the switch of
+`print_finished` on hears the end of their own print once: of `job_completed` and its twin `print_finished`,
+whichever reaches the app first sends the push. A job event sends no push besides the status push.
 
 ## 5. `POST /api/bridge/bookings`
 
@@ -465,13 +548,17 @@ to fit it.
 | No answer, a lost connection, a time-out, `5xx`, `408`, `429` | Keeps the entry and sends the same call again with a growing delay, 2 s up to 5 minutes. Repeating is safe: the ids make it so | Drops the snapshot |
 | `401`, `403` | Pauses the whole outbox until the app is reached again; its `GET /api/app-access` shows the reason | Stops in the same way |
 | `404` on `events` or `bookings` | **“This app has no such endpoint”, never “no such request”:** keeps the entry, **does not park it**, pauses the whole outbox and asks `hello` once an hour at most ([section 3](#3-get-apibridgehello)) | – |
-| Any other `4xx` (`400`, `413`, `415`) | **Parks** the entry for good: kept in the bridge with the app's message, shown, never sent again by itself, deleted after 30 days. Only a mistake of the bridge gets here | Drops the snapshot, logs it. `404` on `progress`: no further snapshot for this job |
+| Any other `4xx` (`400`, `413`, `415`) | **Parks** the entry: kept in the bridge with the app's message, shown, and not sent again by itself. An admin can send it again from the bridge (`POST /api/outbox/{id}/retry` there): it goes out with its same id, before the entries that still wait – but after every entry that went out while it was parked, so the app gets it late. Deleted 30 days after its last try. Only a mistake of the bridge gets here | Drops the snapshot, logs it. `404` on `progress`: no further snapshot for this job |
 | `hello`: `404`, or a `200` without `1` in `contracts` | The gate is closed ([section 3](#3-get-apibridgehello)): nothing is sent, every entry is kept, `hello` is asked again once an hour at most | The same: no snapshot is sent |
 
-**The `4xx` answers of the app.** A parked entry stays parked: there is no way yet to send it again from the
-bridge. So the app answers `4xx` to an event or a booking only for the body itself, something no state of the
-app can make right, and every such answer carries `error.code`, a `message` in words and, where a field is at
-fault, `details` with its `path`, for the bridge's outbox view:
+**The `4xx` answers of the app.** A parked entry stays parked until an admin sends it again from the bridge, and
+is gone 30 days after its last try. So the app answers `4xx` to an event or a booking only for the body itself,
+something no state of the app can make right, and every such answer carries `error.code`, a `message` in words
+and, where a field is at fault, `details` with its `path`, for the bridge's outbox view. An entry sent again
+keeps its id: should an earlier try have reached the app after all, the app answers the repeat and nothing
+happens twice. It does come out of order, though, and the app runs it as any event, with what it knows by
+then: a person's later change still wins (4.2, rule 2), and a `job_started` of a job that has ended changes
+nothing (4.1). Whatever else it changes, the admin who sends it checks the request afterwards.
 
 | Status | `error.code` | When | `details[].path` |
 | --- | --- | --- | --- |
@@ -528,9 +615,9 @@ more of them than it needs:
 | --- | --- |
 | `GET /api/admin/inventory/items?type=filament` | The list of spools. `type=filament` has to be there; without it or with another kind: `403` |
 | `GET /api/admin/inventory/items/{id}` | One spool. A part or a tool: `404`, as if it did not exist |
-| `POST /api/admin/inventory/items` | A new spool: `item_type` has to be `filament`, `403` otherwise |
+| `POST /api/admin/inventory/items` | A new spool: `item_type` has to be `filament`, `403` otherwise; and `category` has to be a filament category the app has – another kind's category, or a name the app does not know, is a `400` (the bridge creates no categories) |
 | `PATCH /api/admin/inventory/items/{id}/spool-fields` | The tag fields of a spool: `nfc_uid`, `bambu_tray_uuid`, `tray_info_idx`. A part or a tool: `404` |
-| `PATCH /api/admin/inventory/items/{id}` | Until the bridge links through `spool-fields`: the body may hold `attributes` and nothing else (`403` otherwise), and of the attributes **only the three tag fields are written** – the same write as `spool-fields`. Every other attribute in the body is dropped without an error. A part or a tool: `404` |
+| `PATCH /api/admin/inventory/items/{id}` | Until the bridge links through `spool-fields`: the body has to hold `attributes` as an object (`400` without it) and nothing else (`403` otherwise), and of the attributes **only the three tag fields are written** – the same write as `spool-fields`. Every other attribute in the body is dropped without an error. A part or a tool: `404` |
 
 So a `bridge` token cannot change a quantity, a weight, a name, a price, a location or the kind of an item, cannot
 delete anything, and reads no part, tool, location or category. The general `PATCH` leaves the token's reach as
@@ -546,21 +633,24 @@ soon as the bridge no longer uses it ([5.1](#51-before-the-bridge-sends-bookings
 
 ## 10. Decisions
 
-Taken with this contract on 2026-12-18. The first three and the last one are the owner's to confirm; until then
-the default stands.
+Taken with this contract on 2026-12-18. **Rows 1, 2, 3, 10, 11 and 12 are open for the owner:** until the owner
+confirms or changes one, what is built stands. Each open row carries one recommendation; the other rows are
+settled.
 
-| # | Question | Built |
-| --- | --- | --- |
-| 1 | What happens to a request when a job of it fails or is cancelled? | Back to `queued`, at the front, with a line in its history (`requeue`). The other choice, `keep`, leaves it `printing` for an admin to decide |
-| 2 | Who says that a request is complete? | The bridge: a completed job with no other job of the request queued or running (`open_jobs` = 0). The other choice would be a person's confirmation for every request |
-| 3 | Does "failed" at the plate confirmation take back a request that is `done`? | Yes: `job_outcome` `bad` counts as a failed job |
-| 4 | Transport | Plain HTTPS requests from the outbox; no WebSocket, no Durable Object |
-| 5 | How does the bridge learn what became of an item? | From the HTTP status alone, as its outbox reads it; the results in the body are for its history |
-| 6 | Which tokens may use the channel? | A `bridge` token and an admin's `personal` token, so that the release needs no swap on the same day |
-| 7 | Does the owner of a request get the status push when it is the admin's own request? | Yes: the machine caused the change, not the person |
-| 8 | An event arrives after a person set the status by hand – who wins? | The person, when the event happened before their change (`superseded`); a later event runs its rule |
-| 9 | Does a job that failed before it printed take a request back? | No: only a job the app saw start |
-| 10 | A plate failed, the others are finished and nothing is queued – is the request `done`? | No: it waits (`queued`) until a job of the same file and plate completes or a person sets the status. A reprint under another file name is not recognised |
+| # | Question | Built | The owner |
+| --- | --- | --- | --- |
+| 1 | What happens to a request when a job of it fails or is cancelled? | Back to `queued`, at the front, with a line in its history (`requeue`). The other choice, `keep`, leaves it `printing` for an admin to decide | **Open.** Recommended: keep `requeue` – a failed print nearly always needs a reprint, and the front of the queue is where an admin sees it; `keep` leaves requests `printing` with nothing printing |
+| 2 | Who says that a request is complete? | The bridge: a completed job with no other job of the request queued or running (`open_jobs` = 0). The other choice would be a person's confirmation for every request | **Open.** Recommended: keep the bridge – only it knows its queue, and the plate confirmation (row 3) already catches a bad part without a tap for every print |
+| 3 | Does "failed" at the plate confirmation take back a request that is `done`? | Yes: `job_outcome` `bad` counts as a failed job | **Open.** Recommended: keep yes – it is the only way the app learns of a bad part from a print that ended well |
+| 4 | Transport | Plain HTTPS requests from the outbox; no WebSocket, no Durable Object | Settled |
+| 5 | How does the bridge learn what became of an item? | From the HTTP status alone, as its outbox reads it; the results in the body are for its history | Settled |
+| 6 | Which tokens may use the channel? | A `bridge` token and an admin's `personal` token, so that the release needs no swap on the same day | Settled |
+| 7 | Does the owner of a request get the status push when it is the admin's own request? | Yes: the machine caused the change, not the person | Settled |
+| 8 | An event arrives after a person set the status by hand – who wins? | The person, when the event happened before their change (`superseded`); a later event runs its rule | Settled |
+| 9 | Does a job that failed or was cancelled before it printed take a request back? | No, with one exception (row 11): it is recorded and the request stays as it is | Settled |
+| 10 | A part failed, the others are finished and nothing is queued – is the request `done`? | No: it waits (`queued`) until every job that printed and gave no good part has a completed job of its own, of the same file and plate, that was queued after the loss – or until a person sets the status. A job that was queued anyway (a second copy) is no replacement. A reprint under another file name is not recognised | **Open.** Recommended: keep it, and reprint with the bridge's “queue again”, which keeps file and plate; after a reprint from a newly sliced file a person sets `done` |
+| 11 | A job that never printed ends, the bridge holds no other job of the request, and the request is `printing` – does it stay `printing`? | No: it goes to `queued`, at the front, with a line that says that nothing is printing or queued for it. With other jobs still queued or running, or with the request in another status, nothing changes. A job cancelled in the bridge's queue counts the same, so the same act ends differently by its moment: plate 2 cancelled while plate 1 prints – the request is `done` once plate 1 completes; cancelled after plate 1 completed – `queued`; deleted instead (`job_removed`) – `done` | **Open.** Recommended: only a start that failed (`job_failed` without a `job_started`) takes the request back; a job a person cancels before it prints counts like a deleted one, so the moment no longer matters |
+| 12 | The clocks of the bridge and the app differ – how is “before a person's change” decided? | Every call carries the bridge's clock (`X-Bridge-Time`); the app adds the difference to its own clock to the bridge's times before every comparison with its own clock (section 2): an event or a loss against a person's change, a notice against its `expires_at`. Without the header the times are compared as they are; a difference of more than 24 hours is ignored and logged once per running Worker | **Open.** Recommended: keep it – it costs the bridge one header, and a clock off by more than 5 minutes still shows in the warning of `hello` |
 
 ## 11. Checklists
 
@@ -571,15 +661,20 @@ the default stands.
       transaction.
 - [ ] The payload of an entry is the whole body of the call: `{ "events": [ … ] }` or `{ "bookings": [ … ] }`
       with the one item.
-- [ ] `hello` before the first delivery and after `401`, `403`, `404`; without a `200` from it that has `1` in
+- [ ] `hello` for the first waiting entry and after `401`, `403`, `404`; without a `200` from it that has `1` in
       `contracts` the outbox stays paused and keeps every entry. A `404` on `events` or `bookings` pauses the
       outbox and is never parked; `hello` is asked once an hour at most while the gate is closed.
+- [ ] Every request to `/api/bridge/*` carries `X-Bridge-Time`: the clock at the moment the attempt is sent,
+      made anew for a repeat, never stored with the entry.
 - [ ] A job event carries no `expires_at`; `job_started` leaves `data` out when it has no estimate.
-- [ ] A job that is run again keeps its `filename` and `plate`, so that the app knows the reprint of a failed
-      plate.
+- [ ] A job that is queued again keeps its `filename` and `plate` and gets a new, higher id (job ids grow in the
+      order jobs are queued), so that the app knows the replacement of a lost part.
 - [ ] Spools are linked with `PATCH …/items/{id}/spool-fields` (only the changed tag fields) before the first
       booking is sent; no booking is sent while the app's deduction by hand can add to it (5.1).
 - [ ] A notice gets the time to live of its outbox entry and the same moment as `expires_at`.
+- [ ] Notices as in 4.3: no `print_paused` for a person's pause and none for a pause that ends within 20 s without
+      a code; no `print_failed` for a stop; `hms_error` only while the printer prepares, prints or is paused;
+      `print_finished` and `print_failed` of a job after its `job_completed` or `job_failed` (60 s at most).
 - [ ] `job_started` also when a request is set on an active job; `job_removed` when a queued job with a request
       is deleted or loses its request; a request cannot change on an active or ended job.
 - [ ] A booking per used filament with the spool of the slot at the start, `spool_id: null` for a slot without
