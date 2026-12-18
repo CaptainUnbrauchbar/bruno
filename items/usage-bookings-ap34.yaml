@@ -1,0 +1,13 @@
+id: usage-bookings-ap34
+title: AP-34 - usage per spool after a print (proportional after a cancel), booked in the app exactly once
+kind: task
+severity: info
+status: open
+area: backend
+next: Grams per filament times the printed share, per spool through the slots kept at the start; a slot without
+  a spool gives a hint
+when: after spool-load-ap33, bridge-print-records-outbox and app-bridge-inbox
+source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete)
+refs:
+- '#24'
+created: '2026-12-18'
