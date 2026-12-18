@@ -1,0 +1,19 @@
+id: extended-control-moves-after-recording
+title: Axis moves and homing for the extended control, once a recording shows how the P2S does them
+kind: task
+severity: info
+status: open
+area: backend
+next: 'Record homing and one jog per axis from the printer''s own screen with the recorder running (docs/PRINTER_TESTS.md,
+  AP-42 step 6) and note what the reports show: the commands the screen sends (fun bits 32 and 38 announce commands
+  of their own), home_flag, print_real_action, stg_cur, device.toolhead.pos_x/y/z. Then build the routes back, only
+  with these conditions: home_flag & 7 must be 7 (all axes homed) before any move; a Z floor the bed never passes;
+  the control busy until a report shows the motion over (not released when the command is answered); refused while
+  status.homing. Removed from PR 86 after its review (defects 1 and 4: un-homed moves without a bound, the lock
+  released before the motion ended).'
+when: after the owner's recording session at the printer
+source: review of bruno-bridge PR 86 (Ilka), decision by Frieda, 2026-12-18
+refs:
+- '#29'
+created: '2026-12-18'
+repo: bruno-bridge
