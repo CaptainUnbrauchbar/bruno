@@ -1,0 +1,16 @@
+id: bridge-tables-in-backup
+title: App - the four tables of the bridge's intake (events, jobs, bookings, progress) are not in the weekly backup
+  and the export
+kind: task
+severity: info
+status: open
+area: queue-app
+next: Add bridge_events, bridge_jobs, bridge_bookings and bridge_progress to the backup and its restore, with a
+  test
+when: before the bridge sends bookings
+source: review of bruno-workshop PR 77 by agent Vera, 2026-12-18
+refs:
+- '#19'
+- '#24'
+- app-bridge-inbox
+created: '2026-12-18'
