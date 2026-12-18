@@ -2,7 +2,7 @@ id: bridge-orca-preset-per-slot
 title: The bridge passes the OrcaSlicer preset name per slot in GET /api/printer
 kind: task
 severity: info
-status: waiting
+status: done
 area: backend
 next: 'Take the preset name from the spool''s filament type in the app (inventory-orca-preset-name) and add it as
   slicer_preset (string, nullable, optional, no new schema_version) on every tray and on external_spool of GET /api/printer,
@@ -14,6 +14,9 @@ source: the owner's decision of 2026-12-16 (docs/DECISIONS.md, OrcaSlicer withou
 refs:
 - '#65'
 created: '2026-12-16'
-claimed_by: Jorid
-repo: bruno-bridge
-branch: feat/slicer-preset-per-slot
+branch: main
+done_at: '2026-12-18T20:46:33+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 91 (merged 2026-12-18 after the review by agent Gerrit; migration 0011; after v0.4.0;
+  the app's side is bruno-workshop PR 80, merged, not released yet)
+commit: a8c6d42c51488cc5a28cab5c7e0eb445892c4c14
