@@ -6,7 +6,7 @@ status: waiting
 area: queue-app
 next: Add the field to the filament type of the inventory (admin section) and show it in the type's editor, in English
   and German. Design with AP-32/AP-33 in mind, since the bridge passes it on per slot.
-when: the spike orca-plugin-spike (AP-06) shows that an OrcaSlicer plug-in can select the filament preset per slot
+when: spool-load-ap33 (AP-33) is done and work on AP-37 (OrcaSlicer plug-in) starts
 source: the owner's decision of 2026-12-16 (docs/DECISIONS.md, OrcaSlicer without Bambu's network plug-in)
 refs:
 - '#65'
