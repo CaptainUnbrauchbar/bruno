@@ -3,7 +3,7 @@ title: AP-42 - temperatures, fans, axes and homing, a free G-code line for the a
   the airduct mode
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: Every part needs the printer to confirm; builders and mock can come first
 when: after the owner's recording session at the printer
@@ -11,6 +11,9 @@ source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete
 refs:
 - '#29'
 created: '2026-12-18'
-claimed_by: Imke
-repo: bruno-bridge
-branch: feat/extended-control
+branch: main
+done_at: '2026-12-18T22:09:12+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 86 (squash-merged 2026-12-18 after two reviews by agent Rieke; the G-code line is an
+  allowlist; axes and homing are extended-control-moves-after-recording; no UI yet)
+commit: f1056b9e075f88e5cc8423bc0e863d49323f1992
