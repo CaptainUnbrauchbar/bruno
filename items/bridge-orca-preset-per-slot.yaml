@@ -1,13 +1,12 @@
 id: bridge-orca-preset-per-slot
-title: The bridge passes the OrcaSlicer preset name per slot in GET /api/printer, and the slicer side gets a read
-  access to it
+title: The bridge passes the OrcaSlicer preset name per slot in GET /api/printer
 kind: task
 severity: info
 status: waiting
 area: backend
-next: Take the preset name from the spool\u0027s filament type in the app (inventory-orca-preset-name) and add it
-  as slicer_preset per slot to GET /api/printer; filament_id is already in GET /api/printer and the slicer token
-  already has read access (bruno-bridge PR
+next: 'Take the preset name from the spool''s filament type in the app (inventory-orca-preset-name) and add it as
+  slicer_preset per slot to GET /api/printer; filament_id is already in GET /api/printer and the slicer token already
+  has read access (bruno-bridge PR #34).'
 when: spool-load-ap33 (AP-33) and inventory-orca-preset-name are done and work on AP-37 starts
 source: the owner's decision of 2026-12-16 (docs/DECISIONS.md, OrcaSlicer without Bambu's network plug-in)
 refs:
