@@ -2,7 +2,7 @@ id: spike-d-plate-type-correction
 title: 'Correct spike D and the decision text: OrcaSlicer''s command line does take the plate type (--curr-bed-type)'
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'Measured on 2026-12-15 with OrcaSlicer 2.5.4 (AppImage) and with main 5bc194b: --curr-bed-type "Textured
   PEI Plate" gives bed_type textured_plate and a bed of 55 C for PLA, without it cool_plate and 35 C; an unknown
@@ -18,3 +18,9 @@ refs:
 - orca-pr-cli-bed-type
 - bonzai-backend PR 17
 created: '2026-12-15'
+branch: main
+done_at: '2026-12-18T02:25:43+01:00'
+done_by: Ilka
+resolution: 'bonzai-backend PR #53 (spikes/README.md, set-bed-type.sh header, DEVELOPMENT_PLAN) and umbrella PR
+  #92 (DECISIONS ''No fork of OrcaSlicer''), both in v0.3.1; the AP-60 issue got a comment'
+commit: 6e4ec573c06d89383206050e3f207c202578f46a
