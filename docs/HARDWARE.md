@@ -284,8 +284,11 @@ printer's reports alongside):
 
 ## Smart plug
 
-Voltcraft SEM6000, Bluetooth LE with energy meter, reached over the server's Bluetooth (work package AP-44). The
-printer is plugged into it.
+Voltcraft SEM6000, Bluetooth LE with energy meter (work package AP-44). The printer is plugged into it. An MQTT
+bridge that already runs on the server holds the plug's one Bluetooth connection (Home Assistant uses the plug too);
+bruno reads and switches it over the server's local MQTT broker and never connects to it over Bluetooth
+([decision](DECISIONS.md#the-smart-plug-through-the-existing-mqtt-bridge-2026-12-18)). The notes below are from the
+time a direct Bluetooth connection was planned.
 
 The plug stands less than a metre from the server.
 
