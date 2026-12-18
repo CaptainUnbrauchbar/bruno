@@ -11,3 +11,6 @@ next: Update remaining legacy app names, page titles, headings and defaults in b
   (APP_CONFIG_JSON / app.config.local.json) if it overrides appName/shortName/loginTitle.
 source: owner, 2026-12-18
 created: '2026-12-18'
+claimed_by: Gesa
+repo: bruno-workshop
+branch: chore/rename-ui-titles
