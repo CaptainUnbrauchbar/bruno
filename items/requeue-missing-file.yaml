@@ -1,0 +1,17 @@
+id: requeue-missing-file
+title: Bridge - queueing an ended job again does not check that its file is still there; and GET /api/queue returns
+  every ended job for ever
+kind: task
+severity: info
+status: open
+area: backend
+next: 'A requeue of a job whose file is gone gives a job whose start fails later with upload_failed: refuse it with
+  a clear message instead. With the retention of job files: a limit on the ended jobs in GET /api/queue (the panel
+  shows the latest 20)'
+when: with server-job-file-retention
+source: review of bruno-bridge PR 68 by agent Soenke, 2026-12-18
+refs:
+- '#9'
+- server-job-file-retention
+- panel-queue-control
+created: '2026-12-18'
