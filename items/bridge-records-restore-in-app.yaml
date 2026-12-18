@@ -1,0 +1,16 @@
+id: bridge-records-restore-in-app
+title: App - the page Import and restore also restores the bridge's records of a backup (events, machine jobs, bookings)
+kind: task
+severity: info
+status: open
+area: queue-app
+next: The route POST /api/admin/bridge-records/import exists and is tested. Call it from the Import and restore
+  page after the inventory import and show its counts (imported, already there, without request). The page belongs
+  to the inventory section, which another agent was changing when the route was built
+when: before the first backup with bookings has to be restored
+source: built with bridge-tables-in-backup by agent Keno, 2026-12-18
+refs:
+- '#19'
+- '#24'
+- bridge-tables-in-backup
+created: '2026-12-18'
