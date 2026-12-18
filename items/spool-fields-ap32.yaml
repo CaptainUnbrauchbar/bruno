@@ -3,7 +3,7 @@ title: AP-32 - spool fields in the app's inventory (NFC UID, Bambu spool ID, fil
   by them
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: 'printing-queue-app, one PR: in a filament item''s attributes nfc_uid (unique, uppercase hex), bambu_tray_uuid
   (unique,
@@ -25,6 +25,9 @@ refs:
 - nfc-service-ap30
 - bridge-app-access
 created: '2026-12-18'
-claimed_by: Ilka
-repo: printing-queue-app
-branch: feat/spool-fields
+branch: chore/pin-app-1.7.0-kiosk
+done_at: '2026-12-18T01:52:00+01:00'
+done_by: Ilka
+resolution: 'printing-queue-app PR #58, released as v1.7.0 on 2026-12-18 (migration 0008 applied); review follow-up
+  PR #60 (duplicate leaves the IDs out) open, ships with the next release'
+commit: 6764c08ba61a69abaebe66f7dc39991b35ba6391
