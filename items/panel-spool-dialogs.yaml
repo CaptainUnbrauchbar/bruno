@@ -5,22 +5,14 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'bonzai-backend panel page (DESIGN.md, EN/DE). Blank tag scanned: "create a new spool?" or "link an existing
-  spool"
-
-  (search); the create form like the app''s with little typing - "like spool ..." copies one, material/maker/colour
-  as
-
-  choices, the name built from them, a keyboard inside the page for the rest (the kiosk has none); confirm -> the
-
-  bridge creates the spool in the app, asks for the tag again (or uses it if it still lies there) and writes it;
-
-  offline -> say so. Known tag: the spool and a 60 s waiting dialog with cancel (DELETE /api/nfc/write and the window
-
-  cancel on close). Unknown Bambu spool in a slot: create prefilled from the AMS, or link. Scans only on the panel.
-
-  '
-when: after spool-load-ap33 (and touch-panel-layout is deployed)
+next: 'bruno-bridge panel page (DESIGN.md, EN/DE). Blank tag scanned: "create a new spool?" or "link an existing
+  spool" (search); the create form like the app''s with little typing - "like spool ..." copies one, material/maker/colour
+  as choices, the name built from them, a keyboard inside the page for the rest (the kiosk has none); confirm ->
+  the bridge creates the spool in the app, asks for the tag again (or uses it if it still lies there) and writes
+  it; offline -> say so. Known tag: the spool and a 60 s waiting dialog with cancel (DELETE /api/nfc/write and the
+  window cancel on close). Unknown Bambu spool in a slot: create prefilled from the AMS, or link. Scans only on
+  the panel.'
+when: after spool-load-ap33
 source: owner, conversation of 2026-12-18
 refs:
 - '#25'
