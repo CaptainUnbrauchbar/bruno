@@ -8,9 +8,8 @@ area: queue-app
 next: 'printing-queue-app, one PR: in a filament item''s attributes nfc_uid (unique, uppercase hex), bambu_tray_uuid
   (unique,
 
-  Bambu spools only), tray_info_idx (Bambu filament ID, default derived from the material, changeable), the K profile
-
-  (only if the owner uses their own K calibrations - asked 2026-12-18, answer pending); the temperatures exist already
+  Bambu spools only), tray_info_idx (Bambu filament ID, default derived from the material, changeable), the temperatures
+  exist already
 
   (temp_duese range). Uniqueness enforced by the API (409 with the spool that holds the value). An admin API lookup
   by
@@ -18,9 +17,7 @@ next: 'printing-queue-app, one PR: in a filament item''s attributes nfc_uid (uni
   nfc_uid and by bambu_tray_uuid for the bridge. docs/API.md and docs/AGENT.md. Every screen EN/DE. The app does
   not
 
-  write tags and does not react to scans (decision 2026-12-18, umbrella docs/DECISIONS.md "Spools at the touch panel").
-
-  '
+  write tags and does not react to scans (decision 2026-12-18, umbrella docs/DECISIONS.md "Spools at the touch panel").'
 when: now; the bridge steps spool-load-ap33 and panel-spool-dialogs need it
 source: owner, conversation of 2026-12-18
 refs:
