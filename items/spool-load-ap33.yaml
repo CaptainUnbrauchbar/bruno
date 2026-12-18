@@ -1,12 +1,13 @@
 id: spool-load-ap33
-title: AP-33 - load a scanned spool into a slot (60 s window, ams_filament_setting after the AMS read, Bambu spools
-  by tray_uuid)
+title:
+  AP-33 step 2 - the 60 s window after a scan of a known tag: the spool goes into the slot it is pushed into (assigned
+    after the AMS read, Bambu spools by tray_uuid, teaching their tag UID)
 kind: task
 severity: info
 status: open
 area: backend
-next: Step 1 merged and deployed (bruno-bridge PR
-when: after nfc-service-ap30 and bridge-app-access
+next: Step 1 is merged and deployed (bruno-bridge PR
+when: now (owner, 2026-12-18)
 source: owner, conversation of 2026-12-18
 refs:
 - '#23'
