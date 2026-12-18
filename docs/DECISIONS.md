@@ -252,7 +252,11 @@ maintainer cannot carry, the same reason as for Bambuddy in E1. What the command
 worked around in the bridge instead: a 3MF with the plate type as its input, `--ensure-on-bed` with every turn,
 and the printer's model id, which 2.5.4 leaves empty (spike D in `bonzai-backend/spikes/README.md`). The two gaps
 are proposed upstream as pull requests, which the owner makes. A workaround goes once a release has the fix – if
-ever.
+ever. *Correction of the 2026-12-15 measurements:* the command line does take the plate type, as
+`--curr-bed-type "Textured PEI Plate"` (every setting key is an option with hyphens for underscores; spike D had
+only tried `--curr_bed_type`). So only one gap is left, the printer's model id; AP-60 passes the option and needs
+no 3MF around the STL for the plate type. Without the option the command line still takes Cool Plate, whatever the
+printer (upstream PR 15598 would change that default).
 
 **When.** The slicing view builds on nearly everything else – the printer state, the queue and the print start,
 the spools in the slots, the plug, the camera – so it comes as phase 5, after phase 4: AP-60 (slicing in the
