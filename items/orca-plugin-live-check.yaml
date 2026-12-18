@@ -1,0 +1,16 @@
+id: orca-plugin-live-check
+title: OrcaSlicer plug-in - the owner's first run inside OrcaSlicer (15 steps in orca-plugin/README.md)
+kind: task
+severity: info
+status: open
+area: hardware
+next: Nothing of the product has run inside OrcaSlicer; only the spike did. Install it as the README says (untick
+  the spike's script first), walk the checklist with a saved project, and note per step what happened - above all
+  step 7 (opening a project must change nothing), Run late, and the log's Python version and thread notes. Report
+  back what differs
+when: when the owner sits at his desktop
+source: reviews of bruno-bridge PR 78 by agent Gerrit, 2026-12-18
+refs:
+- '#65'
+- orca-plugin-product
+created: '2026-12-18'
