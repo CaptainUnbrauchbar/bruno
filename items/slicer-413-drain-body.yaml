@@ -1,0 +1,15 @@
+id: slicer-413-drain-body
+title: Bridge - POST /api/files/local (slicer upload, busboy) answers 413 mid-stream without reading the rest, as
+  POST /api/jobs did
+kind: task
+severity: info
+status: open
+area: backend
+next: 'Reuse the drain of src/lib/body-limit.ts (read and drop the rest, at most 1 GiB beyond the limit and 60 s,
+  then Connection: close) in src/lib/multipart.ts on overflow; test with the raw client of test/raw-http.ts'
+when: with the next change to the slicer upload
+source: agent Malte on upload-413-drain-body, 2026-12-18
+refs:
+- '#9'
+- upload-413-drain-body
+created: '2026-12-18'
