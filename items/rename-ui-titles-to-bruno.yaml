@@ -1,0 +1,13 @@
+id: rename-ui-titles-to-bruno
+title: Replace old UI names and headings ("Print Queue" / "Druckwarteschlange") with "bruno" / "bruno workshop"
+kind: task
+severity: info
+status: open
+area: queue-app
+next: Update remaining legacy app names, page titles, headings and defaults in bruno-workshop (such as "Print Queue"
+  / "Druckwarteschlange" in src/shared/i18n/appNames.ts, src/client/i18n/{en,de}.ts, app.config.ts, PWA manifest
+  / HTML title, and OpenAPI title in src/worker/index.ts) to match the bruno branding ("bruno" or "bruno workshop").
+  Check for any remaining old headings in bruno-bridge UI pages as well, and verify the owner's instance config
+  (APP_CONFIG_JSON / app.config.local.json) if it overrides appName/shortName/loginTitle.
+source: owner, 2026-12-18
+created: '2026-12-18'
