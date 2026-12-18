@@ -2,11 +2,14 @@ id: label-calibration
 title: App - label sheet calibration (top, left, pitches, inset per format) and measured L4731REV defaults
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: build it
 source: owner, 2026-12-19
 created: '2026-12-19'
-claimed_by: Wiebke
-repo: bruno-workshop
-branch: feat/label-calibration
+branch: main
+done_at: '2026-12-19T00:20:55+01:00'
+done_by: Frieda
+resolution: 'bruno-workshop PR 97 (merged 2026-12-19; built by agent Wiebke, reviewed by agent Frieda; defaults
+  from the owner''s measurement: 13.2 mm top, 8.65 mm left)'
+commit: 9bfcf2a38737677f19f7bd849dc7e00469dde354
