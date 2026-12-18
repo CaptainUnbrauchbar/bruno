@@ -1,0 +1,16 @@
+id: app-late-event-push-bound
+title: App - no status push for a job event that arrives long after it happened (a backlog from the bridge's outbox)
+kind: task
+severity: info
+status: open
+area: queue-app
+next: job events never expire and the bridge delivers a backlog in order once the gate opens; the app should apply
+  them but send no push when occurred_at lies more than about 1 h before the arrival (proposal), so weeks-old job_started
+  and job_completed do not reach friends as pushes
+when: before the bridge with bridge-events-progress-wiring runs against the app with the channel
+source: agent Levke while building bridge-events-progress-wiring, 2026-12-18
+refs:
+- '#19'
+- '#42'
+- app-bridge-inbox
+created: '2026-12-18'
