@@ -1,0 +1,17 @@
+id: panel-wording-sweep
+title: 'Touch panel and bridge texts - one German word each: Auftrag instead of Job in the API messages, one name
+  for the textured PEI plate, decimal separators, the danger button''s colour by DESIGN.md'
+kind: task
+severity: info
+status: open
+area: backend
+next: 'Older than the queue controls: the bridge''s German messages say Job beside the panel''s Auftrag; the plate
+  is Strukturierte PEI-Platte in one place and Texturiertes PEI in another; grams with a comma beside a nozzle with
+  a point; the filled danger button is light red instead of the design''s red. Visible texts and one colour: show
+  the owner the before and after'
+when: after the touch-panel release
+source: review of bruno-bridge PR 68 by agent Soenke, 2026-12-18
+refs:
+- '#40'
+- panel-queue-control
+created: '2026-12-18'
