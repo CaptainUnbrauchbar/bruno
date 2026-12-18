@@ -16,3 +16,6 @@ refs:
 - '#18'
 - touch-panel-layout
 created: '2026-12-18'
+claimed_by: Ansgar
+repo: bruno-bridge
+branch: feat/panel-queue-control
