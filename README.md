@@ -6,11 +6,13 @@ over NFC – without Bambu Cloud and without the Bambu phone app (currently bein
 This repository is the umbrella of the project. It contains no runtime code; it includes the parts as Git
 submodules and holds everything that concerns more than one of them.
 
-> **Status (2026-12-18):** v0.3.3 – the bridge v0.3.3 and the app v1.8.0 are live. Phases 1 (read) and 2 (print)
-> are in: printer state and control, the machine queue with plate clearance, the slicer upload and the touch panel
-> at the printer; the first print sent from afar is still to come. Phase 3 (filament) has begun: the NFC reader and
-> the bridge's access to the app's spools. The app (design [Konsole in the OrcaSlicer look](docs/DESIGN.md)): print
-> requests for friends, the workshop inventory and the printer view for admins.
+> **Status (2026-12-18):** v0.4.0 – the bridge v0.4.0 and the app v1.9.0 are live. Phases 1 (read) and 2 (print)
+> are in: printer state and control, the machine queue with plate clearance – run from the touch panel at the
+> printer, the clear plate confirmed by a hold –, the slicer upload, and the print records with an outbox to the app;
+> in the app admins see the live camera, control a print and upload a sliced file. Phase 3 (filament) is under way:
+> the NFC reader, the spools in the AMS slots and the bridge's access to the app's spools. The app (design
+> [Konsole in the OrcaSlicer look](docs/DESIGN.md)): print requests for friends, the workshop inventory and the
+> printer view for admins.
 
 ## Parts
 
@@ -43,9 +45,9 @@ git commit -m "chore: update submodules"
 Dependabot opens the same kind of update as a pull request once a week for the public app. The pin of the private
 `bruno-bridge` is moved by hand.
 
-**Versions:** this repo and `bruno-bridge` are tagged `v0.x.y`, each tag with a GitHub release; the minor number
-follows the phase (`v0.3.0`: phase 3 has begun). A release here pins both submodules at released tags. The app keeps
-its own line (`v1.x.y`).
+**Versions:** this repo and `bruno-bridge` are tagged `v0.x.y`, each tag with a GitHub release, in sensible minor
+steps (owner, 2026-12-18). A release here pins both submodules at released tags. The app keeps its own line
+(`v1.x.y`).
 
 ## Checks
 

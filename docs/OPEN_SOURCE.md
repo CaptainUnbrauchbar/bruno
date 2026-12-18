@@ -62,7 +62,7 @@ The bridge is MIT, like the apps. From that follows:
 | AP-20 | Parse `.gcode.3mf`: plates, thumbnail, time, filaments, objects, nozzle, plate type | `yauzl` (MIT, random access), `fast-xml-parser` (MIT) | Library + own code |
 | AP-21 | FTPS upload with session reuse, streamed, verified, with cleanup | `basic-ftp` (MIT) | Library |
 | AP-22 | Machine queue, state machine, plate clearance | – (safety-critical core logic) | Own code |
-| AP-23 | Pre-flight and AMS mapping | Rules from OpenBambuAPI | Own code |
+| AP-23 | Pre-flight and AMS mapping | Rules from OpenBambuAPI; colours judged by hue in OKLab/Okhsl (a published method); the test table's colour values of real filaments from SpoolmanDB (MIT) and Bambu Studio's colour list (values only, AGPL: no code or text taken) | Own code |
 | AP-24 | Print start and basic control (pause, resume, cancel, speed, light) | Commands from OpenBambuAPI | Own code |
 | AP-25 | Upload endpoint for OrcaSlicer (subset of the OctoPrint API) | `busboy` (MIT) for the streamed form upload | Own code + library |
 | AP-26 | UI: queue, mapping, plate clearance, link to requests | – | Own code |
@@ -89,7 +89,7 @@ The bridge is MIT, like the apps. From that follows:
 | --- | --- | --- | --- |
 | AP-40 | Events → Web Push | Web Push of the printing queue (exists) | Own code, small |
 | AP-41 | Skip objects | Command from OpenBambuAPI | Own code |
-| AP-42 | Extended control: temperatures, fans, axes, `gcode_line` | Commands from OpenBambuAPI | Own code |
+| AP-42 | Extended control: temperatures, fans, axes, `gcode_line` | Commands from OpenBambuAPI; command strings and fields as in ha-bambulab (MIT) | Own code |
 | AP-43 | HMS messages in plain text, English and German | Error catalogue from ha-bambulab (MIT) | Template (data) |
 | AP-46 | AMS drying: start, stop, state, humidity warning | Recordings of AP-01 and the protocol references; an existing MIT implementation first | Template, own code |
 | AP-44 | Smart plug Voltcraft SEM6000: switch the printer, energy per print | Protocol from Heckie75/voltcraft-sem-6000 (MIT); `trimm-b/sem6000` (MIT, Python) as a ready service or as the model for our own client | Template, possibly program |
