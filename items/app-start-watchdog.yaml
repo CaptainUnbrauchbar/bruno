@@ -10,4 +10,6 @@ next: 'Follow-up of app-grey-screen-after-release (bruno-workshop PR #66): when 
   cannot load then). PR #66 heals such a page only with the next release.'
 source: Kalle, 2026-12-18
 created: '2026-12-18'
+claimed_by: Gesa
 repo: bruno-workshop
+branch: feat/start-watchdog
