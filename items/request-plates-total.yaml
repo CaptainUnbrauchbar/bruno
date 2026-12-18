@@ -1,0 +1,17 @@
+id: request-plates-total
+title: Contract and app - how many plates a request has in all, for plate x of y on the request page
+kind: task
+severity: info
+status: open
+area: queue-app
+next: The request page shows the plate that prints and how many plates are finished, but not the total - a job that
+  has not started is invisible to the app. An optional field of contract 1 would do, for example open_jobs in the
+  data of job_started and in the progress snapshot (the bridge counts it anyway). Then GET /api/jobs/{id}/progress
+  can carry plates_total and the card can say plate 2 of 3
+when: with bridge-events-progress-wiring or after it
+source: built with app-request-follows-job by agent Keno, 2026-12-18
+refs:
+- '#19'
+- '#42'
+- app-request-follows-job
+created: '2026-12-18'
