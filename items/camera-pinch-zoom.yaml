@@ -1,0 +1,15 @@
+id: camera-pinch-zoom
+title: App - pinch zoom inside the camera picture (the installed app no longer zooms the page)
+kind: task
+severity: info
+status: open
+area: queue-app
+next: Since pwa-no-pinch-zoom the installed app blocks page zoom, so the printer camera can no longer be enlarged
+  by pinching; Android keeps the fullscreen button, an iPhone has no element fullscreen. Decide with the owner whether
+  the camera frame gets its own pinch and pan (touch-none on the frame, pointer events, a transform on the video),
+  or whether fullscreen is enough.
+source: Lotta, 2026-12-18, while building pwa-no-pinch-zoom
+refs:
+- '18'
+created: '2026-12-18'
+repo: bruno-workshop
