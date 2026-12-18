@@ -1,0 +1,37 @@
+id: spool-id-patch-wipe
+title: An open edit form in the app can wipe a spool ID the bridge wrote meanwhile (PATCH replaces attributes as
+  a whole)
+kind: finding
+severity: warn
+status: open
+area: queue-app
+evidence: 'Review of printing-queue-app PR #58 (2026-12-18): PATCH /api/admin/inventory/items/:id replaces `attributes`
+  as a
+
+  whole (older behaviour, documented in docs/API.md and AGENT.md rule 8), and the edit form sends all attributes.
+  If
+
+  the bridge links a tag (writes nfc_uid / bambu_tray_uuid through bonzai-backend PR 50''s link) while an admin
+  has
+
+  the same spool''s edit form open, the admin''s save drops the ID. The bridge''s own link is read-modify-write
+  too, so
+
+  an app edit between its read and write is lost the other way round (documented in PR 50).
+
+  '
+next: 'Decide before the panel links tags for real (spool-load-ap33 / panel-spool-dialogs): merge semantics for
+  the spool
+
+  keys on PATCH (keep nfc_uid/bambu_tray_uuid unless sent explicitly, empty = remove), or an optimistic version
+  check
+
+  (updated_at as If-Match) for the whole item. Same change on the bridge side.
+
+  '
+source: review of PR
+refs:
+- '#22'
+- bridge-app-access
+- spool-load-ap33
+created: '2026-12-18'
