@@ -4,11 +4,11 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'PR #45 open on bonzai-backend (feat/touch-panel-orca-idle, commit 2393f7b on top of merged PR #44 f354aca):
-  OrcaSlicer dark look matching printing-queue-app, AMS-management + full print-queue layout, and bonzai-kiosk-idle.service
-  (30 s dim to ~30%, +60 s off via DDC/CI with brightness-0 fallback + optional wlr-randr mode, touch wake, and
-  /panel wake shield). Next: owner review/merge PR #45, pin submodule, deploy with --tags bridge,kiosk and verify
-  DDC/CI dim/off & touch wake on the real Waveshare 8DP-CAPLCD.'
+next: 'State 2026-12-18 (edited by Ilka): PRs #44, #45, #46 merged and deployed; follow-ups by Ilka on the owner''s
+  request: #49 (scale guard after an HDMI hotplug, display off after 1 h of standby, the role''s own standby image)
+  and #52 (sharp text: output scale 1, Chromium page zoom 1.5); the owner confirmed size, sharpness and layout on
+  the display. Open for AP-45: the spool dialogs (to-do panel-spool-dialogs), the power switch (AP-44), the layout
+  for the final printer screen. The claim looks stale (session offline, branch merged and deleted).'
 source: owner, conversation of 2026-12-17
 refs:
 - '#40'
