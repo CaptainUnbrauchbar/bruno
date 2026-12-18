@@ -1,0 +1,17 @@
+id: panel-plate-hold-confirm
+title: Touch panel - confirm the clear plate by holding the button for about 2 s, without the second confirmation
+  step
+kind: task
+severity: warn
+status: open
+area: backend
+next: Panel only (public/panel) - the plate gate's buttons act on a 2 s hold with a fill, the confirm sheet goes,
+  the warm-bed alert moves into the gate; the app keeps its two-step dialog (later with the camera image); the bridge's
+  plate rules stay as they are
+when: now (owner, 2026-12-18)
+source: owner, conversation of 2026-12-18 - the panel stands at the printer, so a hold is enough; from the phone
+  the plate can be confirmed from afar, so the double confirmation stays there
+refs:
+- '#40'
+- panel-queue-control
+created: '2026-12-18'
