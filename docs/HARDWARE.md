@@ -326,6 +326,24 @@ Findings (2026-12-16/17, run 2 of spike B; the recordings are on the server, uns
   the screen refuses a manual re-read. `tray_is_bbl_bits` mirrors `tray_read_done_bits` and is 1 for third-party
   spools too, so only a non-zero `tag_uid` or `tray_uuid` tells a Bambu spool. Our NTAG215 tag on the flange is
   invisible to the AMS in both orientations (0 and 180 degrees): the same as a spool without a tag.
+- **AMS slot feed check (`ams_select_slot`) and manual RFID re-read (`ams_get_rfid`), confirmed on 2026-12-18:**
+  - **Slot feed check / wiggle:** `{"print":{"sequence_id":"…","command":"ams_select_slot","ams_id":0,"slot_id":<0–3>}}`
+    answers `result: "success"` (~66 ms) and causes the P2S to execute its own internal `gcode_line` afterwards. On a
+    loaded slot, ~2.2 s later `tray[slot].state` switches `11 → 27 → 11` and **`ams.tray_hall_out_bits`** sets the
+    slot's bit (`1 << slot`, e.g. `"2"` for slot 1, `"8"` for slot 3) for ~1.3 s before returning to `"0"` (~3.6 s
+    total). On an empty slot, `ams_select_slot` still returns `success`, but no motor motion or hall-sensor change
+    occurs (`state` stays `0`, `tray_hall_out_bits` stays `"0"`). Works even while filament is loaded in the
+    extruder; confirmed both from the touchscreen and over MQTT (`slot_id: 1`).
+  - **Manual RFID re-read:** `{"print":{"sequence_id":"…","command":"ams_get_rfid","ams_id":0,"slot_id":<0–3>}}`
+    answers `result: "success"` (~45 ms) and triggers the same read cycle as inserting a spool — only while no
+    filament is loaded in the extruder (`device.extruder.info[0].snow === 65535`, `ams.tray_now === "255"`; refused
+    while a spool, including the external spool `snow === 65280`, is loaded). A Bambu spool finishes in ~37 s and
+    re-estimates `remain` (`73 → 69` observed); a third-party spool finishes in ~21 s and preserves its manual
+    filament settings (`PCTG` kept; confirmed both from the touchscreen and over MQTT on `slot_id: 1`).
+  - **Side effect during `ams_get_rfid`:** while the AMS feeds and reads a slot (`tray_reading_bits` set or
+    `tray.state` in `{1, 5, 21, 27}`), the P2S temporarily sets `device.extruder.info[0].snow` and `ams.tray_now` to
+    that slot index before returning to `65535` / `"255"`. Readers must not mistake this transient state for an
+    active print feed.
 - **Plate check (spike B run 2 + plate-detection spike on 2026-12-17/18, three original Bambu plates):**
   `xcam.buildplate_marker_detector` is a plain on/off checkbox on the screen (`true` here). The camera reads a
   front-left edge marker and compares it with the plate in the sliced G-code (not `project_file.bed_type`, which

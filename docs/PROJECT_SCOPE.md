@@ -175,6 +175,14 @@ found in a check is written back here.
      after reinserting it; the bridge keys Bambu spools on it, not on a tag UID.
    - **External spool in the reports:** `ams.tray_now` shows `"0"` while it is loaded; `device.extruder.info[0].snow`
      `65280` (0xFF00) identifies it (confirmed by spike B on 2026-12-16/17).
+   - **Slot feed check and manual RFID re-read (confirmed on the P2S + AMS 2 Pro on 2026-12-18):**
+     `{"print":{"command":"ams_select_slot","ams_id":<n>,"slot_id":<0–3>}}` runs a brief ~3.6 s feeder check/wiggle
+     on a loaded slot (`tray.state` `11 → 27 → 11` and `ams.tray_hall_out_bits` pulsing `1 << slot`, no motion on an
+     empty slot; works even with filament in the extruder). `{"print":{"command":"ams_get_rfid","ams_id":<n>,"slot_id":<0–3>}}`
+     re-reads the RFID tag and re-estimates `remain` on Bambu spools (~37 s; third-party spools take ~21 s and keep
+     their manual settings), only when the extruder is empty (`snow === 65535`). During `ams_get_rfid`, `snow` and
+     `ams.tray_now` temporarily point to the slot being read — not an active print feed (see `todo`
+     `ams-slot-check-and-reread`).
    - **`ams_filament_setting`** writes a slot. Its fields: `ams_id`, `tray_id`, `tray_info_idx`, `tray_color`
      (`RRGGBBAA`), `nozzle_temp_min`, `nozzle_temp_max`, `tray_type`. Nothing else.
    - **`tray_info_idx` is the Bambu filament ID** (for example `GFL99`, generic PLA). Without a matching ID printer
