@@ -1,0 +1,16 @@
+id: queue-decision-reads-all-rows
+title: Bridge - the queue's decision reads every job row on each call, so the cost of GET /api/queue grows with
+  the number of ended jobs
+kind: task
+severity: info
+status: open
+area: backend
+next: queue.decision() reads all rows (src/services/queue/service.ts about 355); with 1000 ended jobs it is 5.3
+  of the 7.3 ms of a default GET /api/queue, which the panel polls every few seconds. Let the decision read only
+  the jobs that are not ended (a query), without changing decide itself; plate safety untouched
+when: when the queue service is changed next; matters after hundreds of prints
+source: review of bruno-bridge PR 83 by agent Tjark, 2026-12-18
+refs:
+- '#9'
+- server-job-file-retention
+created: '2026-12-18'
