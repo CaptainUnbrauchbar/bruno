@@ -1,0 +1,10 @@
+id: label-short-qr
+title: App - short QR code for the small 25.4 x 10 mm labels (app scanner only)
+kind: task
+severity: info
+status: open
+area: queue-app
+next: build it
+source: owner, 2026-12-18
+created: '2026-12-18'
+repo: bruno-workshop
