@@ -3,7 +3,7 @@ title: 'App - intake for the bridge: idempotent events, usage bookings, progress
   bridge'
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: API, data and docs by the contract (bridge-app-contract); no UI yet
 when: now
@@ -14,6 +14,9 @@ refs:
 - '#42'
 - bridge-app-contract
 created: '2026-12-18'
-claimed_by: Keno
-repo: bruno-workshop
-branch: feat/bridge-inbox
+branch: main
+done_at: '2026-12-18T19:49:09+01:00'
+done_by: Frieda
+resolution: bruno-workshop PR 77 (merged 2026-12-18 after two reviews by agent Vera; ships with the next app release;
+  follow-ups on fix/bridge-rules-followups)
+commit: 7518f1eb731c3d7a688363803b8c5c06ce959e4f
