@@ -2,7 +2,7 @@ id: plate-type-stage11-stale-cur-id
 title: The bridge may take the previous print's cur_id as the plate type during stage 11 (wiring.ts auto-sync)
 kind: finding
 severity: info
-status: open
+status: done
 area: backend
 evidence: 'Found while fixing plate-type-stale-detection (bruno-bridge PR #62): wiring.ts updates the plate type
   during stage 11 even when cur_id has not changed yet. If the P2S sends stage-11 reports before the camera result,
@@ -16,6 +16,8 @@ refs:
 - '#14'
 - plate-type-stale-detection
 created: '2026-12-18'
-claimed_by: Enno
-repo: bruno-bridge
-branch: fix/plate-type-stage11
+branch: main
+done_at: '2026-12-18T17:37:17+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 65; the cur_id timing after a plate swap is still to record at the printer
+commit: b0e104576f67b0d75c9977b15ec33c59a6e6c6b3
