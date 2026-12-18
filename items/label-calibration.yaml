@@ -1,0 +1,10 @@
+id: label-calibration
+title: App - label sheet calibration (top, left, pitches, inset per format) and measured L4731REV defaults
+kind: task
+severity: info
+status: open
+area: queue-app
+next: build it
+source: owner, 2026-12-19
+created: '2026-12-19'
+repo: bruno-workshop
