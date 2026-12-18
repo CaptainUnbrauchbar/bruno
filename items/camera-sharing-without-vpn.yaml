@@ -1,16 +1,18 @@
 id: camera-sharing-without-vpn
-title: Camera for friends without the VPN - live video for users with the camera permission while a request of their
-  own prints; the way is open
+title: Camera for friends without the VPN - the bridge sends the stream out to the app (decided); the size of the
+  friends' stream is open
 kind: question
 severity: info
 status: open
 area: backend
-next: 'Owner decides the way: (a) the bridge sends the stream out to the app (recommended; first half a day with
-  the simulated camera to measure the delay and the use at Cloudflare) or (b) Tailscale Funnel with tickets signed
-  by the app. Also to decide: the camera''s stream as it is, or a smaller re-encoded one. Then amend E3 and split
-  the work into tasks (the camera permission per user in the app, the stream, the friend''s view). Requirements
-  and the comparison are in docs/DECISIONS.md, "Camera for friends outside the VPN".'
-when: the owner decides
+next: 'The way is decided by the owner on 2026-12-18: the bridge sends the stream out to the app (Durable Object),
+  no Funnel. Still to write into docs/DECISIONS.md, "Camera for friends outside the VPN", which calls the way open.
+  Open with the owner: the size of the friends'' stream (the camera''s 1080p as it is, or a smaller one re-encoded
+  on the server only while a friend watches; the owner finds 720p or less enough on a phone). After that answer:
+  amend E3 and item 6 of section 4 in docs/PROJECT_SCOPE.md, then split the work into tasks - half a day with the
+  simulated camera to measure the delay and the use at Cloudflare, the camera permission per user in the app, the
+  stream from the bridge, the friend''s view.'
+when: the owner answers the size of the friends' stream
 source: owner, 2026-12-16 - wants to share the camera with selected users who have no Tailscale; requirements set
   on 2026-12-18 (camera permission per user and a request of their own printing; live video, not still images; printing
   taken from the bridge's reports, AP-27)
