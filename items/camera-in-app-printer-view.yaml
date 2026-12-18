@@ -1,0 +1,20 @@
+id: camera-in-app-printer-view
+title: Camera in the app's printer view for admins (AP-15) - go2rtc's player on the bridge's relay route replaces
+  the placeholder
+kind: task
+severity: info
+status: open
+area: queue-app
+next: 'In bruno-workshop replace `CameraPlaceholder` in `components/printer/PrinterView.tsx`. Ask `GET /api/camera`;
+  with a camera play it with go2rtc''s `video-rtc.js` (MIT, the file of 1.10.0 as in bruno-bridge `public/device/vendor/`),
+  subclassed to fetch a new ticket (`POST /api/camera/live/ticket`) before every connection, `mode = ''webrtc,mse''`,
+  no ICE servers. States: live, connecting, no camera, away (close 1014), busy (1013). The stream ends when the
+  view closes or the tab is hidden. The steps are in bruno-bridge docs/ARCHITECTURE.md, "Camera in the app". The
+  frame follows docs/DESIGN.md ("Camera frame"), [live] as device-camera-live-badge-red sets it; texts in English
+  and German. Afterwards update docs/SETUP.md (sections 11 and 13) and tick the boxes of #11. The player is the
+  one the friends'' view will reuse (camera-sharing-without-vpn).'
+source: AP-15 - the bridge's relay route is there since 2026-12-17, the app still shows a placeholder
+refs:
+- AP-15
+- '#11'
+created: '2026-12-18'
