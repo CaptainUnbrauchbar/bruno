@@ -1,0 +1,33 @@
+id: kprofile-reselect-before-print
+title: AP-33 step 3 - the bridge selects the K profile of the used slots again before a print starts (the printer
+  can lose it, e.g. after a restart)
+kind: task
+severity: info
+status: open
+area: backend
+next: 'In bruno-bridge, before project_file: for every AMS slot and the external holder the print''s mapping uses
+  that
+
+  holds an assigned third-party spool, compare the slot''s reported cali_idx with the K profile the bridge chose
+
+  (slot_assignment.cali_idx, else chooseKProfile again with extrusion_cali_get) and send extrusion_cali_sel where
+  it
+
+  differs, confirmed by a report (as writeSlot''s K step). Never for an original Bambu spool. Where: the queue
+
+  runner''s start path or startPrint itself, before beforeSend; counts as busy. A failing selection does not block
+
+  the start: log it and note it on the job (warning), the printer then prints with its default. Tests with the fake
+
+  transport; docs/ARCHITECTURE.md and docs/QUEUE.md. Umbrella PROJECT_SCOPE section 4 item 5 ("sets it again before
+
+  a print") and issue #23 ("A lost K profile is set again before a print starts").
+
+  '
+when: now (owner, 2026-12-18)
+source: owner, 2026-12-18
+refs:
+- '#23'
+- spool-load-ap33
+- slots-practice-test
+created: '2026-12-18'
