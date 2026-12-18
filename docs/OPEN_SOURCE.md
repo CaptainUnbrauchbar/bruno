@@ -76,7 +76,7 @@ The bridge is MIT, like the apps. From that follows:
 | --- | --- | --- | --- |
 | AP-30 | NFC service for PC/SC readers, mock | `nfc-pcsc` (MIT, no commit since 2024) with its native part `@pokusew/pcsclite` (ISC), unchanged, as an optional dependency (decided 2026-12-18) | Library |
 | AP-31 | Read and write OpenSpool tags | OpenSpool format (specification) | Own code |
-| AP-32 | Spool fields in the inventory: NFC UID, filament ID, K profile | The existing `attributes`; the default filament IDs per material checked against `filaments.json` of ha-bambulab (MIT) | Own code + data |
+| AP-32 | Spool fields in the inventory: NFC UID, filament ID (the K profile is chosen by the bridge) | The existing `attributes`; the default filament IDs per material checked against `filaments.json` of ha-bambulab (MIT) | Own code + data |
 | AP-33 | Slot assignment, `ams_filament_setting`, K profile, automatic slot detection | Procedure from OpenSpoolMan (MIT); idea from SpoolEase | Template |
 | AP-34 | Deduct usage per spool, also after a cancelled print, with a buffer | Calculation from OpenSpoolMan (MIT) | Template |
 | AP-35 | UI in the inventory section: link a tag, load into a slot, AMS view | – | Own code |

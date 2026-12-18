@@ -190,7 +190,9 @@ found in a check is written back here.
      and slicer mistreat the filament, so every spool carries one, by default derived from its material.
    - **The K factor is not part of `ams_filament_setting`.** The K value (pressure advance) is a calibration
      profile stored in the printer, assigned to a slot with **`extrusion_cali_sel`**. The printer can lose the
-     assignment (for example after a restart), so the bridge sets it again before a print.
+     assignment (for example after a restart), so the bridge sets it again before a print. Which profile: the one
+     of `extrusion_cali_get` with the spool's filament ID and the current nozzle; none or several → the default
+     (`cali_idx` -1) (decided 2026-12-18).
    - The bridge reads back whether the printer took the data. Slots with original Bambu spools are never
      overwritten.
    - **Addressing:** a slot is `ams_id` + `tray_id`. External spool: `ams_id 255`, `tray_id 254`. An AMS HT has
@@ -311,7 +313,8 @@ AP-30, AP-31, AP-32, AP-33, AP-34, AP-35 (AP-36 not planned).
 - **Spools belong to the app** (inventory items of type filament). The bridge keeps a read-only copy so that
   scanning and printing work without internet; it has no spool model of its own.
 - **New spool fields in the app** (AP-32): NFC UID (unique), the Bambu spool ID (`tray_uuid`, unique, Bambu spools
-  only), filament ID (default from the material, changeable), K profile, nozzle temperature from/to.
+  only), filament ID (default from the material, changeable), nozzle temperature from/to. No K profile: the bridge
+  selects the printer's K profile for the spool's filament ID and the nozzle (decided 2026-12-18).
 - **Tags:** the UID points to one spool (identical spools stay apart, each with its own remaining weight); the
   master data is also on the tag in the OpenSpool format.
 - **Scans are handled on the touch panel only** (decided 2026-12-18): the owner stands at the printer anyway. The
@@ -456,7 +459,7 @@ Every kind of data has exactly one owner; the other side queries it or keeps at 
 | Entity | Owner | Core fields / note |
 | --- | --- | --- |
 | **Request** | App | Unchanged, `queued → printing → done → picked_up`; follows the reports of its jobs and keeps the latest progress snapshot of its running job. Users and push subscriptions stay in the app too. Its model files stay in the app; the bridge fetches a copy to slice one (module 8) |
-| **Spool** | App | Inventory item of type filament: material, colour, remaining weight (`quantity`). New in its `attributes` (AP-32): `nfc_uid` (unique), `bambu_tray_uuid` (unique, Bambu spools), filament ID (`tray_info_idx`), K profile, nozzle temperature from/to |
+| **Spool** | App | Inventory item of type filament: material, colour, remaining weight (`quantity`). New in its `attributes` (AP-32): `nfc_uid` (unique), `bambu_tray_uuid` (unique, Bambu spools), filament ID (`tray_info_idx`), nozzle temperature from/to |
 | **`Job`** | Bridge | `id`, `request_id` (nullable), `filename`, `file_path`, `plate`, `thumbnail_path`, `queue_position`, `status` (`QUEUED`, `UPLOADING`, `PRINTING`, `PAUSED`, `COMPLETED`, `FAILED`, `CANCELLED`; the full state machine is AP-22's), `estimated_time_s`, `required_filaments_json`, `ams_mapping_json`, `bed_leveling`, `flow_cali`, `timelapse`, `created_at`, `started_at`, `finished_at` |
 | **`PlateState`** | Bridge | `state` (`clear`, `occupied`, `unknown`), `since`; one per printer, `unknown` after every start of the bridge. Next to it the plate on the bed (`plate_type`, unset until set on the touch panel or in the app, or taken from the printer's plate detection – section 4 item 7), which a start of the bridge keeps |
 | **`AmsAssignment`** | Bridge | `ams_id`, `tray_id` (external spool `255` / `254`), `spool_id` (→ spool in the app) |
