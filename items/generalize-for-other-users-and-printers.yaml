@@ -1,0 +1,13 @@
+id: generalize-for-other-users-and-printers
+title: Generalise all tools for other users and other printers (post-v1.0.0 outlook)
+kind: task
+severity: info
+status: waiting
+area: tools
+next: 'Long-term outlook after v1.0.0: generalise all tools across the project (bridge, PWA, touch panel, Ansible
+  provisioning, OrcaSlicer filament-sync plugin) so other people can self-host and use them cleanly without personal-setup
+  assumptions, and support additional printers (other Bambu Lab models and, via clean printer adapter abstractions,
+  non-Bambu printers where practical).'
+when: v1.0.0 of the overall system (bridge, PWA, touch panel and server setup) is released and running reliably
+source: owner, 2026-12-18
+created: '2026-12-18'
