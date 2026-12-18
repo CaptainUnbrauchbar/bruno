@@ -11,3 +11,6 @@ refs:
 - '#18'
 - '#16'
 created: '2026-12-18'
+claimed_by: Neele
+repo: bruno-workshop
+branch: feat/printer-controls
