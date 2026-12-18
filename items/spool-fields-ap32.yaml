@@ -25,3 +25,6 @@ refs:
 - nfc-service-ap30
 - bridge-app-access
 created: '2026-12-18'
+claimed_by: Ilka
+repo: printing-queue-app
+branch: feat/spool-fields
