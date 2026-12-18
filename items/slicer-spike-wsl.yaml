@@ -10,7 +10,7 @@ source: owner, conversation of 2026-12-15
 refs:
 - '#46'
 created: '2026-12-15'
-repo: bonzai-backend
+repo: bruno-bridge
 branch: spike/orca-cli
 done_at: '2026-12-15T01:37:38+01:00'
 done_by: Anton
