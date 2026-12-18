@@ -1,0 +1,11 @@
+id: agent-kit-block-refresh
+title: Bring the project's agent-kit parts up to the current kit (kit doctor - the CLAUDE.md agent-workflow block
+  is not current)
+kind: task
+severity: info
+status: open
+area: tools
+next: kit init in a worktree, review the diff, commit, merge
+when: now (owner, 2026-12-18)
+source: owner, conversation of 2026-12-18 - "use the newest version of agent kit"
+created: '2026-12-18'
