@@ -7,7 +7,8 @@ area: backend
 next: 'bonzai-backend: config APP_URL + APP_API_TOKEN (an admin API token the owner creates in the app under More
   > For
 
-  scripts and AI agents and enters on the server himself - nobody else sees it; give him the exact command). A small
+  scripts and AI agents and enters on the server themselves - nobody else sees it; give them the exact command).
+  A small
 
   client with timeouts and retries that never logs the token. SpoolCopy: the filament items the bridge needs,
 
