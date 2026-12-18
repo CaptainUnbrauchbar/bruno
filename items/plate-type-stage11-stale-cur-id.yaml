@@ -16,3 +16,6 @@ refs:
 - '#14'
 - plate-type-stale-detection
 created: '2026-12-18'
+claimed_by: Enno
+repo: bruno-bridge
+branch: fix/plate-type-stage11
