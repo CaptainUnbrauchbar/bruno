@@ -1,0 +1,15 @@
+id: bridge-link-via-spool-fields
+title: Bridge - link a tag or a Bambu spool through the app's key-only route (PATCH items/{id}/spool-fields) instead
+  of rewriting all attributes
+kind: task
+severity: info
+status: open
+area: backend
+next: services/spools/service.ts link(), adapters/app/client.ts setSpoolFields, the fake app; closes the read-modify-write
+  window that can undo a weigh or an edit
+when: after the app release that carries bruno-workshop PR 70
+source: review of bruno-workshop PR 70 by agent Finja, 2026-12-18
+refs:
+- '#23'
+- spool-id-patch-wipe
+created: '2026-12-18'
