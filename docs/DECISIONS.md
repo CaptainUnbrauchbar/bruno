@@ -127,7 +127,7 @@ What follows for the project:
 - **One host, one process setup.** The bridge runs once, on this machine; reader, Bluetooth and display are
   local. There is no split into roles. Hardware access still sits behind interfaces with mocks, so development
   and tests work without the hardware.
-- **Provisioning with Ansible.** The playbook lives in `bonzai-backend` and is run on the server itself: the
+- **Provisioning with Ansible.** The playbook lives in `bruno-bridge` and is run on the server itself: the
   development machine runs Windows, which cannot be an Ansible control node.
 - **A touch panel at the printer** (work package AP-45). The kiosk is `cage`, a Wayland compositor for one
   application, running Chromium with a small page for what is done standing at the machine: confirming that the
@@ -165,7 +165,7 @@ Bambuddy for one printer – cut to the owner's needs, not a copy of it. Bambudd
 for behaviour, none of its code.
 
 The comparison, feature by feature, is in the development plan of the backend
-(`bonzai-backend/docs/DEVELOPMENT_PLAN.md`, section 3). From it the owner took these additions to the scope:
+(`bridge/docs/DEVELOPMENT_PLAN.md`, section 3). From it the owner took these additions to the scope:
 
 | Addition | Extends |
 | --- | --- |
@@ -250,7 +250,7 @@ would mean building a large C++ project ourselves – about 65 MB of source, sev
 release nearly every week – and bringing it to the desktop's version again before every update: upkeep that one
 maintainer cannot carry, the same reason as for Bambuddy in E1. What the command line of OrcaSlicer 2.5.4 lacks is
 worked around in the bridge instead: a 3MF with the plate type as its input, `--ensure-on-bed` with every turn,
-and the printer's model id, which 2.5.4 leaves empty (spike D in `bonzai-backend/spikes/README.md`). The two gaps
+and the printer's model id, which 2.5.4 leaves empty (spike D in `bridge/spikes/README.md`). The two gaps
 are proposed upstream as pull requests, which the owner makes. A workaround goes once a release has the fix – if
 ever. *Correction of the 2026-12-15 measurements:* the command line does take the plate type, as
 `--curr-bed-type "Textured PEI Plate"` (every setting key is an option with hyphens for underscores; spike D had
@@ -344,7 +344,7 @@ entry per spool: an empty slot is skipped, so the project's numbers do not match
 appear twice. The owner decided to keep it that way: the pre-flight (AP-23) maps the file's filaments to slots by
 material and colour, so the number chosen in OrcaSlicer does not matter; the duplicates are OrcaSlicer's normal
 behaviour, and merging them would mean showing OrcaSlicer an AMS that does not exist; with two identical spools the
-bridge can pick the fuller one. Details: `spikes/README.md` of bonzai-backend.
+bridge can pick the fuller one. Details: `spikes/README.md` of bruno-bridge.
 
 ## Spools at the touch panel (2026-12-18)
 

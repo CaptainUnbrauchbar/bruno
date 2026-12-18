@@ -1,8 +1,8 @@
-[submodule "bonzai-backend"]
-	path = bonzai-backend
-	url = https://github.com/CaptainUnbrauchbar/bonzai-backend.git
+[submodule "bridge"]
+	path = bridge
+	url = https://github.com/CaptainUnbrauchbar/bruno-bridge.git
 	branch = main
-[submodule "printing-queue-app"]
-	path = printing-queue-app
-	url = https://github.com/CaptainUnbrauchbar/printing-queue-app.git
+[submodule "workshop"]
+	path = workshop
+	url = https://github.com/CaptainUnbrauchbar/bruno-workshop.git
 	branch = main

@@ -3,7 +3,7 @@
 Cloud-free print queue, printer control and filament management for one Bambu Lab P2S with AMS.
 
 Version 2, as of 2026-12-14; slicing on the server (module 8) added on 2026-12-15. It replaces the German original
-(version 1, kept in the Git history of `bonzai-backend`) and applies the corrections and gaps of
+(version 1, kept in the Git history of `bruno-bridge`) and applies the corrections and gaps of
 [SCOPE_REVIEW.md](SCOPE_REVIEW.md) with the decisions in [DECISIONS.md](DECISIONS.md). In more detail: repos, data
 ownership and connections in [ARCHITECTURE.md](ARCHITECTURE.md); work packages (AP-xx, the issues of this repo) and
 their building blocks in [OPEN_SOURCE.md](OPEN_SOURCE.md); the app merge in [MIGRATION.md](MIGRATION.md).
@@ -36,9 +36,9 @@ printer's self-signed certificate. A Cloudflare Worker cannot reach the home net
 call an unencrypted address in it (mixed content). So a **bridge** in the home network does all communication with
 the printer, and the admin's browser reaches it through the VPN at an HTTPS address with a valid certificate.
 
-**Repos:** `bonzai-backend` is the bridge, including the touch-panel page. `printing-queue-app` is the one app on
+**Repos:** `bruno-bridge` is the bridge, including the touch-panel page. `bruno-workshop` is the one app on
 Cloudflare: requests (friends and admins), inventory and printer view (admins only). The former `inventory-app`
-is merged into it (version 1.1.0) and archived. The umbrella `bye-bye-bambu` holds the shared documents and the
+is merged into it (version 1.1.0) and archived. The umbrella `bruno` holds the shared documents and the
 work packages.
 
 | Device | Hardware | Role |
@@ -55,7 +55,7 @@ heat without giving up Chromium.
 
 ```text
    ┌─ Cloudflare ───────────────────────────────────┐
-   │  printing-queue-app                            │
+   │  bruno-workshop                                │
    │  requests · inventory (admins) · printer view  │
    └────────────────────▲───────────────────────────┘
                         │ (3) HTTPS + API token, always started by the bridge
@@ -94,15 +94,15 @@ available.
 
 | Part | Choice |
 | --- | --- |
-| App (PWA) | `printing-queue-app`: Cloudflare Worker with a Hono API and a React SPA, D1 and R2. Stays on Cloudflare |
+| App (PWA) | `bruno-workshop`: Cloudflare Worker with a Hono API and a React SPA, D1 and R2. Stays on Cloudflare |
 | Bridge | Node.js LTS (24 or newer), TypeScript (strict), Hono, zod, SQLite with migrations, Vitest – the conventions of the app. REST and WebSocket API, described by OpenAPI from the zod schemas |
 | Printer protocols | `mqtt` (MQTT.js), `basic-ftp`; a ZIP reader with random access and `fast-xml-parser` for `.gcode.3mf` |
-| NFC | `pcscd` with the ACS driver `acsccid`; from Node with `nfc-pcsc` in the bridge's own process (decided in AP-30, 2026-12-18; `bonzai-backend` choice B8) |
+| NFC | `pcscd` with the ACS driver `acsccid`; from Node with `nfc-pcsc` in the bridge's own process (decided in AP-30, 2026-12-18; `bruno-bridge` choice B8) |
 | Smart plug | BlueZ; our own small client after the protocol of `voltcraft-sem-6000`, or `sem6000` (Python) as a service – decided in AP-44 |
 | Camera proxy | go2rtc, unmodified |
 | Operating system | Minimal Debian without a desktop, current stable, amd64 – the only target. It replaces the Windows 11 Pro the server ships with |
 | Touch panel | `cage` (a Wayland compositor for one application) running Chromium, which shows the panel page served by the bridge |
-| Provisioning | Ansible; the playbook lives in `bonzai-backend` and is run on the server itself (the development machine runs Windows, which cannot be an Ansible control node) |
+| Provisioning | Ansible; the playbook lives in `bruno-bridge` and is run on the server itself (the development machine runs Windows, which cannot be an Ansible control node) |
 | Operation | systemd, Tailscale Serve |
 | Containers | None for the bridge: bridge and go2rtc are plain systemd services ([DECISIONS.md](DECISIONS.md)) |
 | Slicer | OrcaSlicer on the desktop; its command line, unmodified, on the server for the slicing view (module 8) |
@@ -597,9 +597,9 @@ a phase is done when the following holds.
 - **Languages:** every user interface (app, touch panel) and everything the bridge produces for people – API error
   messages, HMS texts, push notifications – exists in English and German. Code and documentation are in English.
 - **Operation (AP-13):** the server – minimal Debian, `cage` with Chromium for the panel, systemd, Tailscale
-  Serve – is provisioned by the Ansible playbook in `bonzai-backend`, run on the server itself. Bridge, go2rtc and
+  Serve – is provisioned by the Ansible playbook in `bruno-bridge`, run on the server itself. Bridge, go2rtc and
   the kiosk come back by themselves after a power cut; `GET /api/health`; rotated logs; a backup of the bridge
   database; size limits and cleanup for uploaded files on the server and on the printer's USB stick; a setup guide
   for printer, server and VPN in this repo (`docs/SETUP.md`). Bridge and go2rtc run as systemd services, without
   containers (section 3). The bridge is updated by the playbook, which builds the commit of a checkout brought to
-the server as a git bundle (`bonzai-backend` choice B11, [SETUP.md](SETUP.md#6-provisioning-with-ansible)).
+the server as a git bundle (`bruno-bridge` choice B11, [SETUP.md](SETUP.md#6-provisioning-with-ansible)).

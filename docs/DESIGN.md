@@ -1,8 +1,8 @@
 # Design: "Konsole" in the OrcaSlicer look
 
-The visual design of the project's user interfaces: the app (`printing-queue-app`: requests for friends, the admin
+The visual design of the project's user interfaces: the app (`bruno-workshop`: requests for friends, the admin
 area with queue, printer and inventory), the touch panel at the printer and the device page of the bridge
-(`bonzai-backend`, shown in OrcaSlicer's Device tab). Every new screen follows this document; a deliberate change to
+(`bruno-bridge`, shown in OrcaSlicer's Device tab). Every new screen follows this document; a deliberate change to
 it is a change here first.
 
 **Decision of 2026-12-17:** the owner approved *variant A, "OrcaSlicer look with Konsole states"*. The layout and the
@@ -270,7 +270,7 @@ stands still.
 
 ## Device page
 
-The bridge's read-only page in OrcaSlicer's Device tab (`bonzai-backend`, `public/device/`) uses the same tokens with
+The bridge's read-only page in OrcaSlicer's Device tab (`bruno-bridge`, `public/device/`) uses the same tokens with
 two differences, so that it blends into OrcaSlicer's window:
 
 - the page ground is OrcaSlicer's window colour (`#FFFFFF` light, `#2D2D31` dark) and the boxes are outlined only (no
@@ -309,7 +309,7 @@ from the same tokens.
 - **HarmonyOS Sans is ruled out** (see [Type](#type)): its licence forbids modification, so no subsetting or woff2
   conversion, and it is revocable.
 - **Inter and JetBrains Mono are under the SIL OFL 1.1**: served as unchanged npm files (Latin subsets for the
-  bridge's device page) with their licence texts and a notice (`public/device/vendor/NOTICE` in `bonzai-backend`;
+  bridge's device page) with their licence texts and a notice (`public/device/vendor/NOTICE` in `bruno-bridge`;
   the app's `package.json` names the packages).
 
 ## Do's and don'ts
@@ -352,7 +352,7 @@ screens are the "Konsole" layouts in the new look. Their details follow this doc
 The app and the bridge still show "Konsole" until the follow-up pull requests are merged; this document is the
 specification for them.
 
-- **App** (`printing-queue-app`): the tokens live in its stylesheet (`src/client/index.css`) as CSS variables for
+- **App** (`bruno-workshop`): the tokens live in its stylesheet (`src/client/index.css`) as CSS variables for
   both modes: new values in `:root` and `.dark`, radius tokens 4/6/8 instead of 0, `--font-sans` Inter with
   `--font-mono` JetBrains Mono, and the classes `.btn-*`, `.input`, `.chip`, `.card`, `.badge-*`, the layer bar
   as a round bar, the ticket's radius. The faces come from npm (`@fontsource-variable/inter` is new,
@@ -362,7 +362,7 @@ specification for them.
   so that only figures, codes and states stay mono; the rail's active mark changes from the `>` cursor to a bar. The
   texts are its catalogs (`en.ts`, `de.ts`). Screens that need the bridge (printer, AMS, camera, plate clearance)
   follow when the bridge offers them.
-- **Device page and touch panel** (`bonzai-backend`): `public/device/` (CSS, the `?theme=` rule, the bundled faces,
+- **Device page and touch panel** (`bruno-bridge`): `public/device/` (CSS, the `?theme=` rule, the bundled faces,
   sentence-case labels; bonzai-backend PR 34), the panel from the same tokens in their dark values.
 
 ## Known gaps
