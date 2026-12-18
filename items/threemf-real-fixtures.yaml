@@ -4,7 +4,10 @@ kind: task
 severity: info
 status: open
 area: backend
-next: Needs two or three exports the owner agrees to keep in the repository (names and thumbnails scrubbed)
+next: Needs two or three exports the owner agrees to keep in the repository (names and thumbnails scrubbed); one
+  of them sliced with a clear AMS slot synced into OrcaSlicer, to prove what colour it writes for 00000000 (read
+  from its source as 000000 without alpha, not yet seen in a file; until then the pre-flight warns on black matched
+  to a clear slot, PR 77)
 when: when the owner provides files
 source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete)
 refs:
