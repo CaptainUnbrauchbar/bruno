@@ -3,7 +3,7 @@ title: Contract for the bridge-to-app channel (events, usage bookings, progress,
   a shared document
 kind: task
 severity: info
-status: open
+status: done
 area: docs
 next: Write docs/BRIDGE_APP_CHANNEL.md in the umbrella; both sides build against it
 when: now
@@ -14,5 +14,8 @@ refs:
 - '#42'
 - '#27'
 created: '2026-12-18'
-claimed_by: Keno
-branch: docs/bridge-app-contract
+branch: main
+done_at: '2026-12-18T19:47:26+01:00'
+done_by: Frieda
+resolution: PR 110 (merged 2026-12-18; follow-ups from the second review go with the app's rule fixes)
+commit: 029c16f1454b071f2962f73c7863a7e5b9032302
