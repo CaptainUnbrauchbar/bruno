@@ -3,7 +3,7 @@ title: The queue runner puts a job back on hold when its start meets another pri
   write)
 kind: finding
 severity: info
-status: open
+status: done
 area: backend
 evidence: 'Review of bruno-bridge PR #60 (AP-33 step 1): busy() in src/services/printer/control.ts now includes
   a slot write (up to about 25 s over three commands); a start that meets it gets commandInProgress, and src/services/queue/runner.ts
@@ -17,6 +17,9 @@ refs:
 - '#23'
 - spool-load-ap33
 created: '2026-12-18'
-claimed_by: Bodo
 repo: bruno-bridge
-branch: feat/runner-retry
+branch: feat/slot-assign
+done_at: '2026-12-18T16:07:29+01:00'
+done_by: Bodo
+resolution: 'bruno-bridge PR #60 (commit 3790450), deployed 2026-12-18'
+commit: 5a5318dbf964e2619f85432c30996cbeaefe31f7
