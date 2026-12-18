@@ -1,0 +1,16 @@
+id: app-printer-view-jumps
+title: App printer view - the long stage name and the stale-slots line must not move the content at 360 px
+kind: task
+severity: info
+status: open
+area: queue-app
+next: 'From the review of bruno-workshop PR 87 (agent Wim): at 360 px a long stage such as "Waiting for the bed
+  temperature" wraps the job card header from 16 to 43 px, and the stages change often while preparing, so everything
+  below jumps by 27 px; the stale-slots line makes the AMS card 48 px taller when it appears or goes. Keep the stage
+  on one line (ellipsis) and reserve the line. Also: the refusal note stays on a card until the next action on that
+  job, even when the job was released from the panel meanwhile.'
+source: agent Wim, 2026-12-18
+refs:
+- '#15'
+created: '2026-12-18'
+repo: bruno-workshop
