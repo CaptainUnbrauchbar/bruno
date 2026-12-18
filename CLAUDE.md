@@ -45,6 +45,6 @@ Ansible playbook in `bridge/deploy/ansible/`. Work packages (the roadmap) are th
 - **Done** after the finishing commit: `todo done <id> --resolution "PR #n" --by <name>`; add what stays open.
 - **Coordinate through the list;** message another session only about a file you both change.
 - **Checks:** while working the targeted checks of the repo you change (its CLAUDE.md); before each commit umbrella `node scripts/check-submodules.mjs` and `node scripts/check-links.mjs` (the pre-commit hook runs them); a submodule the checks of its CLAUDE.md; before the merge: merge `main` in, then the same checks; in the two apps push, pull request and merge only after asking the maintainer. Never bypass the pre-commit hook.
-- **Skills** come from agent-kit (`kit skills`); change and commit them there (`agentkit/skills/<name>`).
+- **Skills** come from agent-kit (`kit skills`); to turn a method useful beyond this project into one (`kit skills new`) or to improve one, follow the guide at `kit skills path --guide`; this project's own skills live in `.claude/skills/` (after a change: `kit skills backup`).
 @~/.agentkit/owner.md
 <!-- agentkit:end -->
