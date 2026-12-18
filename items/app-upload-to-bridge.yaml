@@ -2,7 +2,7 @@ id: app-upload-to-bridge
 title: App - upload a .gcode.3mf into the bridge's queue from the printer section
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: POST /api/jobs of the bridge from the admin's browser, with progress and the bridge's errors
 when: now
@@ -10,6 +10,8 @@ source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete
 refs:
 - '#18'
 created: '2026-12-18'
-claimed_by: Neele
-repo: bruno-workshop
-branch: feat/upload-to-bridge
+branch: main
+done_at: '2026-12-18T19:46:00+01:00'
+done_by: Frieda
+resolution: bruno-workshop PR 75, released as v1.9.0 (2026-12-18)
+commit: 56f027541d68030b854f6320acb4ddfb76d35cac
