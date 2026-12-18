@@ -1,0 +1,19 @@
+id: runner-retry-command-in-progress
+title: The queue runner puts a job back on hold when its start meets another printer command in progress (a slot
+  write)
+kind: finding
+severity: info
+status: open
+area: backend
+evidence: 'Review of bruno-bridge PR #60 (AP-33 step 1): busy() in src/services/printer/control.ts now includes
+  a slot write (up to about 25 s over three commands); a start that meets it gets commandInProgress, and src/services/queue/runner.ts
+  aborts with start_refused, so the job needs a person again. Safe, but likely right when spools are loaded before
+  a print.'
+next: Let the runner retry a start refused with commandInProgress before anything was sent (after the busy command
+  ends, or on its next poke), without uploading twice; keep every plate rule (docs/QUEUE.md). With a test.
+source: review of PR
+refs:
+- '#16'
+- '#23'
+- spool-load-ap33
+created: '2026-12-18'
