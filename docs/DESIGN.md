@@ -17,8 +17,8 @@ like one family with the slicer.
 - **Screens:** [design/screens](design/screens), made with [design/render.mjs](design/render.mjs) (headless Chrome)
   from the canvas copy in [design/canvas](design/canvas): one `.dc.html` file per screen and
   [orca.css](design/canvas/assets/orca.css), the tokens and building blocks in plain CSS. See [Screens](#screens).
-- **Open work:** the to-do items `ui-design-like-orcaslicer` (this decision and its implementation), `ui-redesign-konsole`
-  and `orca-device-tab-page`.
+- **Open work:** the to-do items `ui-redesign-konsole` and `orca-device-tab-page`. Variant A is built in the app (since
+  v1.5.0), the device page and the touch panel (`ui-design-like-orcaslicer`, done).
 
 ## The idea
 
