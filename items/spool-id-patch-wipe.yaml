@@ -42,3 +42,6 @@ refs:
 - bridge-app-access
 - spool-load-ap33
 created: '2026-12-18'
+claimed_by: Finja
+repo: bruno-workshop
+branch: fix/spool-key-merge
