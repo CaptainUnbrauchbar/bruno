@@ -10,6 +10,6 @@ next: Since pwa-no-pinch-zoom the installed app blocks page zoom, so the printer
   or whether fullscreen is enough.
 source: Lotta, 2026-12-18, while building pwa-no-pinch-zoom
 refs:
-- '18'
+- '#18'
 created: '2026-12-18'
 repo: bruno-workshop
