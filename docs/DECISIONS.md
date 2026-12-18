@@ -98,7 +98,7 @@ The inventory becomes a section of the printing queue that only admins can see. 
 [MIGRATION.md](MIGRATION.md). After the merge there are two owners of data:
 
 - **The app** owns requests, users, push subscriptions and the spools (material, colour, remaining weight, NFC
-  UID, filament ID, K profile).
+  UID, filament ID; the K profile is chosen by the bridge, see "Spools at the touch panel").
 - **The bridge** owns machine jobs, the plate state, the AMS assignment and the print history of the machine. It
   keeps a copy of the spools so that scanning and printing work without internet.
 
@@ -362,3 +362,8 @@ The owner decided how spools are set up and loaded (details in
 - **Original Bambu spools:** the reader on the server reads the UIDs of their tags (tried on 2026-12-18), so they
   can be told apart at the reader as well. In the AMS the bridge keys them on the spool ID the AMS reports
   (`tray_uuid`), because a spool has two tags with different UIDs; they are never written.
+- **The K profile is chosen by the bridge, not kept on the spool** (owner, 2026-12-18): the printer keeps its K
+  profiles itself, each with a filament ID and a nozzle. When it sets up a slot the bridge asks the printer for them
+  (`extrusion_cali_get`) and selects the one with the spool's filament ID and the current nozzle; with none or
+  several it leaves the printer's default (`cali_idx` -1). The spool in the app gets no K-profile field, so AP-32
+  stays as released.

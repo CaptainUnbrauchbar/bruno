@@ -71,7 +71,7 @@ Every kind of data has exactly one owner. The other side queries it or holds at 
 | Data | Owner | Note |
 | --- | --- | --- |
 | A friend's request, its history, users, push subscriptions | the app | Unchanged. Model files stay in the app; the bridge fetches a copy to slice one (phase 5). |
-| Spool: material, colour, remaining weight, NFC UID, filament ID, K profile | the app | The bridge keeps a copy so that scanning and printing work without internet. |
+| Spool: material, colour, remaining weight, NFC UID, filament ID | the app | The bridge keeps a copy so that scanning and printing work without internet. |
 | Machine job (one plate of a `.gcode.3mf`), order, plate state | the bridge | Can point to a request; a request can have several jobs. |
 | AMS assignment (slot → spool), print history of the machine, energy per print | the bridge | |
 | OrcaSlicer profiles: machine, process, filament | the owner's OrcaSlicer on the desktop | A git repository on the server keeps them; the bridge slices with a copy and never edits them (phase 5). |
