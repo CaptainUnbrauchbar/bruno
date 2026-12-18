@@ -1,0 +1,16 @@
+id: spool-usage-view
+title: 'App - a usage view per spool: bookings without a request (the owner''s own prints) and unassigned or spool_missing
+  bookings are shown nowhere'
+kind: task
+severity: info
+status: open
+area: queue-app
+next: A list of the bookings on a spool's page and a place for bookings that named no spool or a spool that no longer
+  exists, so that a missing deduction is seen
+when: with app-request-follows-job or after usage-bookings-ap34
+source: review of bruno-workshop PR 77 by agent Vera, 2026-12-18
+refs:
+- '#24'
+- '#25'
+- app-bridge-inbox
+created: '2026-12-18'
