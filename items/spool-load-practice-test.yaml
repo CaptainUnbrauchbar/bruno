@@ -1,0 +1,34 @@
+id: spool-load-practice-test
+title: 'Practical test at the printer - the load window after a scan (AP-33 step 2): scan, push in, automatic slot
+  detection, teaching a Bambu tag'
+kind: task
+severity: info
+status: open
+area: hardware
+next: 'Owner at the printer, in the same session as slots-practice-test, with the bridge release that contains the
+  load window on the server. Note for each step what happened; the agent turns the findings into docs/HARDWARE.md
+  and fixes.
+
+  1. Third-party spool, printer idle and extruder empty: scan its tag, push it into an empty slot within 60 s. The
+  window goes waiting, reading, writing, assigned; the printer''s screen shows material and colour.
+
+  2. The same during a print or with filament loaded: assigned about 3 s after the push, the slot shows unverified.
+
+  3. Unknown original Bambu spool: scan one side and push it in, then the other side with a second such spool: the
+  tag is taught, and teach.verified is true for the side that faces the AMS reader and false for the other.
+
+  4. Push a spool into a slot while the AMS is still reading another slot: does the AMS read the second one?
+
+  5. Two spools pushed in within one second: one report with both (the panel asks which) or two reports (the first
+  wins).
+
+  6. Release a job in the queue while a window has its slot: the start waits and goes through after the window ends.
+
+  7. A swap so fast that no report shows the slot empty is not detected by design: the slot is then chosen by hand.'
+when: after the release that carries the load window is on the server
+source: report of agent Hauke on spool-load-ap33, 2026-12-18 (built against the mock and the recordings only)
+refs:
+- '#23'
+- spool-load-ap33
+- slots-practice-test
+created: '2026-12-18'
