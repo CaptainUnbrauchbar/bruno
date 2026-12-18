@@ -2,7 +2,7 @@ id: release-seen-mapping
 title: Bridge - a release applies only to the filament mapping the person saw, also for a job that was on hold
 kind: task
 severity: warn
-status: open
+status: done
 area: backend
 next: Today the automatic pre-flight re-check rewrites the kept mapping of an on-hold job after a spool swap, and
   a release right afterwards passes without the 409, although the panel or the app may still show the old chips.
@@ -17,6 +17,9 @@ refs:
 - panel-queue-control
 - preflight-colour-hue-matching
 created: '2026-12-18'
-claimed_by: Yara
-repo: bruno-bridge
-branch: feat/release-seen-mapping
+branch: main
+done_at: '2026-12-18T21:13:31+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 81 (merged 2026-12-18 after two reviews by agent Hanno and the hardenings; after v0.4.0;
+  the clients send the value with bruno-bridge PR 94 and bruno-workshop PR 87 - to-do release-seen-clients)
+commit: dcdea14a34da73372046d323eaae95ae58a4c74e
