@@ -3,7 +3,7 @@ title: Touch panel - run the queue from the kiosk (release/start, hold, move, pr
   token gets queue management
 kind: task
 severity: warn
-status: open
+status: done
 area: backend
 next: Bridge - allow the panel kind on release, hold, move, requeue and delete (never upload, G-code or settings),
   then the panel UI for them; docs in the umbrella (scope module 6, section 9, DECISIONS) and in bruno-bridge (QUEUE.md,
@@ -16,6 +16,9 @@ refs:
 - '#18'
 - touch-panel-layout
 created: '2026-12-18'
-claimed_by: Ansgar
-repo: bruno-bridge
-branch: feat/panel-queue-control
+branch: main
+done_at: '2026-12-18T20:08:02+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 68 (merged 2026-12-18 after three review rounds by agent Soenke; the deploy follows
+  while the printer is idle)
+commit: ea0fc7037bffcebbe31ae9ae223ab01ecf8442c7
