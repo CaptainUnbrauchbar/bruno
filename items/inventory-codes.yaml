@@ -1,0 +1,10 @@
+id: inventory-codes
+title: App - uniform inventory codes (T001 parts, F001 filament, O001 locations), never reused, shown everywhere
+kind: task
+severity: info
+status: open
+area: queue-app
+next: build it
+source: owner, 2026-12-19
+created: '2026-12-19'
+repo: bruno-workshop
