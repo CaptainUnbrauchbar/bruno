@@ -1,10 +1,17 @@
 id: device-camera-live-badge-red
-title: Change [live] camera badge in OrcaSlicer Device tab from blue to red
+title: Red [live] on every camera frame - the Device tab page and the app's camera, light red on an opaque chip
 kind: task
 severity: info
 status: open
 area: backend
-next: In the OrcaSlicer Device tab page (`public/device/`), the small `[live]` label in the camera view is currently
-  blue and hard to read; change its colour to red for clear contrast.
-source: owner, 2026-12-18
+next: 'Decided by the owner on 2026-12-18: red on every camera frame, not only in the Device tab. In `public/device/device.css`
+  of bruno-bridge `.cam-state.s-print` takes the light red `#FF7B72` (the rail''s bad tone of docs/DESIGN.md), not
+  the danger red `#B42318` (about 2.8:1 on the chip), and the chip becomes opaque: at 80 % over a bright picture
+  teal and light red both reach only about 4:1 for the 12 px text, opaque about 7:1 (computed, not seen on the owner''s
+  screen). Write the rule into docs/DESIGN.md, "Camera frame". Show the owner a picture before and after, then merge.
+  The app''s camera takes the same rule (camera-in-app-printer-view).'
+source: owner, 2026-12-18; extended to the app's camera by the owner the same day
+refs:
+- AP-15
+- '#11'
 created: '2026-12-18'
