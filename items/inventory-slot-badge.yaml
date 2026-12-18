@@ -2,7 +2,7 @@ id: inventory-slot-badge
 title: App - the inventory shows which AMS slot a spool is in
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: A badge on the list and the detail from the bridge's slots
 when: after the app's spool fixes are released
@@ -10,6 +10,8 @@ source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete
 refs:
 - '#25'
 created: '2026-12-18'
-claimed_by: Finja
-repo: bruno-workshop
-branch: feat/inventory-slot-badge
+branch: main
+done_at: '2026-12-18T20:36:22+01:00'
+done_by: Frieda
+resolution: bruno-workshop PR 81 (merged 2026-12-18; ships with the next app release)
+commit: f6a050acb385de687e2ce68d023c5e51a44131d8
