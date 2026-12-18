@@ -429,6 +429,15 @@ Findings (2026-12-16/17, run 2 of spike B; the recordings are on the server, uns
   worked.
 - **Air purification:** with "purify air at print end" on, the state stays `RUNNING` at 64 % for about 3 min
   (`stg_cur` 66) after the heaters are off, and only then turns `FINISH` at 100 %.
+- **Failure detection in LAN-only mode (2026-12-18, from the 25 recordings; the tests are `docs/DETECTION_TESTS.md`
+  of `bruno-bridge`):** every report carries `xcam` with `spaghetti_detector`, `printing_monitor`, `print_halt`,
+  `first_layer_inspector` and `buildplate_marker_detector` `true`, `halt_print_sensitivity` `"medium"`,
+  `allow_skip_parts` `false`, `xcam.cfg` 8089015 and `xcam_status` `"0"`, unchanged when a print is started over
+  MQTT. Of these, `project_file` sends only `layer_inspect: true` and `timelapse: false`. The camera's own vision works
+  in LAN-only mode (the plate check above). No spaghetti or other camera alarm happened in a recording, so whether the
+  P2S catches one for a print the bridge starts is still open. The HMS catalogue names spaghetti as `hms`
+  0C00-0300-0003-0008/-001B and `print_error` 0300-8003, 0C00-8042 and 0C00-C004, and a loose part as 0500-8099. The
+  P2S has a 2 TOPS neural processor (published specifications).
 
 ## Sources
 
