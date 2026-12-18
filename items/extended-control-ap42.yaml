@@ -1,0 +1,13 @@
+id: extended-control-ap42
+title: AP-42 - temperatures, fans, axes and homing, a free G-code line for the admin, loading and unloading a slot,
+  the airduct mode
+kind: task
+severity: info
+status: open
+area: backend
+next: Every part needs the printer to confirm; builders and mock can come first
+when: after the owner's recording session at the printer
+source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete)
+refs:
+- '#29'
+created: '2026-12-18'
