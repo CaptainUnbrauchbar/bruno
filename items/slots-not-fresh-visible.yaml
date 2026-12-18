@@ -1,0 +1,20 @@
+id: slots-not-fresh-visible
+title: Bridge - say when the slots stay not fresh after a connect, ask the printer again, and give the refusal its
+  own text
+kind: task
+severity: info
+status: open
+area: backend
+next: Since bruno-bridge PR 76 the slot values count as fresh only once this connection's reports have carried every
+  piece. If a piece the merged report holds is never sent again (a printer firmware update while the bridge runs)
+  the slots stay not fresh until the bridge restarts - GET /api/slots and the live message show the old list without
+  a mark, only an action answers 503 with a text about no recent report, and the log speaks only on a refused command.
+  When the slots are still not fresh about 10 s after a connect while reports arrive - warn once with the missing
+  pieces, send pushall again, mark the slot list as not fresh for the panel and the app, and give the 503 its own
+  text in English and German. Until then restart the bridge after a printer firmware update
+when: before the load window is deployed, or right after
+source: review of bruno-bridge PR 76 by agent Tjark, 2026-12-18
+refs:
+- '#23'
+- slots-stale-after-reconnect
+created: '2026-12-18'
