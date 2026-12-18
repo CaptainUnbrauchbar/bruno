@@ -3,7 +3,7 @@ title: Spike B at the printer (AP-01) - write the findings of 2026-12-16 into sp
   and do the steps still open
 kind: task
 severity: info
-status: open
+status: done
 area: hardware
 next: 'State 2026-12-18 (Ilka): the findings of runs 1 and 2 and the plate-detection spike are in docs/HARDWARE.md
   and spikes/README.md (bonzai-backend PR 25 and umbrella PR 70 merged). Settled since: the plate mismatch with
@@ -19,3 +19,10 @@ refs:
 - bonzai-backend PR 25
 - '#70'
 created: '2026-12-17'
+branch: docs/todo-sweep-2026-12-18
+done_at: '2026-12-18T14:42:57+01:00'
+done_by: Klara
+resolution: 'All spike B, plate-detection and AMS slot check findings are recorded in docs/HARDWARE.md and bruno-bridge
+  spikes/README.md (PRs #25, #70, #86, #88); K profile choice settled in PR #99. The two remaining trivia notes
+  (md5 enforcement, screen text during pause/resume/stop) do not block any work'
+commit: e896303099233105b28d62332ecb26fa8a612ee3
