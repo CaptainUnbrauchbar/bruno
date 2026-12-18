@@ -1,0 +1,20 @@
+id: released-job-new-warning
+title: Queue - decide whether a released job whose re-check brings a new warning goes back on hold
+kind: question
+severity: warn
+status: open
+area: backend
+next: 'A released job goes back on hold only when its re-check is blocked or maps the filaments differently (mapping_changed).
+  A spool swapped in the same slot for one of another colour (white for blue, same material) keeps the mapping,
+  adds a color_mismatch warning, and the job stays released and starts. release-seen-mapping refuses such a release
+  while the job is on hold, but not after it was released. Proposal: a re-check of a released job that passes with
+  the same mapping and a warning outside its released preflight_fingerprint (compareSeen new_warning) goes back
+  on hold with a new hold reason (e.g. new_warning); needs machine.ts, its tests and docs/QUEUE.md together, and
+  the texts in the panel and the app. Also then: samePrintMapping (src/services/preflight/mapping.ts) can delegate
+  to printMappingKey so that both rules share one function.'
+when: with the next queue step; owner decides if the hold is wanted
+source: Yara, release-seen-mapping, 2026-12-18
+refs:
+- '#15'
+- release-seen-mapping
+created: '2026-12-18'
