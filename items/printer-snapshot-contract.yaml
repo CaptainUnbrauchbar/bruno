@@ -12,7 +12,7 @@ refs:
 - '#8'
 - AP-14
 created: '2026-12-16'
-repo: bonzai-backend
+repo: bruno-bridge
 branch: feat/printer-snapshot
 done_at: '2026-12-16T14:07:55+01:00'
 done_by: Henrik
