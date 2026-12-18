@@ -1,0 +1,21 @@
+id: kiosk-backlight-not-dark
+title: Kiosk - after the standby limit (1 h) the display is not fully dark; the backlight must be off to stop ageing
+kind: finding
+severity: warn
+status: open
+area: hardware
+evidence: 'Owner, 2026-12-18: after about an hour (also with the printer connected) the backlight does not go off.
+  The display-idle log says "display off (wlr-randr, standby limit of 3600s reached)" at 19:52:35, so the daemon
+  ran the off sequence: setvcp 10 0 (errors swallowed), wlr-randr --output HDMI-A-1 --off, setvcp D6 4 (errors swallowed).
+  ddcutil (root) sees the Waveshare (Model RTK, MCCS 2.2) on /dev/i2c-1 with features 10, 60, CA, D6; in standby
+  it reads brightness 10 and D6 = On.'
+next: 'Test with the owner watching the display, each for about 20 s, to find which sequence leaves it fully dark:
+  (A) the current one; (B) brightness 0 + D6 = 5 (power off) without cutting HDMI; (C) output off, wait 3 s for
+  the scaler to settle, then brightness 0 and D6 = 4 or 5 again; (D) the scaler''s own no-signal sleep alone, waiting
+  60 s. Then make the off sequence log every DDC failure (no silent catch), re-send D6 after the scaler settles,
+  and read D6 back once to log whether the display took it. kiosk role, files/display-idle.mjs.'
+source: owner, 2026-12-18
+refs:
+- '#45'
+created: '2026-12-18'
+repo: bruno-bridge
