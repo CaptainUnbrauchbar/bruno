@@ -1,0 +1,16 @@
+id: printer-special-stages-in-app
+title: Test special printer stages (e.g. air purification at print end) and display them accurately in the app
+kind: task
+severity: info
+status: open
+area: backend
+next: Review and test special P2S print stages (`stg_cur`, e.g. 66 = air purification at print end, where `gcode_state`
+  stays `RUNNING` at ~64 % for ~3 min after heaters turn off; see docs/HARDWARE.md) as well as other non-obvious
+  stages during preparing, printing, filament change, cooling, homing and finishing. Expose stage info (or refined
+  state/stage field) in `bruno-bridge`'s `PrinterSnapshot` and display them clearly in EN/DE in `bruno-workshop`
+  (and on the panel/device page if helpful).
+source: owner, 2026-12-18
+refs:
+- '#7'
+- '#10'
+created: '2026-12-18'
