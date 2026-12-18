@@ -12,7 +12,7 @@ refs:
 - '#10'
 - AP-14
 created: '2026-12-16'
-repo: printing-queue-app
+repo: bruno-workshop
 branch: feat/bridge-connection
 done_at: '2026-12-16T14:16:27+01:00'
 done_by: Frieda
