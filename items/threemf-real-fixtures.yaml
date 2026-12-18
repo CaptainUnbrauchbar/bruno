@@ -1,0 +1,12 @@
+id: threemf-real-fixtures
+title: Parser tests with real, scrubbed OrcaSlicer exports
+kind: task
+severity: info
+status: open
+area: backend
+next: Needs two or three exports the owner agrees to keep in the repository (names and thumbnails scrubbed)
+when: when the owner provides files
+source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete)
+refs:
+- '#12'
+created: '2026-12-18'
