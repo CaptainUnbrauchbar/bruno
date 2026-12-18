@@ -11,7 +11,7 @@ refs:
 - '#16'
 - AP-24
 created: '2026-12-17'
-repo: bonzai-backend
+repo: bruno-bridge
 branch: review/print-control
 done_at: '2026-12-17T18:10:06+01:00'
 done_by: Ilka
