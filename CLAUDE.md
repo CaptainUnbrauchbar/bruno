@@ -5,7 +5,7 @@ runtime code. Submodules, each with its own `CLAUDE.md` that applies there and t
 `bridge/` (repo `bruno-bridge`, bridge on the home server at the printer) and `workshop/` (repo `bruno-workshop`, the
 PWA on Cloudflare: print requests, workshop inventory for admins).
 
-> **Status (2026-12-18):** v0.3.2 – the bridge v0.3.2 and the app v1.7.1 are live; phases 1 (read) and 2 (print)
+> **Status (2026-12-18):** v0.3.2 – the bridge v0.3.2 and the app v1.7.3 are live; phases 1 (read) and 2 (print)
 > are in, phase 3 (filament) has begun. Versions: tags `v0.x.y` with GitHub releases here and in `bruno-bridge`
 > (the minor number follows the phase); a release here pins both submodules at their released tags.
 
