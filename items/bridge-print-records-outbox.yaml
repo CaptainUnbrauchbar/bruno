@@ -3,7 +3,7 @@ title: Bridge - print records and the outbox to the app (delivered exactly once,
   the fake app
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: Migrations, services/history, services/outbox, GET /api/history; the wiring of real events is bridge-events-progress-wiring
 when: now
@@ -11,6 +11,8 @@ source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete
 refs:
 - '#19'
 created: '2026-12-18'
-claimed_by: Levke
-repo: bruno-bridge
-branch: feat/print-records-outbox
+branch: main
+done_at: '2026-12-18T19:06:20+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 71 (merged 2026-12-18; the deploy follows while the printer is idle)
+commit: 1ad1e65e38f8fb6c08f9c2838a26b8c261f81fd9
