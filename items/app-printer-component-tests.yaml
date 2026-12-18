@@ -1,0 +1,16 @@
+id: app-printer-component-tests
+title: App - component tests for the printer controls, the upload sheet and the camera view; today only their pure
+  logic is tested
+kind: task
+severity: info
+status: open
+area: queue-app
+next: PrinterControls, BridgeUploadSheet, PrinterCamera and the player subclass have no tests; the review's browser
+  runs stood in for them. Tests for the states a person can reach - the stop sheet with a print that ends under
+  it, the upload's phases with a late answer, the camera's retry and final states
+when: when one of these components is changed next
+source: review of bruno-workshop PRs 74 to 76 by agent Wim, 2026-12-18
+refs:
+- '#42'
+- '#21'
+created: '2026-12-18'
