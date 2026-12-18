@@ -1,0 +1,12 @@
+id: ams-drying-ap46
+title: 'AP-46 - AMS drying: a recording of start and stop, then state, commands, mock and the app''s UI'
+kind: task
+severity: info
+status: open
+area: backend
+next: The snapshot has humidity and temperature but no drying state
+when: after the owner's recording session at the printer
+source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete)
+refs:
+- '#41'
+created: '2026-12-18'
