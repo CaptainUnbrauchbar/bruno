@@ -361,13 +361,14 @@ AP-03 (spike), AP-25, AP-06 (spike), AP-37.
   test 2026-12-17: one entry per spool, an empty slot skipped, duplicates accepted by the owner), and its script part
   upgrades the filament presets per slot (not yet tested). The list follows when the button is pressed and, for the
   script part, when the printer preset is selected, a new project starts and the AMS changes. A filament type in the
-  inventory carries the name of the OrcaSlicer filament preset for third-party spools. **Pending the spike AP-06**; if
-  that fails, a helper writes the selection into `OrcaSlicer.conf` before OrcaSlicer starts. The pre-flight (AP-23)
-  stays the safety net.
-- **A page of the bridge in OrcaSlicer's Device tab** (to-do `orca-device-tab-page`): the print host's "Device UI"
-  field turns the Device tab into a web view of that URL (seen 2026-12-17). The top-level page load carries no API
-  key; OrcaSlicer adds the preset's key only to the requests the page itself makes, as the header `X-API-Key`. The
-  AMS sync keeps working with "Device UI" set.
+  inventory carries the name of the OrcaSlicer filament preset for third-party spools (`inventory-orca-preset-name`,
+  `bridge-orca-preset-per-slot`). Spike AP-06 passed the native AMS sync test on 2026-12-17 (remaining user-preset
+  upgrade checks belong to AP-37); the `OrcaSlicer.conf` helper stays as fallback. The pre-flight (AP-23) stays the
+  safety net.
+- **A page of the bridge in OrcaSlicer's Device tab** (`GET /device`, `orca-device-tab-page` done 2026-12-18): the
+  print host's "Device UI" field turns the Device tab into a web view of that URL (live in OrcaSlicer; follow-up
+  `device-camera-live-badge-red`). The top-level page load carries no API key; OrcaSlicer adds the preset's key only
+  to the requests the page itself makes, as the header `X-API-Key`. The AMS sync keeps working with "Device UI" set.
 
 ### Module 5: Camera and push notifications
 

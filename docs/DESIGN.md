@@ -17,8 +17,10 @@ like one family with the slicer.
 - **Screens:** [design/screens](design/screens), made with [design/render.mjs](design/render.mjs) (headless Chrome)
   from the canvas copy in [design/canvas](design/canvas): one `.dc.html` file per screen and
   [orca.css](design/canvas/assets/orca.css), the tokens and building blocks in plain CSS. See [Screens](#screens).
-- **Open work:** the to-do items `ui-redesign-konsole` and `orca-device-tab-page`. Variant A is built in the app (since
-  v1.5.0), the device page and the touch panel (`ui-design-like-orcaslicer`, done).
+- **State (2026-12-18):** variant A is built in the app (since v1.5.0), the device page (live in OrcaSlicer's Device
+  tab; `orca-device-tab-page` done, follow-up `device-camera-live-badge-red`) and the touch panel
+  (`touch-panel-layout` done; next `panel-spool-dialogs`). `ui-design-like-orcaslicer`, `ui-redesign-konsole` and
+  `ui-werkbank-bridge-screens` are closed.
 
 ## The idea
 
@@ -349,8 +351,8 @@ screens are the "Konsole" layouts in the new look. Their details follow this doc
 
 ## Implementation
 
-The app and the bridge still show "Konsole" until the follow-up pull requests are merged; this document is the
-specification for them.
+Variant A is live in the app (`bruno-workshop`, since v1.5.0), the device page (`bruno-bridge` PR #34) and the touch
+panel (`bruno-bridge` PRs #44–#52). This document remains the specification for every new screen.
 
 - **App** (`bruno-workshop`): the tokens live in its stylesheet (`src/client/index.css`) as CSS variables for
   both modes: new values in `:root` and `.dark`, radius tokens 4/6/8 instead of 0, `--font-sans` Inter with
