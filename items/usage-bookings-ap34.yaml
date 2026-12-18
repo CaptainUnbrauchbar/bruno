@@ -2,7 +2,7 @@ id: usage-bookings-ap34
 title: AP-34 - usage per spool after a print (proportional after a cancel), booked in the app exactly once
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: Grams per filament times the printed share, per spool through the slots kept at the start; a slot without
   a spool gives a hint
@@ -11,6 +11,9 @@ source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete
 refs:
 - '#24'
 created: '2026-12-18'
-claimed_by: Levke
-repo: bruno-bridge
-branch: feat/usage-bookings
+branch: main
+done_at: '2026-12-18T21:53:57+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 92 (merged 2026-12-18 after the review by agent Gerrit and its fixes; migration 0013;
+  APP_SEND_BOOKINGS off until the owner decides manual-deduction-vs-bridge-booking; after v0.4.0)
+commit: f2a6b69b63bee7db1e8d36b5d570eed22e3b4927
