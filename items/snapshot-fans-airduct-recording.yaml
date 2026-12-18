@@ -1,0 +1,15 @@
+id: snapshot-fans-airduct-recording
+title: Recording at the printer - the air duct's cooling mode and the fans the snapshot cannot read yet
+kind: task
+severity: info
+status: open
+area: hardware
+next: Record a print with the air duct switched to cooling (modeCur 0) and the fans changed by hand on the screen;
+  then decide the parts 48 and 160 and the packed device.fan
+when: at the owner's next recording session
+source: snapshot-completion (agent Jorid, 2026-12-18) - the recordings show only modeCur 1 and the parts 16 and
+  32
+refs:
+- '#7'
+created: '2026-12-18'
+repo: bruno-bridge
