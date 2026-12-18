@@ -94,8 +94,8 @@ is the next section.
 
 ### Camera for friends outside the VPN
 
-The requirements and the way are set; nothing of it is built or tried (to-dos `camera-out-stream-spike`,
-`camera-for-friends`, `camera-phone-stream-720p`).
+The requirements and the way are set; nothing of it is built. Tried so far: the encoder for the 720p stream
+(to-dos `camera-out-stream-spike`, `camera-for-friends`, `camera-phone-stream-720p`).
 
 Set by the owner on 2026-12-18:
 
@@ -163,13 +163,14 @@ The 720p stream for the phone layout needs re-encoding on the server, which sect
 
 - go2rtc starts the re-encoding when the first viewer of the 720p stream comes and ends it with the last one.
   Nothing runs while nobody watches on a phone.
-- It uses the hardware encoder of the server's graphics, not the processor. If that encoder cannot be used
-  ([HARDWARE.md](HARDWARE.md#server), "Video encoding"), the phone layout keeps the 1080p stream.
+- It uses the hardware encoder of the server's graphics, not the processor. Tried on 2026-12-18
+  ([HARDWARE.md](HARDWARE.md#server), "Video encoding"): it works with Debian's free driver and adds about 0.2 W
+  to the processor's draw, where encoding in software adds about 1.2 W and takes more than one core.
 - The 1080p stream stays untouched.
 
-Open: the frame rate of the 720p stream. The owner estimated about 23 frames a second. The camera sends 30, and a
-rate that does not divide 30 drops frames unevenly, which shows as judder. So it is 30 (every frame, an estimated
-1.1 Mbit/s) or 15 (every second frame, an estimated 0.7 Mbit/s); recommended: 30.
+The 720p stream has 30 frames a second at about 1.1 Mbit/s, decided by the owner on 2026-12-18. The owner first
+estimated 23; the camera sends 30, and a rate that does not divide 30 drops frames unevenly, which shows as
+judder.
 
 Sources: [Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel),
 [the measurement of Funnel](https://github.com/ericmasiello/skills/issues/107),
