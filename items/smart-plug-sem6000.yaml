@@ -16,3 +16,6 @@ source: the owner, 2026-12-17; roadmap issue
 refs:
 - '#39'
 created: '2026-12-17'
+claimed_by: Malte
+repo: bruno-bridge
+branch: feat/smart-plug
