@@ -5,8 +5,10 @@ severity: info
 status: waiting
 area: backend
 next: 'Take the preset name from the spool''s filament type in the app (inventory-orca-preset-name) and add it as
-  slicer_preset per slot to GET /api/printer; filament_id is already in GET /api/printer and the slicer token already
-  has read access (bruno-bridge PR #34).'
+  slicer_preset (string, nullable, optional, no new schema_version) on every tray and on external_spool of GET /api/printer,
+  next to filament_id; null for an empty position or no preset name. The plug-in''s expectation is written down
+  in orca-plugin/README.md, section ''slicer_preset'' (bruno-bridge, feat/orca-plugin). filament_id is already in
+  GET /api/printer and the slicer token already has read access (bruno-bridge PR #34).'
 when: spool-load-ap33 (AP-33) and inventory-orca-preset-name are done and work on AP-37 starts
 source: the owner's decision of 2026-12-16 (docs/DECISIONS.md, OrcaSlicer without Bambu's network plug-in)
 refs:
