@@ -5,15 +5,17 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'Set by the owner on 2026-12-18: the phone layout of the app shows a smooth 720p stream, the desktop layout
-  and OrcaSlicer''s Device tab keep the camera''s 1080p stream (docs/DECISIONS.md, "Camera for friends outside the
-  VPN"). First on the server, with the owner''s OK for the packages: install `vainfo`, `intel-media-va-driver` and
-  `ffmpeg` (Debian main), see with `vainfo` whether H.264 encoding is offered, encode the stream to 720p for some
-  minutes and note the load and the power in docs/HARDWARE.md. If it works: a second go2rtc stream in the role `go2rtc`
-  (ffmpeg source with the hardware encoder, started by its first viewer; the account of go2rtc into the group `render`),
-  and the bridge''s camera relay lets the viewer choose between the two streams by a fixed name, never by a go2rtc
-  source. If it does not: the phone layout keeps the 1080p stream. To confirm with the owner: 30 frames a second
-  (recommended, the camera sends 30; an estimated 1.1 Mbit/s) or 15; the owner''s 23 would drop frames unevenly.'
+next: 'Set by the owner on 2026-12-18: the phone layout of the app shows a 720p stream at 30 frames a second and
+  about 1.1 Mbit/s, the desktop layout and OrcaSlicer''s Device tab keep the camera''s 1080p stream (docs/DECISIONS.md,
+  "Camera for friends outside the VPN"). The encoder is checked (docs/HARDWARE.md, Server, "Video encoding"): the
+  graphics encodes H.264 with Debian''s free driver, about 0.2 W more for the processor and 8 % of one core. `vainfo`,
+  `intel-media-va-driver` and `ffmpeg` are installed on the server by hand: the role `go2rtc` has to take them over.
+  To build in bruno-bridge: in the role `go2rtc` the three packages, the account of go2rtc in the group `render`,
+  and a second stream that go2rtc re-encodes itself with the hardware encoder, started by its first viewer (its
+  `ffmpeg:` source; check that it really uses the graphics and never falls back to software). In the camera relay
+  a choice between the two streams by a fixed name, never by a go2rtc source. Then on the server: an hour of the
+  720p stream for the heat in the fanless case, and the delay the encoder adds, into docs/HARDWARE.md. The app chooses
+  by its layout (camera-in-app-printer-view).'
 source: owner, 2026-12-18
 refs:
 - AP-15
