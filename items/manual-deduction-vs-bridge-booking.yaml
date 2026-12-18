@@ -1,0 +1,20 @@
+id: manual-deduction-vs-bridge-booking
+title: App - the manual filament deduction in the done dialog and a booking of the bridge for the same print would
+  deduct twice
+kind: task
+severity: warn
+status: open
+area: queue-app
+next: 'Reproduced: the admin marks a request done by hand with 23 g (deduct is on by default), the bridge''s booking
+  of the same print arrives later, 46 g are gone for a 23 g print and the request shows 23 g. The scope says only
+  the bridge deducts. The owner decides the form: take the manual deduction out of the done dialog for 3D requests
+  once the bridge books, or keep a booking for a print that was deducted by hand without deducting again. A condition
+  for the step in which the bridge sends bookings'
+when: before usage-bookings-ap34 goes live (the owner's decision)
+source: review of bruno-workshop PR 77 by agent Vera, 2026-12-18
+refs:
+- '#24'
+- '#19'
+- app-bridge-inbox
+- usage-bookings-ap34
+created: '2026-12-18'
