@@ -11,3 +11,6 @@ source: review of bruno-workshop PR 70 by agent Finja, 2026-12-18
 refs:
 - spool-id-patch-wipe
 created: '2026-12-18'
+claimed_by: Finja
+repo: bruno-workshop
+branch: fix/inventory-stale-weight
