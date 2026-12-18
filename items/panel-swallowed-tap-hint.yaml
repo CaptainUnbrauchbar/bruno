@@ -1,0 +1,17 @@
+id: panel-swallowed-tap-hint
+title: Touch panel - show when a tap was swallowed after the view changed by itself; today nothing happens and the
+  display seems stuck
+kind: task
+severity: info
+status: open
+area: backend
+next: The panel swallows taps for 400 ms after the layout under the finger changed, also when a live update changed
+  it. A deliberate tap in that moment has no effect and no feedback (the shield is transparent); the next tap works.
+  A short hint or a visible pulse, without a new place to mis-tap. A visible change - show the owner the variants
+  first
+when: after the touch-panel release
+source: re-check of bruno-bridge PR 68 by agent Soenke, 2026-12-18
+refs:
+- '#40'
+- panel-queue-control
+created: '2026-12-18'
