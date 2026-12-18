@@ -1,0 +1,16 @@
+id: queue-prints-at-the-printer
+title: 'Confirm at the printer: prints through the queue (released in the app and at the panel), a print started
+  at the printer''s screen, a bridge restart before the plate confirmation'
+kind: task
+severity: info
+status: open
+area: hardware
+next: Closes AP-21, AP-22, AP-24 and the phase 2 criteria; a print through the queue ran on 2026-12-18 (job 9),
+  write the findings into the bridge's plan
+when: owner at the printer
+source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete)
+refs:
+- '#13'
+- '#14'
+- '#16'
+created: '2026-12-18'
