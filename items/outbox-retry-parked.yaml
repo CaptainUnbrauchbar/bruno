@@ -15,3 +15,6 @@ refs:
 - bridge-print-records-outbox
 - usage-bookings-ap34
 created: '2026-12-18'
+claimed_by: Levke
+repo: bruno-bridge
+branch: feat/outbox-retry-parked
