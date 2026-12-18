@@ -13,6 +13,6 @@ next: 'Implement MQTT command builders, report-confirmed control methods and RES
   `in_use: true`. Wire panel buttons into `/panel` slot details only after the parallel NFC panel work lands.'
 source: owner, 2026-12-18
 refs:
-- '#42'
-- '#45'
+- '#29'
+- '#40'
 created: '2026-12-18'
