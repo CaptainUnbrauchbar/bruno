@@ -5,15 +5,13 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'The owner asked on 2026-12-17 to put the plug on the list. First the spike of AP-44 (bruno-bridge docs/DEVELOPMENT_PLAN.md,
-  phase 4 and B9): from the server (Bluetooth 5.2, bluez 5.82, controller found, the plug not tried - docs/HARDWARE.md)
-  find the plug, sign in with its PIN, read state, power and energy, switch it only while the printer is off or
-  idle and cold. Decide B9 (our own client over BlueZ''s D-Bus interface or the MIT Python library sem6000 as a
-  helper service; protocol reference Heckie75/voltcraft-sem-6000, MIT; sem6000-mqtt is GPL - read only; B8 is already
-  decided as nfc-pcsc in PR #48). Then in steps: reading the plug in the bridge (state, power, energy, reachable
-  since), switching from the app with the rule "never off while printing or hot" (docs/DECISIONS.md, "Smart plug"),
-  energy and cost per print (B13: price per kWh, kept with each record), later switching on at "Print now" (AP-62).
-  Needs the owner at the printer for the first switching test; the plug''s PIN stays on the server, never in a repository.'
+next: 'Owner, 2026-12-18: the plug is controlled by an existing MQTT bridge on the server (Home Assistant uses the
+  plug too; the plug takes one Bluetooth connection at a time) - bruno never connects to it over Bluetooth. The
+  bridge becomes an MQTT client of the server''s local broker (port 1883): subscribe sem6000/printer/state (retained,
+  every 10 s and after each switch: state, power_w, voltage_v, current_a, freq_hz), sem6000/printer/energy (retained,
+  every 60 s: today_kwh), sem6000/printer/availability and sem6000/bridge/status (retained, online/offline); switch
+  by publishing ON or OFF to sem6000/printer/set (not retained). Then switching and energy per print (AP-44, AP-62).
+  Contract in docs/DECISIONS.md of the umbrella.'
 source: the owner, 2026-12-17; roadmap issue
 refs:
 - '#39'
