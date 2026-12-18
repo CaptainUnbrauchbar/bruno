@@ -3,7 +3,7 @@ title: App - the four tables of the bridge's intake (events, jobs, bookings, pro
   and the export
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: Add bridge_events, bridge_jobs, bridge_bookings and bridge_progress to the backup and its restore, with a
   test
@@ -14,6 +14,9 @@ refs:
 - '#24'
 - app-bridge-inbox
 created: '2026-12-18'
-claimed_by: Keno
-repo: bruno-workshop
-branch: feat/request-follows-job
+branch: main
+done_at: '2026-12-18T22:03:32+01:00'
+done_by: Frieda
+resolution: 'bruno-workshop PR 85 (merged 2026-12-18: the bridge''s records are in the export and the backup, restorable
+  through POST /api/admin/bridge-records/import; ships with v1.10.0)'
+commit: 3d4f88686454fdce66dd38d9f06bf6e0150b68a0
