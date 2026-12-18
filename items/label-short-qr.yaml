@@ -2,11 +2,14 @@ id: label-short-qr
 title: App - short QR code for the small 25.4 x 10 mm labels (app scanner only)
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: build it
 source: owner, 2026-12-18
 created: '2026-12-18'
-claimed_by: Wiebke
-repo: bruno-workshop
-branch: feat/label-short-qr
+branch: main
+done_at: '2026-12-18T23:31:17+01:00'
+done_by: Frieda
+resolution: 'bruno-workshop PR 95 (merged 2026-12-18; built by agent Wiebke, reviewed by agent Frieda; the owner''s
+  decision: short code for the app''s scanner on the 25.4 x 10 format only)'
+commit: 44e4906ca2dcaeb26b73442b4a92e2da0f564c6b
