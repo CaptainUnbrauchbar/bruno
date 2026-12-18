@@ -1,0 +1,12 @@
+id: app-mapping-and-link-dialog
+title: App - mapping dialog with a slot chosen by hand, print options, and linking a job to a request
+kind: task
+severity: info
+status: open
+area: queue-app
+next: UI for bridge-job-edit-api
+when: after bridge-job-edit-api
+source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete)
+refs:
+- '#18'
+created: '2026-12-18'
