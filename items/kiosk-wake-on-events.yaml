@@ -2,7 +2,7 @@ id: kiosk-wake-on-events
 title: Kiosk - the display wakes on a finished, failed or paused print and on an NFC scan, not only on a touch
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: display-idle.mjs of the kiosk role and its pure logic with tests
 when: now
@@ -10,6 +10,9 @@ source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete
 refs:
 - '#40'
 created: '2026-12-18'
-claimed_by: Pia
-repo: bruno-bridge
-branch: feat/kiosk-wake-on-events
+branch: main
+done_at: '2026-12-18T22:00:31+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 72 (merged 2026-12-18 after the review by agent Soenke and its fixes; brought up to
+  date by agent Rieke; needs the owner's test at the real display after the next deploy; night quiet is his question)
+commit: 75947eb144169c251c430aaf47fe83a85922824a
