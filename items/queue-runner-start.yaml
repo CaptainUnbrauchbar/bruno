@@ -20,7 +20,7 @@ refs:
 - '#17'
 - '#13'
 created: '2026-12-17'
-repo: bonzai-backend
+repo: bruno-bridge
 branch: feat/queue-runner
 done_at: '2026-12-17T19:03:42+01:00'
 done_by: Ilka
