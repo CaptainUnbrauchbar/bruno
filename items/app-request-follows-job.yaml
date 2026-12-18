@@ -2,7 +2,7 @@ id: app-request-follows-job
 title: 'App - a request follows its machine job: status, live progress for its owner'
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: UI on the request pages from the inbox data
 when: after app-bridge-inbox
@@ -11,6 +11,9 @@ refs:
 - '#19'
 - '#42'
 created: '2026-12-18'
-claimed_by: Keno
-repo: bruno-workshop
-branch: feat/request-follows-job
+branch: main
+done_at: '2026-12-18T22:03:29+01:00'
+done_by: Frieda
+resolution: bruno-workshop PR 85 (merged 2026-12-18 after the review by agent Wim and its fixes by agent Neele;
+  ships with v1.10.0)
+commit: 3d4f88686454fdce66dd38d9f06bf6e0150b68a0
