@@ -1,0 +1,18 @@
+id: ams-slot-check-and-reread
+title: Trigger AMS slot feed check (ams_select_slot) and manual RFID re-read (ams_get_rfid) from the bridge
+kind: task
+severity: info
+status: open
+area: backend
+next: 'Implement MQTT command builders, report-confirmed control methods and REST routes (admin + panel) for the
+  two P2S + AMS 2 Pro commands confirmed live on 2026-12-18 (see docs/HARDWARE.md): (1) `ams_select_slot` (active
+  feeder/hall-sensor sanity check & visual slot wiggle, confirming `ams.tray_hall_out_bits` bit `1 << slot` and
+  `tray.state` 27 → 11, works even while extruder is loaded); (2) `ams_get_rfid` (manual RFID & fill-level re-read,
+  gated on idle printer and empty extruder `snow === 65535`). Also fix `src/services/printer/model.ts` so transient
+  `snow = slot_id` during an RFID scan (`tray_reading_bits` / `tray.state` in {1, 5, 21, 27}) is not reported as
+  `in_use: true`. Wire panel buttons into `/panel` slot details only after the parallel NFC panel work lands.'
+source: owner, 2026-12-18
+refs:
+- '#42'
+- '#45'
+created: '2026-12-18'
