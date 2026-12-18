@@ -2,7 +2,7 @@ id: plate-confirm-and-start
 title: Confirm the plate clear and start a chosen job in one step in the app
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: 'Owner wish 2026-12-17: in the "plate is clear" sheet pick a queued job whose pre-flight passed (or only confirm
   the plate). The app releases the job first; a refusal shows the blockers and leaves the plate unconfirmed; then
@@ -12,6 +12,8 @@ source: owner, 2026-12-17
 refs:
 - '#18'
 created: '2026-12-17'
-claimed_by: Arne
-repo: bruno-workshop
-branch: feat/plate-confirm-and-start
+branch: main
+done_at: '2026-12-18T16:53:35+01:00'
+done_by: Kalle
+resolution: 'bruno-workshop PR #67, released as v1.8.0 (reviewed and merged by Kalle)'
+commit: 619d2b446b3330e793f7e0a66712bba5877567d0
