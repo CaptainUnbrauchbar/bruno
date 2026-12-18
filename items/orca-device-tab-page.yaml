@@ -16,6 +16,3 @@ refs:
 - '#17'
 - orca-plugin-printer-agent-spike
 created: '2026-12-17'
-claimed_by: Jonas
-repo: bonzai-backend
-branch: feat/orca-device-page
