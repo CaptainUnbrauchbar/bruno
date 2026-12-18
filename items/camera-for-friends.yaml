@@ -1,0 +1,24 @@
+id: camera-for-friends
+title: Camera for friends - live video in the app for users with the camera permission while a request of their
+  own prints
+kind: task
+severity: info
+status: waiting
+area: backend
+next: 'Build what docs/DECISIONS.md sets ("Camera for friends outside the VPN"), in small steps; split this item
+  when the work starts. In the app: the camera permission per user, set by an admin; the Durable Object that takes
+  the bridge''s stream and passes it to viewers after checking the session, the permission and a request of the
+  user in the status printing; the friend''s view with the player of camera-in-app-printer-view. In the bridge:
+  the outgoing WebSocket to the app, sending video only while someone watches. The size follows the layout (camera-phone-stream-720p).
+  Until AP-27 is built an admin sets the status printing by hand; with AP-27 the camera opens and closes with the
+  print.'
+when: camera-out-stream-spike is done and says the way works
+source: the owner's requirements and decision of 2026-12-18 (docs/DECISIONS.md, E3)
+refs:
+- AP-15
+- AP-27
+- AP-47
+- '#11'
+- '#19'
+- '#42'
+created: '2026-12-18'
