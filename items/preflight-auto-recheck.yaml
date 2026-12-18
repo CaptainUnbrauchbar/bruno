@@ -16,3 +16,6 @@ refs:
 - '#14'
 - '#18'
 created: '2026-12-17'
+claimed_by: Felix
+repo: bruno-bridge
+branch: feat/preflight-auto-recheck
