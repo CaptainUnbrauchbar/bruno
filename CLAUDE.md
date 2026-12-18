@@ -5,7 +5,7 @@ runtime code. Submodules, each with its own `CLAUDE.md` that applies there and t
 `bonzai-backend/` (bridge on the home server at the printer) and `printing-queue-app/` (the PWA on Cloudflare: print
 requests, workshop inventory for admins).
 
-> **Status (2026-12-18):** v0.3.0 – the bridge v0.3.0 and the app v1.7.1 are live; phases 1 (read) and 2 (print)
+> **Status (2026-12-18):** v0.3.1 – the bridge v0.3.1 and the app v1.7.1 are live; phases 1 (read) and 2 (print)
 > are in, phase 3 (filament) has begun. Versions: tags `v0.x.y` with GitHub releases here and in `bonzai-backend`
 > (the minor number follows the phase); a release here pins both submodules at their released tags.
 
