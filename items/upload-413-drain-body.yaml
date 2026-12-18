@@ -1,0 +1,16 @@
+id: upload-413-drain-body
+title: Bridge - POST /api/jobs answers 413 before reading the body, so a browser still sending a too-large file
+  sees a network error instead of the 413
+kind: task
+severity: info
+status: open
+area: backend
+next: 'src/routes/jobs.ts, the bodyLimit error handler: read and discard the body (or close cleanly) before answering
+  413; Chrome even retried the upload three times. The app refuses files over 256 MiB before sending since bruno-workshop
+  PR 75, so only other clients are affected'
+when: with the next change to the job routes
+source: report of agent Neele on app-upload-to-bridge, 2026-12-18
+refs:
+- '#18'
+- app-upload-to-bridge
+created: '2026-12-18'
