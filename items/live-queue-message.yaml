@@ -1,0 +1,17 @@
+id: live-queue-message
+title: Bridge - a queue message on the live WebSocket, so that the touch panel and the kiosk's idle helper stop
+  polling GET /api/queue
+kind: task
+severity: info
+status: open
+area: backend
+next: src/shared/live.ts and src/services/printer/live.ts send the queue's changes (admin and panel only); the panel
+  and display-idle.mjs follow it and keep the poll as the fallback. Until then the helper asks every 15 s while
+  the printer is on and the panel every 10 s, each request one line in the bridge's log
+when: after the touch-panel release and the wake-on-events change are merged
+source: report of agent Pia on kiosk-wake-on-events, 2026-12-18
+refs:
+- '#40'
+- kiosk-wake-on-events
+- panel-queue-control
+created: '2026-12-18'
