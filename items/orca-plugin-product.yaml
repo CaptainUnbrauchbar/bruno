@@ -2,7 +2,7 @@ id: orca-plugin-product
 title: AP-37 - the OrcaSlicer plug-in as a product with tests and an install guide
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: From spikes/orca-plugin; with inventory-orca-preset-name and bridge-orca-preset-per-slot; where it lives is
   the owner's decision
@@ -11,6 +11,9 @@ source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete
 refs:
 - '#65'
 created: '2026-12-18'
-claimed_by: Jorid
-repo: bruno-bridge
-branch: feat/orca-plugin
+branch: main
+done_at: '2026-12-18T20:26:37+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 78 (merged 2026-12-18 after two reviews by agent Gerrit; nothing of it has run inside
+  OrcaSlicer yet - the owner's checklist is orca-plugin/README.md)
+commit: 8e436a4806058ddffdf62c05b2e17930d41d7fd8
