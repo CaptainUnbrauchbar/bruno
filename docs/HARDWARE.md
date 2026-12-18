@@ -201,7 +201,8 @@ AP-02.
 
 Open questions:
 
-- Which library the bridge uses (`pyscard` or `nfc-pcsc`): both work, the choice belongs to AP-30.
+- Whether the `tray_uuid` of a Bambu spool is the same on both of its tags: the AMS reads only one of them (a
+  spool fits one way), so the bridge does not depend on it.
 
 Findings (2026-12-16, on the server; the details and the Windows pre-run are in the spike C notes of
 `bonzai-backend`, `spikes/README.md`):
@@ -218,6 +219,21 @@ Findings (2026-12-16, on the server; the details and the Windows pre-run are in 
 - Both libraries work: Python with `python3-pyscard` 2.2.2 from Debian (readers, UID, reading the record written
   on Windows) and Node 24 with `nfc-pcsc` (readers, UID, writing and reading); a record written with Node read
   back correctly with Python. `nfc-pcsc` builds after `apt install build-essential python3 libpcsclite-dev`.
+  The bridge uses `nfc-pcsc` (AP-30, bonzai-backend PR 48).
+
+Findings (2026-12-18, original Bambu spools at the reader, `openspool.py watch` of spike C, with a recording of the
+printer's reports alongside):
+
+- **The tags of a Bambu spool are readable:** ATR `3B 8F 80 01 80 4F 0C A0 00 00 03 06 03 00 01 00 00 00 00 6A`
+  (MIFARE Classic 1K), UID 4 bytes through the usual GET DATA command. Only the UID was read; the protected sectors
+  were not touched.
+- **Two tags per spool**, one in each side of the hub, with different UIDs.
+- **The UID matches the AMS:** one side of the PETG spool in slot 4 gave the UID whose 4 bytes the AMS reports as
+  `tag_uid` (followed by `00000100`). Pulled, scanned and pushed back in, the AMS read the same tag again;
+  `tray_uuid` stayed the same, `remain` went from -1 to the fill level after about 20 s. A spool cannot be turned
+  round in a slot (the filament would not feed), so the AMS always reads the same one of its tags.
+- A connect sometimes failed with "card is unpowered" (`0x80100067`), more often while two PC/SC clients watched
+  the reader at once; the next placement read the tag.
 
 ## Smart plug
 
