@@ -11,3 +11,6 @@ refs:
 - '#39'
 - '#9'
 created: '2026-12-18'
+claimed_by: Okko
+repo: bruno-bridge
+branch: feat/ansible-bluetooth
