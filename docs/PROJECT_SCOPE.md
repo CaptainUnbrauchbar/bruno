@@ -376,6 +376,9 @@ AP-15, AP-40 (channel: AP-27).
 
 - **Camera:** go2rtc passes the stream through into the app's printer view, over the VPN; it ends when the view
   closes.
+- **Camera for friends** (set by the owner on 2026-12-18): a user with the camera permission sees live video
+  while a request of their own prints, without the VPN. How the video reaches them is open:
+  [DECISIONS.md](DECISIONS.md#camera-for-friends-outside-the-vpn).
 - **Push:** the bridge reports events, the app sends Web Push with the keys and subscriptions it already has; the
   bridge builds no push of its own. Events: print finished (with the request to clear the plate), pause or
   filament change, HMS error. Recipients: the admin, for "finished" also the owner of the request. Texts in the

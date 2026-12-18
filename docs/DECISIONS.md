@@ -90,7 +90,81 @@ home internet is down. The same Tailscale clients point to it. Because Headscale
 Tailscale Serve, the bridge then needs a domain of its own and a Let's Encrypt certificate by DNS challenge (for
 example through Cloudflare DNS), and there is no Funnel. Effort: about one to one and a half days, as an Ansible
 role; afterwards the updates and backups of the VPS are the owner's. Camera sharing with users outside the tailnet
-is an open question of its own (to-do `camera-sharing-without-vpn`).
+is the next section.
+
+### Camera for friends outside the VPN
+
+The requirements are set, the way is open (to-do `camera-sharing-without-vpn`).
+
+Set by the owner on 2026-12-18:
+
+- **Who:** a user who is not an admin sees the camera when an admin gave that user the camera permission (a
+  setting per user in the app) and a request of their own is printing. Both must hold, and the picture ends when
+  the print ends. Admins keep the camera in the printer view over the VPN (AP-15).
+- **What:** live video, not still images. The camera's stream is compressed already (H.264, 1080p, about
+  1.8 Mbit/s, [HARDWARE.md](HARDWARE.md#printer)).
+- **"Printing" comes from the bridge:** the requests are to follow their jobs by themselves (AP-27), so that the
+  camera opens and closes with the print. Until AP-27 is built an admin sets the status of a request by hand.
+
+This changes one sentence of the feature target below for these users: the camera no longer stays behind the VPN
+for everyone.
+
+Weighed on 2026-12-18, nothing tried or measured. Terms and prices were read on that day.
+
+| | Tailscale Funnel | Cloudflare Tunnel | The bridge sends the stream out to the app |
+|---|---|---|---|
+| Listener at home that the internet reaches | Yes, for the camera only | Yes | None |
+| Key on a friend's device | A ticket signed by the app | A ticket signed by the app | None, the sign-in of the app |
+| Cost | None | None | None inside the free limits |
+| Limit | A bandwidth limit that is not published; Funnel is a beta | Video is not allowed on the free plan | 100,000 requests and 13,000 GB-s a day |
+| Upload at home | 1.8 Mbit/s per viewer | 1.8 Mbit/s per viewer | 1.8 Mbit/s once |
+| Depends on | Tailscale | Cloudflare | Cloudflare, where the app runs |
+| Effort (estimate) | 3 to 4 days | – | 5 to 7 days, about 2 of them the channel of AP-27 |
+
+- **Tailscale Funnel.** Funnel publishes a port of the server (443, 8443 or 10000 only, TLS only) at its `ts.net`
+  name. It would lead to a listener of the bridge that serves the camera and nothing else. Funnel carries no UDP,
+  so the video comes as MSE through the bridge, not as WebRTC. TLS ends on the server: Tailscale's relays cannot
+  read the video. The bridge does not know the users of the app, so the app has to hand a friend a key: a ticket
+  it signs, valid for seconds and for one connection, which the bridge checks without calling the app. A ticket
+  that lasts would still open the camera after the permission is gone. Against it: it is the first way from the
+  internet into the server, it breaks the rule above (Funnel is never the only way to a function) and the rule that
+  friends never reach the bridge, and the bandwidth limit is unknown. One measurement by a third party gives about
+  7 Mbit/s, which is three viewers at most.
+- **Cloudflare Tunnel.** Ruled out: Cloudflare's page on delivering video says that the public hostnames of a
+  tunnel fall under the video restriction on the Free, Pro and Business plans. The account that hosts the app
+  would be at risk.
+- **The bridge sends the stream out to the app.** The bridge opens a WebSocket to a Durable Object of the app and
+  sends go2rtc's MSE video (fMP4) while someone watches; the Durable Object passes it to the viewers. The app
+  checks its own session, the permission and the printing request, so no key of the bridge reaches a friend and
+  the server gets no listener. It keeps the rules of E3: the connection starts at the bridge, friends never reach
+  it. The channel is the one AP-27 and AP-47 need. Limits of the Workers Free plan: 100,000 requests and
+  13,000 GB-s a day for Durable Objects, only those with SQLite storage; 20 incoming WebSocket messages count as
+  one request, outgoing ones are free; over a limit the calls fail, there is no bill. With four bundled messages a
+  second one hour of video is 720 requests and about 461 GB-s, so a whole day stays below both limits. Open: the
+  terms of the Developer Platform have no clause on video, and they do not say that relaying a live stream is
+  fine either. The volume is small, about 0.8 GB per viewer and hour. If Cloudflare objects, the same channel can
+  carry the WebRTC signalling instead, with Cloudflare Realtime as the relay (1,000 GB a month free, then $0.05
+  per GB). Cloudflare handles the video unencrypted inside the app, as it does every other data of the app.
+- **Still images pushed to the app** were the first idea of this question. Set aside: the owner wants video.
+
+For both ways with video an iPhone needs Safari 17 or newer (`ManagedMediaSource`, as the header of go2rtc's
+player says).
+
+Recommended: the bridge sends the stream out to the app. Before E3 changes, half a day with the simulated camera
+to measure the delay and what it uses at Cloudflare. Not decided: before this comparison the owner leaned to
+Funnel.
+
+Open besides the way: whether friends get the camera's stream as it is. A smaller one (lower resolution or bit
+rate) needs re-encoding on the server, which section 4 of
+[PROJECT_SCOPE.md](PROJECT_SCOPE.md#4-binding-hardware-and-protocol-constraints-must-read) rules out today
+(item 6).
+
+Sources: [Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel),
+[the measurement of Funnel](https://github.com/ericmasiello/skills/issues/107),
+[Delivering videos with Cloudflare](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/delivering-videos-with-cloudflare/),
+[the terms of the Developer Platform](https://www.cloudflare.com/service-specific-terms-developer-platform/),
+[Durable Objects pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/),
+[Cloudflare Realtime pricing](https://developers.cloudflare.com/realtime/pricing/).
 
 ## E4 – one app, and who owns which data
 
@@ -182,7 +256,9 @@ The comparison, feature by feature, is in the development plan of the backend
 
 On the live progress: friends still never reach the bridge. The bridge sends a small snapshot of the running job
 to the app, the app keeps the latest one for the linked request and shows it to its owner. The camera, the
-controls and the AMS stay in the admin's printer view behind the VPN.
+controls and the AMS stay in the admin's printer view behind the VPN. Changed for the camera on 2026-12-18: a
+friend with the camera permission sees it while a request of their own prints
+([E3](#camera-for-friends-outside-the-vpn)).
 
 On the plate: the bridge cannot read which plate lies on the bed. The P2S checks the plate itself when a print
 starts, with its chamber camera and a marker on the newer plates, and warns on a mismatch; its reports are not
