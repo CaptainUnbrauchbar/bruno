@@ -183,7 +183,7 @@ Findings (tried on 2026-12-17 on the server, Debian 13, with `cage` 0.2.0 and Ch
   filled only a quarter of the screen.
 - **Hotplug:** after the display was briefly disconnected (2026-12-18), `cage` recreated the output at scale 1.
   The role's idle helper now checks the output scale every 15 s and on every wake and restores it.
-- **Dimming and switching off** (the role's idle helper, `bonzai-kiosk-idle`): dimmed over DDC/CI after 30 s
+- **Dimming and switching off** (the role's idle helper, `bruno-kiosk-idle`): dimmed over DDC/CI after 30 s
   without a touch; after another 60 s a standby image at about 10 % brightness while the printer is reachable, or the
   output switched off (`wlr-randr`) while it is not; after 1 h of standby the display is switched off as well. A
   touch wakes it. DDC/CI's own power-off (VCP `0xD6`) alone did not hold: the display woke after about a second

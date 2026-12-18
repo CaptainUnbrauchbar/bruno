@@ -286,16 +286,16 @@ section 10 publishes the bridge there with Tailscale Serve.
 
 *Tried on the server on 2026-12-17* (also in a Debian 13 container). The journal showed "Printer connected" at attempt 1 and `/api/printer` answered with the live state of the printer.
 
-The role `bridge` installs the bridge as the systemd service `bonzai-bridge`, running as the account `bonzai` and
+The role `bridge` installs the bridge as the systemd service `bruno-bridge`, running as the account `bruno` and
 listening on `127.0.0.1:8787` only. On its first run it creates the configuration file
-`/etc/bonzai-bridge/bridge.env` with three random tokens and `MOCK_HARDWARE=true`, so the bridge starts with a
+`/etc/bruno-bridge/bridge.env` with three random tokens and `MOCK_HARDWARE=true`, so the bridge starts with a
 simulated printer. It never overwrites the file afterwards.
 
 1. **Enter the printer's values** – the address, the serial number and the access code from section 2 and the
    fixed address from section 7 – and the app's origin:
 
    ```bash
-   sudo nano /etc/bonzai-bridge/bridge.env
+   sudo nano /etc/bruno-bridge/bridge.env
    ```
 
    Set `MOCK_HARDWARE=false`, `PRINTER_HOST=<printer-address>` (the IP address, not a name), `PRINTER_SERIAL=…`,
@@ -305,18 +305,18 @@ simulated printer. It never overwrites the file afterwards.
 2. **Restart and check:**
 
    ```bash
-   sudo systemctl restart bonzai-bridge
-   systemctl status bonzai-bridge
-   journalctl -u bonzai-bridge -n 20
+   sudo systemctl restart bruno-bridge
+   systemctl status bruno-bridge
+   journalctl -u bruno-bridge -n 20
    ```
 
    The journal shows `"msg":"Listening"`. A wrong or missing value stops the start with a message that names the
    variable; systemd tries again every minute until the file is fixed.
 3. **The tokens** for the app (admin), the touch panel and OrcaSlicer are in the same file:
-   `sudo grep _TOKEN= /etc/bonzai-bridge/bridge.env`. A quick test on the server:
+   `sudo grep _TOKEN= /etc/bruno-bridge/bridge.env`. A quick test on the server:
 
    ```bash
-   curl -s -H "Authorization: Bearer $(sudo sed -n 's/^ADMIN_TOKEN=//p' /etc/bonzai-bridge/bridge.env)" http://127.0.0.1:8787/api/health
+   curl -s -H "Authorization: Bearer $(sudo sed -n 's/^ADMIN_TOKEN=//p' /etc/bruno-bridge/bridge.env)" http://127.0.0.1:8787/api/health
    ```
 
    answers `{"status":"ok",…}`.
@@ -373,11 +373,11 @@ check (`bruno-bridge`, `docs/ARCHITECTURE.md`, "Camera relay").
 
 *Tried on the server on 2026-12-17:* a backup started by hand wrote `bridge-<time>.sqlite.gz` into `/var/backups/bonzai-bridge`. *Not yet tried:* restoring a backup.
 
-The role `backup` copies the bridge's database every night at about 03:30 into `/var/backups/bonzai-bridge` and
+The role `backup` copies the bridge's database every night at about 03:30 into `/var/backups/bruno-bridge` and
 keeps the last 14 copies. If the server was off at that time, the copy is made at the next start.
 
-- Make one now and look at it: `sudo systemctl start bonzai-bridge-backup`, then
-  `journalctl -u bonzai-bridge-backup -n 5` and `sudo ls /var/backups/bonzai-bridge`.
+- Make one now and look at it: `sudo systemctl start bruno-bridge-backup`, then
+  `journalctl -u bruno-bridge-backup -n 5` and `sudo ls /var/backups/bruno-bridge`.
 - Restore: the steps are in `deploy/ansible/README.md` of `bruno-bridge`, role `backup`.
 
 **The copies stay on the server.** If its disk fails, they are gone with it. A copy to another place (a USB disk, a
