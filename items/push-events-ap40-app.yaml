@@ -10,3 +10,6 @@ source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete
 refs:
 - '#27'
 created: '2026-12-18'
+claimed_by: Finja
+repo: bruno-workshop
+branch: feat/push-events
