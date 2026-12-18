@@ -2,7 +2,7 @@ id: touch-panel-layout
 title: Touch panel layout for the 8 inch display (AP-45)
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'State 2026-12-18 (edited by Ilka): PRs #44, #45, #46 merged and deployed; follow-ups by Ilka on the owner''s
   request: #49 (scale guard after an HDMI hotplug, display off after 1 h of standby, the role''s own standby image)
@@ -15,3 +15,10 @@ refs:
 - bonzai-backend PR 44
 - bonzai-backend PR 45
 created: '2026-12-17'
+branch: docs/todo-sweep-2026-12-18
+done_at: '2026-12-18T14:42:54+01:00'
+done_by: Klara
+resolution: 'bruno-bridge PRs #44, #45, #46, #49 and #52 deployed and confirmed on the Waveshare 8DP-CAPLCD display
+  (2026-12-18). Remaining AP-45 additions are tracked separately (panel-spool-dialogs, smart-plug-sem6000 / AP-44,
+  issue #40)'
+commit: e896303099233105b28d62332ecb26fa8a612ee3
