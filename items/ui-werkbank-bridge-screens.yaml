@@ -3,7 +3,7 @@ title: 'Design "Werkbank" for the screens that need the bridge: printer view, ca
   and the touch panel'
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: 'State 2026-12-18 (Ilka): built in the OrcaSlicer look that replaced Werkbank/Konsole for these screens -
   the printer view live with AMS (app v1.5.0), the bridge queue and plate clearance (app v1.6.0), the touch panel
@@ -12,3 +12,10 @@ next: 'State 2026-12-18 (Ilka): built in the OrcaSlicer look that replaced Werkb
 when: the bridge offers printer state, camera and AMS to the app
 source: owner, conversation of 2026-12-15 (follow-up of ui-redesign-werkbank)
 created: '2026-12-15'
+branch: docs/todo-sweep-2026-12-18
+done_at: '2026-12-18T14:42:51+01:00'
+done_by: Klara
+resolution: 'Superseded by the OrcaSlicer look (app-design-orca, docs/DESIGN.md). Printer view/AMS (bruno-workshop
+  v1.5.0), bridge queue/plate clearance (v1.6.0) and touch panel (bruno-bridge PRs #44-#52) are built; remaining
+  screens are tracked on their own (panel-spool-dialogs, #11 AP-15, #25 AP-35)'
+commit: e896303099233105b28d62332ecb26fa8a612ee3
