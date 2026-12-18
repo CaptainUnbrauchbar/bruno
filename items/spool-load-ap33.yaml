@@ -1,7 +1,6 @@
 id: spool-load-ap33
-title:
-  AP-33 step 2 - the 60 s window after a scan of a known tag: the spool goes into the slot it is pushed into (assigned
-    after the AMS read, Bambu spools by tray_uuid, teaching their tag UID)
+title: AP-33 step 2 - the 60 s window after a scan of a known tag, so the spool goes into the slot it is pushed
+  into (assigned after the AMS read, Bambu spools by tray_uuid, teaching their tag UID)
 kind: task
 severity: info
 status: open
