@@ -123,7 +123,7 @@ Findings (2026-12-16, Debian 13.8, kernel 6.12):
 - **Network: Wi-Fi, not a cable** (the owner's choice). At the final place next to the router: 5 GHz (5200 MHz),
   Wi-Fi 6, link 490 Mbit/s, signal −36 dBm. 5 GHz keeps the 2.4 GHz band free for Bluetooth (the smart plug).
 - **Slicing** with OrcaSlicer's command line on the N150: times and memory in the spike D notes of
-  `bonzai-backend` (`spikes/README.md`).
+  `bruno-bridge` (`spikes/README.md`).
 
 ## Touch display
 
@@ -190,7 +190,7 @@ Findings (tried on 2026-12-17 on the server, Debian 13, with `cage` 0.2.0 and Ch
   while HDMI stayed active. The standby image is part of the role.
 - **Chromium offered to translate** the German page: a managed policy (`TranslateEnabled` false) and
   `--disable-features=Translate,TranslateUI` switch it off.
-- **Setup:** first by hand, then as the Ansible role `kiosk` (`bonzai-backend`, `deploy/ansible/README.md`): the
+- **Setup:** first by hand, then as the Ansible role `kiosk` (`bruno-bridge`, `deploy/ansible/README.md`): the
   panel token stays in a loopback proxy, the page never holds it.
 - **The panel's own page** (`/panel`, AP-45) runs on the display since 2026-12-17; what it still lacks is in issue
   #40.
@@ -215,7 +215,7 @@ Open questions:
   spool fits one way), so the bridge does not depend on it.
 
 Findings (2026-12-16, on the server; the details and the Windows pre-run are in the spike C notes of
-`bonzai-backend`, `spikes/README.md`):
+`bruno-bridge`, `spikes/README.md`):
 
 - `lsusb`: `072f:2303` "ACR1552". pcscd uses `ifd-acsccid.bundle` – the only driver the Ansible role `nfc`
   installs. No kernel NFC module is loaded; nothing takes the reader before pcscd.
@@ -289,7 +289,7 @@ Modes, ports and the tested firmware: [PROJECT_SCOPE.md, section
 2](SETUP.md#2-printer).
 
 Findings (2026-12-16, spike B on the server, Debian 13 and Node 24; the findings list is in `spikes/README.md` of
-`bonzai-backend`):
+`bruno-bridge`):
 
 - **Settings:** LAN Only, developer mode and LAN Only Liveview are on. The access code did not change when LAN Only
   was switched on.

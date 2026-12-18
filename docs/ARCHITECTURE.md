@@ -10,14 +10,14 @@ and its address redirects to the app ([MIGRATION.md](MIGRATION.md)).
 
 | Repo | Role | Runs on | Visibility |
 | --- | --- | --- | --- |
-| `bye-bye-bambu` (this folder) | Umbrella: includes the others as submodules, holds everything shared | – | private |
-| `bonzai-backend` | Bridge to the printer | Home server (MINIX Z150-0dB) at the printer | private |
-| `printing-queue-app` | The app: print requests, inventory (admins), printer view (admins) | Cloudflare Worker | public |
+| `bruno` (this folder) | Umbrella: includes the others as submodules, holds everything shared | – | private |
+| `bruno-bridge` (`bridge/`) | Bridge to the printer | Home server (MINIX Z150-0dB) at the printer | private |
+| `bruno-workshop` (`workshop/`) | The app: print requests, inventory (admins), printer view (admins) | Cloudflare Worker | public |
 | `inventory-app` | *Retired:* only a redirect to the app | Cloudflare Worker | archived, no longer a submodule |
 
 ## What belongs where
 
-### `bye-bye-bambu` – shared, no runtime code
+### `bruno` – shared, no runtime code
 
 - Scope, architecture, decisions, migration plan, open-source overview (`docs/`)
 - Hardware setup: the guide [SETUP.md](SETUP.md) (printer settings, server, router, VPN, the bridge), the hardware facts
@@ -26,7 +26,7 @@ and its address redirects to the app ([MIGRATION.md](MIGRATION.md)).
 - Rules for work across repo boundaries (`CLAUDE.md`)
 - Later: a script that starts everything locally
 
-### `bonzai-backend` – everything that touches the printer or other hardware
+### `bruno-bridge` – everything that touches the printer or other hardware
 
 - `PrinterService`: MQTT connection, state model, control commands, FTPS upload; mock fed with recorded messages
 - `QueueService`: machine queue, state machine, plate clearance
@@ -48,7 +48,7 @@ the touch display are attached to it. One host, one process setup. Hardware acce
 mocks, so development and tests work without the hardware. The bridge and go2rtc run as plain systemd services,
 without containers ([DECISIONS.md](DECISIONS.md)).
 
-### `printing-queue-app` – the app
+### `bruno-workshop` – the app
 
 Three sections with one login:
 
@@ -91,14 +91,14 @@ request as done without a deduction of its own and only shows grams and cost.
                           Internet
    ┌───────────────────────────┴───────────────────────────┐
    │  Cloudflare                                           │
-   │  [printing-queue-app]   requests · inventory · printer view
+   │  [bruno-workshop]   requests · inventory · printer view
    └────▲──────────────────────────────────────────────────┘
         │ (3) events, request status, usage per spool;
         │     fetch spools and model files – HTTPS + API token, always started by the bridge
         │
    ┌────┴───────────────────────────────┐         home network
    │  Home server, at the printer       │
-   │  [bonzai-backend]  [go2rtc]        │◄──(1) HTTPS + token over the VPN──  admin's browser
+   │  [bruno-bridge]  [go2rtc]          │◄──(1) HTTPS + token over the VPN──  admin's browser
    │  [Tailscale Serve]                 │        (REST, WebSocket, camera)       (PWA from Cloudflare)
    │  [cage + Chromium] → touch display │◄──(2) HTTP in the LAN──  OrcaSlicer (upload)
    │  NFC reader (USB) · Bluetooth      │
@@ -125,17 +125,17 @@ No router configuration is needed beyond fixed addresses (DHCP reservations) for
 ## Working folder
 
 ```text
-bye-bye-bambu/            main repo
+bruno/                    main repo
 ├─ README.md  CLAUDE.md  LICENSE
 ├─ docs/                  PROJECT_SCOPE.md, DECISIONS.md, MIGRATION.md, SCOPE_REVIEW.md, ARCHITECTURE.md,
 │                         OPEN_SOURCE.md, SETUP.md, HARDWARE.md, DESIGN.md (screens in design/)
 ├─ server/                preseed.cfg (answers for the Debian installer), README.md
 ├─ scripts/               checks (run locally; the CI workflow is switched off while the repo is private)
-├─ bonzai-backend/        submodule
-└─ printing-queue-app/    submodule
+├─ bridge/                submodule (bruno-bridge)
+└─ workshop/              submodule (bruno-workshop)
 ```
 
 Every submodule stays a repo of its own with its own releases. The main repo only records which commits belong
-together. Versions: this repo and `bonzai-backend` are tagged `v0.x.y` with a GitHub release each, the minor number
+together. Versions: this repo and `bruno-bridge` are tagged `v0.x.y` with a GitHub release each, the minor number
 following the phase; a release here pins both submodules at released tags. The app keeps its own line, `v1.x.y`. Until version 1.1.0 the printing queue included `inventory-app` as a nested submodule of its own; the
 merge removed it, so there are no nested submodules any more.

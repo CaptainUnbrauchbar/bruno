@@ -2,15 +2,15 @@
 version: 2
 updates:
   # Moves the submodule pins to the newest commit of the branch named in .gitmodules.
-  # bonzai-backend is left out: Dependabot cannot read a private repo of a personal account, and every run would
-  # be reported as failed. Its pin is moved by hand (`git submodule update --remote bonzai-backend`). Remove the
-  # ignore entry once bonzai-backend is public.
+  # bridge (bruno-bridge) is left out: Dependabot cannot read a private repo of a personal account, and every run
+  # would be reported as failed. Its pin is moved by hand (`git submodule update --remote bridge`). Remove the
+  # ignore entry once bruno-bridge is public.
   - package-ecosystem: gitsubmodule
     directory: /
     schedule:
       interval: weekly
     ignore:
-      - dependency-name: bonzai-backend
+      - dependency-name: bridge
     commit-message:
       prefix: 'chore(submodules)'
 

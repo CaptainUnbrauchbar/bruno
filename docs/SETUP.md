@@ -188,38 +188,38 @@ lines), the real run without failures, a second run with `changed=0`. The roles 
 `tailscale_serve`, `backup` and `go2rtc` were *tried on the server on 2026-12-17*: the whole playbook in check
 mode `failed=0`, then run by tag, then twice more with `changed=0`.
 
-Everything after the installation is done by the Ansible playbook in the `bonzai-backend` repository, in
+Everything after the installation is done by the Ansible playbook in the `bruno-bridge` repository, in
 `deploy/ansible/`. It runs on the server itself: the development machine runs Windows, which cannot be an Ansible
 control node. `git` and `ansible-core` are already installed by the answer file.
 
 ```bash
-cd ~/bonzai-backend/deploy/ansible
+cd ~/bruno-bridge/deploy/ansible
 ansible-playbook site.yml --check --diff   # look first, change nothing
 ansible-playbook site.yml                  # all roles
 ansible-playbook site.yml --tags base,nfc  # only the roles named
 ```
 
 - **Getting the repository onto the server.** The repository address is in the table "Parts" of the
-  [README](../README.md#parts). While `bonzai-backend` is private, cloning needs a GitHub account with access to
+  [README](../README.md#parts). While `bruno-bridge` is private, cloning needs a GitHub account with access to
   it, and the server gets no GitHub credentials. Bring the repository over as a git bundle instead. On the
   development machine, in a clone of this repository:
 
   ```bash
-  git -C bonzai-backend fetch origin
-  git -C bonzai-backend bundle create bb.bundle origin/main
-  scp bonzai-backend/bb.bundle <user>@<server-address>:/tmp/
+  git -C bridge fetch origin
+  git -C bridge bundle create bb.bundle origin/main
+  scp bridge/bb.bundle <user>@<server-address>:/tmp/
   ```
 
   On the server, the first time:
 
   ```bash
-  git init -b main ~/bonzai-backend
-  git -C ~/bonzai-backend fetch --update-head-ok /tmp/bb.bundle refs/remotes/origin/main:refs/heads/main
-  git -C ~/bonzai-backend reset --hard main
+  git init -b main ~/bruno-bridge
+  git -C ~/bruno-bridge fetch --update-head-ok /tmp/bb.bundle refs/remotes/origin/main:refs/heads/main
+  git -C ~/bruno-bridge reset --hard main
   ```
 
   **For every update** the same: a new bundle, then on the server only the `fetch` and the `reset`, then the
-  playbook. The bridge is built from this checkout (decision B11 in `bonzai-backend`): the version installed is
+  playbook. The bridge is built from this checkout (decision B11 in `bruno-bridge`): the version installed is
   the commit the checkout stands on, unless `-e bridge_version=<commit or tag>` names another.
 - If the playbook needs root rights and does not ask for the password itself, add `-K`
   (`--ask-become-pass`): Ansible then asks for the `sudo` password of `<user>`.
@@ -323,7 +323,7 @@ simulated printer. It never overwrites the file afterwards.
 4. **The app's spools** (optional, for the NFC spool flow): the bridge reads and creates spools in the app with an
    admin API token of the app. Create the token in the app, then run `sudo bash set-app-access.sh` in
    `deploy/ansible/` on the server; it asks for the app's address and the token and never shows the token. Steps
-   and check: `deploy/ansible/README.md` of `bonzai-backend`, "Connect the bridge to the app". Tried on 2026-12-18:
+   and check: `deploy/ansible/README.md` of `bruno-bridge`, "Connect the bridge to the app". Tried on 2026-12-18:
    the first sync read the spools.
 
 The bridge comes back by itself after a power cut (the service is enabled), and so do Tailscale Serve, the camera
@@ -367,7 +367,7 @@ first. The printer needs "LAN Only Liveview" (section 2).
 
 go2rtc's own web page and API (port 1984) have no password, so they listen on the server itself only; never open
 that port to the network. The app reaches the camera only through the bridge's relay route, with the bridge's token
-check (`bonzai-backend`, `docs/ARCHITECTURE.md`, "Camera relay").
+check (`bruno-bridge`, `docs/ARCHITECTURE.md`, "Camera relay").
 
 ## 12. Backup
 
@@ -378,7 +378,7 @@ keeps the last 14 copies. If the server was off at that time, the copy is made a
 
 - Make one now and look at it: `sudo systemctl start bonzai-bridge-backup`, then
   `journalctl -u bonzai-bridge-backup -n 5` and `sudo ls /var/backups/bonzai-bridge`.
-- Restore: the steps are in `deploy/ansible/README.md` of `bonzai-backend`, role `backup`.
+- Restore: the steps are in `deploy/ansible/README.md` of `bruno-bridge`, role `backup`.
 
 **The copies stay on the server.** If its disk fails, they are gone with it. A copy to another place (a USB disk, a
 second machine) is not set up yet.

@@ -1,4 +1,4 @@
-# bye-bye-bambu
+# bruno
 
 Your own cloud-free control for a Bambu Lab Printer with AMS: print queue, live status, camera and filament management
 over NFC – without Bambu Cloud and without the Bambu phone app (currently being developed for P2S and AMS 2 Pro, different printers planned).
@@ -16,16 +16,16 @@ submodules and holds everything that concerns more than one of them.
 
 | Folder | Repo | Role |
 | --- | --- | --- |
-| [`bonzai-backend/`](https://github.com/CaptainUnbrauchbar/bonzai-backend) | Backend | Bridge on the home server at the printer: MQTT/FTPS to the printer, NFC reader, smart plug, touch panel, API for the app |
-| [`printing-queue-app/`](https://github.com/CaptainUnbrauchbar/printing-queue-app) | Frontend | The app: print requests from API, admins, friends. For admins access to workshop inventory with filament spools, parts, and the printer view with the bridge's queue |
+| `bridge/` | [`bruno-bridge`](https://github.com/CaptainUnbrauchbar/bruno-bridge) | Bridge on the home server at the printer: MQTT/FTPS to the printer, NFC reader, smart plug, touch panel, API for the app |
+| `workshop/` | [`bruno-workshop`](https://github.com/CaptainUnbrauchbar/bruno-workshop) | The app: print requests from API, admins, friends. For admins access to workshop inventory with filament spools, parts, and the printer view with the bridge's queue |
 
 What belongs in which repo and who owns which data: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Clone
 
 ```bash
-git clone https://github.com/CaptainUnbrauchbar/bye-bye-bambu.git
-cd bye-bye-bambu
+git clone https://github.com/CaptainUnbrauchbar/bruno.git
+cd bruno
 git submodule update --init
 ```
 
@@ -36,14 +36,14 @@ subfolder. The main repo only records which commits belong together:
 
 ```bash
 git submodule update --remote          # move both to the newest commit of their main
-git add bonzai-backend printing-queue-app
+git add bridge workshop
 git commit -m "chore: update submodules"
 ```
 
 Dependabot opens the same kind of update as a pull request once a week for the public app. The pin of the private
-`bonzai-backend` is moved by hand.
+`bruno-bridge` is moved by hand.
 
-**Versions:** this repo and `bonzai-backend` are tagged `v0.x.y`, each tag with a GitHub release; the minor number
+**Versions:** this repo and `bruno-bridge` are tagged `v0.x.y`, each tag with a GitHub release; the minor number
 follows the phase (`v0.3.0`: phase 3 has begun). A release here pins both submodules at released tags. The app keeps
 its own line (`v1.x.y`).
 
@@ -75,7 +75,7 @@ node scripts/check-links.mjs           # relative links in the Markdown files re
 - [server/README.md](server/README.md) – installing Debian on the server with the answer file
   [server/preseed.cfg](server/preseed.cfg)
 - [Project board](https://github.com/users/CaptainUnbrauchbar/projects/1) and
-  [issues](https://github.com/CaptainUnbrauchbar/bye-bye-bambu/issues) – the work packages, grouped into
+  [issues](https://github.com/CaptainUnbrauchbar/bruno/issues) – the work packages, grouped into
   milestones by phase
 
 ## License
