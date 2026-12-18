@@ -19,6 +19,13 @@ evidence: 'Review of printing-queue-app PR #58 (2026-12-18): PATCH /api/admin/in
 
   an app edit between its read and write is lost the other way round (documented in PR 50).
 
+  Review of bonzai-backend PR #50: the bridge link reads the item and PATCHes all its attributes back about a second
+
+  later; an adjust or weigh in that window is undone, because the PATCH carries the old bruttogewicht_g and the
+  app
+
+  recalculates the quantity from it. The same fix (merge semantics or If-Match) covers it.
+
   '
 next: 'Decide before the panel links tags for real (spool-load-ap33 / panel-spool-dialogs): merge semantics for
   the spool
