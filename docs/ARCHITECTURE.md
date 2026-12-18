@@ -61,8 +61,9 @@ Three sections with one login:
   objects; power switch and energy. From phase 5 the slicing view: "Print now" on a request with an STL slices it
   on the server, also from a phone.
 
-Also: an endpoint for events from the bridge (request status and Web Push, which already exists), and settings
-for the address and token of the bridge. Every screen is bilingual (English and German).
+Also: the intake for the bridge's reports – job events, usage bookings and live progress, with a token kind of
+its own for the bridge ([BRIDGE_APP_CHANNEL.md](BRIDGE_APP_CHANNEL.md)); Web Push, which already exists; and
+settings for the address and token of the bridge. Every screen is bilingual (English and German).
 
 ## Data ownership
 
@@ -115,7 +116,9 @@ request as done without a deduction of its own and only shows grams and cost.
    never starts by itself.
 3. **Status and inventory:** the bridge reports events and books usage in the app, and fetches the spools from
    it – from phase 5 also the model files it slices. The connection always starts at the bridge; nothing is open
-   from outside. Without internet the bookings wait in the bridge.
+   from outside. Without internet the bookings wait in the bridge. The contract of this channel – calls, ids,
+   what each event does to a request, limits, the bridge's token – is
+   [BRIDGE_APP_CHANNEL.md](BRIDGE_APP_CHANNEL.md).
 
 On the server itself, the kiosk shows the panel page that the bridge serves over loopback; the NFC reader is on
 USB and the smart plug is reached over Bluetooth LE.
@@ -128,7 +131,8 @@ No router configuration is needed beyond fixed addresses (DHCP reservations) for
 bruno/                    main repo
 ├─ README.md  CLAUDE.md  LICENSE
 ├─ docs/                  PROJECT_SCOPE.md, DECISIONS.md, MIGRATION.md, SCOPE_REVIEW.md, ARCHITECTURE.md,
-│                         OPEN_SOURCE.md, SETUP.md, HARDWARE.md, DESIGN.md (screens in design/)
+│                         BRIDGE_APP_CHANNEL.md, OPEN_SOURCE.md, SETUP.md, HARDWARE.md, DESIGN.md (screens
+│                         in design/)
 ├─ server/                preseed.cfg (answers for the Debian installer), README.md
 ├─ scripts/               checks (run locally; the CI workflow is switched off while the repo is private)
 ├─ bridge/                submodule (bruno-bridge)

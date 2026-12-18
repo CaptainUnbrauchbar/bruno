@@ -141,7 +141,9 @@ Weighed on 2026-12-18, nothing tried or measured. Terms and prices were read on 
   sends go2rtc's MSE video (fMP4) while someone watches; the Durable Object passes it to the viewers. The app
   checks its own session, the permission and the printing request, so no key of the bridge reaches a friend and
   the server gets no listener. It keeps the rules of E3: the connection starts at the bridge, friends never reach
-  it. The channel is the one AP-27 and AP-47 need. Limits of the Workers Free plan: 100,000 requests and
+  it. The channel is the one AP-27 and AP-47 need (changed on 2026-12-18: AP-27, AP-34 and AP-47 use plain
+  HTTPS requests instead, [BRIDGE_APP_CHANNEL.md](BRIDGE_APP_CHANNEL.md); this WebSocket carries the camera
+  only). Limits of the Workers Free plan: 100,000 requests and
   13,000 GB-s a day for Durable Objects, only those with SQLite storage; 20 incoming WebSocket messages count as
   one request, outgoing ones are free; over a limit the calls fail, there is no bill. With four bundled messages a
   second one hour of video is 720 requests and about 461 GB-s, so a whole day stays below both limits. Open: the
