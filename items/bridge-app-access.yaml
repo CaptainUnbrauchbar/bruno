@@ -2,7 +2,7 @@ id: bridge-app-access
 title: The bridge talks to the app - admin API token, spool copy for offline use, creating spools, a booking outbox
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'bonzai-backend: config APP_URL + APP_API_TOKEN (an admin API token the owner creates in the app under More
   > For
@@ -26,6 +26,9 @@ refs:
 - '#19'
 - spool-fields-ap32
 created: '2026-12-18'
-claimed_by: Ilka
-repo: bonzai-backend
-branch: feat/app-access
+branch: chore/release-0.3.0
+done_at: '2026-12-18T02:05:47+01:00'
+done_by: Ilka
+resolution: 'bonzai-backend PR #50 (review fixes 4bc6936, a745233, 10a68d1), in v0.3.0; token set by the owner 2026-12-18,
+  first sync 33 spools, token in no log line; outbox left for AP-27/AP-34'
+commit: fefb8928fdc1f9cfbcb80b8bd829327d3b4d4a78
