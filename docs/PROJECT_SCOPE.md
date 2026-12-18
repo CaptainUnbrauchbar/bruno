@@ -201,8 +201,11 @@ found in a check is written back here.
 6. **Camera (port 322)**
    - RTSPS on `322`, only with "LAN Only Liveview". The printer usually allows one camera connection: go2rtc holds
      it and fans it out to every viewer.
-   - **No transcoding** (no FFmpeg re-encoding): passthrough as WebRTC, MSE as fallback. Re-encoding is not
-     needed.
+   - **No transcoding** (no FFmpeg re-encoding) of the 1080p stream: passthrough as WebRTC, MSE as fallback.
+   - **One exception,** set by the owner on 2026-12-18: the phone layout of the app gets a 720p stream. It is
+     re-encoded with the hardware encoder of the server's graphics and only while someone watches it; without that
+     encoder the phone layout keeps the 1080p stream. Not tried yet
+     ([DECISIONS.md](DECISIONS.md#camera-for-friends-outside-the-vpn)).
    - *Check: AP-01; implementation AP-15.*
 7. **Plate clearance (safety gate)**
    - The bridge keeps a **plate state per printer**: `clear`, `occupied` or `unknown`.
@@ -377,8 +380,10 @@ AP-15, AP-40 (channel: AP-27).
 - **Camera:** go2rtc passes the stream through into the app's printer view, over the VPN; it ends when the view
   closes.
 - **Camera for friends** (set by the owner on 2026-12-18): a user with the camera permission sees live video
-  while a request of their own prints, without the VPN. How the video reaches them is open:
-  [DECISIONS.md](DECISIONS.md#camera-for-friends-outside-the-vpn).
+  while a request of their own prints, without the VPN. The bridge sends the video out to the app; no friend
+  reaches the bridge ([DECISIONS.md](DECISIONS.md#camera-for-friends-outside-the-vpn)).
+- **The size follows the layout** (set by the owner on 2026-12-18): 1080p as the camera sends it in the desktop
+  layout and in OrcaSlicer's Device tab, 720p in the phone layout (section 4, item 6).
 - **Push:** the bridge reports events, the app sends Web Push with the keys and subscriptions it already has; the
   bridge builds no push of its own. Events: print finished (with the request to clear the plate), pause or
   filament change, HMS error. Recipients: the admin, for "finished" also the owner of the request. Texts in the
