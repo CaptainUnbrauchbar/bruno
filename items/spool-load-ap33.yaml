@@ -3,7 +3,7 @@ title: AP-33 step 2 - the 60 s window after a scan of a known tag, so the spool 
   into (assigned after the AMS read, Bambu spools by tray_uuid, teaching their tag UID)
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: Step 1 is merged and deployed (bruno-bridge PR
 when: now (owner, 2026-12-18)
@@ -13,6 +13,9 @@ refs:
 - nfc-service-ap30
 - panel-spool-dialogs
 created: '2026-12-18'
-claimed_by: Hauke
-repo: bruno-bridge
-branch: feat/spool-load-window
+branch: main
+done_at: '2026-12-18T20:56:49+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 70 (merged 2026-12-18 after five review passes by agent Tjark; after v0.4.0; not tried
+  at the reader and the printer yet - spool-load-practice-test; the panel's dialogs are panel-spool-dialogs)
+commit: 19b8238c6c7215e47b2a0a8782b905e9fbee8fb8
