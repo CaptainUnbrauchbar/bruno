@@ -1,0 +1,13 @@
+id: evaluate-local-db-vs-cloudflare
+title: Evaluate whether the app database should move from Cloudflare D1 to the local bruno server or stay on Cloudflare
+kind: question
+severity: info
+status: open
+area: server
+next: Compare keeping bruno-workshop's database on Cloudflare (D1 + R2, reachable for friends without exposing the
+  home server, bridge keeps a read-only spool copy + outbox) against hosting the database locally on the bruno home
+  server (single SQLite DB, no cloud dependency, simpler bridge/app consistency, vs. internet access for friends
+  via Cloudflare Tunnel or Tailscale Funnel, availability during home outages, backups and security). Record the
+  decision in docs/DECISIONS.md.
+source: owner, 2026-12-18
+created: '2026-12-18'
