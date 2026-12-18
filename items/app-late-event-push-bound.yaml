@@ -2,7 +2,7 @@ id: app-late-event-push-bound
 title: App - no status push for a job event that arrives long after it happened (a backlog from the bridge's outbox)
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: job events never expire and the bridge delivers a backlog in order once the gate opens; the app should apply
   them but send no push when occurred_at lies more than about 1 h before the arrival (proposal), so weeks-old job_started
@@ -14,6 +14,9 @@ refs:
 - '#42'
 - app-bridge-inbox
 created: '2026-12-18'
-claimed_by: Finja
-repo: bruno-workshop
-branch: fix/late-event-push-bound
+branch: main
+done_at: '2026-12-18T21:34:25+01:00'
+done_by: Frieda
+resolution: bruno-workshop PR 88 (merged 2026-12-18 after the review by agent Gerrit; ships with the next app release;
+  PR 84 fills the clock offset)
+commit: 7532e931c9fe97431ac526048a164d5394ac6271
