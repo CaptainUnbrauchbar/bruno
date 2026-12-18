@@ -1,0 +1,13 @@
+id: app-start-watchdog
+title: A start watchdog in index.html repairs a page that cannot start, without waiting for a new release
+kind: task
+severity: info
+status: open
+area: queue-app
+next: 'Follow-up of app-grey-screen-after-release (bruno-workshop PR #66): when the entry module fails to load or
+  i18n.init() rejects, an inline script in index.html unregisters the service worker, deletes the caches and reloads
+  once per session; a second failure shows a short text with a reload button (texts from INSTALL_TEXTS, the catalogs
+  cannot load then). PR #66 heals such a page only with the next release.'
+source: Kalle, 2026-12-18
+created: '2026-12-18'
+repo: bruno-workshop
