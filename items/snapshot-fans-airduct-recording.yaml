@@ -4,8 +4,10 @@ kind: task
 severity: info
 status: open
 area: hardware
-next: Record a print with the air duct switched to cooling (modeCur 0) and the fans changed by hand on the screen;
-  then decide the parts 48 and 160 and the packed device.fan
+next: First read the air duct's mode on the printer's screen while the snapshot shows airduct_mode code 1, idle
+  and printing, and once with the mode switched on the screen (code 0?); if they match ha-bambulab (0 cooling, 1
+  heating) set AIRDUCT_MODE_NAMES_CONFIRMED in src/services/printer/model.ts of the bridge. Then the fans changed
+  by hand on the screen, to decide the air duct parts 48 and 160 and the packed device.fan
 when: at the owner's next recording session
 source: snapshot-completion (agent Jorid, 2026-12-18) - the recordings show only modeCur 1 and the parts 16 and
   32
