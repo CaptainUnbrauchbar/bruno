@@ -1,0 +1,27 @@
+id: commands-stale-status-after-reconnect
+title: Bridge - after a reconnect the start's pre-flight and the other commands read the merged status of before
+  the outage if the first report is partial
+kind: finding
+severity: warn
+status: open
+area: backend
+evidence: 'Found while fixing slots-stale-after-reconnect. src/services/printer/control.ts: startPrint calls requireReachable
+  (connected, a status report since the connect, at most 10 s old) and then runs the start pre-flight on readingOf(current),
+  the merged report. After a reconnect whose first report is partial, the AMS trays, the feed and the plate marker
+  are those of before the outage: the pre-flight could map a filament to a slot whose spool was swapped meanwhile.
+  pause, resume, stop, the light and the speed read status.state the same way. The queue runner is covered in practice
+  only by the queue wiring, which hears of the printer from a report that names gcode_state - a partial report that
+  names gcode_state but not the AMS would let it through; the direct start has no such rule. Not seen on the tested
+  firmware (all 5512 recorded status reports are full).'
+next: Decide which parts of the report a start needs of the current connection (at least the slot parts of slotPartsMissing
+  in src/services/printer/state.ts, plus device.plate and ams_status) and refuse the start, as the slot commands
+  are refused, until the reports since the connect have carried them; say what the queue runner does with that refusal
+  (wait as for a busy control, not put the job on hold). Then the same question for pause, resume and stop (gcode_state
+  of this connection).
+source: Hauke, while building bruno-bridge fix/slots-fresh-after-reconnect, 2026-12-18
+refs:
+- '#23'
+- '#14'
+- slots-stale-after-reconnect
+- printer-half-open-connection
+created: '2026-12-18'
