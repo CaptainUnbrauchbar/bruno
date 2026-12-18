@@ -3,7 +3,7 @@ title: An open edit form in the app can wipe a spool ID the bridge wrote meanwhi
   a whole)
 kind: finding
 severity: warn
-status: open
+status: done
 area: queue-app
 evidence: 'Review of printing-queue-app PR #58 (2026-12-18): PATCH /api/admin/inventory/items/:id replaces `attributes`
   as a
@@ -42,6 +42,8 @@ refs:
 - bridge-app-access
 - spool-load-ap33
 created: '2026-12-18'
-claimed_by: Finja
-repo: bruno-workshop
-branch: fix/spool-key-merge
+branch: main
+done_at: '2026-12-18T18:32:24+01:00'
+done_by: Frieda
+resolution: bruno-workshop PR 70 (merged, not released yet); the bridge's side is the to-do bridge-link-via-spool-fields
+commit: eeb607665bb51c3d8e7ca3b7d56f1431a2998ec1
