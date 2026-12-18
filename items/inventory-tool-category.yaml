@@ -8,3 +8,6 @@ next: Add third inventory item kind 'tool' (DE Werkzeug, EN Tool) with practical
   filters, forms, API/schema validation, tests, docs, and deploy as patch release v1.7.2.
 source: owner, 2026-12-18
 created: '2026-12-18'
+claimed_by: Felix
+repo: bruno-workshop
+branch: feat/inventory-tools
