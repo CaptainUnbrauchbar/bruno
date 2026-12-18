@@ -13,3 +13,6 @@ refs:
 - '#42'
 - bridge-app-contract
 created: '2026-12-18'
+claimed_by: Levke
+repo: bruno-bridge
+branch: feat/events-progress-wiring
