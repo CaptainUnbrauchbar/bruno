@@ -1,0 +1,19 @@
+id: filament-id-cf-defaults
+title: Default Bambu filament ID for carbon-fibre variants (PETG-CF, PA-CF) falls back to the base material
+kind: finding
+severity: info
+status: open
+area: queue-app
+evidence: 'printing-queue-app v1.7.0, src/shared/inventory/spoolFields.ts defaultFilamentId: an unknown material
+  falls back to
+
+  its first word, so PETG-CF gets GFG99 and PA-CF GFN99, while Bambu has generic CF profiles (GFG98, GFN98 per
+
+  ha-bambulab''s filaments.json, MIT). Only a default; tray_info_idx overrides it.
+
+  '
+next: Map the -CF variants to their generic CF IDs (verify against ha-bambulab), with a test; next app release.
+source: review of PR
+refs:
+- '#22'
+created: '2026-12-18'
