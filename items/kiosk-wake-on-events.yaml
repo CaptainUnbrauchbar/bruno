@@ -10,3 +10,6 @@ source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete
 refs:
 - '#40'
 created: '2026-12-18'
+claimed_by: Pia
+repo: bruno-bridge
+branch: feat/kiosk-wake-on-events
