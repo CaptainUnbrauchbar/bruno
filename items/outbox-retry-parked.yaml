@@ -2,7 +2,7 @@ id: outbox-retry-parked
 title: Bridge - a way to send a parked outbox entry again, and to see why it was parked
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: An entry the app refused with a permanent 4xx is parked for good and the entries behind it go on. A parked
   usage booking would be filament that is never deducted. POST /api/outbox/{id}/retry for the admin, the error code
@@ -15,6 +15,8 @@ refs:
 - bridge-print-records-outbox
 - usage-bookings-ap34
 created: '2026-12-18'
-claimed_by: Levke
-repo: bruno-bridge
-branch: feat/outbox-retry-parked
+branch: main
+done_at: '2026-12-18T19:45:39+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 80 (merged 2026-12-18, reviewed by agent Tjark)
+commit: cfbeaa9e746356abb24a5fcb4a43c2432653d03d
