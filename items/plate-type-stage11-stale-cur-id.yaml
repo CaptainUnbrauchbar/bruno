@@ -1,0 +1,18 @@
+id: plate-type-stage11-stale-cur-id
+title: The bridge may take the previous print's cur_id as the plate type during stage 11 (wiring.ts auto-sync)
+kind: finding
+severity: info
+status: open
+area: backend
+evidence: 'Found while fixing plate-type-stale-detection (bruno-bridge PR #62): wiring.ts updates the plate type
+  during stage 11 even when cur_id has not changed yet. If the P2S sends stage-11 reports before the camera result,
+  while cur_id still names the previous print''s plate, the bridge takes that stale value; with a SuperTack plate
+  on the bed the later "00000" would not restore the manual selection. The recordings in test/fixtures/printer do
+  not show the order of stage 11 and the cur_id update.'
+next: Record a print start with stage 11 on the P2S and check when cur_id changes; if it lags, update the plate
+  type only from a cur_id that changed since stage 11 began (or at its end), with a test.
+source: review of PR
+refs:
+- '#14'
+- plate-type-stale-detection
+created: '2026-12-18'
