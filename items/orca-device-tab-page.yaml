@@ -3,7 +3,7 @@ title: OrcaSlicer's Device tab shows a status and camera page of the bridge, thr
   bridge's printer preset
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'Merged in bonzai-backend PR 34 (2026-12-17, main 51a2b44, pinned in PR #81); the device page in the OrcaSlicer
   look with ?theme=light|dark. Open - the owner confirms it inside OrcaSlicer (Device UI https://<server>.<tailnet>.ts.net/device,
@@ -16,3 +16,9 @@ refs:
 - '#17'
 - orca-plugin-printer-agent-spike
 created: '2026-12-17'
+branch: docs/todo-sweep-2026-12-18
+done_at: '2026-12-18T14:42:48+01:00'
+done_by: Klara
+resolution: 'bruno-bridge PR #34 (pinned in bruno PR #81, renamed in PR #58/#98), live on the server and confirmed
+  working inside OrcaSlicer''s Device tab by the owner (2026-12-18); follow-up: device-camera-live-badge-red'
+commit: e896303099233105b28d62332ecb26fa8a612ee3
