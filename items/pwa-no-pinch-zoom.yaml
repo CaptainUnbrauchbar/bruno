@@ -15,4 +15,6 @@ source: owner, 2026-12-18
 refs:
 - '#18'
 created: '2026-12-18'
+claimed_by: Lotta
 repo: bruno-workshop
+branch: fix/pwa-no-pinch-zoom
