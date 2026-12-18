@@ -6,7 +6,7 @@ over NFC – without Bambu Cloud and without the Bambu phone app (currently bein
 This repository is the umbrella of the project. It contains no runtime code; it includes the parts as Git
 submodules and holds everything that concerns more than one of them.
 
-> **Status (2026-12-18):** v0.3.1 – the bridge v0.3.1 and the app v1.7.1 are live. Phases 1 (read) and 2 (print)
+> **Status (2026-12-18):** v0.3.2 – the bridge v0.3.2 and the app v1.7.1 are live. Phases 1 (read) and 2 (print)
 > are in: printer state and control, the machine queue with plate clearance, the slicer upload and the touch panel
 > at the printer; the first print sent from afar is still to come. Phase 3 (filament) has begun: the NFC reader and
 > the bridge's access to the app's spools. The app (design [Konsole in the OrcaSlicer look](docs/DESIGN.md)): print
