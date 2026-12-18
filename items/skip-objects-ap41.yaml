@@ -1,0 +1,13 @@
+id: skip-objects-ap41
+title: 'AP-41 - skip objects: a recording of a skip from the printer''s screen, then the bridge and the app''s plate
+  map'
+kind: task
+severity: info
+status: open
+area: backend
+next: The parser already reads the objects; the report fields of a skip are not recorded yet
+when: after the owner's recording session at the printer
+source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete)
+refs:
+- '#28'
+created: '2026-12-18'
