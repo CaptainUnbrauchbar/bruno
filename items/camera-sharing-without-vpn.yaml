@@ -1,16 +1,26 @@
 id: camera-sharing-without-vpn
-title: Camera for selected users without Tailscale - snapshots through the app first, later Tailscale Funnel with
-  short-lived tokens from the app
+title: Camera for friends without the VPN - live video for users with the camera permission while a request of their
+  own prints; the way is open
 kind: question
 severity: info
 status: open
 area: backend
-next: Owner decides the way (1 snapshots pushed to the app; 2 Tailscale Funnel for the camera path only; 3 Cloudflare
-  Tunnel); then amend decision E3 in docs/DECISIONS.md and the camera package
+next: 'Owner decides the way: (a) the bridge sends the stream out to the app (recommended; first half a day with
+  the simulated camera to measure the delay and the use at Cloudflare) or (b) Tailscale Funnel with tickets signed
+  by the app. Also to decide: the camera''s stream as it is, or a smaller re-encoded one. Then amend E3 and split
+  the work into tasks (the camera permission per user in the app, the stream, the friend''s view). Requirements
+  and the comparison are in docs/DECISIONS.md, "Camera for friends outside the VPN".'
 when: the owner decides
-source: owner, 2026-12-16 - wants to share the camera with selected users who have no Tailscale
+source: owner, 2026-12-16 - wants to share the camera with selected users who have no Tailscale; requirements set
+  on 2026-12-18 (camera permission per user and a request of their own printing; live video, not still images; printing
+  taken from the bridge's reports, AP-27)
 refs:
 - AP-15
+- AP-27
+- AP-47
+- '#11'
+- '#19'
+- '#42'
 created: '2026-12-16'
 claimed_by: Merle
 branch: docs/camera-sharing-findings
