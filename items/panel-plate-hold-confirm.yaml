@@ -15,3 +15,6 @@ refs:
 - '#40'
 - panel-queue-control
 created: '2026-12-18'
+claimed_by: Ansgar
+repo: bruno-bridge
+branch: feat/panel-plate-hold
