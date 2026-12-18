@@ -54,8 +54,8 @@ Three sections with one login:
 
 - **Requests** (friends and admins): unchanged.
 - **Inventory** (admins only): everything from the former inventory app. New: fields on the spool for NFC UID, the
-  Bambu spool ID, Bambu filament ID, K profile and temperatures; a view of which spool is in which slot; optionally
-  Web NFC on Android. Scanning, setting up a tag and loading a spool happen at the touch panel, not in the app.
+  Bambu spool ID, Bambu filament ID and temperatures; a view of which spool is in which slot. Scanning, setting up a
+  tag and loading a spool happen at the touch panel, not in the app (no Web NFC, AP-36 not planned).
 - **Printer** (admins only): live status, AMS, camera, control, HMS messages; the machine queue with file upload,
   filament mapping, start, plate clearance (with the live camera image, so it can be confirmed from afar), skip
   objects; power switch and energy. From phase 5 the slicing view: "Print now" on a request with an STL slices it

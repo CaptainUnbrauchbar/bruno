@@ -80,7 +80,7 @@ The bridge is MIT, like the apps. From that follows:
 | AP-33 | Slot assignment, `ams_filament_setting`, K profile, automatic slot detection | Procedure from OpenSpoolMan (MIT); idea from SpoolEase | Template |
 | AP-34 | Deduct usage per spool, also after a cancelled print, with a buffer | Calculation from OpenSpoolMan (MIT) | Template |
 | AP-35 | UI in the inventory section: link a tag, load into a slot, AMS view | – | Own code |
-| AP-36 | Optional: Web NFC on Android | Browser API | Own code |
+| AP-36 | Web NFC on Android – not planned (2026-12-18: scans belong to the touch panel) | – | – |
 | AP-37 | OrcaSlicer plug-in: the filament list follows the AMS (depends on AP-06; AP-33 for third-party spools) | OrcaSlicer's plug-in system; orca-creality-cfs-sync (MIT) as template | Own code |
 
 ### Phase 4 – comfort

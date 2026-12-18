@@ -306,7 +306,7 @@ AP-20, AP-21, AP-22, AP-23, AP-24, AP-26, AP-27.
 
 ### Module 3: NFC spools and filament
 
-AP-30, AP-31, AP-32, AP-33, AP-34, AP-35, AP-36.
+AP-30, AP-31, AP-32, AP-33, AP-34, AP-35 (AP-36 not planned).
 
 - **Spools belong to the app** (inventory items of type filament). The bridge keeps a read-only copy so that
   scanning and printing work without internet; it has no spool model of its own.
@@ -336,8 +336,8 @@ AP-30, AP-31, AP-32, AP-33, AP-34, AP-35, AP-36.
 - **Usage:** after each print the grams per filament from the file are deducted from the spools in the assigned
   slots, proportionally after a cancel. **Only the bridge deducts**, by a booking in the app that waits while the
   internet is down and is never made twice. A slot without a spool gives a visible hint.
-- In the app's inventory section: the spool fields and an AMS view – which spool is in which slot (AP-35).
-  Optional: Web NFC on Android (AP-36); on iOS the reader at the printer or a QR code remains.
+- In the app's inventory section: the spool fields and an AMS view – which spool is in which slot (AP-35). Web NFC
+  on Android (AP-36) is not planned (2026-12-18): scans belong to the touch panel.
 
 ### Module 4: OrcaSlicer integration
 
