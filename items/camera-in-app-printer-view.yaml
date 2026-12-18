@@ -20,3 +20,6 @@ refs:
 - AP-15
 - '#11'
 created: '2026-12-18'
+claimed_by: Momme
+repo: bruno-workshop
+branch: feat/printer-camera
