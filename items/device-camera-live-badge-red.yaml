@@ -1,0 +1,10 @@
+id: device-camera-live-badge-red
+title: Change [live] camera badge in OrcaSlicer Device tab from blue to red
+kind: task
+severity: info
+status: open
+area: backend
+next: In the OrcaSlicer Device tab page (`public/device/`), the small `[live]` label in the camera view is currently
+  blue and hard to read; change its colour to red for clear contrast.
+source: owner, 2026-12-18
+created: '2026-12-18'
