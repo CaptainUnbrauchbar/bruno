@@ -15,3 +15,6 @@ refs:
 - server-job-file-retention
 - panel-queue-control
 created: '2026-12-18'
+claimed_by: Malte
+repo: bruno-bridge
+branch: feat/job-file-retention
