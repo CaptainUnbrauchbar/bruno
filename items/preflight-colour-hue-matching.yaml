@@ -29,3 +29,6 @@ refs:
 - '#18'
 - bridge-job-edit-api
 created: '2026-12-18'
+claimed_by: Yara
+repo: bruno-bridge
+branch: feat/preflight-colour-hue
