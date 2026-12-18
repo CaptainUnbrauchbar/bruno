@@ -1,0 +1,22 @@
+id: slots-stale-after-reconnect
+title: Bridge - after a reconnect the first status report makes the old slot list count as fresh, also when that
+  report is partial
+kind: task
+severity: warn
+status: open
+area: backend
+next: 'src/services/slots/source.ts (about 36-39) and src/services/printer/state.ts (about 70-73): the merged report
+  is not reset at a reconnect, so a partial first report would pass slot values from before the outage off as fresh.
+  With the load window a stale empty slot could become the baseline, the full report the insertion, and ams_filament_setting
+  would go to that slot. Not seen on the tested firmware (all 5512 recorded status reports are full). Fix in the
+  store: slot data counts as fresh only from a report of this connection that carries the AMS itself; test with
+  a made-up partial report. Settle it, or accept it in writing, before the load window is deployed'
+when: before bruno-bridge PR 70 goes on the server; together with printer-half-open-connection (the same question
+  of freshness)
+source: review of bruno-bridge PR 70 by agent Tjark, 2026-12-18
+refs:
+- '#23'
+- '#7'
+- spool-load-ap33
+- printer-half-open-connection
+created: '2026-12-18'
