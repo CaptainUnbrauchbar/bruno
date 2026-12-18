@@ -14,3 +14,6 @@ refs:
 - '#40'
 - smart-plug-sem6000
 created: '2026-12-18'
+claimed_by: Ansgar
+repo: bruno-bridge
+branch: feat/panel-smart-plug
