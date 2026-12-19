@@ -5,9 +5,10 @@ kind: task
 severity: info
 status: open
 area: queue-app
-next: 'A design brief to the owner first: two or three variants as phone and desktop screenshots, for example (A)
-  both tabs with a wide "+ Neues Teil" / "+ Neuer Ort" button at the top of the list, (B) both at the top beside
-  the search or the tab''s header, (C) a calmer floating "+" on both tabs with the same surface as the bottom panel;
-  the owner picks, then build it on both tabs alike (the toast offset and the list''s bottom padding follow)'
+next: 'The owner chose variant A on 2026-12-19: on both tabs a wide "+ Neues Teil" / "+ Neuer Ort" button at the
+  top of the list (phone and desktop alike); the floating "+" on the locations tab and the "+" in the parts tab''s
+  bottom panel go away (the bottom panel keeps the search and the filters; the toast offset and the list''s bottom
+  padding follow). Screenshots of phone and desktop to the owner before the merge'
+when: 2026-12-20 (the owner - not before)
 source: the owner, 2026-12-19, after app v1.15.0
 created: '2026-12-19'
