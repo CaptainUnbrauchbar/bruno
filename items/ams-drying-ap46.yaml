@@ -1,11 +1,21 @@
 id: ams-drying-ap46
-title: 'AP-46 - AMS drying: a recording of start and stop, then state, commands, mock and the app''s UI'
+title: 'AP-46 - AMS states: recognise drying and the other states of the AMS and show them correctly everywhere
+  (panel, app), then the drying commands'
 kind: task
 severity: info
 status: open
 area: backend
-next: The snapshot has humidity and temperature but no drying state
-when: after the owner's recording session at the printer
+evidence: 'Report of 2026-12-19 01:44 during drying, print.ams.ams[0]: dry_setting {dry_duration: 12, dry_filament:
+  PETG, dry_temperature: 65}, dry_time: 685 (minutes left), dry_sf_reason: [6], humidity: "2" (level), humidity_raw:
+  "18" (percent), temp: "59.2", info: "10402023"; the plug read about 91 W instead of 13 W idle'
+next: 'Step 1 (read; the owner asked on 2026-12-19 while the AMS was drying, "AMS zustände wie trocken ... erkennen
+  und korrekt überall darstellen"): parse the AMS unit''s drying fields and its other states, carry them in the
+  snapshot and the API, show them on the panel and in the app (drying: filament, temperature, time left; humidity
+  level and percent), the mock dries too. Today both show the AMS as idle while it dries. Step 2: start and stop
+  drying as commands, after a recording of a start and a stop. A read-only recording of a whole 12 h drying run
+  (from 2026-12-19 01:44) is kept on the home server outside the repos; scrub serials before any part becomes a
+  fixture'
+when: step 1 now (the recording exists); step 2 after the owner records a start and a stop
 source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete)
 refs:
 - '#41'
