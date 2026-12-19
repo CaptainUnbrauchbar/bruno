@@ -18,4 +18,6 @@ source: owner, 2026-12-18
 refs:
 - '#45'
 created: '2026-12-18'
+claimed_by: Ansgar
 repo: bruno-bridge
+branch: fix/kiosk-off-stays-off
