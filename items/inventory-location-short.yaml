@@ -1,0 +1,11 @@
+id: inventory-location-short
+title: App inventory - the item card shows only the lowest location with its note in brackets (the compartment,
+  e.g. A1); the detail keeps the full path with the note as a second line; the locations tab gets the floating "+"
+  at the place of the parts tab's
+kind: task
+severity: info
+status: open
+area: queue-app
+next: Jorin builds it on feat/inventory-location-short; screenshots to the owner before the merge
+source: the owner, 2026-12-19
+created: '2026-12-19'
