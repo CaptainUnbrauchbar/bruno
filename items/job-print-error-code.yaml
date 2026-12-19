@@ -5,9 +5,9 @@ kind: task
 severity: info
 status: open
 area: backend
-next: Bridge - store the print_error code (and its text by the reader's language) on a job that ends FAILED, add
-  it to the job answer additively; then the panel's job card and details and the app's job card show it with its
-  code
+next: 'Bridge done: PR bruno-bridge#111 (migration 0017, print_error on a FAILED job answer). Open: the panel job
+  card/details and the app job card show it (owner approves the look); renumber the migration if another branch
+  took 0017'
 when: after the panel's HMS display (AP-43 step 2) is merged
 source: agent Ansgar, 2026-12-18 - the job answer carries only failure_reason, so the panel shows the printer's
   code only while the printer still reports it
