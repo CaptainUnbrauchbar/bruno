@@ -11,6 +11,3 @@ refs:
 - '#19'
 - outbox-retry-parked
 created: '2026-12-18'
-claimed_by: Merit
-repo: bruno-bridge
-branch: fix/outbox-parked-bookings
