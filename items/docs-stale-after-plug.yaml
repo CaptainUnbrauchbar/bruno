@@ -1,0 +1,12 @@
+id: docs-stale-after-plug
+title: 'Docs - three stale texts after the plug release: the app''s ARCHITECTURE ties the plug''s 2 s hold to the
+  plate hold (1 s now), the bridge''s DEVELOPMENT_PLAN phase-4 row still has the old refusal text, and the slicing
+  view''s off on cancel (AP-62) should say it is an automatic off that keeps the strict rule'
+kind: task
+severity: info
+status: open
+area: docs
+next: one small PR in bruno-workshop and one in bruno-bridge; the AP-62 sentence in the umbrella's PROJECT_SCOPE
+  module 8 and DECISIONS
+source: agent Ilka's docs pass for umbrella PR 116, 2026-12-19
+created: '2026-12-19'
