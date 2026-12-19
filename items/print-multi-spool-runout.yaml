@@ -5,17 +5,21 @@ kind: task
 severity: warn
 status: open
 area: backend
-next: 'Owner decisions 2026-12-19 on the proposals: (1) book per segment - yes, as proposed (spool and progress
-  share per slot, closed at a spool change or run-out). (2) A run-out can also come from broken filament or other
-  problems, so the old spool is set to 0 g only after a question to the user in the style of: Was the spool empty?
-  Yes/No (only Yes books it to 0 g with a correction; No books the segment normally). (3) assign without writing
-  to the printer during a print when material and filament ID match, a clear refusal otherwise - yes. (4) text roughly:
-  Filament runout A2, check spool <name> / Filament in A2 ausgegangen, Spule <name> ueberpruefen - only a rough
-  text: the exact, complex flow (pause, question, scan, push in, resume) still has to be worked out with the owner,
-  variants first. (5) a 20 g buffer for the run-out warning at release and the low-filament warning, with its own
-  adapted text for the buffer case (tight, not short). Before building: the facts only the printer can tell (real
-  run-out code, slot reported empty, slot still feeding while paused, slot write accepted while paused). Analysis:
-  see the history of this to-do (agent Talea).'
+next: 'Owner decisions 2026-12-19: (1) book per segment - yes (spool and progress share per slot, closed at a spool
+  change or run-out). (2) A run-out can also come from broken filament or other problems: the old spool goes to
+  0 g only after a question to the user, roughly Was the spool empty? Yes/No (Yes books 0 g with a correction; No
+  books the segment normally). (3) assign without writing to the printer during a print when material and filament
+  ID match, a clear refusal otherwise - yes. (4) text roughly Filament runout A2, check spool <name> / Filament
+  in A2 ausgegangen, Spule <name> ueberpruefen - only rough: the exact flow (pause, question, scan, push in, resume)
+  is still to be worked out with the owner, variants first. (5) a 20 g buffer for the run-out warning at release
+  and the low-filament warning, with its own adapted text for the buffer case (tight, not short). Analysis 2026-12-19
+  (agent Talea, read-only): grams are booked once at the end to the spool the slot had at the start (bridge services/channel/bookings.ts
+  planUsage, history/service.ts); the app deducts max(0, qty - grams), no empty state; a scan during a print opens
+  the load window but the feeding slot is refused (control.ts requireWritableSlot slotInUse), a slot write or K
+  profile into a paused print was never tested, a Bambu spool in an unverified slot fails as not_read; the queue
+  reads the pause right, push print_paused with cause run-out, panel and app show only the code. Needs the printer
+  first: the real run-out code, whether the slot reports empty, whether it still counts as feeding while paused,
+  whether a slot write is accepted while paused.'
 source: owner, 2026-12-19 (scenario 200 g in the inventory, 170 g real, print of 180 g, run-out, new spool in the
   same slot)
 created: '2026-12-19'
