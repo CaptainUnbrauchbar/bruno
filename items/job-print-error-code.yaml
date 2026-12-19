@@ -3,7 +3,7 @@ title: Keep the printer's print_error on a failed job, so its card and details n
   clears it
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'Bridge done: PR bruno-bridge#111 (migration 0017, print_error on a FAILED job answer). Open: the panel job
   card/details and the app job card show it (owner approves the look); renumber the migration if another branch
@@ -15,3 +15,10 @@ refs:
 - '#30'
 - hms-display-history-actions
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-19T18:29:11+01:00'
+done_by: Smilla
+resolution: 'bruno-bridge PR 111, deployed 2026-12-19 (migration 0017): a FAILED job keeps the printer''s last print_error
+  and HMS codes, in the job answer with texts; the panel and app display is still open (needs the owner''s look
+  approval)'
+commit: 35e6a99
