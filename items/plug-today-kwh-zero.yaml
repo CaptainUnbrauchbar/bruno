@@ -3,7 +3,7 @@ title: Smart plug - the MQTT bridge script on the server reports today_kwh 0 all
   hourly answer
 kind: finding
 severity: warn
-status: open
+status: done
 area: server
 evidence: GET /api/plug today_kwh 0 with fresh energy_at at 21:32 local; the print of 2026-12-19 recorded 0.0 Wh
   by counter while its power sum was 786.9 Wh
@@ -13,3 +13,11 @@ next: 'bruno side done in bruno-bridge PR 140 (the power sum overrules a counter
   briefly, read the raw answers once and change it.'
 source: owner, 2026-12-19
 created: '2026-12-19'
+branch: main
+done_at: '2026-12-19T23:43:42+01:00'
+done_by: Smilla
+resolution: 'server script changed 2026-12-19: today_kwh from the plug total counter (bytes 14-17 of the measurement
+  answer, Wh, updated hourly by the plug) minus its value at local midnight, state in /var/lib/sem6000-bridge/energy_state.json,
+  backup bridge.py.bak-2026-12-19; caveat: the printer plug records only about 1 Wh per hour at 13 W idle (its own
+  measuring), prints count fully'
+commit: 59d45f0fde7a7d89c771c52e526344beac9f550e
