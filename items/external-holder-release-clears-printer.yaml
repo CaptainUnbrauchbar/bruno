@@ -1,0 +1,17 @@
+id: external-holder-release-clears-printer
+title: Touch panel and app - removing the assignment of the external holder also resets the printer's filament setting
+  of the external holder to empty
+kind: task
+severity: warn
+status: open
+area: backend
+next: 'Owner decided 2026-12-19: put it on the list for 2026-12-20. Today Zuordnung entfernen only makes the bridge
+  forget the spool (confirm text: am Drucker aendert sich nichts); the external holder has no sensor, so the printer
+  keeps the filament setting the bridge wrote at the assignment (seen live: ams 255 / tray 254 reported PLA, GFL99,
+  red, assignment null) and panel and app show it as unassigned PLA. Build: for the external holder only, the release
+  also sends ams_filament_setting with empty values (check what Bambu Studio sends for a reset; read back), so printer,
+  panel and app show the external holder empty; adjust the confirm text (de/en) for the external holder; never during
+  a print that feeds from it. Needs one test at the printer first: does the P2S accept the empty setting for the
+  external holder.'
+source: owner, 2026-12-19 (PLA red stayed in the external holder as unassigned after Zuordnung entfernen)
+created: '2026-12-19'
