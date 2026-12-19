@@ -3,10 +3,15 @@ title: Release (panel and app) - a confirm prompt when the job is expected to em
   queued before it
 kind: task
 severity: warn
-status: open
+status: done
 area: backend
 next: 'Bridge + panel: bruno-bridge PR 134, deployed 2026-12-19 (only the active job and released jobs ahead count).
   App: bruno-workshop PR 115 merged 2026-12-19, ships with the next app release (it retries without acknowledge_runout
   on a 400 from an older bridge). Done once the app release is out.'
 source: owner, 2026-12-19
 created: '2026-12-19'
+branch: main
+done_at: '2026-12-19T22:08:39+01:00'
+done_by: Smilla
+resolution: bruno-bridge PR 134, bruno-workshop PR 115 (v1.18.0)
+commit: 15e6f15eabf2468c33b814ecf911be81051a55f1
