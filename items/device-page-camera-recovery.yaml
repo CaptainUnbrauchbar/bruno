@@ -10,11 +10,7 @@ evidence: 'The owner, 2026-12-19, in OrcaSlicer''s Device tab. In bruno-bridge m
   returns for good when /api/camera says not available (sets "off", no retry); BridgeVideo.onconnect() treats a
   503 for the ticket the same way; the [live] state is set on the first frame and nothing clears it while the WebSocket
   stays open without frames'
-next: 'In public/device/device.js: (1) when GET /api/camera says not available, or the ticket gets a 503, keep checking
-  (every 15-30 s, and at once when the live printer feed sees the printer come back) and start the player then;
-  (2) a stall watchdog on the video (no new frame for ~10 s, or the printer feed reports the printer unreachable
-  or off): tear the player down, show the off/offline state instead of [live], and go back to (1). Pure parts (the
-  state decisions, the timings) in logic.js with tests in test/device-logic.test.ts; try it against the mock with
-  the simulated plug switching the printer off and on'
+next: 'PR open in bruno-bridge (fix/device-page-camera-recovery): review, merge, deploy; then check in OrcaSlicer
+  with the real printer off and on'
 source: the owner, 2026-12-19
 created: '2026-12-19'
