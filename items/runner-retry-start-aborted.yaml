@@ -2,7 +2,7 @@ id: runner-retry-start-aborted
 title: The runner retries a failed startAborted, so a job cannot stay UPLOADING with the queue blocked
 kind: task
 severity: warn
-status: open
+status: done
 area: backend
 next: 'bruno-bridge PR 112 (fix/runner-retry-aborted), open for review: runner retries startAborted (6 tries, doubling
   from 0.5 s, then every 60 s until it goes through, a cancel or a restart); slicer upload answers 201 with the
@@ -11,3 +11,10 @@ source: agent Malte, 2026-12-18
 refs:
 - '#14'
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-19T18:34:40+01:00'
+done_by: Smilla
+resolution: 'bruno-bridge PR 112, deployed 2026-12-19: startAborted retried (6 fast tries, then every 60 s until
+  the hold goes through, a cancel or a restart); the slicer upload answers 201 with the job when its pre-flight
+  fails'
+commit: 447f0aa
