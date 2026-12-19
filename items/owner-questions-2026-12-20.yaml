@@ -9,14 +9,18 @@ next: 'Take these to the owner first thing: (1) Bookings: APP_SEND_BOOKINGS is n
   the server, so no print deducts filament from the inventory at all, while the app has had no manual deduction
   since v1.17.0 (the print of 2026-12-19, 398 g, stays unbooked; prints before the switch are never sent later).
   Proposal: set APP_SEND_BOOKINGS=true and restart the bridge; until print-multi-spool-runout is built, a spool
-  swapped mid-print gets nothing and the first spool everything. (2) Plug: may the agent stop the service sem6000-bridge
-  for about 30 s to read the plug raw answers once, and change the owner script on the server (also used by Home
-  Assistant) so that today_kwh is the sum of the hours of today from the hourly answer (plug-today-kwh-zero)? (3)
-  The scan-feedback banner for every spool (existing and just linked; 120 s countdown, close/cancel): choose variant
-  A, B or C from the images of agent Wiebke (panel-spool-dialogs). (4) From the review of bruno-workshop PR 116:
-  the app slot sheet in the printer view can still link a Bambu ID to a spool through the bridge and overwrite an
-  existing one - limit it to spools without a Bambu ID, to match remove first, then link anew? (5) The plate check
-  on release: variants A, B, C from agent Lotta (recommends A), not shown to the owner yet (release-plate-clearance-prompt).'
+  swapped mid-print gets nothing and the first spool everything. (2) Plug: DONE 2026-12-19 - the owner script on
+  the server takes today_kwh from the plug total counter (current minus local midnight, state in /var/lib/sem6000-bridge),
+  backup bridge.py.bak-2026-12-19; still to watch: the printer plug counter updates at its own hour boundary (its
+  clock seems off). (3) Scan banner: DONE, owner chose variant A (agent Wiebke builds it). (4) From the review of
+  bruno-workshop PR 116: the app slot sheet in the printer view can still link a Bambu ID to a spool through the
+  bridge and overwrite an existing one - limit it to spools without a Bambu ID, to match remove first, then link
+  anew? (5) The plate check on release: variants A, B, C from agent Lotta (recommends A), not shown to the owner
+  yet (release-plate-clearance-prompt). From the app bug hunt (agent Imke, 2026-12-19): (6) should the app support
+  the bridge notice print_failed (a push to admins, today answered as unsupported) and show a failed queue job print_error?
+  (7) should the app show the bridge own error texts (print_paused message, snapshot print_error_message) instead
+  of the generic text plus code? (8) should the app show a spool-data-stale state (spools_stale) and a reading-tag
+  state (tray reading)?'
 source: owner, 2026-12-19 (asked to put the open questions first for the next day)
 refs:
 - plug-today-kwh-zero
