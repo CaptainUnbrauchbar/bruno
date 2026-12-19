@@ -7,7 +7,8 @@ area: queue-app
 next: The route POST /api/admin/bridge-records/import exists and is tested. Call it from the Import and restore
   page after the inventory import and show its counts (imported, already there, without request). The page belongs
   to the inventory section, which another agent was changing when the route was built
-when: before the first backup with bookings has to be restored
+when: parked - one unpushed commit on the local branch feat/bridge-records-restore (worktree workshop-bridge-records-restore);
+  review it before it is pushed, the app repo is public
 source: built with bridge-tables-in-backup by agent Keno, 2026-12-18
 refs:
 - '#19'
