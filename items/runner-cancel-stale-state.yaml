@@ -3,7 +3,7 @@ title: Runner - runner.cancel() decides whether to send a stop from the merged r
   a reconnect
 kind: finding
 severity: info
-status: open
+status: done
 area: backend
 evidence: 'Noted by Ludger in bruno-bridge PR 114: the controls now wait for gcode_state of the current connection,
   but runner.cancel() still reads the merged state to decide whether to stop the printer.'
@@ -14,3 +14,8 @@ refs:
 - '#14'
 - commands-stale-status-after-reconnect
 created: '2026-12-19'
+branch: main
+done_at: '2026-12-19T19:20:37+01:00'
+done_by: Smilla
+resolution: bruno-bridge PR 122, deployed 2026-12-19
+commit: c9f0dd1b1
