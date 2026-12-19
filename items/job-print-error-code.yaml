@@ -15,3 +15,6 @@ refs:
 - '#30'
 - hms-display-history-actions
 created: '2026-12-18'
+claimed_by: Wencke
+repo: bruno-bridge
+branch: feat/job-print-error
