@@ -5,10 +5,9 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'Older than the queue controls: the bridge''s German messages say Job beside the panel''s Auftrag; the plate
-  is Strukturierte PEI-Platte in one place and Texturiertes PEI in another; grams with a comma beside a nozzle with
-  a point; the filled danger button is light red instead of the design''s red. Visible texts and one colour: show
-  the owner the before and after'
+next: 'PR in bruno-bridge opened, not merged: waiting for the owner look at before/after screenshots (scratchpad
+  tamme folder). Open: the app German plate name Strukturierte PEI-Platte and the design canvas Texturiertes PEI
+  differ from the panels English original'
 when: after the touch-panel release
 source: review of bruno-bridge PR 68 by agent Soenke, 2026-12-18
 refs:
