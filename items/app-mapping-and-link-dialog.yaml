@@ -4,8 +4,11 @@ kind: task
 severity: info
 status: open
 area: queue-app
-next: UI for bridge-job-edit-api
-when: after bridge-job-edit-api
+next: 'The owner asked on 2026-12-19: on a queued job in the app''s printer tab, change the slot it prints from
+  before the release (from the job card or its sheet, not only in a separate dialog). The bridge''s PATCH /api/jobs/{id}
+  (bridge v0.5.0) takes the mapping; the release then re-checks it. Also print options and linking a job to a request.
+  Visible change: screenshots to the owner first'
+when: now - the bridge API is in (v0.5.0)
 source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete)
 refs:
 - '#18'
