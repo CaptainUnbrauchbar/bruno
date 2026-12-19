@@ -4,8 +4,9 @@ kind: task
 severity: info
 status: open
 area: queue-app
-next: 'PR bruno-workshop#107 (state line on one line) open. Still open: the stale-slots line (+48 to 64 px at 360
-  px) needs a decision because reserving it leaves a blank gap; the refusal note staying on a card was not touched.'
+next: 'bruno-workshop PR #111 (printer page overhaul, variant C) fixes the stale-slots jump: a short marker in the
+  AMS card head, the long text in the slot sheet; tested. Close this item when #111 is merged. Still open from Wim:
+  the refusal note staying on a card was not touched.'
 source: agent Wim, 2026-12-18
 refs:
 - '#15'
