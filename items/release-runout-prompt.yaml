@@ -5,10 +5,10 @@ kind: task
 severity: warn
 status: open
 area: backend
-next: 'Owner 2026-12-19: pressing release on a job that is expected to finish the spool in its slot (its grams plus
-  those of the jobs queued or released before it on the same spool, against the copy weight or the Bambu estimate)
-  shows an extra warning prompt; the person can still release (an empty spool is swapped during the print). Never
-  blocks, never puts a released job on hold. Bridge: a run-out forecast per job and slot in the pre-flight answer;
-  panel: the prompt on release; app: the same prompt in its release flow.'
+next: 'Bridge + panel in bruno-bridge PR #134 (not merged): forecast per slot = job grams + active job (whole vs
+  copy, unprinted part vs Bambu estimate) + queued jobs ahead (released or on hold) vs copy weight or Bambu estimate;
+  release body acknowledge_runout false -> 409 queue.runout_unacknowledged with runout[], true -> released, absent
+  -> as before. App part open: send acknowledge_runout false with the release, on a 409 carrying runout show the
+  prompt (slot, filament, left vs needed, swap during the print, Release anyway / Cancel), then resend with true.'
 source: owner, 2026-12-19
 created: '2026-12-19'
