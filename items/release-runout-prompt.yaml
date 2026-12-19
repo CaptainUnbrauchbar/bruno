@@ -5,11 +5,9 @@ kind: task
 severity: warn
 status: open
 area: backend
-next: 'Bridge + panel in bruno-bridge PR #134 (approved, not merged): forecast per slot = job grams + active job
-  (whole vs copy, unprinted part vs Bambu estimate) + released jobs ahead (not those on hold) vs copy weight or
-  Bambu estimate; release body acknowledge_runout false -> 409 queue.runout_unacknowledged with runout[], true ->
-  released, absent -> as before. App part open: send acknowledge_runout false with the release, on a 409 carrying
-  runout show the prompt (slot, filament, left vs needed, swap during the print, Release anyway / Cancel), then
-  resend with true.'
+next: 'Bridge + panel in bruno-bridge PR #134 (not merged); app in bruno-workshop PR #115 (not merged): every release
+  sends acknowledge_runout false, a 409 with runout opens the prompt (card release and plate sheet confirm-and-start),
+  Release anyway resends with true, Cancel keeps it on hold. A bridge without #134 answers 400 for the strict body;
+  the app retries without the field. Open: merge both, then release.'
 source: owner, 2026-12-19
 created: '2026-12-19'
