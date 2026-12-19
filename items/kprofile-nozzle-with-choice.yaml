@@ -4,10 +4,8 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'A nozzle change while the slot still reports the same cali_idx keeps a profile chosen for the other nozzle:
-  the start sees no difference and sends nothing. Store the nozzle diameter with cali_idx in slot_assignment (a
-  new migration) and choose again at the start when it differs from the printer''s nozzle. Found by Jorid in the
-  second look at bruno-bridge PR 90.'
+next: PR bruno-bridge#120 (fix/kprofile-nozzle, migration 0018) open for review, not merged; unknown nozzle = choose
+  again
 when: before the owner calibrates his first K profile
 source: second look at bruno-bridge PR 90 (Jorid), 2026-12-18
 refs:
