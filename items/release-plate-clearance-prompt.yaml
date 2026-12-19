@@ -1,0 +1,16 @@
+id: release-plate-clearance-prompt
+title: Release flow (app and panel) - show when the plate is not marked clear while releasing a print job, e.g.
+  open the plate clearance dialog with the camera view right after confirming
+kind: task
+severity: warn
+status: open
+area: queue-app
+next: 'When releasing a print job while the build plate is not marked clear, the UI should make this obvious instead
+  of letting the job sit unstarted because of the plate pre-flight check. Proposal: right after confirming the job
+  release, open the plate clearance dialog with the camera view so the operator can check and clear everything in
+  one pass. Cover both the app and the touch panel (visible UI change: show screenshots to the owner first).'
+source: the owner, 2026-12-19
+refs:
+- '#15'
+- queue-prints-at-the-printer
+created: '2026-12-19'
