@@ -14,6 +14,3 @@ refs:
 - spool-load-ap33
 - panel-spool-dialogs
 created: '2026-12-18'
-claimed_by: Okka
-repo: bruno-bridge
-branch: fix/load-window-filament-change
