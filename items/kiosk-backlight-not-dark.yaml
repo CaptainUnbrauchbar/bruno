@@ -2,7 +2,7 @@ id: kiosk-backlight-not-dark
 title: Kiosk - after the standby limit (1 h) the display is not fully dark; the backlight must be off to stop ageing
 kind: finding
 severity: warn
-status: open
+status: done
 area: hardware
 evidence: 'Owner, 2026-12-18: after about an hour (also with the printer connected) the backlight does not go off.
   The display-idle log says "display off (wlr-randr, standby limit of 3600s reached)" at 19:52:35, so the daemon
@@ -18,6 +18,11 @@ source: owner, 2026-12-18
 refs:
 - '#45'
 created: '2026-12-18'
-claimed_by: Ansgar
-repo: bruno-bridge
-branch: fix/kiosk-off-stays-off
+branch: main
+done_at: '2026-12-19T01:29:24+01:00'
+done_by: Frieda
+resolution: 'bruno-bridge PR 105: the display daemon re-switches an output that comes back while off (cage restart,
+  hotplug) and logs it; root cause found live 2026-12-19 (the off worked, a kiosk restart re-enabled the output);
+  verified on the server: off again within 3 s after a kiosk restart. Kiosk role deployed from main; goes into the
+  next bridge tag'
+commit: 97de02f25d02cd69f1f06fa51e3207ce680f2db5
