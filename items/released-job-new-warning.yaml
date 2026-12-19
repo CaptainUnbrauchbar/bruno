@@ -2,7 +2,7 @@ id: released-job-new-warning
 title: Queue - decide whether a released job whose re-check brings a new warning goes back on hold
 kind: question
 severity: warn
-status: open
+status: done
 area: backend
 next: 'A released job goes back on hold only when its re-check is blocked or maps the filaments differently (mapping_changed).
   A spool swapped in the same slot for one of another colour (white for blue, same material) keeps the mapping,
@@ -18,3 +18,9 @@ refs:
 - '#15'
 - release-seen-mapping
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-19T20:26:46+01:00'
+done_by: Smilla
+resolution: 'Owner decided 2026-12-19: a released job stays released with a new warning (an empty spool is swapped
+  during the print, never critical); the run-out warning moves to the release itself: to-do release-runout-prompt'
+commit: a1bc31479
