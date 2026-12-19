@@ -6,9 +6,7 @@ status: open
 area: backend
 evidence: store.prune deletes parked and expired entries whose last try (or making) lies 30 days back, whatever
   their kind
-next: decide whether parked entries of kind usage_booking are kept until retried or dropped by hand (a DELETE route
-  for the admin), instead of the 30-day prune of src/services/outbox/store.ts; today a booking nobody retries is
-  filament never deducted once it is pruned
+next: 'PR 117 (bruno-bridge) open, not merged: review, merge, deploy'
 when: before usage-bookings-ap34 uses the outbox
 source: agent Levke while building outbox-retry-parked, 2026-12-18
 refs:
