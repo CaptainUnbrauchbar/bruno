@@ -1,0 +1,12 @@
+id: extended-control-ui
+title: AP-42 - a screen for the extended control in the app and on the panel (temperatures, part cooling fan, air
+  duct mode, loading and unloading an AMS slot); the bridge has had the API since v0.5.0
+kind: task
+severity: info
+status: open
+area: queue-app
+next: a design brief with variants for the owner first (visible change), then the app and the panel
+source: agent Ilka's docs pass for umbrella PR 116, 2026-12-19
+refs:
+- '#29'
+created: '2026-12-19'
