@@ -13,7 +13,8 @@ evidence: 'Found on the server on 2026-12-19 (UTC): the Bambu spool (inventory i
   g. The panel and the app''s printer tab both showed 766 g until then, because the tab reads the slots through
   the bridge (GET /api/slots). bruno-bridge docs/ARCHITECTURE.md, "The copy": refresh at the start, every APP_SYNC_MINUTES
   (default 10) and on demand; lookups never ask the app'
-next: 'All code is merged and deployed (bruno-bridge PRs 108, 110, 118; app v1.16.0). Left: the check at the printer
-  by the owner: weigh a spool in the app, insert it, the panel shows the new weight (or press the AMS refresh button).'
+next: 'Bridge side done by bruno-bridge PR 142 (fresh read by tag ID on every use, the copy only as fallback; the
+  panel AMS view has its refresh button). Left: the app printer tab showing the spool weight from its own database
+  instead of the bridge copy.'
 source: the owner, 2026-12-19
 created: '2026-12-19'
