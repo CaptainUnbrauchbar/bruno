@@ -1,0 +1,23 @@
+id: spool-copy-stale-weight
+title: 'Bug - the panel shows an old weight for a spool after it was weighed in the app: the bridge''s spool copy
+  is refreshed only every APP_SYNC_MINUTES (10), so values changed in the inventory reach the panel late; make the
+  inventory the one source (refresh on events and on insertion) and give the panel''s AMS view a refresh button'
+kind: finding
+severity: warn
+status: open
+area: backend
+evidence: 'The owner, 2026-12-19: a Bambu spool assigned to an inventory item showed the inventory weight on the
+  panel; the spool was then weighed with the phone app (the inventory weight changed); put back into another AMS
+  slot it was recognised correctly, but the panel still showed the earlier weight. bruno-bridge docs/ARCHITECTURE.md,
+  "The copy": a refresh replaces all rows at the start, every APP_SYNC_MINUTES (default 10) and on demand; lookups
+  and the search never ask the app'
+next: 'Investigate first which value the panel showed: the bridge''s spool copy (refreshed at the start, every 10
+  min and on demand; lookups never ask the app) or what the slot assignment or the AMS itself (`remain` of a Bambu
+  spool) kept. Then: (1) refresh the copy, or at least that one spool, when a spool is inserted or assigned to a
+  slot and before its weight is shown; (2) the app tells the bridge when a filament item changes (weighing, edit,
+  booking) - an event over the existing channel, so the copy follows within seconds; (3) a periodic refresh stays
+  as the fallback; (4) a refresh icon button in the panel''s AMS view that refreshes the copy and the slots now,
+  with a short busy state (visible change - screenshots to the owner first); (5) show the weight''s age (weighed_at)
+  where it helps. Tests for a value changed in the app between two insertions'
+source: the owner, 2026-12-19
+created: '2026-12-19'
