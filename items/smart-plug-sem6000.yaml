@@ -3,7 +3,7 @@ title: Smart plug Voltcraft SEM6000 (AP-44) - spike from the server over Bluetoo
   per print in the bridge and the app
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'Owner, 2026-12-18: the plug is controlled by an existing MQTT bridge on the server (Home Assistant uses the
   plug too; the plug takes one Bluetooth connection at a time) - bruno never connects to it over Bluetooth. The
@@ -16,6 +16,9 @@ source: the owner, 2026-12-17; roadmap issue
 refs:
 - '#39'
 created: '2026-12-17'
-claimed_by: Malte
-repo: bruno-bridge
-branch: feat/smart-plug
+branch: main
+done_at: '2026-12-19T01:01:32+01:00'
+done_by: Frieda
+resolution: bruno-bridge v0.6.0 (PRs 99, 100, 102, 103; deployed 2026-12-19); the app's part follows in bruno-workshop
+  PR 92
+commit: d59d7789a29fe1eaf73d714f43476472b0913abc
