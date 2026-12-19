@@ -5,10 +5,11 @@ kind: task
 severity: warn
 status: open
 area: backend
-next: 'Bridge + panel in bruno-bridge PR #134 (not merged): forecast per slot = job grams + active job (whole vs
-  copy, unprinted part vs Bambu estimate) + queued jobs ahead (released or on hold) vs copy weight or Bambu estimate;
-  release body acknowledge_runout false -> 409 queue.runout_unacknowledged with runout[], true -> released, absent
-  -> as before. App part open: send acknowledge_runout false with the release, on a 409 carrying runout show the
-  prompt (slot, filament, left vs needed, swap during the print, Release anyway / Cancel), then resend with true.'
+next: 'Bridge + panel in bruno-bridge PR #134 (approved, not merged): forecast per slot = job grams + active job
+  (whole vs copy, unprinted part vs Bambu estimate) + released jobs ahead (not those on hold) vs copy weight or
+  Bambu estimate; release body acknowledge_runout false -> 409 queue.runout_unacknowledged with runout[], true ->
+  released, absent -> as before. App part open: send acknowledge_runout false with the release, on a 409 carrying
+  runout show the prompt (slot, filament, left vs needed, swap during the print, Release anyway / Cancel), then
+  resend with true.'
 source: owner, 2026-12-19
 created: '2026-12-19'
