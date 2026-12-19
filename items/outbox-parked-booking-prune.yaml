@@ -2,7 +2,7 @@ id: outbox-parked-booking-prune
 title: Bridge - a parked usage booking is still deleted 30 days after its last try; keep it until an admin acts
 kind: finding
 severity: info
-status: open
+status: done
 area: backend
 evidence: store.prune deletes parked and expired entries whose last try (or making) lies 30 days back, whatever
   their kind
@@ -15,3 +15,10 @@ refs:
 - outbox-retry-parked
 - usage-bookings-ap34
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-19T19:02:50+01:00'
+done_by: Smilla
+resolution: 'bruno-bridge PR 117, deployed 2026-12-19: parked bookings kept until retried or dropped (DELETE /api/outbox/{id},
+  admin); overdue parked entries count as expired at once and only the retried one is expired; a delivery clears
+  old errors'
+commit: df03ca8
