@@ -4,8 +4,7 @@ kind: task
 severity: info
 status: open
 area: backend
-next: the outbox keeps hello.limits with its gate and the progress reporter (src/services/channel/progress.ts) reads
-  progress_interval_seconds and progress_stale_seconds from there; today both are the contract's 30 s and 120 s
+next: PR open in bruno-bridge (feat/channel-hello-limits), waiting for review and merge
 when: before an app changes its limits
 source: agent Levke while building bridge-events-progress-wiring, 2026-12-18
 refs:
