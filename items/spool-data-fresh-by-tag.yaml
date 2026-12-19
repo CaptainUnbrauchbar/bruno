@@ -3,7 +3,7 @@ title: Bridge - fetch a spool's data fresh from the app inventory by its tag ID 
   as the fallback while the app is unreachable
 kind: task
 severity: warn
-status: open
+status: done
 area: backend
 next: 'Owner decided 2026-12-19: the inventory matches a spool only by its tag ID; every place in the bridge that
   needs spool data (slot assignment, pre-flight weights and run-out forecast, panel, load window, bookings) fetches
@@ -15,3 +15,8 @@ source: owner, 2026-12-19
 refs:
 - panel-spool-dialogs
 created: '2026-12-19'
+branch: main
+done_at: '2026-12-19T22:08:33+01:00'
+done_by: Smilla
+resolution: bruno-bridge PR 142
+commit: 15e6f15eabf2468c33b814ecf911be81051a55f1
