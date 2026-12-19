@@ -3,7 +3,7 @@ title: Load window - a spool pushed in during a filament change fails the window
   to end
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'PR https://github.com/CaptainUnbrauchbar/bruno-bridge/pull/125 open (not merged); then try at the printer;
   optional: a panel text for the waiting state (window shows reading/waiting, expires_in_seconds stands still)'
@@ -14,3 +14,8 @@ refs:
 - spool-load-ap33
 - panel-spool-dialogs
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-19T19:31:36+01:00'
+done_by: Smilla
+resolution: bruno-bridge PR 125, deployed 2026-12-19
+commit: e5a9c3824
