@@ -6,7 +6,8 @@ severity: info
 status: open
 area: backend
 next: Display first (app printer view, panel), then a history table with GET /api/hms, then the actions
-when: after the HMS catalogue and panel-queue-control are merged
+when: started - the panel part (the printer's messages in the top bar and a sheet) is on the local bruno-bridge
+  branch feat/panel-hms-display (worktree bridge-panel-hms), unpushed and unreviewed; continue from there
 source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete)
 refs:
 - '#30'
