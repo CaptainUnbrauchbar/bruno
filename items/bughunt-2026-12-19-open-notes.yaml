@@ -1,0 +1,22 @@
+id: bughunt-2026-12-19-open-notes
+title: Open notes of the bug hunt of 2026-12-19 (bridge backend, touch panel, app) - design questions, not bugs
+kind: question
+severity: info
+status: open
+area: backend
+next: 'Panel (Svea): (1) with 2 or more AMS units the banner row Fach waehlen would hold 9+ buttons, below the minimum
+  touch size; (2) Fach waehlen also offers slots with an original Bambu spool (the bridge then decides) - hide them?;
+  (3) while a job is uploading or starting the status bar is now empty - a hatched busy bar like the preparing phase
+  would need the owner look approval; (4) the panel ignores the live queue change message and polls every 10 s -
+  react to it?; (5) while polling (no live feed) the link sheet never opens for an unknown tag (documented). Backend
+  (Okke): a tag lying under a scanned one counts as a scan after 1.5 s empty (rare at the angled reader; to-test
+  list item 12); a plug clock behind the server could make new-day readings count as a dip in plug/energy.ts (the
+  PR 140 cross-check covers prints); refuseTaken/lostRace in the spools service can now join a quick 2.5 s refresh
+  without retry. App (Imke): booking occurred_at not corrected for clock offset against the last weighing; category
+  changes do not tell the bridge (picked up at its next sync); parseNumber reads 1,234.5 the German way; after useAssignBooking
+  the job lists update only at the next 30 s refresh; undo after weighing works from the cached quantity.'
+source: bug hunt 2026-12-19 (agents Imke, Okke, Svea); all proven bugs are fixed in bruno-bridge PRs 148-156 and
+  bruno-workshop PRs 120, 121 (v1.18.1)
+refs:
+- owner-questions-2026-12-20
+created: '2026-12-20'
