@@ -1,0 +1,15 @@
+id: preflight-slot-choice-by-weight
+title: Pre-flight - let the spools' remaining weight settle two about equally near slots
+kind: task
+severity: info
+status: open
+area: backend
+next: mapping.ts clearlyNearest leaves two about equally near same-colour slots ambiguous; with the remaining weight
+  now in the pre-flight input (spoolRemaining, PR of preflight-spool-remaining) the slot with enough filament for
+  the print could win. Only where exactly one has enough and the other is known short; unknown weight never decides
+when: after preflight-spool-remaining
+source: Thore, preflight-spool-remaining, 2026-12-19
+refs:
+- '#15'
+- preflight-spool-remaining
+created: '2026-12-19'
