@@ -12,3 +12,6 @@ source: review of bruno-bridge PR 99 (Tamme), 2026-12-18
 refs:
 - '#39'
 created: '2026-12-18'
+claimed_by: Ragna
+repo: bruno-bridge
+branch: fix/plug-off-updating
