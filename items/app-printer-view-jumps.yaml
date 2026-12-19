@@ -10,3 +10,6 @@ source: agent Wim, 2026-12-18
 refs:
 - '#15'
 created: '2026-12-18'
+claimed_by: Ilva
+repo: bruno-workshop
+branch: feat/printer-page-overhaul
