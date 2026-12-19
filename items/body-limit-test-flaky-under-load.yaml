@@ -9,6 +9,3 @@ evidence: drainingBodyLimit "reads a body over the limit to its end, then answer
 next: 'PR open (test-only fix: time bound out of reach in the keep-connection cases); merge it'
 source: Smilla, merge check of bruno-bridge PR 119, 2026-12-19
 created: '2026-12-19'
-claimed_by: Ocke
-repo: bruno-bridge
-branch: test/body-limit-flaky
