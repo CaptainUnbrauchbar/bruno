@@ -2,7 +2,7 @@ id: runner-test-flaky-under-load
 title: Bridge - a wait in test/queue/runner.test.ts (about line 517) timed out once under load
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'PR open (test-only: start limit 1200 ms, waitFor 15 s); threemf/parser.test.ts oversized-metadata case also
   times out under extreme load'
@@ -11,3 +11,8 @@ source: review of bruno-bridge PRs 79 and 80 by agent Tjark, 2026-12-18
 refs:
 - '#18'
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-19T21:48:02+01:00'
+done_by: Smilla
+resolution: bruno-bridge PR 141
+commit: 49d45f1e25fe87498e1108838ad6a412221bb02b
