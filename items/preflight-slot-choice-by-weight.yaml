@@ -4,9 +4,7 @@ kind: task
 severity: info
 status: open
 area: backend
-next: mapping.ts clearlyNearest leaves two about equally near same-colour slots ambiguous; with the remaining weight
-  now in the pre-flight input (spoolRemaining, PR of preflight-spool-remaining) the slot with enough filament for
-  the print could win. Only where exactly one has enough and the other is known short; unknown weight never decides
+next: 'PR #129 (bruno-bridge) open, awaiting review and merge'
 when: after preflight-spool-remaining
 source: Thore, preflight-spool-remaining, 2026-12-19
 refs:
