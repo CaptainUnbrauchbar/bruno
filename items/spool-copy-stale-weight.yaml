@@ -22,3 +22,6 @@ next: 'Parts (2), (4) and (6) done in bruno-bridge PR 108, deployed to the serve
   list yet. Check at the printer: weigh a spool in the app, insert it, the panel shows the new weight within a second.'
 source: the owner, 2026-12-19
 created: '2026-12-19'
+claimed_by: Talea
+repo: bruno-bridge
+branch: feat/spool-change-notify
