@@ -1,0 +1,17 @@
+id: runner-cancel-stale-state
+title: Runner - runner.cancel() decides whether to send a stop from the merged report state, which may be from before
+  a reconnect
+kind: finding
+severity: info
+status: open
+area: backend
+evidence: 'Noted by Ludger in bruno-bridge PR 114: the controls now wait for gcode_state of the current connection,
+  but runner.cancel() still reads the merged state to decide whether to stop the printer.'
+next: Decide whether a cancel right after a reconnect should send the stop anyway (as the stop route now does) or
+  wait for this connection gcode_state.
+source: Ludger, bruno-bridge PR 114, 2026-12-19
+refs:
+- '#14'
+- commands-stale-status-after-reconnect
+created: '2026-12-19'
+repo: bruno-bridge
