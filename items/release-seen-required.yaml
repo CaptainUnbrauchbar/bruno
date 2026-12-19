@@ -2,7 +2,7 @@ id: release-seen-required
 title: Bridge - make preflight_fingerprint required for a release once the panel and the app send it
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'bruno-bridge PR 137 (feat/release-seen-required, open, checks pass): a release without preflight_fingerprint
   is refused with 400 validation_error before any check; the kept-mapping comparison is gone (tests show its cases
@@ -15,3 +15,8 @@ refs:
 - release-seen-mapping
 - release-seen-clients
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-19T21:22:26+01:00'
+done_by: Smilla
+resolution: bruno-bridge PR 137, deployed 2026-12-19
+commit: 564eea31e
