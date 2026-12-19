@@ -22,6 +22,3 @@ next: 'Parts (1) app tells the bridge (browser calls POST /api/app-access/refres
   about 2 s.'
 source: the owner, 2026-12-19
 created: '2026-12-19'
-claimed_by: Talea
-repo: bruno-bridge
-branch: feat/spool-change-notify
