@@ -2,7 +2,7 @@ id: app-weighed-at-in-export
 title: App - the time of a spool's last weighing (items.weighed_at) is not in the inventory export or backup
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: PR https://github.com/CaptainUnbrauchbar/bruno-workshop/pull/109 open, awaiting review and merge
 when: after spool-usage-view is merged
@@ -10,3 +10,8 @@ source: review fixes of bruno-workshop PR 86 by agent Finja, 2026-12-18
 refs:
 - spool-usage-view
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-19T19:22:59+01:00'
+done_by: Smilla
+resolution: bruno-workshop PR 109 (merged 2026-12-19, ships with the next app release)
+commit: d9c299971
