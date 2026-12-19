@@ -224,7 +224,7 @@ the job. A job without a request sends none.
 | `estimated_seconds` | integer ≥ 0 \| null, optional | The print time from the file |
 | `print_seconds` | integer ≥ 0 \| null, optional | From the start of the print to its end |
 | `printed_share` | number 0–1 \| null, optional | How much of the print was done when it ended; the share the bookings were scaled with |
-| `energy` | object \| null, optional | AP-44, `null` until the smart plug is built: `{ "wh": number ≥ 0, "cost_eur": number ≥ 0 \| null, "eur_per_kwh": number ≥ 0 \| null }`, the energy of this print, its electricity cost and the price it was computed with |
+| `energy` | object \| null, optional | AP-44, filled since bruno-bridge v0.6.0, `null` without a plug or a measurement of the print: `{ "wh": number ≥ 0, "cost_eur": number ≥ 0 \| null, "eur_per_kwh": number ≥ 0 \| null }`, the energy of this print, its electricity cost and the price it was computed with (`PLUG_EUR_PER_KWH` of the bridge) |
 
 **The request of a job is fixed once the job is past the queue:** the bridge lets a request be set on a job at any
 time before it ends, and changed or taken away only while the job is `QUEUED`.

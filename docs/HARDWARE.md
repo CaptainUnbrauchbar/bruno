@@ -3,8 +3,8 @@
 > **Status:** Draft – written before the hardware was touched (2026-12-14). Steps marked *not tried* are from
 > documentation only. On 2026-12-16 the server was set up and the NFC reader tried on it, and the printer spikes
 > began (2026-12-16 to 2026-12-18); on 2026-12-17 the touch display was tried (picture, touch, brightness, scale),
-> on 2026-12-18 the kiosk's scale and standby and the bridge's NFC service; the findings are in the sections below.
-> The smart plug is not tried yet.
+> on 2026-12-18 the kiosk's scale and standby and the bridge's NFC service, on 2026-12-19 the smart plug through
+> the server's MQTT bridge and the kiosk's off after the standby limit; the findings are in the sections below.
 
 One place for the facts about the hardware: what each device is, how it is attached, what Debian 13 needs for it
 and what is still open. Why this hardware was chosen is in
@@ -23,10 +23,10 @@ the device's section. **open question** – the documentation does not answer it
 | Server graphics | Intel UHD Graphics of the N150 (Alder Lake-N, `8086:46d4`) | HDMI to the touch display | `firmware-intel-graphics` (non-free-firmware); kernel module `i915` | works (picture on the display tried 2026-12-17) |
 | Server Ethernet | One 2.5 GbE port: Realtek RTL8125 (`10ec:8125`) | Not used: the server is on Wi-Fi | `firmware-realtek` (non-free-firmware); kernel module `r8169` | driver loaded, not used |
 | Server Wi-Fi | Wi-Fi 6: Intel CNVi (`8086:54f0`) | Wi-Fi to the router, 5 GHz – the server's network connection | `firmware-iwlwifi` (non-free-firmware); kernel module `iwlwifi` | works |
-| Server Bluetooth | Bluetooth 5.2 (MINIX manual): Intel, on USB (`8087:0026`) | Internal | `bluez` 5.82; firmware `intel/ibt-*` from `firmware-iwlwifi` | controller found (the plug not tried) |
+| Server Bluetooth | Bluetooth 5.2 (MINIX manual): Intel, on USB (`8087:0026`) | Internal | `bluez` 5.82; firmware `intel/ibt-*` from `firmware-iwlwifi` | controller found; the plug's MQTT bridge uses it, bruno does not |
 | Touch display | Waveshare 8DP-CAPLCD: 8 inches, capacitive touch, 1280 × 800, IPS, 10-point | HDMI for the picture; USB-C for touch and power | Picture: as server graphics (1280 × 800 over HDMI). Touch: USB HID, kernel module `hid-multitouch`. Brightness: `ddcutil` with the kernel module `i2c-dev` (loaded at boot by the role `kiosk`) | works (tried 2026-12-17/18), dimming and switching off included |
 | NFC reader | ACS ACR1552U-M1, PC/SC | USB | `pcscd` 2.3.3 with the ACS driver `libacsccid1` 1.1.12 | works |
-| Smart plug | Voltcraft SEM6000, Bluetooth LE with energy meter; the printer is plugged into it | Bluetooth LE from the server, less than a metre away | `bluez` 5.82 | not tried |
+| Smart plug | Voltcraft SEM6000, Bluetooth LE with energy meter; the printer is plugged into it | Bluetooth LE from the server's MQTT bridge for the plug, less than a metre away; bruno reads and switches it over the local MQTT broker | `bluez` 5.82; the MQTT bridge and the broker, which are not part of bruno's playbook | works (through the MQTT bridge, 2026-12-19) |
 | Printer | Bambu Lab P2S with AMS 2 Pro; Wi-Fi only | Wi-Fi, home network only | Nothing on the server; ports and modes in [PROJECT_SCOPE.md, section 4](PROJECT_SCOPE.md#4-binding-hardware-and-protocol-constraints-must-read) | works (spikes from 2026-12-16; the bridge reads it since 2026-12-17) |
 
 "Expected" means: the usual Linux driver for this kind of device, not yet seen on this unit. The chips were read
@@ -210,6 +210,14 @@ Findings (tried on 2026-12-17 on the server, Debian 13, with `cage` 0.2.0 and Ch
   output switched off (`wlr-randr`) while it is not; after 1 h of standby the display is switched off as well. A
   touch wakes it. DDC/CI's own power-off (VCP `0xD6`) alone did not hold: the display woke after about a second
   while HDMI stayed active. The standby image is part of the role.
+- **What darkens the display** (2026-12-19, DDC/CI on the I²C bus `/dev/i2c-1`): the display accepts VCP `0xD6` = 4
+  but reads back "On". It goes fully dark all the same, because it sleeps on the lost HDMI signal once the Wayland
+  output is switched off (`wlr-randr`).
+- **The backlight that stayed on after the one-hour standby limit** (to-do `kiosk-backlight-not-dark`, found
+  2026-12-18/19, also with the printer connected): the idle helper had switched the display off, and a restart of
+  the kiosk (`cage`, for example by a deploy) switched the output back on while the helper still counted the display
+  as off. Since bruno-bridge PR 105 (v0.6.1) the helper reads the output every 15 s while the display is off and
+  switches it off again when it came back. Tried on the server: dark again within 3 s after a kiosk restart.
 - **Memory and load** (measured over SSH on 2026-12-18, the display in standby, the printer idle, the bridge a few
   fixes after v0.3.3): the kiosk account's session takes about 600 MiB (proportional set size summed over its
   processes: Chromium about 485 MiB in 10 processes, `cage` 45 MiB). `systemctl` shows almost nothing for the unit
@@ -287,8 +295,9 @@ printer's reports alongside):
 Voltcraft SEM6000, Bluetooth LE with energy meter (work package AP-44). The printer is plugged into it. An MQTT
 bridge that already runs on the server holds the plug's one Bluetooth connection (Home Assistant uses the plug too);
 bruno reads and switches it over the server's local MQTT broker and never connects to it over Bluetooth
-([decision](DECISIONS.md#the-smart-plug-through-the-existing-mqtt-bridge-2026-12-18)). The notes below are from the
-time a direct Bluetooth connection was planned.
+([decision](DECISIONS.md#the-smart-plug-through-the-existing-mqtt-bridge-2026-12-18)). The open question and the
+notes on the controller below are from the time a direct Bluetooth connection was planned; the link to the plug is
+now the MQTT bridge's.
 
 The plug stands less than a metre from the server.
 
@@ -300,9 +309,13 @@ Open questions:
 The server's Bluetooth is an Intel USB controller (`8087:0026`); Debian finds it as `hci0` (see
 [Server](#server)). Its Wi-Fi runs on 5 GHz, which leaves 2.4 GHz to Bluetooth.
 
-Findings:
+Findings (2026-12-19, on the server, with bruno-bridge v0.6.0):
 
-- (none yet)
+- **The server's local broker** takes an anonymous client, so the bridge needs no broker login.
+- **Retained as the contract says:** `sem6000/bridge/status`, `sem6000/printer/availability`,
+  `sem6000/printer/state` and `sem6000/printer/energy`. **Nothing is retained on `sem6000/printer/set`**, so a
+  reconnect of the MQTT bridge switches nothing.
+- **Power:** the printer, switched on and idle, draws about 13 W.
 
 ## Printer
 

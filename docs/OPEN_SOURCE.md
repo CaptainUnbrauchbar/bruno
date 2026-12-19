@@ -1,8 +1,9 @@
 # Work packages and existing open-source building blocks
 
 As of 2026-12-13, phase 5 added on 2026-12-15; the building blocks actually used were filled in on 2026-12-18 from
-the `package.json` files of the bridge and the app. Licences and activity are taken from GitHub on those days. The
-numbers (AP-xx) match the issues in the main repo.
+the `package.json` files of the bridge and the app, and the rows of AP-42 and AP-44 brought to the state of
+2026-12-19. Licences and activity are taken from GitHub on those days. The numbers (AP-xx) match the issues in the
+main repo.
 
 ## The result in one sentence
 
@@ -89,10 +90,10 @@ The bridge is MIT, like the apps. From that follows:
 | --- | --- | --- | --- |
 | AP-40 | Events → Web Push | Web Push of the printing queue (exists) | Own code, small |
 | AP-41 | Skip objects | Command from OpenBambuAPI | Own code |
-| AP-42 | Extended control: temperatures, fans, axes, `gcode_line` | Commands from OpenBambuAPI; command strings and fields as in ha-bambulab (MIT) | Own code |
+| AP-42 | Extended control, in the bridge since bruno-bridge v0.5.0 (admin only): temperatures set back to 0 after 30 minutes, the part cooling fan, the air duct mode, loading and unloading an AMS slot, one `gcode_line` from an allowlist; axis moves and homing wait for to-do `extended-control-moves-after-recording` | Commands from OpenBambuAPI; command strings and fields as in ha-bambulab (MIT) | Own code |
 | AP-43 | HMS messages in plain text, English and German | Error catalogue from ha-bambulab (MIT) | Template (data) |
 | AP-46 | AMS drying: start, stop, state, humidity warning | Recordings of AP-01 and the protocol references; an existing MIT implementation first | Template, own code |
-| AP-44 | Smart plug Voltcraft SEM6000: switch the printer, energy per print | The MQTT bridge that already runs on the server for the plug (Home Assistant uses it too), read and switched over the local broker with `mqtt` (MQTT.js); no Bluetooth from bruno (decided 2026-12-18) | Own code |
+| AP-44 | Smart plug Voltcraft SEM6000: switch the printer, energy per print – done in bruno-bridge v0.6.0 and the app v1.14.0: switching on a hold in the app and on the panel, the energy and its cost per print, "Power off after the print" per job | The MQTT bridge that already runs on the server for the plug (Home Assistant uses it too), read and switched over the local broker with `mqtt` (MQTT.js); no Bluetooth from bruno (decided 2026-12-18) | Own code |
 
 ### Phase 5 – slice
 
@@ -172,7 +173,9 @@ the backend (Git URL in `package.json`), not as another submodule in the main fo
 | [HA integration](https://github.com/Anty0/homeassistant-voltcraft_sem6000_spb012ble-integration) | MIT | Python, also covers the newer SEM6000 SE. Second reference. |
 | [sem6000-mqtt](https://github.com/magcode/sem6000-mqtt) | GPL-3.0 | Java bridge to MQTT. Read only. |
 
-No Node.js library exists for this plug.
+No Node.js library exists for this plug. None of these is used since the decision of 2026-12-18: an MQTT bridge that
+already runs on the server holds the plug's one Bluetooth connection, and the bridge reads and switches the plug over
+MQTT (AP-44). They stay references for the protocol.
 
 ### Building blocks
 
