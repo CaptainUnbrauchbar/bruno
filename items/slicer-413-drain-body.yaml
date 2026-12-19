@@ -3,7 +3,7 @@ title: Bridge - POST /api/files/local (slicer upload, busboy) answers 413 mid-st
   POST /api/jobs did
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: PR https://github.com/CaptainUnbrauchbar/bruno-bridge/pull/115 open, awaits review and merge
 when: with the next change to the slicer upload
@@ -12,3 +12,8 @@ refs:
 - '#9'
 - upload-413-drain-body
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-19T18:59:03+01:00'
+done_by: Smilla
+resolution: bruno-bridge PR 115, deployed 2026-12-19
+commit: dcc28d4
