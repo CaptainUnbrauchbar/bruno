@@ -22,3 +22,6 @@ next: 'Cause confirmed (see evidence): only the refresh interval, nothing kept e
   (6) tests for a value changed in the app between two insertions'
 source: the owner, 2026-12-19
 created: '2026-12-19'
+claimed_by: Smilla
+repo: bruno-bridge
+branch: fix/spool-refresh-on-insert
