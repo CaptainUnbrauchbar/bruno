@@ -3,7 +3,7 @@ title: App - the manual filament deduction in the done dialog and a booking of t
   deduct twice
 kind: task
 severity: warn
-status: open
+status: done
 area: queue-app
 next: 'PR 110 in bruno-workshop (fix/no-manual-deduction-for-prints): sheet without deduction, deduct ignored by
   the Worker; waits for review and merge'
@@ -15,3 +15,9 @@ refs:
 - app-bridge-inbox
 - usage-bookings-ap34
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-19T20:45:14+01:00'
+done_by: Smilla
+resolution: 'bruno-workshop PR 110 (merged 2026-12-19, ships with the next app release): no manual deduction in
+  the done dialog; the bridge books, a weighing corrects'
+commit: d65876fa6
