@@ -1,0 +1,16 @@
+id: firmware-update-recording
+title: Recording at the printer - a real firmware update (printer or AMS), to confirm what upgrade_state reports
+  while it runs
+kind: task
+severity: info
+status: open
+area: hardware
+next: Bridge PR 113 treats dis_state 2 and any status but IDLE, *_SUCCESS or *FAIL* as a running update (inferred
+  from ha-bambulab samples; all 5512 recorded reports show the resting object). At the next update, record the reports
+  (spikes recorder) and add them to test/fixtures/printer; then narrow decodeUpdate in src/services/printer/model.ts
+  if the words differ.
+source: Smilla, review of bruno-bridge PR 113, 2026-12-19
+refs:
+- '#39'
+- plug-off-during-firmware-update
+created: '2026-12-19'
