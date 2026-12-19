@@ -13,4 +13,6 @@ source: second look at bruno-bridge PR 90 (Jorid), 2026-12-18
 refs:
 - '#23'
 created: '2026-12-18'
+claimed_by: Suenje
 repo: bruno-bridge
+branch: fix/kprofile-nozzle
