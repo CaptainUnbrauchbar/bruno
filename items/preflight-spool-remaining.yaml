@@ -11,6 +11,3 @@ source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete
 refs:
 - '#15'
 created: '2026-12-18'
-claimed_by: Thore
-repo: bruno-bridge
-branch: feat/preflight-spool-remaining
