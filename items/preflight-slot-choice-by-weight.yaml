@@ -11,6 +11,3 @@ refs:
 - '#15'
 - preflight-spool-remaining
 created: '2026-12-19'
-claimed_by: Lueder
-repo: bruno-bridge
-branch: feat/preflight-choice-by-weight
