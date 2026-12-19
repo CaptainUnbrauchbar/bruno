@@ -2,7 +2,7 @@ id: plug-off-during-firmware-update
 title: Plug off during a firmware update is not guarded - the bridge does not read upgrade_state
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'PR https://github.com/CaptainUnbrauchbar/bruno-bridge/pull/113 (bruno-bridge, fix/plug-off-updating) is open
   and reviewed by nobody yet: merge, then deploy. Record a real firmware update and add it to test/fixtures/printer;
@@ -11,3 +11,10 @@ source: review of bruno-bridge PR 99 (Tamme), 2026-12-18
 refs:
 - '#39'
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-19T18:47:21+01:00'
+done_by: Smilla
+resolution: 'bruno-bridge PR 113 (with Smilla''s review change), deployed 2026-12-19: upgrade_state read into the
+  state; every off refused during a firmware update (also 30 min after the last report while out of sight) except
+  a person''s emergency stop. Open: record a real update to confirm dis_state 2 and the status words'
+commit: eb433f5
