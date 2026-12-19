@@ -2,7 +2,7 @@ id: outbox-retry-review-notes
 title: Bridge - three small points of the outbox retry from the review of bruno-bridge PR 80
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'PR 117 (bruno-bridge) open, not merged: review, merge, deploy'
 when: with the next change of src/services/outbox/
@@ -11,3 +11,10 @@ refs:
 - '#19'
 - outbox-retry-parked
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-19T19:02:52+01:00'
+done_by: Smilla
+resolution: 'bruno-bridge PR 117, deployed 2026-12-19: parked bookings kept until retried or dropped (DELETE /api/outbox/{id},
+  admin); overdue parked entries count as expired at once and only the retried one is expired; a delivery clears
+  old errors'
+commit: df03ca8
