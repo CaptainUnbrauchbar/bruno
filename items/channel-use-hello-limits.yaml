@@ -12,6 +12,3 @@ refs:
 - '#42'
 - bridge-events-progress-wiring
 created: '2026-12-18'
-claimed_by: Hauke
-repo: bruno-bridge
-branch: feat/channel-hello-limits
