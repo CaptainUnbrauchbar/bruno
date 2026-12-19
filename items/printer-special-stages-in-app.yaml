@@ -4,8 +4,8 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'Bridge part in PR (see PR list, feat/printer-stage-info): stage.phase and phase_label in the snapshot. Open:
-  app/panel display of phase (owner picks the look), HARDWARE.md evidence list.'
+next: 'Bridge part in PR bruno-bridge#128 (stage.phase, phase_label). Open: app/panel display (owner picks the look),
+  HARDWARE.md evidence list.'
 source: owner, 2026-12-18
 refs:
 - '#7'
