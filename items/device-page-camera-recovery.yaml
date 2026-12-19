@@ -1,0 +1,20 @@
+id: device-page-camera-recovery
+title: 'OrcaSlicer device page (/device) - the camera never recovers: opened while the printer was off it stays
+  off until OrcaSlicer restarts; when the printer goes off while it plays it freezes on the last frame and keeps
+  showing [live]'
+kind: finding
+severity: warn
+status: open
+area: backend
+evidence: 'The owner, 2026-12-19, in OrcaSlicer''s Device tab. In bruno-bridge main, public/device/device.js: startCamera()
+  returns for good when /api/camera says not available (sets "off", no retry); BridgeVideo.onconnect() treats a
+  503 for the ticket the same way; the [live] state is set on the first frame and nothing clears it while the WebSocket
+  stays open without frames'
+next: 'In public/device/device.js: (1) when GET /api/camera says not available, or the ticket gets a 503, keep checking
+  (every 15-30 s, and at once when the live printer feed sees the printer come back) and start the player then;
+  (2) a stall watchdog on the video (no new frame for ~10 s, or the printer feed reports the printer unreachable
+  or off): tear the player down, show the off/offline state instead of [live], and go back to (1). Pure parts (the
+  state decisions, the timings) in logic.js with tests in test/device-logic.test.ts; try it against the mock with
+  the simulated plug switching the printer off and on'
+source: the owner, 2026-12-19
+created: '2026-12-19'
