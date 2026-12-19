@@ -22,4 +22,6 @@ refs:
 - hms-catalogue-ap43
 - hms-texts-docs-and-source
 created: '2026-12-19'
+claimed_by: Smilla
 repo: bruno-bridge
+branch: fix/hms-fetch-visible
