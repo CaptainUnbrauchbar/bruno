@@ -14,3 +14,6 @@ refs:
 - '#7'
 - '#10'
 created: '2026-12-18'
+claimed_by: Femke
+repo: bruno-bridge
+branch: feat/printer-stage-info
