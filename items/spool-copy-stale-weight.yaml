@@ -21,6 +21,3 @@ next: 'Panel part built (2026-12-19): bruno-bridge PR 118 open, not merged - AMS
   weight within a second; the refresh button on the real panel.'
 source: the owner, 2026-12-19
 created: '2026-12-19'
-claimed_by: Fenna
-repo: bruno-bridge
-branch: feat/panel-topbar
