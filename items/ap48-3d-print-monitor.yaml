@@ -3,16 +3,18 @@ title: AP-48 - Integrate 3d-print-monitor (MIT) for print failure detection with
   upstream PR
 kind: task
 severity: warn
-status: open
+status: deferred
 area: backend
-next: 'Start ASAP: fork https://github.com/kdmukAI-bot/3d-print-monitor (MIT) under the owner''s GitHub account
-  as a separate repo (not a submodule); abstract printer/camera/source/alert interfaces so P2S (go2rtc /api/frame.jpeg
-  1920x1080, bridge state & .gcode.3mf, cameras/p2s.json calibration & toolhead library) and future printers work
-  alongside standalone P1S support for a clean upstream PR. Run as a Python 3.11+ systemd service via Ansible in
-  bruno-bridge (measure N150 CPU/RAM/thermals). Keep the bridge as owner of MQTT, Web Push alerts (AP-40) and pause
-  (never stop); surface status, settings, optional live composite and alert images in app and panel (EN/DE). Keep
-  --no-ai working offline; compare with built-in P2S checks (spaghetti-and-print-error-detection).'
-when: asap (owner priority, 2026-12-19)
+next: 'Deferred until 2026-12-20: fork https://github.com/kdmukAI-bot/3d-print-monitor (MIT) under the owner''s
+  GitHub account as a separate repo (not a submodule); abstract printer/camera/source/alert interfaces so P2S (go2rtc
+  /api/frame.jpeg 1920x1080, bridge state & .gcode.3mf, cameras/p2s.json calibration & toolhead library) and future
+  printers work alongside standalone P1S support for a clean upstream PR. Run as a Python 3.11+ systemd service
+  via Ansible in bruno-bridge (measure N150 CPU/RAM/thermals). Keep the bridge as owner of MQTT, Web Push alerts
+  (AP-40) and pause (never stop); surface status, settings, optional live composite and alert images in app and
+  panel (EN/DE). Keep --no-ai working offline; compare with built-in P2S checks (spaghetti-and-print-error-detection).
+
+  '
+when: 2026-12-20 (deferred until tomorrow, owner 2026-12-19)
 source: the owner, 2026-12-19
 refs:
 - '#119'
