@@ -11,6 +11,3 @@ source: agent Malte, 2026-12-18
 refs:
 - '#14'
 created: '2026-12-18'
-claimed_by: Ludger
-repo: bruno-bridge
-branch: fix/runner-retry-aborted
