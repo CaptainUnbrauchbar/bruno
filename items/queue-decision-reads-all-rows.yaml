@@ -14,3 +14,6 @@ refs:
 - '#9'
 - server-job-file-retention
 created: '2026-12-18'
+claimed_by: Tjalda
+repo: bruno-bridge
+branch: perf/queue-decision-open-jobs
