@@ -1,0 +1,10 @@
+id: panel-job-edit-screen
+title: Touch panel - edit a queued job (copies, slot mapping, options) through the bridge's PATCH /api/jobs/{id};
+  today only the API exists (the app's part is app-mapping-and-link-dialog)
+kind: task
+severity: info
+status: open
+area: backend
+next: a design brief with variants for the owner first (visible change)
+source: agent Ilka's docs pass for umbrella PR 116, 2026-12-19
+created: '2026-12-19'
