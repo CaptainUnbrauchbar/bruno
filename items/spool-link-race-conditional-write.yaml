@@ -2,7 +2,7 @@ id: spool-link-race-conditional-write
 title: App and bridge - two links racing for one spool with two tags both answer ok and the later write wins
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: 'PRs open: app bruno-workshop#113 (if_current, 409 precondition_failed), bridge bruno-bridge#136. Merge order:
   app, release, then bridge. After: contract sentence into docs/BRIDGE_APP_CHANNEL.md, then done'
@@ -12,3 +12,8 @@ refs:
 - '#23'
 - bridge-link-via-spool-fields
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-19T22:08:36+01:00'
+done_by: Smilla
+resolution: bruno-workshop PR 113 (v1.18.0), bruno-bridge PR 136
+commit: 15e6f15eabf2468c33b814ecf911be81051a55f1
