@@ -4,11 +4,13 @@ title: App inventory - the item card shows only the lowest location with its not
   at the place of the parts tab's
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: draft PR 102 in bruno-workshop; the owner approves the screenshots, then Frieda merges
 source: the owner, 2026-12-19
 created: '2026-12-19'
-claimed_by: Jorin
-repo: bruno-workshop
-branch: feat/inventory-location-short
+branch: main
+done_at: '2026-12-19T02:28:34+01:00'
+done_by: Frieda
+resolution: bruno-workshop PR 102, released in v1.15.0 (the owner approved the screenshots 2026-12-19)
+commit: cae7d5b2991051c4cad86ff98b84ef10ec8f8250
