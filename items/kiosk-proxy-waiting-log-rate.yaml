@@ -2,7 +2,7 @@ id: kiosk-proxy-waiting-log-rate
 title: The kiosk proxy rate-limits its log lines while the bridge stays down
 kind: task
 severity: info
-status: open
+status: done
 area: server
 next: PR https://github.com/CaptainUnbrauchbar/bruno-bridge/pull/126 open, not merged or deployed (needs ansible
   --tags kiosk). Idle-helper note (panel never reloads without helper) is untouched.
@@ -10,3 +10,8 @@ source: agent Soenke, 2026-12-18
 refs:
 - '#40'
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-19T19:31:39+01:00'
+done_by: Smilla
+resolution: bruno-bridge PR 126, deployed 2026-12-19
+commit: 82d1bd388
