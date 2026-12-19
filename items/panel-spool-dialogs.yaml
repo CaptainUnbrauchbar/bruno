@@ -5,12 +5,14 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'Phase 1 done 2026-12-19 (link only, owner decision): plan and images in the scratchpad ilka/v2 folder, recommendation
-  A (centred sheet like the spool picker; offered: spools without tag UID and Bambu ID with grams left, newest first,
-  material chips; link the UID, write tag data only onto a blank tag). Waiting for the owner pick A or B. PR order:
-  1 panel load window sheet, 2 link sheet, 3 app: remove NFC tag / Bambu ID on the spool detail and tag fields read-only,
-  4 umbrella docs (no creating and no keyboard at the panel), 5-8 weighing (app token may weigh, spool copy empty
-  weight, weigh route, panel page). Uncommitted variant code in .work/bridge-panel-spool-dialogs.'
+next: 'Owner 2026-12-19: build variant A (centred link sheet, ilka/v2 images, PLAN.md there). Principles from the
+  owner: the inventory matches a spool only by its tag ID; every place that needs spool data fetches it fresh from
+  the inventory (server) by the tag ID each time; the tag additionally carries the OpenSpool record of its spool,
+  so it stays usable elsewhere - so linking writes the spool OpenSpool data onto the tag (also when a tag removed
+  in the app is linked to another spool), the data on a tag is never the source. App part NFC-Tag entfernen is being
+  built 2026-12-19 (agent Nele). Next: PR 1 panel load window sheet, PR 2 link sheet A with the OpenSpool write,
+  then the weighing PRs. Check how far the bridge spool copy contradicts the fetch-fresh rule and propose how to
+  meet it (refresh by tag ID on each use, the copy only as offline fallback).'
 when: after spool-load-ap33
 source: owner, conversation of 2026-12-18
 refs:
