@@ -5,9 +5,8 @@ kind: task
 severity: warn
 status: open
 area: backend
-next: 'Bridge + panel in bruno-bridge PR #134 (not merged); app in bruno-workshop PR #115 (not merged): every release
-  sends acknowledge_runout false, a 409 with runout opens the prompt (card release and plate sheet confirm-and-start),
-  Release anyway resends with true, Cancel keeps it on hold. A bridge without #134 answers 400 for the strict body;
-  the app retries without the field. Open: merge both, then release.'
+next: 'Bridge + panel: bruno-bridge PR 134, deployed 2026-12-19 (only the active job and released jobs ahead count).
+  App: bruno-workshop PR 115 merged 2026-12-19, ships with the next app release (it retries without acknowledge_runout
+  on a 400 from an older bridge). Done once the app release is out.'
 source: owner, 2026-12-19
 created: '2026-12-19'
