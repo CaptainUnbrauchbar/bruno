@@ -4,10 +4,10 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'Today a release without the value behaves as before (only a mapping that changed with the release''s own
-  check is refused), so the panel and the app keep working until release-seen-clients is deployed. Once both send
-  it: refuse a release without the value with 400 validation_error (or 428), drop the old comparison of the kept
-  mapping in the queue service''s release, update the route''s OpenAPI text, docs/QUEUE.md and the tests.'
+next: 'bruno-bridge PR 137 (feat/release-seen-required, open, checks pass): a release without preflight_fingerprint
+  is refused with 400 validation_error before any check; the kept-mapping comparison is gone (tests show its cases
+  still refused). Next: review, merge, deploy; then mark done. Gesa''s app run-out prompt must keep sending the
+  value.'
 when: after release-seen-clients is deployed on the panel and in the app
 source: Yara, release-seen-mapping, 2026-12-18
 refs:
