@@ -4,10 +4,9 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'The safety rule of the smart plug (src/services/plug/safety.ts) refuses an off under a print, a hot printer
-  and a high draw, but a firmware update of the printer or the AMS (upgrade_state in the push_status report) is
-  not looked at: a person could switch the plug off in the middle of one. Read upgrade_state into the state store
-  and refuse with plug.off_updating while an update runs (from the review of bruno-bridge PR 99).'
+next: 'PR https://github.com/CaptainUnbrauchbar/bruno-bridge/pull/113 (bruno-bridge, fix/plug-off-updating) is open
+  and reviewed by nobody yet: merge, then deploy. Record a real firmware update and add it to test/fixtures/printer;
+  the running values are ha-bambulab-based.'
 source: review of bruno-bridge PR 99 (Tamme), 2026-12-18
 refs:
 - '#39'
