@@ -1,0 +1,25 @@
+id: hms-texts-fetch-fails-at-deploy
+title: 'Server - the HMS texts never reached the data folder at deploy: three bridge starts (v0.5.0, v0.6.0, v0.6.1)
+  logged "No HMS texts", so the panel and the app showed bare codes'
+kind: finding
+severity: warn
+status: open
+area: server
+evidence: On 2026-12-19 a print paused for a clogged nozzle; the notices to the app carried print_error 0700-8016,
+  0300-801E, 0300-8005 and HMS 0300-0900-0002-0001, 0300-1200-0002-0001, 0300-0200-0001-0009, all with message null.
+  The role task "Fetch the HMS texts" has failed_when false and only prints a debug line, so its failure went unseen;
+  no hms-catalogue.json existed anywhere on the server. Run by hand as bruno-build in the current release folder,
+  scripts/fetch-hms-catalogue.mjs worked at once (6267 HMS codes, 1663 print_error codes), and every code above
+  has its text. The file was put into the data folder by hand on 2026-12-19 (root:bruno 0640, as the role does);
+  the bridge reads it at its next start.
+next: At the next playbook run, look at the output of "Say that the HMS texts could not be fetched" (or run with
+  -v) to find why the fetch fails inside Ansible but not by hand; then make the failure visible (a warning the deploy
+  summary shows, or fail when no file exists at all) and check that /health or the log says the texts are loaded
+  after the restart.
+source: Smilla, while matching the owner's printer screen to the bridge's notices, 2026-12-19
+refs:
+- '#30'
+- hms-catalogue-ap43
+- hms-texts-docs-and-source
+created: '2026-12-19'
+repo: bruno-bridge
