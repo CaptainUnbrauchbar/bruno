@@ -6,8 +6,7 @@ status: open
 area: backend
 evidence: drainingBodyLimit "reads a body over the limit to its end, then answers 413 and keeps the connection (chunked)"
   failed once in npm run check on 2026-12-19, then passed three times alone and in the next full run
-next: Find the timing assumption in the chunked case (a fixed wait or socket timing) and make it wait for the event
-  instead
+next: 'PR open (test-only fix: time bound out of reach in the keep-connection cases); merge it'
 source: Smilla, merge check of bruno-bridge PR 119, 2026-12-19
 created: '2026-12-19'
 claimed_by: Ocke
