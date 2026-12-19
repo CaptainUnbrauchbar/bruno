@@ -10,6 +10,3 @@ source: review fixes of bruno-workshop PR 86 by agent Finja, 2026-12-18
 refs:
 - spool-usage-view
 created: '2026-12-18'
-claimed_by: Inken
-repo: bruno-workshop
-branch: fix/weighed-at-in-export
