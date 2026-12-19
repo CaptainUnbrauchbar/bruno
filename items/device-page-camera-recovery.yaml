@@ -10,7 +10,7 @@ evidence: 'The owner, 2026-12-19, in OrcaSlicer''s Device tab. In bruno-bridge m
   returns for good when /api/camera says not available (sets "off", no retry); BridgeVideo.onconnect() treats a
   503 for the ticket the same way; the [live] state is set on the first frame and nothing clears it while the WebSocket
   stays open without frames'
-next: 'PR open in bruno-bridge (fix/device-page-camera-recovery): review, merge, deploy; then check in OrcaSlicer
-  with the real printer off and on'
+next: 'bruno-bridge PR 135 merged and deployed 2026-12-19 (look again every 15-30 s, stall watchdog, one player).
+  Left: the owner checks it in OrcaSlicer (printer off and on while the device page is open), then done.'
 source: the owner, 2026-12-19
 created: '2026-12-19'
