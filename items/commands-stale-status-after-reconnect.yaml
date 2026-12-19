@@ -25,3 +25,6 @@ refs:
 - slots-stale-after-reconnect
 - printer-half-open-connection
 created: '2026-12-18'
+claimed_by: Ludger
+repo: bruno-bridge
+branch: fix/start-fresh-after-reconnect
