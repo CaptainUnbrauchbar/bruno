@@ -1,0 +1,15 @@
+id: plug-today-kwh-zero
+title: Smart plug - the MQTT bridge script on the server reports today_kwh 0 all day; compute today from the plug's
+  hourly answer
+kind: finding
+severity: warn
+status: open
+area: server
+evidence: GET /api/plug today_kwh 0 with fresh energy_at at 21:32 local; the print of 2026-12-19 recorded 0.0 Wh
+  by counter while its power sum was 786.9 Wh
+next: 'bruno side done in bruno-bridge PR 140 (the power sum overrules a counter that disagrees). The script reads
+  the last entry of the plug 30-day answer as today, which the plug apparently fills only after the day. The script
+  belongs to the owner, outside bruno, and Home Assistant uses it too: waiting for the owner OK to stop the service
+  briefly, read the raw answers once and change it.'
+source: owner, 2026-12-19
+created: '2026-12-19'
