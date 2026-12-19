@@ -13,11 +13,9 @@ evidence: 'Found while fixing slots-stale-after-reconnect. src/services/printer/
   only by the queue wiring, which hears of the printer from a report that names gcode_state - a partial report that
   names gcode_state but not the AMS would let it through; the direct start has no such rule. Not seen on the tested
   firmware (all 5512 recorded status reports are full).'
-next: Decide which parts of the report a start needs of the current connection (at least the slot parts of slotPartsMissing
-  in src/services/printer/state.ts, plus device.plate and ams_status) and refuse the start, as the slot commands
-  are refused, until the reports since the connect have carried them; say what the queue runner does with that refusal
-  (wait as for a busy control, not put the job on hold). Then the same question for pause, resume and stop (gcode_state
-  of this connection).
+next: 'bruno-bridge PR 114 (fix/start-fresh-after-reconnect), open for review: start refused until this connection
+  carried START_PARTS (slot parts + sdcard), runner waits as for a busy control; plate scan also needs the plate
+  marker; pause/resume/ignore/speed need gcode_state (503 EN/DE); stop sent without it. Mark done after the merge.'
 source: Hauke, while building bruno-bridge fix/slots-fresh-after-reconnect, 2026-12-18
 refs:
 - '#23'
