@@ -3,7 +3,7 @@ title: Umbrella docs - the HMS texts are fetched at setup and never committed (t
   record it and the source the owner chooses
 kind: task
 severity: info
-status: open
+status: done
 area: docs
 next: 'PR #121 open, not merged; then todo done. Open for the owner: switch to Bambu own list endpoint?'
 when: with the merge of bruno-bridge PR 67
@@ -12,3 +12,9 @@ refs:
 - '#30'
 - hms-catalogue-ap43
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-19T19:34:35+01:00'
+done_by: Smilla
+resolution: bruno PR 121 (2026-12-19); the source choice (ha-bambulab copy vs Bambu's list endpoint) stays open
+  for the owner
+commit: 3278b3e96
