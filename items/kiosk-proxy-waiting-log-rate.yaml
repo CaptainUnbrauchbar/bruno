@@ -10,6 +10,3 @@ source: agent Soenke, 2026-12-18
 refs:
 - '#40'
 created: '2026-12-18'
-claimed_by: Jorke
-repo: bruno-bridge
-branch: fix/kiosk-proxy-log-rate
