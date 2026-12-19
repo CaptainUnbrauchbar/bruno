@@ -22,6 +22,3 @@ next: 'Parts (2), (4) and (6) done in bruno-bridge PR 108 (merged 2026-12-19, no
   list yet. Deploy PR 108 when no print is paused or uploading.'
 source: the owner, 2026-12-19
 created: '2026-12-19'
-claimed_by: Smilla
-repo: bruno-bridge
-branch: fix/spool-refresh-on-insert
