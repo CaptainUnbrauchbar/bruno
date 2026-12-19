@@ -4,7 +4,8 @@ kind: task
 severity: info
 status: open
 area: backend
-next: The pre-flight takes spools, the runner and the release pass none today
+next: 'PR bruno-bridge #119 (open, not merged): spool weights from the copy in release, re-check and start; Bambu
+  estimate by the tag weight. Review and merge; follow-up preflight-slot-choice-by-weight'
 when: after spool-load-ap33
 source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete)
 refs:
