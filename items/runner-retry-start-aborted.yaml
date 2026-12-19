@@ -4,11 +4,9 @@ kind: task
 severity: warn
 status: open
 area: backend
-next: 'Found in the review of the transaction fix (bruno-bridge PR 96): when startSent fails inside the queue hook
-  (a database error), nothing is sent, but the startAborted that follows can fail too; the job then stays UPLOADING
-  with its file on the stick, plate clear, and the queue blocked until a cancel or a restart (bridge_restarted).
-  The runner should retry startAborted. Minor, same review: a slicer upload whose job was added but whose checkPreflight
-  failed answers 500 although the job exists; an upload sent again makes a duplicate job on hold.'
+next: 'bruno-bridge PR 112 (fix/runner-retry-aborted), open for review: runner retries startAborted (6 tries, doubling
+  from 0.5 s, then every 60 s until it goes through, a cancel or a restart); slicer upload answers 201 with the
+  job (pre-flight pending) when checkPreflight fails after the add. Left: nothing; mark done after the merge.'
 source: agent Malte, 2026-12-18
 refs:
 - '#14'
