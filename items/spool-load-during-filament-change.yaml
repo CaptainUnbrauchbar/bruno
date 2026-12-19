@@ -5,9 +5,8 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'src/services/spool-load/service.ts waits only for a busy control; writeSlot refuses filament_changing, the
-  window ends write_failed and nothing is sent (safe). The slot is full then, so only a new scan and a choice by
-  hand help: wait for the change to end with a limit, or let the panel dialog say what to do'
+next: 'PR https://github.com/CaptainUnbrauchbar/bruno-bridge/pull/125 open (not merged); then try at the printer;
+  optional: a panel text for the waiting state (window shows reading/waiting, expires_in_seconds stands still)'
 when: with panel-spool-dialogs
 source: review of bruno-bridge PR 70 by agent Tjark, 2026-12-18
 refs:
