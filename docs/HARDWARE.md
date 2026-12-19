@@ -409,6 +409,12 @@ Findings (2026-12-16/17, run 2 of spike B; the recordings are on the server, uns
     `tray.state` in `{1, 5, 21, 27}`), the P2S temporarily sets `device.extruder.info[0].snow` and `ams.tray_now` to
     that slot index before returning to `65535` / `"255"`. Readers must not mistake this transient state for an
     active print feed.
+- **AMS drying (read-only recording of a whole drying run, 2026-12-19, PETG at 65 °C for 12 h, started on the
+  printer's screen):** each AMS unit in `print.ams.ams[]` carries `dry_setting` (`dry_duration` in hours,
+  `dry_filament`, `dry_temperature` in °C), `dry_time` (minutes left, `685` some 35 minutes in), `dry_sf_reason`
+  (`[6]` while drying; meaning not yet known), `temp` (`"59.2"`), `humidity` (a level, `"2"`) and `humidity_raw`
+  (percent, `"18"`); `info` was `"10402023"`. The plug read about 91 W instead of the idle 13 W. Parsing these and
+  showing the AMS states is to-do `ams-drying-ap46`; the end of the run is in the same recording.
 - **Plate check (spike B run 2 + plate-detection spike on 2026-12-17/18, three original Bambu plates):**
   `xcam.buildplate_marker_detector` is a plain on/off checkbox on the screen (`true` here). The camera reads a
   front-left edge marker and compares it with the plate in the sliced G-code (not `project_file.bed_type`, which
