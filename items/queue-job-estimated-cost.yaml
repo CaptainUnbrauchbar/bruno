@@ -1,0 +1,16 @@
+id: queue-job-estimated-cost
+title: 'App printer tab - show the estimated cost on a queued job once a spool or slot is assigned: the filament
+  of each used slot (grams from the sliced file) times its spool''s price per gram, perhaps plus the energy by print
+  time at PLUG_EUR_PER_KWH'
+kind: task
+severity: info
+status: open
+area: queue-app
+next: 'Take the grams per filament from the job (the bridge parses the .gcode.3mf: per-filament weight and print
+  time), the price per gram from the assigned spool''s inventory item (its price and nominal weight), sum it per
+  job; show it on the queue card and in its sheet, "~ 1,23 €" with a breakdown per slot; no assignment or no price:
+  nothing or "Preis fehlt". Decide with the owner whether an energy estimate (print time x a typical power x 0.32
+  €/kWh) belongs in it. It follows a slot changed before the release (app-mapping-and-link-dialog). Visible change:
+  screenshots to the owner first'
+source: the owner, 2026-12-19
+created: '2026-12-19'
