@@ -325,6 +325,13 @@ simulated printer. It never overwrites the file afterwards.
    `deploy/ansible/` on the server; it asks for the app's address and the token and never shows the token. Steps
    and check: `deploy/ansible/README.md` of `bruno-bridge`, "Connect the bridge to the app". Tried on 2026-12-18:
    the first sync read the spools.
+5. **The smart plug** (AP-44): the role writes `PLUG_MQTT_URL`, the server's local MQTT broker, through which the
+   MQTT bridge that owns the plug reports it and takes a switch. Enter the price per kWh for the energy cost of a
+   print, `PLUG_EUR_PER_KWH=0.32` for now (to-do `plug-real-power-price`); the broker takes an anonymous client, so
+   no login is needed. Leave `PLUG_AUTO_OFF_MINUTES` unset: nothing switches the printer off by idle time on this
+   server ([DECISIONS.md](DECISIONS.md#no-automatic-off-by-idle-time-power-off-after-the-print-2026-12-19)).
+   Check after a restart: `GET /api/plug` with the admin token shows `"configured":true` and the plug's state.
+   The broker and its topics were checked on the server on 2026-12-19 ([HARDWARE.md](HARDWARE.md#smart-plug)).
 
 The bridge comes back by itself after a power cut (the service is enabled), and so do Tailscale Serve, the camera
 and the backup timer. **Update:** a new bundle (section 6), then `ansible-playbook site.yml --tags bridge`.
@@ -351,7 +358,7 @@ publishing: `sudo tailscale serve --https=443 off`.
 
 ## 11. Camera
 
-*Tried on the server on 2026-12-17:* go2rtc listed the stream `printer` with the credentials hidden and 8 s of `stream.mp4` gave about 1.8 MB; the same day the camera played through the bridge's relay route (MSE). go2rtc itself was tried at the printer on 2026-12-16 ([HARDWARE.md](HARDWARE.md#printer)). *Not yet:* the camera in the app's printer view (AP-15).
+*Tried on the server on 2026-12-17:* go2rtc listed the stream `printer` with the credentials hidden and 8 s of `stream.mp4` gave about 1.8 MB; the same day the camera played through the bridge's relay route (MSE). go2rtc itself was tried at the printer on 2026-12-16 ([HARDWARE.md](HARDWARE.md#printer)). The app's printer view shows the camera since the app v1.9.0 (AP-15).
 
 The role `go2rtc` installs go2rtc 1.10.0 as the service `go2rtc`. It passes the printer's camera through without
 re-encoding. It takes the printer's address and access code from the bridge's file of section 9 – enter them there
@@ -387,10 +394,9 @@ second machine) is not set up yet.
 
 These parts are written when their work packages are done. Until then there are no steps for them.
 
-- **Camera in the app:** the bridge's relay route is there; the app's printer view still shows a placeholder –
-  work package AP-15.
-- **Touch panel:** the kiosk runs with the panel's own page, dimming and standby (role `kiosk`); still to come there
-  are loading a scanned spool (AP-33) and the power switch (AP-44) – work package AP-45.
+- **Touch panel:** the kiosk runs with the panel's own page, dimming and standby (role `kiosk`), loading a scanned
+  spool and the power switch; still to come there are the spool dialogs for a blank tag and a new Bambu spool
+  (to-do `panel-spool-dialogs`) – work package AP-45.
 - **Backup off the server:** a copy of the backups to another place.
 
 [bl-dev]: https://wiki.bambulab.com/en/knowledge-sharing/enable-developer-mode

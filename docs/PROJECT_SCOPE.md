@@ -11,7 +11,8 @@ their building blocks in [OPEN_SOURCE.md](OPEN_SOURCE.md); the app merge in [MIG
 **Tested on the owner's hardware in part.** The hardware and protocol statements were first backed by public
 documentation and by other people's projects, several of them tested on a P2S. Since 2026-12-16 the spikes and the
 bridge have checked many of them on the owner's printer, reader, server and display; an item says so where it was
-confirmed. Section 4 names the work package that checks each item; the smart plug is not tried yet.
+confirmed. Section 4 names the work package that checks each item; the smart plug runs on the server since
+2026-12-19.
 
 ## 1. Vision and goals
 
@@ -47,7 +48,7 @@ work packages.
 | Home server, at the printer | MINIX Z150-0dB, fanless: Intel N150, 16 GB RAM, 512 GB NVMe; minimal Debian without a desktop (section 3) | Runs everything: the bridge (printer connection, queue, database, API, slicer upload, slicing), go2rtc, Tailscale, the kiosk for the touch panel |
 | Touch display | Waveshare 8DP-CAPLCD, an 8-inch capacitive touch display: 1280 × 800, IPS, 10-point, toughened glass; HDMI for the picture, USB-C for touch and power | The touch panel at the printer, attached to the server |
 | NFC | ACR1552U-M1 reader (USB, PC/SC) on the server; writable NTAG215 stickers on third-party spools | Tag UID → spool; OpenSpool data on the tag |
-| Smart plug | Voltcraft SEM6000, Bluetooth LE with energy meter, reached over the server's Bluetooth | The printer is plugged into it |
+| Smart plug | Voltcraft SEM6000, Bluetooth LE with energy meter; an MQTT bridge on the server holds its one Bluetooth connection, and bruno reads and switches it over the server's local MQTT broker | The printer is plugged into it |
 
 **One host:** there is no second machine and no split into roles. The bridge runs once, on the server, with the
 reader, Bluetooth and the display attached locally. The owner's aim with this setup: low power draw and little
@@ -82,8 +83,9 @@ heat without giving up Chromium.
 4. **Bridge → printer:** MQTTS, FTPS and RTSPS (section 4).
 
 On the machine itself, the kiosk shows the panel page that the bridge serves over loopback; the reader is on USB,
-the plug is reached over Bluetooth LE. The router opens no ports; it only gives fixed addresses (DHCP
-reservations) to the printer and the server. Friends never reach the printer or the bridge.
+the plug is reached through the local MQTT broker, whose MQTT bridge holds the Bluetooth LE connection. The router
+opens no ports; it only gives fixed addresses (DHCP reservations) to the printer and the server. Friends never reach
+the printer or the bridge.
 
 **Without internet** a running print, the machine queue, the touch panel, the slicer upload and scanning and
 loading spools keep working (the bridge keeps a copy of the spools). Events and usage bookings for the app wait
@@ -215,8 +217,8 @@ found in a check is written back here.
      single accidental tap) sets `clear`.
    - In the app the admin can confirm from afar: the confirmation dialog shows the live camera image (decided on
      2026-12-15) and asks in two steps. On the touch panel, which stands at the printer, holding the button for
-     about 2 s is the confirmation, without a second question (decided on 2026-12-18). The bridge still refuses a
-     confirmation while it cannot see the printer.
+     1 s is the confirmation, without a second question (decided on 2026-12-18; 2 s until bruno-bridge v0.6.0). The
+     bridge still refuses a confirmation while it cannot see the printer.
    - After a restart of the bridge the plate is `unknown` and the queue is locked until someone confirms.
    - The next job starts only if the plate is `clear`, the printer is ready and the pre-flight check passed. A
      failed print is never repeated automatically. Nothing bypasses this, not even a slicer upload asking for
@@ -249,9 +251,20 @@ found in a check is written back here.
      never authenticated, no keys. A connect can fail once ("card is unpowered"); the next placement reads it.
    - *Check: AP-02; the Bambu tags on 2026-12-18.*
 9. **Smart plug**
-   - Voltcraft SEM6000 over Bluetooth LE from the server; protocol reference `voltcraft-sem-6000`.
-   - Switching off is refused while a print is running or the nozzle is hot, and never automatic in those states.
-   - *Check: the spike at the start of AP-44.*
+   - Voltcraft SEM6000. It takes one Bluetooth LE connection at a time, and an MQTT bridge on the server holds it
+     (Home Assistant uses the plug too), so **bruno never connects to the plug over Bluetooth**: it is a client of
+     the server's local MQTT broker. The topics are in
+     [DECISIONS.md](DECISIONS.md#the-smart-plug-through-the-existing-mqtt-bridge-2026-12-18); a switch (`set`) is
+     never retained, or the plug would switch again whenever the MQTT bridge reconnects (confirmed on the server on
+     2026-12-19).
+   - **A person's off is never refused** (decided on 2026-12-19): a hot nozzle or bed, high power, an active job or
+     too few readings are hints below the button. While the printer may be printing (it prepares, prints or is
+     paused, or a queue job is uploading, starting, printing or paused) the off is an emergency stop: a 10 s hold,
+     and `"emergency": true` in the API. Otherwise switching on and off is a hold of 2 s.
+   - **Nothing switches off by idle time on the server.** The only automatic off is a job's "Power off after the
+     print": after a completed job, once the nozzle is below 50 °C or 15 minutes have passed, and not while another
+     released job waits ([module 7](#module-7-smart-plug-and-energy-new)).
+   - *Check: AP-44; on the server since 2026-12-19 (bruno-bridge v0.6.0).*
 10. **Server and touch display**
     - One server, minimal Debian on **amd64**. Native modules only have to build there.
     - Low power draw and little heat are the aim: no transcoding (item 6), and no live camera on the panel by
@@ -260,7 +273,9 @@ found in a check is written back here.
       the page covers it (the spool form of module 3, decided 2026-12-18).
     - The display under `cage` (tried 2026-12-17/18, [HARDWARE.md](HARDWARE.md#touch-display)): landscape, touch
       maps 1:1, a USB port of the server powers it. `cage` has no idle handling; the kiosk role's own helper dims and
-      switches it off (DDC/CI and `wlr-randr`), no larger compositor needed.
+      switches it off (DDC/CI and `wlr-randr`), no larger compositor needed. The display goes dark on the lost HDMI
+      signal once the output is off, not on DDC/CI's power-off, and the helper switches the output off again when a
+      restart of `cage` brings it back (2026-12-19).
     - **The size of the UI comes from Chromium's page zoom** (1.5), the output scale stays 1: `cage` 0.2 has no
       fractional-scale protocol, so a fractional output scale gives blurry text. `cage` resets the output scale
       after an HDMI hotplug, so the kiosk role checks and restores it.
@@ -283,9 +298,13 @@ AP-11, AP-12, AP-14, AP-24, AP-41, AP-42, AP-43.
   temperature, humidity, active slot); HMS messages.
 - **HMS texts:** the printer reports codes only. A catalogue (template: ha-bambulab) turns them into English and
   German text; unknown codes are shown as the code (AP-43).
-- Control: pause, resume, cancel, speed level (Silent, Standard, Sport, Ludicrous), light (AP-24); temperatures,
-  fans, axes and homing, a free `gcode_line` for the admin with a confirmation (AP-42); **skip objects** in a
-  running print (AP-41).
+- Control: pause, resume, cancel, speed level (Silent, Standard, Sport, Ludicrous), light (AP-24); **skip
+  objects** in a running print (AP-41).
+- **Extended control** for the admin (AP-42, in the bridge since bruno-bridge v0.5.0): temperatures, set back to 0
+  by the bridge after 30 minutes; the part cooling fan; the air duct mode; loading and unloading an AMS slot; one
+  `gcode_line` from an allowlist that neither moves nor heats. Refused during a print, a filament change and a
+  queue job; heating needs the plate `clear`. Axis moves and homing wait for a recording (to-do
+  `extended-control-moves-after-recording`).
 - The section "Printer" in the app, admins only (AP-14).
 
 ### Module 2: Machine queue and file pipeline
@@ -295,7 +314,8 @@ AP-20, AP-21, AP-22, AP-23, AP-24, AP-26, AP-27.
 - **Terms:** a *job* is one plate of a `.gcode.3mf` on the machine, owned by the bridge. A *request* is a friend's
   print wish, owned by the app. A job can point to a request; a request can have several jobs. (The app's code
   keeps requests in a table named `jobs`; in this scope "job" always means the machine job.)
-- Jobs are uploaded, reordered, held, deleted and re-queued.
+- Jobs are uploaded, reordered, held, deleted and re-queued. A job on hold can be edited: slots chosen by hand and
+  the print options (bruno-bridge v0.5.0; a release runs the pre-flight again).
 - **Metadata** from the file, read without loading it whole: per plate thumbnail, print time, filaments (material,
   colour, grams) and objects; printer model, nozzle diameter, plate type.
 - **Pre-flight check:** printer model, nozzle and plate type must match, otherwise no start. A proposed mapping
@@ -310,7 +330,7 @@ AP-20, AP-21, AP-22, AP-23, AP-24, AP-26, AP-27.
   confirmed (section 4, item 7).
 - **Reports to the app** (started, finished, failed; idempotent): the request status follows, and the app marks a
   request done without a deduction of its own (AP-27).
-- **Print history** in the bridge: duration, result, usage per spool, energy (module 7).
+- **Print history** in the bridge: duration, result, usage per spool, energy and its cost (module 7).
 - In the app: job list, mapping dialog, plate clearance, linking a job to a request (AP-26). On the touch panel:
   the same queue without the upload and the link to a request (module 6).
 
@@ -408,9 +428,15 @@ AP-45.
   it, and queueing an ended job again from a short history. The rules are the queue's own (module 2, section 4
   item 7): a release needs a passed pre-flight and shows its filament mapping and warnings first, and nothing
   starts unless the plate is confirmed clear. Files still come from OrcaSlicer or the app, never from the panel.
+  The panel's token may also edit a job on hold (module 2); the panel has no screen for it yet.
+- **"Plate is clear" is a hold of 1 s**, without a second question (section 4 item 7); after a print of the queue
+  "Print failed" beside it records the outcome.
+- **Power** (module 7): the plug's reading in the top bar, switching on and off on a hold, and each job's switch
+  "Power off after the print" in its details and in the running job's view.
 - **The plate on the bed** is a field of the start screen, always visible. A tap opens the list of plate types:
   that is how the owner tells the bridge about a plate change. It is a fact like the plate state, not a setting,
-  so the panel's token may write it. The app's printer view shows it and can set it as well.
+  so the panel's token may write it. The app's printer view shows it and can set it as well. Plate types keep their
+  English original names in both languages, on the panel and in the app (decided on 2026-12-19).
 - Its own token: the queue and the plate, but no file upload, no G-code, no settings. No on-screen keyboard in
   `cage`: text only through a keyboard inside the page (the spool form of module 3).
 - No live camera by default, for power and heat (the printer is right there); possible later.
@@ -418,12 +444,21 @@ AP-45.
 
 ### Module 7: Smart plug and energy (new)
 
-AP-44.
+AP-44, done in bruno-bridge v0.6.0 and the app v1.14.0 (2026-12-19).
 
-- The bridge reaches the SEM6000 over the server's Bluetooth LE.
-- The printer is switched on and off from the app's printer view and the touch panel; state and live power shown.
-- The energy of each print goes into the print history, next to its filament cost.
-- Switching off is refused while printing or with a hot nozzle (section 4, item 9).
+- The bridge reads and switches the SEM6000 through the MQTT bridge that already holds the plug's Bluetooth
+  connection on the server ([decision](DECISIONS.md#the-smart-plug-through-the-existing-mqtt-bridge-2026-12-18)).
+- The printer is switched on and off from the app's printer view and the touch panel, on a hold of 2 s; state,
+  power, voltage, current, frequency and today's energy are shown, stale values marked. A person's off is never
+  refused; while the printer may be printing it is the emergency stop on a 10 s hold (section 4, item 9).
+- **The energy of each print** – from the plug's counter, with the summed power as a cross-check – is kept on its
+  print record and sent in the job's end event to the app, with its cost at `PLUG_EUR_PER_KWH` (0.32 €/kWh for now,
+  to-do `plug-real-power-price`). The app shows it next to the filament cost.
+- **"Power off after the print"**, a switch per job, set with the release and changeable until the job ends, in
+  the app and on the panel: after a completed job the bridge waits for the nozzle to cool below 50 °C, at most 15
+  minutes, and switches the plug off; not after a failed or cancelled job, and not while another released job waits.
+- **No automatic off by idle time on the server** (decided on 2026-12-19): the bridge's `PLUG_AUTO_OFF_MINUTES`
+  stays unset there.
 
 ### Module 8: Slicing on the server (new, 2026-12-15)
 
@@ -478,11 +513,11 @@ Every kind of data has exactly one owner; the other side queries it or keeps at 
 | Entity | Owner | Core fields / note |
 | --- | --- | --- |
 | **Request** | App | Unchanged, `queued → printing → done → picked_up`; follows the reports of its jobs and keeps the latest progress snapshot of its running job. Users and push subscriptions stay in the app too. Its model files stay in the app; the bridge fetches a copy to slice one (module 8) |
-| **Spool** | App | Inventory item of type filament: material, colour, remaining weight (`quantity`). New in its `attributes` (AP-32): `nfc_uid` (unique), `bambu_tray_uuid` (unique, Bambu spools), filament ID (`tray_info_idx`), nozzle temperature from/to |
-| **`Job`** | Bridge | `id`, `request_id` (nullable), `filename`, `file_path`, `plate`, `thumbnail_path`, `queue_position`, `status` (`QUEUED`, `UPLOADING`, `PRINTING`, `PAUSED`, `COMPLETED`, `FAILED`, `CANCELLED`; the full state machine is AP-22's), `estimated_time_s`, `required_filaments_json`, `ams_mapping_json`, `bed_leveling`, `flow_cali`, `timelapse`, `created_at`, `started_at`, `finished_at` |
+| **Spool** | App | Inventory item of type filament: material, colour, remaining weight (`quantity`). New in its `attributes` (AP-32): `nfc_uid` (unique), `bambu_tray_uuid` (unique, Bambu spools), filament ID (`tray_info_idx`), nozzle temperature from/to. Like every inventory item and location it has a `code`, the number people read and print (`F001`; `T001` parts and tools, `O001` locations; since the app v1.13.0) |
+| **`Job`** | Bridge | `id`, `request_id` (nullable), `filename`, `file_path`, `plate`, `thumbnail_path`, `queue_position`, `status` (`QUEUED`, `UPLOADING`, `PRINTING`, `PAUSED`, `COMPLETED`, `FAILED`, `CANCELLED`; the full state machine is AP-22's), `estimated_time_s`, `required_filaments_json`, `ams_mapping_json`, `filament_overrides` (slots chosen by hand), `bed_leveling`, `flow_cali`, `timelapse`, `power_off_after` (module 7), `created_at`, `started_at`, `finished_at` |
 | **`PlateState`** | Bridge | `state` (`clear`, `occupied`, `unknown`), `since`; one per printer, `unknown` after every start of the bridge. Next to it the plate on the bed (`plate_type`, unset until set on the touch panel or in the app, or taken from the printer's plate detection – section 4 item 7), which a start of the bridge keeps |
 | **`AmsAssignment`** | Bridge | `ams_id`, `tray_id` (external spool `255` / `254`), `spool_id` (→ spool in the app) |
-| **`PrintRecord`** | Bridge | `job_id`, `started_at`, `finished_at`, `result`, grams per spool, energy |
+| **`PrintRecord`** | Bridge | `job_id`, `started_at`, `finished_at`, `result`, grams per spool, energy (`energy_wh`, how it was measured) and the price per kWh it was costed at; the energy and its cost reach the app in the job's end event |
 | **`SpoolCopy`** | Bridge (copy) | What scanning and printing need from the app's spools; refreshed from the app, never edited in the bridge |
 | **Outbox** | Bridge | Events and usage bookings waiting for the app; each delivered exactly once |
 | Slicing profiles | The owner's OrcaSlicer | Machine, process and filament presets, kept in a git repository on the server; the bridge slices with a copy and never edits them (module 8) |
@@ -507,6 +542,11 @@ alongside the print phase.
 | 3 – Filament | AP-30 to AP-37 | Phase 1; the deduction (AP-34) needs the jobs of phase 2; AP-37 also on AP-06 |
 | 4 – Comfort | AP-40 to AP-44, AP-46 | Phase 2 |
 | 5 – Slice | AP-60 to AP-62 | Phase 4, and of phase 3 the spools in the slots (AP-33); AP-05 |
+
+State on 2026-12-19 (bruno-bridge v0.6.0, the app v1.14.0): phases 1 and 2 are in, with the queue run from the
+touch panel; phase 3 is under way. Of phase 4 the smart plug (AP-44) is done; the push per printer event (AP-40),
+the extended control in the bridge (AP-42, without axis moves and homing) and the HMS catalogue in the bridge (the
+first step of AP-43) are built; skip objects (AP-41) and AMS drying (AP-46) are not.
 
 **No frontend work starts before the app merge is done:** the app parts of AP-14, AP-15, AP-26, AP-27, AP-32,
 AP-35, AP-36, AP-40, AP-41, AP-42 and AP-44 wait for it. Each package has its own acceptance criteria in its issue;
@@ -569,7 +609,8 @@ a phase is done when the following holds.
 
 - The push for "finished" arrives on a real phone, in the recipient's language.
 - An object is skipped in a running print; HMS codes appear as English and German text.
-- The plug switches the printer and records the energy per print; switching off is refused while printing.
+- The plug switches the printer and records the energy per print; while printing, switching off needs the 10 s
+  emergency hold (section 4 item 9).
 
 **Phase 5 – Slice**
 
@@ -602,7 +643,7 @@ a phase is done when the following holds.
 
 - **Layers and adapters:** `routes/` (HTTP, zod) → `services/` (logic) → hardware adapters and SQLite; services do
   not import from Hono. Hardware sits behind exchangeable interfaces – `PrinterService` (MQTT, FTPS),
-  `QueueService`, `NfcService` (PC/SC), `PowerService` (Bluetooth plug).
+  `QueueService`, `NfcService` (PC/SC), `PowerService` (the plug, over the server's MQTT broker).
 - **Mocks and tests:** every hardware service has a mock, switched by `MOCK_HARDWARE=true`, so app, queue and panel
   can be developed on the development machine without printer, reader, plug or server. The printer mock replays
   `report` messages recorded on the owner's P2S (AP-01), and the tests run against these recordings. The queue's

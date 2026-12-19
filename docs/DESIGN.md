@@ -338,14 +338,14 @@ screens are the "Konsole" layouts in the new look. Their details follow this doc
 | [New job](design/screens/12-new-job.png) | Printer tiles, the material with its properties, colours as spools; the cost comparison and the place above the submit button. |
 | [Job detail](design/screens/13-job-detail.png) | The large card, the steps of a request, details, files, history with messages. |
 | [Admin: queue](design/screens/20-admin-queue.png) | One lane per printer, quick actions in the cards. |
-| [Admin: printer](design/screens/21-admin-printer.png), [light](design/screens/21-admin-printer-light.png) | Status, progress, temperatures, controls, camera, AMS, the next files with their pre-flight check, energy. |
+| [Admin: printer](design/screens/21-admin-printer.png), [light](design/screens/21-admin-printer-light.png) | Status, progress, temperatures, controls, camera, AMS, the next files with their pre-flight check, energy. The app (v1.14.0) orders the page as the owner set it: the camera at the top, centred, one status block with all controls below it, then the AMS and the rest, the plug last ([DECISIONS.md](DECISIONS.md#the-apps-printer-page-2026-12-18)). |
 | [Admin: inventory](design/screens/22-admin-inventory.png) | A table on the desktop: spools with fill bars, parts with their count, low stock in red. |
 | [Admin: queue, phone](design/screens/30-admin-queue-phone.png), [light](design/screens/30-admin-queue-phone-light.png) | The printing card carries the live camera image and leads to the printer. |
 | [Admin: printer, phone](design/screens/31-admin-printer-phone.png) | The camera at full width on top, then progress, controls, AMS, next files. |
 | [Admin: plate clearance, phone](design/screens/32-admin-plate-clearance-phone.png) | Live image of the plate, an explicit "seen it" check, then "Plate is clear". |
 | [Admin: inventory, phone](design/screens/33-admin-inventory-phone.png) | The inventory as a list. |
 | [Panel: printing](design/screens/40-panel-printing.png) | 1280 × 800, dark, touch only (text input only in the spool form, with a keyboard inside the page): progress, temperatures, pause and cancel (hold), AMS, the next job. |
-| [Panel: plate clearance](design/screens/41-panel-plate-clearance.png) | The safety gate: the large "Plate is clear" button, the checks of the next job. |
+| [Panel: plate clearance](design/screens/41-panel-plate-clearance.png) | The safety gate: the large "Plate is clear" button, confirmed on a hold of 1 s, the checks of the next job. |
 | [Foundations, dark](design/screens/00-foundations-dark.png), [light](design/screens/00-foundations-light.png) | Tokens, type, radii, buttons, inputs, choices, progress, states, spools, empty state. |
 | [Device page, dark](design/screens/50-device-page-dark.png), [light](design/screens/50-device-page-light.png) | A suggested slicer window with the device page in it; the slicer's chrome is only hinted at. |
 

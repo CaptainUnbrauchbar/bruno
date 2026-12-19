@@ -1,7 +1,8 @@
 # Architecture and repo layout
 
-As of 2026-12-14. This follows the decisions in [DECISIONS.md](DECISIONS.md): our own bridge on one home server,
-direct access over the VPN, an outbound status channel, and one app instead of two.
+As of 2026-12-14, the data ownership brought up to date on 2026-12-19 (bruno-bridge v0.6.0, the app v1.14.0). This
+follows the decisions in [DECISIONS.md](DECISIONS.md): our own bridge on one home server, direct access over the VPN,
+an outbound status channel, and one app instead of two.
 
 The two former apps are one since printing-queue-app 1.1.0 (2026-12-14). The former `inventory-app` is archived
 and its address redirects to the app ([MIGRATION.md](MIGRATION.md)).
@@ -32,7 +33,8 @@ and its address redirects to the app ([MIGRATION.md](MIGRATION.md)).
 - `QueueService`: machine queue, state machine, plate clearance
 - Parsing of `.gcode.3mf`, pre-flight, AMS mapping
 - `NfcService`: PC/SC reader, reading and writing OpenSpool; mock
-- `PowerService`: Bluetooth smart plug – switching and energy readings; mock
+- `PowerService`: the smart plug, through the MQTT bridge that holds its Bluetooth connection on the server (bruno
+  never connects to it itself) – switching, the energy of each print, "Power off after the print"; mock
 - Slot assignment: `ams_filament_setting`, K profile, automatic slot detection
 - Computing usage per spool and reporting it to the app (with a buffer in case the internet is down)
 - Upload endpoint for OrcaSlicer
@@ -41,7 +43,8 @@ and its address redirects to the app ([MIGRATION.md](MIGRATION.md)).
 - Configuration for go2rtc; installation and operation on the server with an Ansible playbook
 - REST and WebSocket API with an OpenAPI description – the contract for the app
 - The touch panel: a small page for the display at the printer, served by the bridge itself and shown by Chromium
-  in `cage`; the queue is run from there as well (release, hold, move, delete, print again – no upload)
+  in `cage`; the queue is run from there as well (release, hold, move, delete, print again – no upload), and the
+  plug is switched there
 
 It runs on a minimal Debian (amd64) on the home server, which stands at the printer; the NFC reader, Bluetooth and
 the touch display are attached to it. One host, one process setup. Hardware access sits behind interfaces with
@@ -54,12 +57,13 @@ Three sections with one login:
 
 - **Requests** (friends and admins): unchanged.
 - **Inventory** (admins only): everything from the former inventory app. New: fields on the spool for NFC UID, the
-  Bambu spool ID, Bambu filament ID and temperatures; a view of which spool is in which slot. Scanning, setting up a
-  tag and loading a spool happen at the touch panel, not in the app (no Web NFC, AP-36 not planned).
+  Bambu spool ID, Bambu filament ID and temperatures; a view of which spool is in which slot; the inventory numbers
+  (`T001`, `F001`, `O001`) and the labels that carry them. Scanning, setting up a tag and loading a spool happen at
+  the touch panel, not in the app (no Web NFC, AP-36 not planned).
 - **Printer** (admins only): live status, AMS, camera, control, HMS messages; the machine queue with file upload,
   filament mapping, start, plate clearance (with the live camera image, so it can be confirmed from afar), skip
-  objects; power switch and energy. From phase 5 the slicing view: "Print now" on a request with an STL slices it
-  on the server, also from a phone.
+  objects; power switch, "Power off after the print" per job, and the energy of each print. From phase 5 the
+  slicing view: "Print now" on a request with an STL slices it on the server, also from a phone.
 
 Also: the intake for the bridge's reports – job events, usage bookings and live progress, with a token kind of
 its own for the bridge ([BRIDGE_APP_CHANNEL.md](BRIDGE_APP_CHANNEL.md)); Web Push, which already exists; and
@@ -73,8 +77,9 @@ Every kind of data has exactly one owner. The other side queries it or holds at 
 | --- | --- | --- |
 | A friend's request, its history, users, push subscriptions | the app | Unchanged. Model files stay in the app; the bridge fetches a copy to slice one (phase 5). |
 | Spool: material, colour, remaining weight, NFC UID, filament ID | the app | The bridge keeps a copy so that scanning and printing work without internet. |
-| Machine job (one plate of a `.gcode.3mf`), order, plate state | the bridge | Can point to a request; a request can have several jobs. |
-| AMS assignment (slot → spool), print history of the machine, energy per print | the bridge | |
+| Inventory numbers: `T001` parts and tools, `F001` filament, `O001` locations | the app | Handed out by the app's database, never twice (since the app v1.13.0). The internal ids stay the key of links and QR codes. |
+| Machine job (one plate of a `.gcode.3mf`), order, plate state | the bridge | Can point to a request; a request can have several jobs. A job carries its own switch "Power off after the print" (`power_off_after`). |
+| AMS assignment (slot → spool), print history of the machine, energy per print | the bridge | The energy of a print and its cost (at `PLUG_EUR_PER_KWH`) live on its print record; they reach the app in the job's end event ([BRIDGE_APP_CHANNEL.md](BRIDGE_APP_CHANNEL.md#41-job-events)), and the app keeps what it heard to show it with the request. |
 | OrcaSlicer profiles: machine, process, filament | the owner's OrcaSlicer on the desktop | A git repository on the server keeps them; the bridge slices with a copy and never edits them (phase 5). |
 | Printer state | the printer | The bridge only holds it in memory. |
 | Printer credentials | `.env` on the server | Never in a database, never in a repo. |
@@ -84,7 +89,8 @@ original scope called both "queue", which invited confusion; [PROJECT_SCOPE.md](
 terms apart.
 
 **Filament deduction:** only the bridge deducts, per spool and also after a cancelled print. The app then marks a
-request as done without a deduction of its own and only shows grams and cost.
+request as done without a deduction of its own and only shows grams and cost, and the energy and its cost that the
+bridge reported.
 
 ## Connections
 
@@ -121,7 +127,8 @@ request as done without a deduction of its own and only shows grams and cost.
    [BRIDGE_APP_CHANNEL.md](BRIDGE_APP_CHANNEL.md).
 
 On the server itself, the kiosk shows the panel page that the bridge serves over loopback; the NFC reader is on
-USB and the smart plug is reached over Bluetooth LE.
+USB, and the bridge reaches the smart plug through the local MQTT broker, whose MQTT bridge holds the plug's
+Bluetooth LE connection.
 
 No router configuration is needed beyond fixed addresses (DHCP reservations) for the printer and the server.
 

@@ -1,6 +1,6 @@
 # Decisions
 
-As of 2026-12-18. The numbers (E1–E6) come from the scope review. All six are decided.
+As of 2026-12-19. The numbers (E1–E6) come from the scope review. All six are decided.
 
 | # | Question | Decision |
 | --- | --- | --- |
@@ -187,9 +187,11 @@ The inventory becomes a section of the printing queue that only admins can see. 
 [MIGRATION.md](MIGRATION.md). After the merge there are two owners of data:
 
 - **The app** owns requests, users, push subscriptions and the spools (material, colour, remaining weight, NFC
-  UID, filament ID; the K profile is chosen by the bridge, see "Spools at the touch panel").
-- **The bridge** owns machine jobs, the plate state, the AMS assignment and the print history of the machine. It
-  keeps a copy of the spools so that scanning and printing work without internet.
+  UID, filament ID; the K profile is chosen by the bridge, see "Spools at the touch panel"), and the inventory
+  numbers ([below](#inventory-numbers-2026-12-19)).
+- **The bridge** owns machine jobs, the plate state, the AMS assignment and the print history of the machine,
+  with the energy of each print. It keeps a copy of the spools so that scanning and printing work without
+  internet.
 
 Only the bridge deducts filament.
 
@@ -239,15 +241,19 @@ landscape without rotation, touch 1:1 under `cage`, power from a USB port of the
 when idle are done by a small helper of the kiosk role (DDC/CI and `wlr-randr`), without a larger compositor. The
 size of the UI comes from Chromium's page zoom, not from the output scale, which gives blurry text under `cage` 0.2.
 `cage` brings no on-screen keyboard: the panel page gets by without text input, except for the spool form, which
-brings a keyboard inside the page ("Spools at the touch panel" below).
+brings a keyboard inside the page ("Spools at the touch panel" below). The display goes fully dark on the lost HDMI
+signal once the helper switches the output off; since bruno-bridge PR 105 (v0.6.1) the helper also keeps it off
+when a restart of `cage` brings the output back (found on 2026-12-19, [HARDWARE.md](HARDWARE.md#touch-display)).
 
 ## Smart plug (Voltcraft SEM6000)
 
-The printer is plugged into a Voltcraft SEM6000, a Bluetooth LE plug with an energy meter. It is reached over
-Bluetooth from the server. Planned as work package AP-44: switch the printer on and off from the app, and record
-the energy of each print next to its filament cost. Switching off is never automatic while a print is running or
-the nozzle is hot. Since 2026-12-15 the slicing view switches the printer on when it opens ("Slicing on the
-server" below).
+The printer is plugged into a Voltcraft SEM6000, a Bluetooth LE plug with an energy meter. bruno reaches it through
+the MQTT bridge that already holds its Bluetooth connection on the server, never over Bluetooth itself (2026-12-18,
+[below](#the-smart-plug-through-the-existing-mqtt-bridge-2026-12-18)). Work package AP-44: switch the printer on and
+off from the app and the touch panel, and record the energy of each print next to its filament cost – done in
+bruno-bridge v0.6.0 and the app v1.14.0 (2026-12-19). The rules for switching off are in the same section below: a
+person's off is never refused, and nothing switches off by idle time on the server. Since 2026-12-15 the slicing
+view switches the printer on when it opens ("Slicing on the server" below).
 
 ## Feature target and additions (2026-12-14)
 
@@ -294,7 +300,8 @@ One order stays: scan the spool, then push it in.
 **Noted for later,** in no phase yet: switching the printer on before a queued print and off after the cool-down;
 statistics; printing again from the history and a small library of sliced files; the files and timelapse videos
 on the printer's stick; diagnostics; the AMS filament backup; heat soak and a start at a set time; history
-charts; maintenance reminders.
+charts; maintenance reminders. *Since 2026-12-19* the off after the cool-down is built, as a switch per job
+("Power off after the print", [below](#the-smart-plug-through-the-existing-mqtt-bridge-2026-12-18)).
 
 **Not wanted:** publishing the state to Home Assistant or as Prometheus metrics. The state is shown in the app.
 
@@ -328,7 +335,9 @@ OrcaSlicer on the desktop, as before.
   end: it boots while the server slices, the AMS state is current only while the printer runs, and the camera
   needs it too. Cancelling switches it off again; the rule that the plug is never switched off while a print runs
   or the nozzle is hot stays. This takes the switching on before a print, noted for later on 2026-12-14, into the
-  slicing view; switching off after the cool-down stays noted for later.
+  slicing view; switching off after the cool-down stays noted for later. *Changed on 2026-12-19:* a person's off
+  is no longer refused for a hot nozzle, and the off after the cool-down is a switch per job
+  ([below](#the-smart-plug-through-the-existing-mqtt-bridge-2026-12-18)).
 - **Profiles from the desktop.** OrcaSlicer on the desktop runs in stealth mode, without Orca Cloud or any other
   cloud. Its user profiles are kept in a git repository on the server; the bridge slices with a copy of them and
   never edits them. The server runs the same OrcaSlicer version as the desktop, because profile keys change
@@ -477,12 +486,14 @@ confirm the plate; releasing a job needed the app.
   ([scope, section 4 item 7](PROJECT_SCOPE.md#4-binding-hardware-and-protocol-constraints-must-read)). Whoever
   stands at the panel stands at the printer, so a release there is at least as deliberate as one from afar.
 - **Deleting** asks once more; cancelling a running print keeps its hold gesture.
-- **Confirming the clear plate at the panel is one hold of about 2 s, without a second question** (owner,
-  2026-12-18): the panel stands at the printer, so whoever holds the button sees the plate. In the app the
-  confirmation keeps its two steps, later with the live camera image, because it can be given from afar. Both
-  are deliberate confirmations in the sense of the scope; the bridge's rule for the plate is the same for both.
+- **Confirming the clear plate at the panel is one hold, without a second question** (owner, 2026-12-18): the
+  panel stands at the printer, so whoever holds the button sees the plate. The hold was 2 s at first; on the
+  owner's wish of the same day it is **1 s**, because the plate is confirmed many times a day (bruno-bridge v0.6.0;
+  v0.5.0 still held for 2 s). In the app the confirmation keeps its two steps, with the live camera image, because
+  it can be given from afar. Both are deliberate confirmations in the sense of the scope; the bridge's rule for the
+  plate is the same for both.
 
-To-do `panel-queue-control`; module 6 of the [scope](PROJECT_SCOPE.md#module-6-touch-panel-at-the-printer-new).
+To-do `panel-queue-control` (done); module 6 of the [scope](PROJECT_SCOPE.md#module-6-touch-panel-at-the-printer-new).
 
 ## Filament colour in the pre-flight (2026-12-18)
 
@@ -521,10 +532,82 @@ it:
 | `sem6000/bridge/status`, `sem6000/printer/availability` | read, retained | `online` / `offline` |
 
 The owner asked for the whole package: switching on and off at the touch panel and in the app, the plug's state and
-power on both, and the energy of each print beside its filament cost. Switching on is always allowed; switching off
-is refused while a print runs, a queue job is active, the nozzle or bed is hot, or the plug draws power while the
-printer is out of sight. The earlier plan – a Bluetooth spike from the server and an Ansible role for BlueZ – is on
-hold (to-dos `plug-spike-script`, `ansible-bluetooth-role`): either would take the plug's one connection from the
-existing bridge.
+power on both, and the energy of each print beside its filament cost. Switching on is always allowed. The first
+version also refused switching off while a print ran, a queue job was active, the nozzle or bed was hot, or the plug
+drew power while the printer was out of sight; the owner replaced that rule on 2026-12-19 (below). The earlier plan
+– a Bluetooth spike from the server and an Ansible role for BlueZ – is on hold (to-dos `plug-spike-script`,
+`ansible-bluetooth-role`): either would take the plug's one connection from the existing bridge.
 
-To-do `smart-plug-sem6000` (work package AP-44, issue #39).
+Done: to-do `smart-plug-sem6000` (work package AP-44, issue #39), in bruno-bridge v0.6.0 and the app v1.14.0. The
+contract was checked on the server on 2026-12-19 ([HARDWARE.md](HARDWARE.md#smart-plug)).
+
+### Switching by a hold; a person's off is never refused (2026-12-18/19)
+
+- **A hold, no dialog:** switching on and off is a hold of **2 s**, in the app and on the touch panel (owner,
+  2026-12-18).
+- **A person's off is never refused** (owner, 2026-12-19: "I want to be able to switch the printer off with a hot
+  nozzle and bed – that does no harm. Other locks such as high power make no sense either. Only while the printer
+  prints should the button react with a delay (10 s hold), so that it still works as an emergency stop."). What the
+  bridge knows – the printer prints, a queue job is active, the nozzle or bed is hot, the plug drew more than 60 W in
+  the last 3 minutes, too few fresh readings – stands below the button as hints.
+- **The emergency stop:** while the printer prints, prepares or is paused, or a queue job is uploading, starting,
+  printing or paused, the off needs a **10 s hold** and ends the print; the bridge's API then needs
+  `"emergency": true` and refuses an off without it (409). The bridge also counts a printer out of sight whose plug
+  drew more than 60 W in the last 3 minutes as one that may be printing.
+- Not guarded yet: an off during a firmware update (to-do `plug-off-during-firmware-update`).
+
+### No automatic off by idle time; power off after the print (2026-12-19)
+
+- **Nothing switches the printer off by idle time on the server, ever.** The bridge has an automatic off
+  (`PLUG_AUTO_OFF_MINUTES`), but it stays unset there and the Ansible role never writes it.
+- **Instead a switch per job, "Power off after the print"** ("Nach dem Druck ausschalten"), set with the release
+  and changeable until the job ends, in the app and on the touch panel. After a **completed** job the bridge waits
+  for the nozzle to cool below 50 °C, at most 15 minutes, and then switches the plug off as a person's normal off
+  would. Not after a failed job (the error stays readable on the printer) or a cancelled one (whoever cancelled is
+  there), and not while another released job waits to start. The app and the panel say so in a hint below the
+  switch, which counts only released jobs behind the job in the queue.
+
+### Energy and cost per print (2026-12-18/19)
+
+- The energy of every print is kept on its print record in the bridge and sent in the job's end event to the app
+  ([BRIDGE_APP_CHANNEL.md](BRIDGE_APP_CHANNEL.md#41-job-events)), with its cost at `PLUG_EUR_PER_KWH`.
+- The price is **0.32 €/kWh** for now (owner, 2026-12-19); the real price is to-do `plug-real-power-price`.
+
+## Plate names in every language (2026-12-19)
+
+The owner decided that plate types are always shown by their **English original name** – "Textured PEI Plate",
+"Engineering Plate" and so on – in the German UI too, on the touch panel and in the app, as the printer and the
+slicer name them (bruno-bridge v0.6.0, the app v1.14.0).
+
+## The app's printer page (2026-12-18)
+
+The owner set the order of the printer page, the same on the phone and the desktop (the app v1.14.0): the camera at
+the top, centred; directly below it one status block with all controls; then the AMS and the rest; the plug's card
+with its switch last.
+
+## Inventory numbers (2026-12-19)
+
+The owner decided on one kind of number for the inventory (the app v1.13.0):
+
+- **`T001`–`T999`** for parts and tools, **`F001`–`F999`** for filament, **`O001`–`O999`** for locations; after
+  999 a fourth digit follows. The app's database hands them out and never twice.
+- **Every existing entry was renumbered once** by the migration; the owner prints the labels again.
+- **Labels print the number without "#"**: the letter says what it is.
+- **The internal ids and the QR codes stay**, so printed labels keep working.
+- **Search and the scanner's manual entry** take a number with or without its leading zeros and in any case (`t42`
+  or `T042`).
+
+## Labels (2026-12-18/19)
+
+- **The small sheet:** Avery Zweckform L4731REV, 25.4 × 10 mm, 7 × 27 labels on A4 (the app v1.11.0).
+- **A short QR code for this small format alone** (owner, 2026-12-18; the app v1.11.1): `BW:I<id>` for an item,
+  `BW:L<id>` for a location, read by the app's scanner only, not by a phone's camera app. All larger formats keep the
+  full link into the app.
+- **Every A4 sheet format can be calibrated** with offset fields on the device (the app v1.12.0); the L4731REV
+  defaults are the owner's measurement of 2026-12-19.
+
+## No page zoom in the installed app (2026-12-18)
+
+The installed app does not pinch-zoom or double-tap-zoom the page, so it does not feel like a web page; a browser
+tab keeps its zoom, for accessibility (the app v1.10.1). Zoom inside the camera picture is to-do
+`camera-pinch-zoom`.
