@@ -10,3 +10,6 @@ next: Find the timing assumption in the chunked case (a fixed wait or socket tim
   instead
 source: Smilla, merge check of bruno-bridge PR 119, 2026-12-19
 created: '2026-12-19'
+claimed_by: Ocke
+repo: bruno-bridge
+branch: test/body-limit-flaky
