@@ -8,5 +8,7 @@ next: 'Follow-up of app-grey-screen-after-release (bruno-workshop PR #66): when 
   i18n.init() rejects, an inline script in index.html unregisters the service worker, deletes the caches and reloads
   once per session; a second failure shows a short text with a reload button (texts from INSTALL_TEXTS, the catalogs
   cannot load then). PR #66 heals such a page only with the next release.'
+when: parked - draft bruno-workshop PR 73; the owner said on 2026-12-18 to finish running work and start nothing
+  new
 source: Kalle, 2026-12-18
 created: '2026-12-18'
