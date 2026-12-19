@@ -2,8 +2,8 @@
 
 As of 2026-12-13, phase 5 added on 2026-12-15; the building blocks actually used were filled in on 2026-12-18 from
 the `package.json` files of the bridge and the app, and the rows of AP-42 and AP-44 brought to the state of
-2026-12-19. Licences and activity are taken from GitHub on those days. The numbers (AP-xx) match the issues in the
-main repo.
+2026-12-19; AP-48 added on 2026-12-19. Licences and activity are taken from GitHub on those days. The numbers
+(AP-xx) match the issues in the main repo.
 
 ## The result in one sentence
 
@@ -94,6 +94,7 @@ The bridge is MIT, like the apps. From that follows:
 | AP-43 | HMS messages in plain text, English and German | Error catalogue from ha-bambulab (MIT) | Template (data) |
 | AP-46 | AMS drying: start, stop, state, humidity warning | Recordings of AP-01 and the protocol references; an existing MIT implementation first | Template, own code |
 | AP-44 | Smart plug Voltcraft SEM6000: switch the printer, energy per print – done in bruno-bridge v0.6.0 and the app v1.14.0: switching on a hold in the app and on the panel, the energy and its cost per print, "Power off after the print" per job | The MQTT bridge that already runs on the server for the plug (Home Assistant uses it too), read and switched over the local broker with `mqtt` (MQTT.js); no Bluetooth from bruno (decided 2026-12-18) | Own code |
+| AP-48 | Print failure detection (start ASAP, 2026-12-19): camera- and G-code-based checks without AI (optional AI review as a second opinion), expanded to the P2S (and future printers) via a fork and possible upstream PR; integrated behind the bridge (bridge owns MQTT, `.gcode.3mf`, `go2rtc` stills, alerts and pause) and shown in the app and panel | [`3d-print-monitor`](https://github.com/kdmukAI-bot/3d-print-monitor) (MIT), Python 3.11+ (`numpy`, `Pillow`, `scipy`) | Fork + own code |
 
 ### Phase 5 – slice
 
@@ -123,6 +124,10 @@ was our own code moving between our own repos; nothing to reuse from outside.
 
 ## Fork candidates
 
+- **`3d-print-monitor`** (AP-48): active fork candidate (decided 2026-12-19, start ASAP). MIT-licensed Python
+  monitor currently built and tested for the Bambu Lab P1S only (1280×720 port-6000 camera, direct MQTT/FTP, Telegram).
+  A fork under the owner's GitHub account lets us add P2S support (`go2rtc` stills, calibration, `.gcode.3mf` and state
+  from the bridge, pluggable alerts/pause) and prepare changes for an upstream PR.
 - **`nfc-pcsc`** (AP-30): was the only likely fork. The package depends on a native module and has not been touched
   since the end of 2024, but it builds with Node 24 on the server and runs unchanged (spike C, 2026-12-16; the
   bridge since 2026-12-18). Should that change, a small Python service with `pyscard` is an easier way out than a
@@ -176,6 +181,12 @@ the backend (Git URL in `package.json`), not as another submodule in the main fo
 No Node.js library exists for this plug. None of these is used since the decision of 2026-12-18: an MQTT bridge that
 already runs on the server holds the plug's one Bluetooth connection, and the bridge reads and switches the plug over
 MQTT (AP-44). They stay references for the protocol.
+
+### Print failure detection
+
+| Project | Licence | State | For us |
+| --- | --- | --- | --- |
+| [3d-print-monitor](https://github.com/kdmukAI-bot/3d-print-monitor) | MIT | active | Python 3.11+ (`numpy`, `Pillow`, `scipy`, optional `gcc`/OpenMP for `render_fast.c`). Compares chamber camera stills against G-code rendered from the camera's viewpoint, with a toolhead library and optional AI review (`--no-ai` works offline). Built for P1S; fork candidate for P2S and future printers (AP-48), with an upstream PR in mind. |
 
 ### Building blocks
 
