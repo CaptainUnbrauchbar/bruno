@@ -1,0 +1,22 @@
+id: print-multi-spool-runout
+title: One print, several spools - a run-out mid-print and a spool swapped into the same slot (booking per segment,
+  run-out means empty, assign without writing during a print, run-out text with slot and spool)
+kind: task
+severity: warn
+status: open
+area: backend
+next: 'Analysis of 2026-12-19 (agent Talea, read-only): (1) the grams of a filament are booked once at the end to
+  the spool its slot had at the start (bridge services/channel/bookings.ts planUsage, history/service.ts) - old
+  spool 200 to 20 g, the new one untouched; the app deducts max(0, qty - grams) and has no empty state; (2) a scan
+  during a print opens the load window, but the slot that feeds the extruder is refused (control.ts requireWritableSlot,
+  slotInUse), and a slot write or K profile into a paused print was never tested; a Bambu spool in an unverified
+  slot fails as not_read; (3) the queue reads the pause right (PAUSED, back to PRINTING), push print_paused with
+  cause run-out, but the panel and the app show only the code, no text, no slot, no spool; (4) no split. Proposals
+  for the owner: book per segment (spool and progress share per slot, closed at a spool change or run-out), a booking
+  flag ran_out that sets the old spool to 0 g with a correction, assign without writing for a paused or in-use slot
+  when material and filament ID match, a run-out text with slot and spool on panel and app (the snapshot has the
+  HMS entries), optionally a margin for the forecast. Needs the printer for: the real run-out code, whether the
+  slot reports empty, whether it still counts as feeding while paused, whether a write while paused is accepted.'
+source: owner, 2026-12-19 (scenario 200 g in the inventory, 170 g real, print of 180 g, run-out, new spool in the
+  same slot)
+created: '2026-12-19'
