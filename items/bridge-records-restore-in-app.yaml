@@ -14,6 +14,3 @@ refs:
 - '#24'
 - bridge-tables-in-backup
 created: '2026-12-18'
-claimed_by: Finja
-repo: bruno-workshop
-branch: feat/bridge-records-restore
