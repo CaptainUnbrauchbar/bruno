@@ -409,12 +409,25 @@ Findings (2026-12-16/17, run 2 of spike B; the recordings are on the server, uns
     `tray.state` in `{1, 5, 21, 27}`), the P2S temporarily sets `device.extruder.info[0].snow` and `ams.tray_now` to
     that slot index before returning to `65535` / `"255"`. Readers must not mistake this transient state for an
     active print feed.
-- **AMS drying (read-only recording of a whole drying run, 2026-12-19, PETG at 65 °C for 12 h, started on the
-  printer's screen):** each AMS unit in `print.ams.ams[]` carries `dry_setting` (`dry_duration` in hours,
-  `dry_filament`, `dry_temperature` in °C), `dry_time` (minutes left, `685` some 35 minutes in), `dry_sf_reason`
-  (`[6]` while drying; meaning not yet known), `temp` (`"59.2"`), `humidity` (a level, `"2"`) and `humidity_raw`
-  (percent, `"18"`); `info` was `"10402023"`. The plug read about 91 W instead of the idle 13 W. Parsing these and
-  showing the AMS states is to-do `ams-drying-ap46`; the end of the run is in the same recording.
+- **AMS drying (read-only recording, 2026-12-19, PETG at 65 °C for 12 h, started on the printer's screen):** the
+  recording holds only 27 minutes of the run (00:44:45–01:11:11 UTC; gaps 01:11–01:24 and 01:54–09:01), neither its
+  start (about 00:10) nor its end; at 01:24 the unit is idle at 42 °C. Each AMS unit in `print.ams.ams[]` carries:
+  - `dry_time`: minutes left, counting down one a minute (`685` → `659`); `0` outside a run. After the run
+    `dry_setting` is back to `{-1, "", -1}`, never kept.
+  - `dry_setting`: `dry_duration` in hours, `dry_filament`, `dry_temperature` in °C.
+  - `dry_sf_reason`: `[6]` in all 1403 drying reports; `[2]` and `[3]` flicker for 1–2 s in an idle unit after a
+    print or a run. Not decoded.
+  - `info`: `"10402023"` while drying, `"10002003"` in all 13284 idle reports: bits `0x400000` and `0x20` are set
+    exactly while `dry_time > 0` (probably a drying flag). The first report after a gap shows `"20002003"` for a moment.
+  - `temp`: climbs from 59.2 to 63.2 °C during the run (setting 65 °C), falls to 42 °C within 13 minutes after it.
+  - `humidity` (a level 1–5) follows the temperature, not the percent: 1–2 at 55–63 °C and 18–19 %, 3 at about
+    40 °C, 4 at 30–38 °C, 5 at 25 °C and below at 20 %; probably an absolute humidity, so no use as a humidity limit.
+    `humidity_raw` is the percent.
+  - Per tray, `drying_temp` and `drying_time` look like the filament's recommended drying settings (PETG `"65"`, `"8"`).
+
+  The plug read about 91 W instead of the idle 13 W. bruno-bridge (PR 131) reports `humidity_level` and `drying` on
+  each unit, with `active` from the countdown; starting and stopping a run waits for a recording of both
+  (to-do `ams-drying-ap46`).
 - **Plate check (spike B run 2 + plate-detection spike on 2026-12-17/18, three original Bambu plates):**
   `xcam.buildplate_marker_detector` is a plain on/off checkbox on the screen (`true` here). The camera reads a
   front-left edge marker and compares it with the plate in the sliced G-code (not `project_file.bed_type`, which
