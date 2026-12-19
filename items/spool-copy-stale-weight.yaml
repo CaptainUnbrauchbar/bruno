@@ -13,13 +13,13 @@ evidence: 'Found on the server on 2026-12-19 (UTC): the Bambu spool (inventory i
   g. The panel and the app''s printer tab both showed 766 g until then, because the tab reads the slots through
   the bridge (GET /api/slots). bruno-bridge docs/ARCHITECTURE.md, "The copy": refresh at the start, every APP_SYNC_MINUTES
   (default 10) and on demand; lookups never ask the app'
-next: 'Cause confirmed (see evidence): only the refresh interval, nothing kept elsewhere. Fix: (1) the app tells
-  the bridge when a filament item changes (weighing, edit, booking) over the existing channel, and the bridge refreshes
-  that spool at once; (2) the bridge refreshes the spool when it is inserted or assigned to a slot, before its weight
-  is shown; (3) the app''s printer tab takes a slot''s spool weight from the app''s own inventory, not from the
-  bridge''s copy; (4) the periodic refresh stays as the fallback; (5) a refresh icon button in the panel''s AMS
-  view (refreshes the copy and the slots now, short busy state; visible change - screenshots to the owner first);
-  (6) tests for a value changed in the app between two insertions'
+next: 'Parts (2), (4) and (6) done in bruno-bridge PR 108 (merged 2026-12-19, not deployed yet: a print was paused):
+  every slot assignment refreshes the copy (refresh after one under way), every change of the copy sends the slots
+  list again with event null, so the periodic refresh reaches the panel too. Open: (1) the app tells the bridge
+  when a filament item changes (weighing, edit, booking) over the channel and the bridge refreshes at once; (3)
+  the app printer tab takes the spool weight from its own inventory; (5) a refresh icon button in the panel AMS
+  view (visible change - screenshots to the owner first); a booking answer (setQuantity) does not send the slots
+  list yet. Deploy PR 108 when no print is paused or uploading.'
 source: the owner, 2026-12-19
 created: '2026-12-19'
 claimed_by: Smilla
