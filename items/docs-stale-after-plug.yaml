@@ -4,9 +4,15 @@ title: 'Docs - three stale texts after the plug release: the app''s ARCHITECTURE
   view''s off on cancel (AP-62) should say it is an automatic off that keeps the strict rule'
 kind: task
 severity: info
-status: open
+status: done
 area: docs
 next: one small PR in bruno-workshop and one in bruno-bridge; the AP-62 sentence in the umbrella's PROJECT_SCOPE
   module 8 and DECISIONS
 source: agent Ilka's docs pass for umbrella PR 116, 2026-12-19
 created: '2026-12-19'
+branch: main
+done_at: '2026-12-19T02:34:13+01:00'
+done_by: Frieda
+resolution: bruno-bridge PR 107 (development plan), bruno-workshop PR 104 (the plug hold sentence), bruno PR 118
+  (the slicing view's automatic off)
+commit: f7b727547e2527c6b6fd57da69303a62396af695
