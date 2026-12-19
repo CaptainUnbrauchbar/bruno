@@ -3,7 +3,7 @@ title: 'Server - the HMS texts never reached the data folder at deploy: three br
   logged "No HMS texts", so the panel and the app showed bare codes'
 kind: finding
 severity: info
-status: open
+status: done
 area: server
 evidence: On 2026-12-19 a print paused for a clogged nozzle; the notices to the app carried print_error 0700-8016,
   0300-801E, 0300-8005 and HMS 0300-0900-0002-0001, 0300-1200-0002-0001, 0300-0200-0001-0009, all with message null.
@@ -22,6 +22,10 @@ refs:
 - hms-catalogue-ap43
 - hms-texts-docs-and-source
 created: '2026-12-19'
-claimed_by: Smilla
-repo: bruno-bridge
-branch: fix/hms-fetch-visible
+branch: main
+done_at: '2026-12-19T18:15:53+01:00'
+done_by: Smilla
+resolution: 'bruno-bridge PR 109, deployed 2026-12-19 (release 5efb1de): three tries, an ignored failure in the
+  recap when no file exists, hms_texts in GET /api/health; the original cause stayed unknown (the fetch worked by
+  hand and in two deploys since)'
+commit: 48cc59f
