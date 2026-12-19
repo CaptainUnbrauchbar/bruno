@@ -14,3 +14,6 @@ refs:
 - '#42'
 - '#21'
 created: '2026-12-18'
+claimed_by: Wim
+repo: bruno-workshop
+branch: test/printer-component-tests
