@@ -11,6 +11,3 @@ source: review of bruno-bridge PRs 79 and 80 by agent Tjark, 2026-12-18
 refs:
 - '#18'
 created: '2026-12-18'
-claimed_by: Ocke
-repo: bruno-bridge
-branch: test/runner-flaky
