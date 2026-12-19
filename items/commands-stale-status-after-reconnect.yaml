@@ -3,7 +3,7 @@ title: Bridge - after a reconnect the start's pre-flight and the other commands 
   the outage if the first report is partial
 kind: finding
 severity: warn
-status: open
+status: done
 area: backend
 evidence: 'Found while fixing slots-stale-after-reconnect. src/services/printer/control.ts: startPrint calls requireReachable
   (connected, a status report since the connect, at most 10 s old) and then runs the start pre-flight on readingOf(current),
@@ -23,3 +23,10 @@ refs:
 - slots-stale-after-reconnect
 - printer-half-open-connection
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-19T18:47:24+01:00'
+done_by: Smilla
+resolution: 'bruno-bridge PR 114, deployed 2026-12-19: start and plate scan wait for this connection''s slot parts,
+  stick and plate marker; pause/resume/ignore/speed need gcode_state of this connection (503), the stop never waits;
+  the runner waits (2 min after the upload, then start_refused)'
+commit: ef8cc8e
