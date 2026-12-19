@@ -5,11 +5,9 @@ kind: task
 severity: warn
 status: open
 area: queue-app
-next: 'Reproduced: the admin marks a request done by hand with 23 g (deduct is on by default), the bridge''s booking
-  of the same print arrives later, 46 g are gone for a 23 g print and the request shows 23 g. The scope says only
-  the bridge deducts. The owner decides the form: take the manual deduction out of the done dialog for 3D requests
-  once the bridge books, or keep a booking for a print that was deducted by hand without deducting again. A condition
-  for the step in which the bridge sends bookings'
+next: 'Owner decided 2026-12-19: the bridge deducts the filament a print used from its spool; a person corrects
+  with a weighing (app, and the panel: panel-spool-dialogs). So the done dialog of a 3D print request no longer
+  offers a manual deduction (the bridge books it); other requests keep theirs.'
 when: before usage-bookings-ap34 goes live (the owner's decision)
 source: review of bruno-workshop PR 77 by agent Vera, 2026-12-18
 refs:
