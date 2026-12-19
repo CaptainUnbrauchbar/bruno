@@ -2,7 +2,7 @@ id: channel-use-hello-limits
 title: Bridge - take the progress interval and the other limits from the app's hello instead of the contract's constants
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: PR open in bruno-bridge (feat/channel-hello-limits), waiting for review and merge
 when: before an app changes its limits
@@ -12,3 +12,8 @@ refs:
 - '#42'
 - bridge-events-progress-wiring
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-19T19:31:42+01:00'
+done_by: Smilla
+resolution: bruno-bridge PR 127, deployed 2026-12-19
+commit: d57a22cb5
