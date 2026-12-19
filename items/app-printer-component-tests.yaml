@@ -5,9 +5,8 @@ kind: task
 severity: info
 status: open
 area: queue-app
-next: PrinterControls, BridgeUploadSheet, PrinterCamera and the player subclass have no tests; the review's browser
-  runs stood in for them. Tests for the states a person can reach - the stop sheet with a print that ends under
-  it, the upload's phases with a late answer, the camera's retry and final states
+next: PR 114 (bruno-workshop test/printer-component-tests) adds component tests for controls, plug, camera, upload
+  sheet, AMS card; awaiting review and merge, then done
 when: when one of these components is changed next
 source: review of bruno-workshop PRs 74 to 76 by agent Wim, 2026-12-18
 refs:
