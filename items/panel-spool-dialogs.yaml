@@ -5,8 +5,10 @@ kind: task
 severity: info
 status: open
 area: backend
-next: Assigning, linking (unknown Bambu spool) and removing a spool in the slot details are built (bruno-bridge
-  PR
+next: 'Owner decided 2026-12-19 (replaces the create-on-panel plan): spools are created only in the app inventory.
+  On the panel, scanning an unknown NFC tag offers a list of inventory spools that have no tag linked yet; picking
+  one links the tag. Changing a tag only in the app: tap the spool, delete its NFC tag, then link anew as usual.
+  No spool creation and no tag rewriting on the panel. Ilka revises PLAN.md and the link sheet (worktree .work/bridge-panel-spool-dialogs).'
 when: after spool-load-ap33
 source: owner, conversation of 2026-12-18
 refs:
