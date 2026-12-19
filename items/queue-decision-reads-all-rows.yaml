@@ -3,7 +3,7 @@ title: Bridge - the queue's decision reads every job row on each call, so the co
   the number of ended jobs
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'PR https://github.com/CaptainUnbrauchbar/bruno-bridge/pull/123 (perf/queue-decision-open-jobs, migration
   0019): decision and runner read open jobs only, two partial indexes; awaits review and merge. The pre-flight re-check
@@ -14,3 +14,9 @@ refs:
 - '#9'
 - server-job-file-retention
 created: '2026-12-18'
+repo: bruno-bridge
+branch: perf/recheck-open-jobs
+done_at: '2026-12-19T19:21:17+01:00'
+done_by: Tjalda
+resolution: bruno-bridge PR 123 (+ follow-up PR)
+commit: 8c036c1fde33e75a1dedeb338b9d220da25abbd2
