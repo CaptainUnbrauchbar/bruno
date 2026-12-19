@@ -4,11 +4,8 @@ kind: task
 severity: info
 status: open
 area: backend
-next: Review and test special P2S print stages (`stg_cur`, e.g. 66 = air purification at print end, where `gcode_state`
-  stays `RUNNING` at ~64 % for ~3 min after heaters turn off; see docs/HARDWARE.md) as well as other non-obvious
-  stages during preparing, printing, filament change, cooling, homing and finishing. Expose stage info (or refined
-  state/stage field) in `bruno-bridge`'s `PrinterSnapshot` and display them clearly in EN/DE in `bruno-workshop`
-  (and on the panel/device page if helpful).
+next: 'Bridge part in PR (see PR list, feat/printer-stage-info): stage.phase and phase_label in the snapshot. Open:
+  app/panel display of phase (owner picks the look), HARDWARE.md evidence list.'
 source: owner, 2026-12-18
 refs:
 - '#7'
