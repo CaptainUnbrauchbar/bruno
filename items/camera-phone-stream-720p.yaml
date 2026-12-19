@@ -5,17 +5,13 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'Set by the owner on 2026-12-18: the phone layout of the app shows a 720p stream at 30 frames a second and
-  about 1.1 Mbit/s, the desktop layout and OrcaSlicer''s Device tab keep the camera''s 1080p stream (docs/DECISIONS.md,
-  "Camera for friends outside the VPN"). The encoder is checked (docs/HARDWARE.md, Server, "Video encoding"): the
-  graphics encodes H.264 with Debian''s free driver, about 0.2 W more for the processor and 8 % of one core. `vainfo`,
-  `intel-media-va-driver` and `ffmpeg` are installed on the server by hand: the role `go2rtc` has to take them over.
-  To build in bruno-bridge: in the role `go2rtc` the three packages, the account of go2rtc in the group `render`,
-  and a second stream that go2rtc re-encodes itself with the hardware encoder, started by its first viewer (its
-  `ffmpeg:` source; check that it really uses the graphics and never falls back to software). In the camera relay
-  a choice between the two streams by a fixed name, never by a go2rtc source. Then on the server: an hour of the
-  720p stream for the heat in the fanless case, and the delay the encoder adds, into docs/HARDWARE.md. The app chooses
-  by its layout (camera-in-app-printer-view).'
+next: 'Repo part in bruno-bridge PR #133 (feat/camera-720p-stream, not merged): role go2rtc installs vainfo, intel-media-va-driver,
+  ffmpeg, puts go2rtc into render (unit: DevicePolicy=closed, DeviceAllow=char-drm), adds printer_720p (exec: ffmpeg
+  on VAAPI, 1280x720, 30 fps, VBR 1.1 Mbit/s, on demand, no software fallback); relay takes ?quality=1080p|720p
+  (default 1080p) mapped to GO2RTC_STREAM / GO2RTC_STREAM_720P. Open: merge and deploy, then on the server the check
+  from deploy/ansible/README.md (role go2rtc: vainfo as go2rtc, ffmpeg CPU, intel_gpu_top, ffprobe 1280x720 30/1,
+  fail test), an hour of 720p for the heat and the added delay into docs/HARDWARE.md; the app chooses by layout
+  (camera-in-app-printer-view).'
 source: owner, 2026-12-18
 refs:
 - AP-15
