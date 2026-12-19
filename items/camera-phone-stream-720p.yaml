@@ -5,13 +5,12 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'Repo part in bruno-bridge PR #133 (feat/camera-720p-stream, not merged): role go2rtc installs vainfo, intel-media-va-driver,
-  ffmpeg, puts go2rtc into render (unit: DevicePolicy=closed, DeviceAllow=char-drm), adds printer_720p (exec: ffmpeg
-  on VAAPI, 1280x720, 30 fps, VBR 1.1 Mbit/s, on demand, no software fallback); relay takes ?quality=1080p|720p
-  (default 1080p) mapped to GO2RTC_STREAM / GO2RTC_STREAM_720P. Open: merge and deploy, then on the server the check
-  from deploy/ansible/README.md (role go2rtc: vainfo as go2rtc, ffmpeg CPU, intel_gpu_top, ffprobe 1280x720 30/1,
-  fail test), an hour of 720p for the heat and the added delay into docs/HARDWARE.md; the app chooses by layout
-  (camera-in-app-printer-view).'
+next: 'Repo part merged and deployed 2026-12-19 (bruno-bridge PR 133): go2rtc stream printer_720p (exec ffmpeg,
+  h264_vaapi, no software fallback), GET /api/camera/live?quality=720p. Checked on the server: go2rtc in group render,
+  vainfo lists H.264 EncSliceLP, a 20 s pull gave h264 1280x720 30/1 with the encoder at about 8 % of one core.
+  Open: an hour of 720p during a print for the heat, the added delay (stopwatch method in deploy/ansible/README.md),
+  both into docs/HARDWARE.md; the app choosing 720p in the phone layout (camera-in-app-printer-view, after the printer
+  page overhaul)'
 source: owner, 2026-12-18
 refs:
 - AP-15
