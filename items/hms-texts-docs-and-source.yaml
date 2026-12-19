@@ -5,9 +5,7 @@ kind: task
 severity: info
 status: open
 area: docs
-next: OPEN_SOURCE.md (the AP-43 row and the list of data taken over still say the catalogue comes from ha-bambulab
-  under MIT), PROJECT_SCOPE.md module 1 (HMS texts), a short section in DECISIONS.md; open for the owner - ha-bambulab's
-  copy (built) or Bambu's own list endpoint (current P2S texts, but a Bambu web service)
+next: 'PR #121 open, not merged; then todo done. Open for the owner: switch to Bambu own list endpoint?'
 when: with the merge of bruno-bridge PR 67
 source: review of bruno-bridge PR 67 by agents Carl and Runa, 2026-12-18
 refs:
