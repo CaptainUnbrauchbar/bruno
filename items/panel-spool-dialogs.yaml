@@ -5,14 +5,10 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'Owner 2026-12-19: build variant A (centred link sheet, ilka/v2 images, PLAN.md there). Principles from the
-  owner: the inventory matches a spool only by its tag ID; every place that needs spool data fetches it fresh from
-  the inventory (server) by the tag ID each time; the tag additionally carries the OpenSpool record of its spool,
-  so it stays usable elsewhere - so linking writes the spool OpenSpool data onto the tag (also when a tag removed
-  in the app is linked to another spool), the data on a tag is never the source. App part NFC-Tag entfernen is being
-  built 2026-12-19 (agent Nele). Next: PR 1 panel load window sheet, PR 2 link sheet A with the OpenSpool write,
-  then the weighing PRs. Check how far the bridge spool copy contradicts the fetch-fresh rule and propose how to
-  meet it (refresh by tag ID on each use, the copy only as offline fallback).'
+next: 'Done 2026-12-19: the link sheet (variant A) with the OpenSpool write, bruno-bridge PR 143; the app part NFC-Tag
+  entfernen in bruno-workshop PR 116 (v1.18.0). Next: the load-window sheet on the panel (countdown, slot choice,
+  outcome; plan PR 1), then weighing at the panel and in the app, and an umbrella docs PR (DECISIONS, scope module
+  3, DESIGN: no create or keyboard at the panel, linking always writes the record).'
 when: after spool-load-ap33
 source: owner, conversation of 2026-12-18
 refs:
