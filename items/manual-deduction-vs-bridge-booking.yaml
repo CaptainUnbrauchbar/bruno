@@ -16,3 +16,6 @@ refs:
 - app-bridge-inbox
 - usage-bookings-ap34
 created: '2026-12-18'
+claimed_by: Vera
+repo: bruno-workshop
+branch: fix/no-manual-deduction-for-prints
