@@ -1,0 +1,14 @@
+id: release-runout-prompt
+title: Release (panel and app) - a confirm prompt when the job is expected to empty its spool, counting the jobs
+  queued before it
+kind: task
+severity: warn
+status: open
+area: backend
+next: 'Owner 2026-12-19: pressing release on a job that is expected to finish the spool in its slot (its grams plus
+  those of the jobs queued or released before it on the same spool, against the copy weight or the Bambu estimate)
+  shows an extra warning prompt; the person can still release (an empty spool is swapped during the print). Never
+  blocks, never puts a released job on hold. Bridge: a run-out forecast per job and slot in the pre-flight answer;
+  panel: the prompt on release; app: the same prompt in its release flow.'
+source: owner, 2026-12-19
+created: '2026-12-19'
