@@ -1,0 +1,17 @@
+id: spool-data-fresh-by-tag
+title: Bridge - fetch a spool's data fresh from the app inventory by its tag ID on every use; the spool copy only
+  as the fallback while the app is unreachable
+kind: task
+severity: warn
+status: open
+area: backend
+next: 'Owner decided 2026-12-19: the inventory matches a spool only by its tag ID; every place in the bridge that
+  needs spool data (slot assignment, pre-flight weights and run-out forecast, panel, load window, bookings) fetches
+  it fresh from the app by the tag ID each time; the existing spool copy is used only while the app cannot be reached
+  (and says so where it is shown). The tag carries the spool OpenSpool record as well, but it is never the source.
+  Find every read of the copy, add a by-tag fetch (with a short timeout and the copy as fallback), and keep the
+  panel fast (no blocking on the network for a render).'
+source: owner, 2026-12-19
+refs:
+- panel-spool-dialogs
+created: '2026-12-19'
