@@ -4,11 +4,8 @@ kind: task
 severity: info
 status: open
 area: queue-app
-next: 'From the review of bruno-workshop PR 87 (agent Wim): at 360 px a long stage such as "Waiting for the bed
-  temperature" wraps the job card header from 16 to 43 px, and the stages change often while preparing, so everything
-  below jumps by 27 px; the stale-slots line makes the AMS card 48 px taller when it appears or goes. Keep the stage
-  on one line (ellipsis) and reserve the line. Also: the refusal note stays on a card until the next action on that
-  job, even when the job was released from the panel meanwhile.'
+next: 'PR bruno-workshop#107 (state line on one line) open. Still open: the stale-slots line (+48 to 64 px at 360
+  px) needs a decision because reserving it leaves a blank gap; the refusal note staying on a card was not touched.'
 source: agent Wim, 2026-12-18
 refs:
 - '#15'
