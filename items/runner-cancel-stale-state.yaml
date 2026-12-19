@@ -7,8 +7,8 @@ status: open
 area: backend
 evidence: 'Noted by Ludger in bruno-bridge PR 114: the controls now wait for gcode_state of the current connection,
   but runner.cancel() still reads the merged state to decide whether to stop the printer.'
-next: Decide whether a cancel right after a reconnect should send the stop anyway (as the stop route now does) or
-  wait for this connection gcode_state.
+next: 'PR bruno-bridge #122 (fix/runner-cancel-after-reconnect) open for review: cancel sends the stop while this
+  connection has not named gcode_state; merge then done'
 source: Ludger, bruno-bridge PR 114, 2026-12-19
 refs:
 - '#14'
