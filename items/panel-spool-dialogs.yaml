@@ -5,10 +5,12 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'Owner decided 2026-12-19 (replaces the create-on-panel plan): spools are created only in the app inventory.
-  On the panel, scanning an unknown NFC tag offers a list of inventory spools that have no tag linked yet; picking
-  one links the tag. Changing a tag only in the app: tap the spool, delete its NFC tag, then link anew as usual.
-  No spool creation and no tag rewriting on the panel. Ilka revises PLAN.md and the link sheet (worktree .work/bridge-panel-spool-dialogs).'
+next: 'Phase 1 done 2026-12-19 (link only, owner decision): plan and images in the scratchpad ilka/v2 folder, recommendation
+  A (centred sheet like the spool picker; offered: spools without tag UID and Bambu ID with grams left, newest first,
+  material chips; link the UID, write tag data only onto a blank tag). Waiting for the owner pick A or B. PR order:
+  1 panel load window sheet, 2 link sheet, 3 app: remove NFC tag / Bambu ID on the spool detail and tag fields read-only,
+  4 umbrella docs (no creating and no keyboard at the panel), 5-8 weighing (app token may weigh, spool copy empty
+  weight, weigh route, panel page). Uncommitted variant code in .work/bridge-panel-spool-dialogs.'
 when: after spool-load-ap33
 source: owner, conversation of 2026-12-18
 refs:
