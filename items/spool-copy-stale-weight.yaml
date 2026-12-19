@@ -13,12 +13,12 @@ evidence: 'Found on the server on 2026-12-19 (UTC): the Bambu spool (inventory i
   g. The panel and the app''s printer tab both showed 766 g until then, because the tab reads the slots through
   the bridge (GET /api/slots). bruno-bridge docs/ARCHITECTURE.md, "The copy": refresh at the start, every APP_SYNC_MINUTES
   (default 10) and on demand; lookups never ask the app'
-next: 'Parts (1) app tells the bridge (browser calls POST /api/app-access/refresh after a filament change, bridge
-  follows a running refresh), (3) printer tab grams from the inventory, and the booking answer notifying the slots
-  list: bruno-bridge PR 110, bruno-workshop PR 105, bruno PR 120 (open, to review, merge, release app and bridge).
-  Open: (5) the panel AMS view refresh button - three variants (icon button, text button, app-time chip) wait for
-  the owner; it can use the existing POST /api/app-access/refresh (panel token allowed). Check at the printer after
-  deploy: weigh a spool in the app with the bridge set up on that device, the panel shows the new weight within
-  about 2 s.'
+next: 'All but the panel button done and merged (2026-12-19): bruno-bridge PR 108 and 110 deployed (refresh on assignment,
+  follow-up refresh, booking answer notifies, the refresh route follows), bruno-workshop PR 105 merged (the admin
+  browser tells the bridge after a spool change; the printer tab reads grams from the inventory) - goes live with
+  app release v1.16.0; bruno PR 120 (channel doc). Open: the panel AMS refresh button - owner picks variant A (icon
+  like the chamber light), B (text button Aktualisieren) or C (chip App 18:25 with icon); images were in the session
+  scratchpad (talea/variant-A..C.png); the panel token may already call POST /api/app-access/refresh. Then the check
+  at the printer: weigh a spool in the app, insert it, the panel shows the new weight within a second.'
 source: the owner, 2026-12-19
 created: '2026-12-19'
