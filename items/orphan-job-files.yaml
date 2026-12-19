@@ -3,7 +3,7 @@ title: Bridge - files under DATA_DIR/files and thumbnails without any job row (a
   and queueing it) are never removed
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: PR https://github.com/CaptainUnbrauchbar/bruno-bridge/pull/116 open, awaits review and merge
 when: low priority
@@ -12,3 +12,8 @@ refs:
 - '#9'
 - server-job-file-retention
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-19T18:59:08+01:00'
+done_by: Smilla
+resolution: 'bruno-bridge PR 116, deployed 2026-12-19: hourly sweep of unreferenced files older than a day'
+commit: f12e0ad
