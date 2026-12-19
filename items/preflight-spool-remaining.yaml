@@ -2,7 +2,7 @@ id: preflight-spool-remaining
 title: Pre-flight - the remaining weight of the assigned spools feeds the low-filament warning
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'PR bruno-bridge #119 (open, not merged): spool weights from the copy in release, re-check and start; Bambu
   estimate by the tag weight. Review and merge; follow-up preflight-slot-choice-by-weight'
@@ -11,3 +11,8 @@ source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete
 refs:
 - '#15'
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-19T19:20:28+01:00'
+done_by: Smilla
+resolution: bruno-bridge PR 119, deployed 2026-12-19
+commit: b5f241c17
