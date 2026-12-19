@@ -12,6 +12,3 @@ next: Test on the P2S in LAN Only / developer mode whether built-in spaghetti de
   feed).
 source: owner, 2026-12-18
 created: '2026-12-18'
-claimed_by: Jorid
-repo: bruno-bridge
-branch: docs/detection-tests
