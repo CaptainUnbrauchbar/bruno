@@ -596,6 +596,10 @@ The owner decided on one kind of number for the inventory (the app v1.13.0):
 - **The internal ids and the QR codes stay**, so printed labels keep working.
 - **Search and the scanner's manual entry** take a number with or without its leading zeros and in any case (`t42`
   or `T042`).
+- **Where an item lies** (owner, 2026-12-19; the app v1.15.0): the item card names only the lowest location with
+  its note in brackets, because the note holds the compartment's coordinate (`Kasten 4 (A1)`); the item's detail
+  keeps the full path with that note as a second line. The locations tab creates a location with a floating "+" in
+  the place of the parts tab's.
 
 ## Labels (2026-12-18/19)
 

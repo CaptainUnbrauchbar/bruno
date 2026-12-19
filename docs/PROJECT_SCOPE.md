@@ -483,7 +483,9 @@ AP-05 (spike), AP-60, AP-61, AP-62. Decided by the owner on 2026-12-15
 - **OrcaSlicer on the server:** unmodified, at a pinned version, as a separate process (AGPL-3.0, used as a
   program). Its own user, no network, writes only to a temporary folder, limits on memory and CPU, one slicing at
   a time.
-- **Cancelling** the flow switches the printer off again – never while printing or with a hot nozzle.
+- **Cancelling** the flow switches the printer off again – never while printing or with a hot nozzle. That off is
+  automatic, not a person's, so it keeps the strict rule; only a person's off is never refused (2026-12-19,
+  [decision](DECISIONS.md#switching-by-a-hold-a-persons-off-is-never-refused-2026-1218-19)).
 - *Check: AP-05 – the command line without a display on Debian 13, the time on the N150, profiles that inherit
   from system presets, and that the printer starts the result.*
 
