@@ -296,8 +296,12 @@ AP-11, AP-12, AP-14, AP-24, AP-41, AP-42, AP-43.
   `FINISH`, `FAILED`); progress `mc_percent`, remaining time `mc_remaining_time`, layers; temperatures (nozzle,
   bed, chamber) and fans; every AMS unit and slot including the external spool (filament, colour, material,
   temperature, humidity, active slot); HMS messages.
-- **HMS texts:** the printer reports codes only. A catalogue (template: ha-bambulab) turns them into English and
-  German text; unknown codes are shown as the code (AP-43).
+- **HMS texts:** the printer reports codes only. A catalogue turns them into English and German text; unknown codes
+  are shown as the code (AP-43). The texts are Bambu Lab's, without a licence, so **no repo holds them**: every
+  deploy fetches a built copy from ha-bambulab at a pinned commit into the bridge's data folder
+  (`/var/lib/bruno-bridge/hms-catalogue.json`), retries, and reports a bridge left without texts; the bridge then
+  shows the codes alone. `GET /api/health` shows `hms_texts`; the tests use made-up texts
+  ([DECISIONS.md](DECISIONS.md#hms-texts-fetched-never-committed-2026-12-19)).
 - Control: pause, resume, cancel, speed level (Silent, Standard, Sport, Ludicrous), light (AP-24); **skip
   objects** in a running print (AP-41).
 - **Extended control** for the admin (AP-42, in the bridge since bruno-bridge v0.5.0): temperatures, set back to 0
