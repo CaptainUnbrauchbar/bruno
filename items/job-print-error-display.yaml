@@ -5,11 +5,9 @@ kind: task
 severity: info
 status: open
 area: queue-app
-next: 'Proposal (Wencke): panel history card and job details of a FAILED job get one line under the failure reason,
-  e.g. "Printer: 0300801E - <text>", code alone when message is null, HMS entries in the details only; the app job
-  card on a request the same, details list the HMS entries; both prefer print_error over the live snapshot once
-  FAILED. Visible change: variants to the owner first. Open: also in the job_failed event to the app or the print
-  record?'
+next: 'Panel part in bruno-bridge PR 138 (owner variant C: code beside the state word on a failed history row, printer
+  text as the red line, details a red box with code, text and HMS entries). Open: the app job card and details;
+  also in the job_failed event or the print record?'
 source: Smilla, after bruno-bridge PR 111, 2026-12-19
 refs:
 - '#30'
