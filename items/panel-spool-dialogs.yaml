@@ -6,9 +6,12 @@ severity: info
 status: open
 area: backend
 next: 'Done 2026-12-19: the link sheet (variant A) with the OpenSpool write, bruno-bridge PR 143; the app part NFC-Tag
-  entfernen in bruno-workshop PR 116 (v1.18.0). Next: the load-window sheet on the panel (countdown, slot choice,
-  outcome; plan PR 1), then weighing at the panel and in the app, and an umbrella docs PR (DECISIONS, scope module
-  3, DESIGN: no create or keyboard at the panel, linking always writes the record).'
+  entfernen in bruno-workshop PR 116 (v1.18.0); the load window 120 s and cancel in the link sheet, PR 144. Owner
+  2026-12-19: one loading prompt for every spool - the scan banner, variant A (bottom banner), for a known spool
+  on scan and after a confirmed link (the link sheet closes only after the tag was written and read back; no retry
+  in the banner); being built by agent Wiebke. Then weighing at the panel and in the app, and an umbrella docs PR
+  (DECISIONS, scope module 3 with 120 s, DESIGN: no create or keyboard at the panel, linking always writes the record,
+  the banner).'
 when: after spool-load-ap33
 source: owner, conversation of 2026-12-18
 refs:
