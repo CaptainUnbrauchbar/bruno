@@ -3,7 +3,7 @@ title: App - component tests for the printer controls, the upload sheet and the 
   logic is tested
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: PR 114 (bruno-workshop test/printer-component-tests) adds component tests for controls, plug, camera, upload
   sheet, AMS card; awaiting review and merge, then done
@@ -13,6 +13,8 @@ refs:
 - '#42'
 - '#21'
 created: '2026-12-18'
-claimed_by: Wim
-repo: bruno-workshop
-branch: test/printer-component-tests
+branch: main
+done_at: '2026-12-19T21:17:19+01:00'
+done_by: Smilla
+resolution: bruno-workshop PR 114 (112 component tests, happy-dom + testing-library, MIT)
+commit: c4af97015
