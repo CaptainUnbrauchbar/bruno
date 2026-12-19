@@ -8,13 +8,9 @@ area: backend
 evidence: 'Report of 2026-12-19 01:44 during drying, print.ams.ams[0]: dry_setting {dry_duration: 12, dry_filament:
   PETG, dry_temperature: 65}, dry_time: 685 (minutes left), dry_sf_reason: [6], humidity: "2" (level), humidity_raw:
   "18" (percent), temp: "59.2", info: "10402023"; the plug read about 91 W instead of 13 W idle'
-next: 'Step 1 (read; the owner asked on 2026-12-19 while the AMS was drying, "AMS zustände wie trocken ... erkennen
-  und korrekt überall darstellen"): parse the AMS unit''s drying fields and its other states, carry them in the
-  snapshot and the API, show them on the panel and in the app (drying: filament, temperature, time left; humidity
-  level and percent), the mock dries too. Today both show the AMS as idle while it dries. Step 2: start and stop
-  drying as commands, after a recording of a start and a stop. A read-only recording of a whole 12 h drying run
-  (from 2026-12-19 01:44) is kept on the home server outside the repos; scrub serials before any part becomes a
-  fixture'
+next: Step 1 bridge part in bruno-bridge PR 131 (humidity_level and drying per AMS unit, mock run routes); display
+  on panel and app and step 2 (commands, after a recording of a start and a stop) open; the full 12 h recording
+  on the server still to be read for the end of a run and a finished state
 when: step 1 now (the recording exists); step 2 after the owner records a start and a stop
 source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete)
 refs:
