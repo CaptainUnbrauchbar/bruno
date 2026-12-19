@@ -451,6 +451,30 @@ Findings (2026-12-16/17, run 2 of spike B; the recordings are on the server, uns
   worked.
 - **Air purification:** with "purify air at print end" on, the state stays `RUNNING` at 64 % for about 3 min
   (`stg_cur` 66) after the heaters are off, and only then turns `FINISH` at 100 %.
+- **Print stages (`stg_cur`, from the 26 recordings of 2026-12-16/17 in `test/fixtures/printer/` of `bruno-bridge`):**
+  exactly 14 values occur; the bridge reports each as `stage` with a stable `name` and a coarse `phase` (its
+  `docs/ARCHITECTURE.md`, "Printer stages"). A whole print from the AMS runs -1, 13, 11, 4, 8, 14, 3, 54, 1, 13, 7,
+  51, 0, -1; the printer's own plan list `p.stg` varies per print and is not used.
+
+  | `stg_cur` | Name | Phase | Seen |
+  |---|---|---|---|
+  | -1 | none | idle | Every report outside a print; about 1 s with `RUNNING` at a stop (`mc_print_stage` 1, sub 5) |
+  | 13 | homing_toolhead | preparing | First stage at a start while the bed heats; again after the levelling |
+  | 2 | heatbed_preheating | preparing | About 1 s at the start, bed target just set |
+  | 11 | identifying_build_plate_type | preparing | Plate marker check, about 6 s; a mismatch pauses here (above) |
+  | 4 | changing_filament | changing_filament | Loading the slot at a start (`ams_status` 261–263), about 2 min; never seen mid-print |
+  | 8 | calibrating_extrusion | preparing | About 10 s, only when the print's plan has it |
+  | 14 | cleaning_nozzle_tip | preparing | Nozzle cooling from 180 to 140 °C, about 200 s |
+  | 3 | sweeping_xy_mech_mode | preparing | About 8 s |
+  | 54 | waiting_for_heatbed_temperature | preparing | About 6 s |
+  | 1 | auto_bed_leveling | preparing | About 40 s, only when the print's plan has it |
+  | 7 | heating_hotend | preparing | Nozzle heating to print temperature |
+  | 51 | print_calibration_lines | preparing | Right before the first layer |
+  | 0 | printing | printing | The layers; stays 0 while paused (`PAUSE`, `mc_print_stage` "3") |
+  | 66 | purifying_chamber_air | finishing | `RUNNING` at 64 %, heaters off, chamber fan 100 %, about 3 min, then `FINISH` |
+
+  Not recorded yet: a filament change in the middle of a multi-colour print, the cooling after a print, and a pause
+  in any stage other than 11 and 0.
 - **Failure detection in LAN-only mode (2026-12-18, from the 25 recordings; the tests are `docs/DETECTION_TESTS.md`
   of `bruno-bridge`):** every report carries `xcam` with `spaghetti_detector`, `printing_monitor`, `print_halt`,
   `first_layer_inspector` and `buildplate_marker_detector` `true`, `halt_print_sensitivity` `"medium"`,
