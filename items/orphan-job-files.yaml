@@ -5,8 +5,7 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'The retention looks only at files of job rows. A sweep of files older than a day that no job references (never
-  one younger: an upload in progress has no row yet), logged like the retention'
+next: PR https://github.com/CaptainUnbrauchbar/bruno-bridge/pull/116 open, awaits review and merge
 when: low priority
 source: agent Malte on server-job-file-retention, 2026-12-18
 refs:
