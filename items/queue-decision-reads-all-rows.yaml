@@ -5,9 +5,9 @@ kind: task
 severity: info
 status: open
 area: backend
-next: queue.decision() reads all rows (src/services/queue/service.ts about 355); with 1000 ended jobs it is 5.3
-  of the 7.3 ms of a default GET /api/queue, which the panel polls every few seconds. Let the decision read only
-  the jobs that are not ended (a query), without changing decide itself; plate safety untouched
+next: 'PR https://github.com/CaptainUnbrauchbar/bruno-bridge/pull/123 (perf/queue-decision-open-jobs, migration
+  0019): decision and runner read open jobs only, two partial indexes; awaits review and merge. The pre-flight re-check
+  still reads jobs().filter(QUEUED) twice; switch it to openJobs() later.'
 when: when the queue service is changed next; matters after hundreds of prints
 source: review of bruno-bridge PR 83 by agent Tjark, 2026-12-18
 refs:
