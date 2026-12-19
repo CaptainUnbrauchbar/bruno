@@ -9,3 +9,6 @@ area: queue-app
 next: Jorin builds it on feat/inventory-location-short; screenshots to the owner before the merge
 source: the owner, 2026-12-19
 created: '2026-12-19'
+claimed_by: Jorin
+repo: bruno-workshop
+branch: feat/inventory-location-short
