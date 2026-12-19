@@ -22,3 +22,6 @@ next: 'All but the panel button done and merged (2026-12-19): bruno-bridge PR 10
   at the printer: weigh a spool in the app, insert it, the panel shows the new weight within a second.'
 source: the owner, 2026-12-19
 created: '2026-12-19'
+claimed_by: Fenna
+repo: bruno-bridge
+branch: feat/panel-topbar
