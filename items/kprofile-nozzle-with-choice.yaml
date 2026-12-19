@@ -2,7 +2,7 @@ id: kprofile-nozzle-with-choice
 title: Keep the nozzle diameter with the K-profile choice of a slot, so that a nozzle change is noticed
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: PR bruno-bridge#120 (fix/kprofile-nozzle, migration 0018) open for review, not merged; unknown nozzle = choose
   again
@@ -11,3 +11,8 @@ source: second look at bruno-bridge PR 90 (Jorid), 2026-12-18
 refs:
 - '#23'
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-19T19:20:32+01:00'
+done_by: Smilla
+resolution: bruno-bridge PR 120, deployed 2026-12-19
+commit: 666fd6868
