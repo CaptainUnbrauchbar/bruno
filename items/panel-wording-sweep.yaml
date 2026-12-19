@@ -3,7 +3,7 @@ title: 'Touch panel and bridge texts - one German word each: Auftrag instead of 
   for the textured PEI plate, decimal separators, the danger button''s colour by DESIGN.md'
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'PR in bruno-bridge opened, not merged: waiting for the owner look at before/after screenshots (scratchpad
   tamme folder). Open: the app German plate name Strukturierte PEI-Platte and the design canvas Texturiertes PEI
@@ -14,3 +14,8 @@ refs:
 - '#40'
 - panel-queue-control
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-19T20:26:39+01:00'
+done_by: Smilla
+resolution: bruno-bridge PR 130, owner OK 2026-12-19, deployed
+commit: a1bc31479
