@@ -2,7 +2,7 @@ id: app-printer-view-jumps
 title: App printer view - the long stage name and the stale-slots line must not move the content at 360 px
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: 'bruno-workshop PR #111 (printer page overhaul, variant C) fixes the stale-slots jump: a short marker in the
   AMS card head, the long text in the slot sheet; tested. Close this item when #111 is merged. Still open from Wim:
@@ -11,3 +11,8 @@ source: agent Wim, 2026-12-18
 refs:
 - '#15'
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-19T20:54:41+01:00'
+done_by: Smilla
+resolution: bruno-workshop PR 111, released in v1.17.0 (2026-12-19)
+commit: b1b460034
