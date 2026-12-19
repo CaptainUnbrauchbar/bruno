@@ -6,7 +6,7 @@ kind: task
 severity: info
 status: open
 area: queue-app
-next: Jorin builds it on feat/inventory-location-short; screenshots to the owner before the merge
+next: draft PR 102 in bruno-workshop; the owner approves the screenshots, then Frieda merges
 source: the owner, 2026-12-19
 created: '2026-12-19'
 claimed_by: Jorin
