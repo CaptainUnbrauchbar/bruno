@@ -12,6 +12,3 @@ refs:
 - '#9'
 - upload-413-drain-body
 created: '2026-12-18'
-claimed_by: Hilke
-repo: bruno-bridge
-branch: fix/slicer-413-drain
