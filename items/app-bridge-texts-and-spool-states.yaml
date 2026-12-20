@@ -5,8 +5,8 @@ kind: task
 severity: warn
 status: open
 area: queue-app
-next: App display by agent Tade in bruno-workshop branch feat/printer-states (bridge texts on the job card and in
-  the pause push, spools-stale marker, reading slot; code and tests done, screenshots next, then PR).
+next: 'Done in bruno-workshop PR 125 (agent Tade): bridge texts on the job card and in the pause push, spools-stale
+  marker in the AMS head, reading slot. Awaiting the owner look at the screenshots and the merge.'
 source: owner-questions-2026-12-20 points 7 and 8, decided by the orchestrator 2026-12-20 (yes, mirror the panel)
 refs:
 - owner-questions-2026-12-20
