@@ -1,0 +1,15 @@
+id: slicing-view-profile-labels
+title: Slicing view - profile names as in OrcaSlicer (layer height buttons without words, the summary shows e.g.
+  0,16 mm High Quality), the nozzle from the printer as information, only the profiles for the current nozzle
+kind: task
+severity: info
+status: open
+area: queue-app
+next: 'Owner 2026-12-20: drop Fine, Standard and Draft under the layer height buttons; the summary shows the full
+  name, e.g. 0,16 mm High Quality with tree supports on its own line; the small OrcaSlicer name only for own profiles;
+  combinations OrcaSlicer does not have are disabled. Builds on slicing-nozzle-profiles (fields variant, nozzle).'
+source: owner, 2026-12-20; issue AP-61 (#48)
+refs:
+- slicing-nozzle-profiles
+created: '2026-12-20'
+repo: bruno-workshop
