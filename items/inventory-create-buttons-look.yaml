@@ -3,7 +3,7 @@ title: App inventory - the floating "+" on the locations tab (v1.15.0) sits righ
   both create buttons (parts and locations), perhaps both at the top and wider
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: Variant A built in bruno-workshop PR 127 (wide create button heading both lists, phone and desktop; the floating
   plus and the panel plus are gone). Screenshots of both tabs, phone and desktop, DE and EN, lie with the orchestrator
@@ -11,6 +11,8 @@ next: Variant A built in bruno-workshop PR 127 (wide create button heading both 
 when: 2026-12-20 (the owner - not before)
 source: the owner, 2026-12-19, after app v1.15.0
 created: '2026-12-19'
-claimed_by: Inke
-repo: bruno-workshop
-branch: feat/create-buttons-a
+branch: main
+done_at: '2026-12-20T15:39:20+01:00'
+done_by: Frauke
+resolution: bruno-workshop PR 127 (variant A, merged 2026-12-20; EN New item)
+commit: 35f0680
