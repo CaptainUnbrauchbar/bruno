@@ -3,7 +3,7 @@ title: Test at the printer with the 0.2, 0.6 and 0.8 HF nozzles - what the print
   a 0.4 job refused with another nozzle
 kind: task
 severity: warn
-status: open
+status: done
 area: hardware
 next: 'With the owner. Per nozzle: read nozzle_type and nozzle_flow in GET /api/printer (0.8 HF expected HH01 and
   high_flow; if nozzle_flow is null, add the code in decodeNozzleFlow in src/services/printer/model.ts); slice and
@@ -13,4 +13,11 @@ source: slicing-nozzle-profiles, 2026-12-20; issue AP-60 (#47)
 refs:
 - slicing-nozzle-profiles
 created: '2026-12-20'
-repo: bruno-bridge
+branch: main
+done_at: '2026-12-21T00:22:18+01:00'
+done_by: Frauke
+resolution: 'Tested with the owner 2026-12-20: 0.8 HF reports HH01 and high_flow; the bridge offered only the 6
+  profiles for 0.8 and sliced with P2S 0.8 nozzle HF (server); job 26 passed pre-flight and the printer took the
+  start; a held 0.4 job (25, requeue of 14) was refused at the panel with nozzle_mismatch and nozzle_flow_mismatch,
+  then deleted. The owner reports the other nozzles tested too. Tree-support test on 0.8 dropped by the owner.'
+commit: 7c0d410
