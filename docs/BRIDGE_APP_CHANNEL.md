@@ -416,8 +416,20 @@ whichever reaches the app first sends the push. A job event sends no push beside
 
 Only the bridge deducts filament (scope, module 3). After a print it writes one booking for every filament the
 print used: the grams from the file, scaled by the printed share after a failed or cancelled print, for the spool
-that was assigned to the slot at the start. A filament from a slot without a spool is a booking without a spool,
-so that the usage is not lost silently. A filament that used nothing sends no booking.
+that was assigned to the slot while it was printed. A filament from a slot without a spool is a booking without a
+spool, so that the usage is not lost silently. A filament that used nothing sends no booking.
+
+**Booking per segment** (owner, 2026-12-19; bridge to-do `print-multi-spool-runout`): a print whose spools stay
+where they are sends one booking per filament, for the spool at the start, as before. When the spool in a
+filament's slot changes during the print – a run-out, a swap – the bridge splits that filament's grams by the
+spans of the print's progress and sends **one booking per spool**: the same `job_id`, `filament.index` and `slot`,
+each with its own `id`, its own `spool_id` and the part of its span (a spool changed at 62 % of a completed print:
+62 % of the grams for the first spool, the rest for the second). A span for which the bridge knows no spool – after
+a run-out nothing was assigned – is a booking with `spool_id: null`; a slot the AMS merely reports empty keeps its
+spool, which feeds on from the path. The same spool pushed in again after a run-out stays one booking. The bookings of
+a filament always add up to what one booking would have said, to the hundredth of a gram. `share` and `cause` are
+the print's in every one of them. The app needs nothing new for it: it stores each booking by its `id`, takes it
+off its own spool and sums the request's bookings.
 
 ```json
 {
@@ -443,11 +455,11 @@ so that the usage is not lost silently. A filament that used nothing sends no bo
 | `id` | UUID | Section 2. May be left out in a call with one booking that carries `Idempotency-Key` |
 | `job_id` | integer ≥ 1 | The bridge's job |
 | `request_id` | integer ≥ 1 \| null | The request of the job; `null` for a job without one. The spool is booked either way |
-| `spool_id` | integer ≥ 1 \| null | The spool: the id of the filament item in the app's inventory. `null`: the slot had no spool assigned |
-| `grams` | number > 0, ≤ 10,000 | What the print took. The app rounds to 0.01 g |
+| `spool_id` | integer ≥ 1 \| null | The spool: the id of the filament item in the app's inventory that was in the slot over the span booked. `null`: the slot had no spool assigned then |
+| `grams` | number > 0, ≤ 10,000 | What the print took of this spool. The app rounds to 0.01 g |
 | `occurred_at` | timestamp | When the print ended |
 | `cause` | `completed` \| `failed` \| `cancelled` | How the print ended |
-| `share` | number 0–1 \| null, optional | The printed share the grams were scaled with; `1` for a completed print |
+| `share` | number 0–1 \| null, optional | How far the print got: the printed share the filament's grams were scaled with, `1` for a completed print. The same in every booking of a print; a booking of a print with a spool change holds only its span's part of those grams |
 | `filament` | object \| null, optional | Which filament of the file: `index` (integer ≥ 1), `material` (string ≤ 50 \| null), `color_hex` (`#RRGGBB` \| null). Shown where there is no spool |
 | `slot` | object \| null, optional | `ams_id`, `tray_id` (integers ≥ 0; the external spool is 255 / 254) |
 
@@ -683,8 +695,9 @@ settled.
       `print_finished` and `print_failed` of a job after its `job_completed` or `job_failed` (60 s at most).
 - [ ] `job_started` also when a request is set on an active job; `job_removed` when a queued job with a request
       is deleted or loses its request; a request cannot change on an active or ended job.
-- [ ] A booking per used filament with the spool of the slot at the start, `spool_id: null` for a slot without
-      one; grams scaled by the printed share after a failed or cancelled print.
+- [ ] A booking per used filament and spool that was in its slot during the print (one per filament when nothing
+      changed: the spool at the start), `spool_id: null` for a span without one; grams scaled by the printed share
+      after a failed or cancelled print, split by the spans of the progress, adding up to the unsplit amount.
 - [ ] Progress every 30 s while an active job has a request, at once on a change of `state`, the end state last;
       a direct call, never an outbox entry; no further snapshot for a job after a `404`.
 - [ ] The fake app (`src/adapters/app/fake.ts`) answers these calls by this page, so the tests run without the app.
