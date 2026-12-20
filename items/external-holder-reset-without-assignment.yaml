@@ -5,12 +5,11 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'Swantje 2026-12-20: PRs open, bruno-bridge 161 and bruno-workshop 131, look-approved; origin/main merged,
-  checks and workshop CI green, not merged. Label decided (Frauke): with an assignment the holder''s release reads
-  as on an AMS slot (app "Remove" / "Entfernen", panel "Remove assignment" / "Zuordnung entfernen"), and its confirmation
-  says the holder is reset too. "Clear holder" / "Halter leeren" is used only without an assignment while the holder
-  shows filament. Holder reset in the background after a move to an AMS slot; the live slots message follows the
-  holder. After the merge: the same live test as for the release (bridge docs/PRINTER_TESTS.md).'
+next: 'Merged 2026-12-20 (bruno-bridge PR 161, bruno-workshop PR 131), bridge deployed at 5c3e0c3; the app part
+  ships with the next app release. Label (Frauke): with an assignment as on an AMS slot (app Remove / Entfernen,
+  panel Remove assignment / Zuordnung entfernen); Clear holder / Halter leeren only without an assignment while
+  the holder shows filament. Open: the live test from bridge docs/PRINTER_TESTS.md once the printer shows a filament
+  on the external holder without an assignment (needs the owner at the printer to set one).'
 source: agent Swantje, 2026-12-20
 refs:
 - external-holder-release-clears-printer
