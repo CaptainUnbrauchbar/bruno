@@ -5,11 +5,11 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'R1 (Merle): the preview budget counts segments, not paths; about a million short paths exhaust the heap,
-  so count paths or cap them. R2: join consecutive capped pieces with the same feature, width and filament when
-  writing. The same OrcaSlicer warning arrives twice (plain and as slicing_warning_non_critical with plate_id).
-  Warnings name model.stl instead of the uploaded file name. GET /api/slicing/profiles has no speed field; the app
-  reads it from the name (Jelto).'
+next: 'Pushed 2026-12-20, not merged: bridge PR 173 (head 7876285) with replaces_job_id (warning replaced_job_kept:
+  released, started, ended, other_request), the profile facets speed, tree_supports and quality, warnings told once
+  with the uploaded file name, the packed preview paths (R1) and joined pieces (R2), fetched_bytes kept; umbrella
+  PR 132 (head 64616e2) for BRIDGE_APP_CHANNEL 12.3, to merge together with 173. Next: review, merge, deploy; the
+  app switches to replaces_job_id and may read the facets.'
 source: review of bruno-bridge PRs 170 and 171 and the first server runs, 2026-12-20; issue AP-60 (#47)
 refs:
 - slicer-bridge-service
