@@ -3,7 +3,7 @@ title: Slicing view - profile names as in OrcaSlicer (layer height buttons witho
   0,16 mm High Quality), the nozzle from the printer as information, only the profiles for the current nozzle
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: PR 141 open, head 35f7d6a, CI green, not merged. Review fixes S3 and N4 to N6 done (the unknown-nozzle set-up
   despite machine null, the diameter of an unreadable kind, result names without the server file name, Supports
@@ -12,6 +12,8 @@ source: owner, 2026-12-20; issue AP-61 (#48)
 refs:
 - slicing-nozzle-profiles
 created: '2026-12-20'
-claimed_by: Jelto
-repo: bruno-workshop
-branch: feat/profile-labels
+branch: main
+done_at: '2026-12-20T23:55:03+01:00'
+done_by: Frauke
+resolution: bruno-workshop PR 141, look approved by the owner, released in the app v1.22.0 (project release v0.8.0)
+commit: 6adaccf
