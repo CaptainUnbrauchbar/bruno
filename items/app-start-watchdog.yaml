@@ -4,12 +4,9 @@ kind: task
 severity: info
 status: open
 area: queue-app
-next: 'Follow-up of app-grey-screen-after-release (bruno-workshop PR #66): when the entry module fails to load or
-  i18n.init() rejects, an inline script in index.html unregisters the service worker, deletes the caches and reloads
-  once per session; a second failure shows a short text with a reload button (texts from INSTALL_TEXTS, the catalogs
-  cannot load then). PR #66 heals such a page only with the next release.'
-when: parked - draft bruno-workshop PR 73; the owner said on 2026-12-18 to finish running work and start nothing
-  new
+next: bruno-workshop PR 73 updated on 2026-12-20 (main merged in, re-reviewed, push kept after a repair, checks
+  green, checked in the production preview); review and merge open
+when: after the review of bruno-workshop PR 73
 source: Kalle, 2026-12-18
 created: '2026-12-18'
 claimed_by: Inke
