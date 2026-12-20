@@ -5,10 +5,13 @@ kind: task
 severity: warn
 status: open
 area: queue-app
-next: 'When releasing a print job while the build plate is not marked clear, the UI should make this obvious instead
-  of letting the job sit unstarted because of the plate pre-flight check. Proposal: right after confirming the job
-  release, open the plate clearance dialog with the camera view so the operator can check and clear everything in
-  one pass. Cover both the app and the touch panel (visible UI change: show screenshots to the owner first).'
+next: 'Owner decided 2026-12-20: variant A of agent Lotta with the waiting mark of variant C. After a release while
+  the plate is what the start waits for, the plate check opens at once (panel: the job details with hold Platte
+  ist frei and Spaeter; app: the plate sheet with the camera and Spaeter); a run-out prompt of the bridge comes
+  first. A job released with Spaeter keeps the mark of C: the card says Wartet auf die Platte (app with Platte pruefen)
+  and the plate box or card gets the teal border. Lotta left uncommitted mock code in .work/bridge-release-plate-variants
+  and .work/workshop-release-plate-variants (branch feat/release-plate-check), screenshots in her scratchpad folder
+  lotta.'
 source: the owner, 2026-12-19
 refs:
 - '#15'
