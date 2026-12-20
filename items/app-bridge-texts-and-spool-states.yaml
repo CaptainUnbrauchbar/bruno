@@ -5,10 +5,8 @@ kind: task
 severity: warn
 status: open
 area: queue-app
-next: 'From the app bug hunt of 2026-12-19 (agent Imke): show the print_paused message and the snapshot print_error_message
-  the bridge sends (in the user language where the bridge gives both), the code stays as a detail; show a spool-data-stale
-  state (spools_stale) and a reading-tag state (tray reading) on the slots. Mirror what the panel already shows;
-  visible change: screenshots before the merge.'
+next: App display by agent Tade in bruno-workshop branch feat/printer-states (bridge texts on the job card and in
+  the pause push, spools-stale marker, reading slot; code and tests done, screenshots next, then PR).
 source: owner-questions-2026-12-20 points 7 and 8, decided by the orchestrator 2026-12-20 (yes, mirror the panel)
 refs:
 - owner-questions-2026-12-20
