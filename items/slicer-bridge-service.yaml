@@ -1,0 +1,14 @@
+id: slicer-bridge-service
+title: AP-60 part 2 - the bridge slices an STL of a request (fetch from the app, sandboxed OrcaSlicer, progress,
+  preview, result as an ordinary queue job), API and contract, mock
+kind: task
+severity: info
+status: open
+area: backend
+next: 'Owner 2026-12-20: on-server slicing of STL files from queue jobs is the next feature. Interface to the server
+  setup fixed by Frauke (see the agent brief).'
+source: owner, 2026-12-20; issue AP-60 (#47)
+refs:
+- slicer-server-setup
+- slicer-profiles-sync
+created: '2026-12-20'
