@@ -14,4 +14,6 @@ source: review of bruno-bridge PRs 170 and 171 and the first server runs, 2026-1
 refs:
 - slicer-bridge-service
 created: '2026-12-20'
+claimed_by: Wenke
 repo: bruno-bridge
+branch: fix/slicing-followups
