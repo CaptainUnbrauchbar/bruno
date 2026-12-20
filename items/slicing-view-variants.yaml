@@ -5,8 +5,8 @@ kind: task
 severity: info
 status: open
 area: queue-app
-next: 'Owner 2026-12-20: on-server slicing is the next feature; the slicing view is a new visible part, so variants
-  with screenshots first.'
+next: 'Variants ready: A full screen with dock and sheets, B one scrolling page with sticky bar, C four-step wizard;
+  30 screenshots handed to Frauke. Waiting for the owner''s choice; the throwaway prototype is deleted.'
 source: owner, 2026-12-20; issue AP-61 (#48)
 refs:
 - slicer-bridge-service
