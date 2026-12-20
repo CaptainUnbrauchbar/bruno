@@ -4,8 +4,8 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'Bridge part in bruno-bridge PR 128; panel display (owner variant C, finishing phase now Fast fertig / Almost
-  done in panel and API) in bruno-bridge PR 138. Open: app display, HARDWARE.md evidence list.'
+next: 'Bridge in bruno-bridge PR 128, panel (variant C) in PR 138; app display by agent Tade in bruno-workshop branch
+  feat/printer-states (code and tests done, screenshots next, then PR). Open: HARDWARE.md evidence list.'
 source: owner, 2026-12-18
 refs:
 - '#7'
