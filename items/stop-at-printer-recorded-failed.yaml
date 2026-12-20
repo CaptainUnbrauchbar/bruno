@@ -3,7 +3,7 @@ title: Bug - a print stopped on the printer's own screen ends as FAILED (print_f
   the app gets job_failed
 kind: finding
 severity: warn
-status: open
+status: done
 area: backend
 evidence: 'Bridge log 2026-12-20: job 26 PRINTING at 23:17:55Z, at 23:18:11Z "Print record ended" result failed
   reason print_failed and "Job changed" PRINTING to FAILED; the owner had stopped it on the printer screen. Outbox
@@ -18,6 +18,11 @@ source: nozzle-swap-printer-test, 2026-12-20
 refs:
 - nozzle-swap-printer-test
 created: '2026-12-21'
-claimed_by: Frauke
 repo: bruno-bridge
 branch: fix/stop-at-printer
+done_at: '2026-12-21T00:52:24+01:00'
+done_by: Frauke
+resolution: 'bruno-bridge PR 179, deployed to the server 2026-12-21; a failure at the printer waits up to 30 s for
+  its code, the stop code ends the job CANCELLED. Accepted gap: printer out of sight during the wait keeps the job
+  active until it is back.'
+commit: f90f21c
