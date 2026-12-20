@@ -16,3 +16,6 @@ refs:
 - release-plate-clearance-prompt
 - app-bridge-texts-and-spool-states
 created: '2026-12-20'
+claimed_by: Hella
+repo: bruno-bridge
+branch: fix/plate-check-followups
