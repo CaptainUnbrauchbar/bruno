@@ -6,8 +6,9 @@ severity: info
 status: open
 area: queue-app
 next: 'Panel part in bruno-bridge PR 138 (owner variant C: code beside the state word on a failed history row, printer
-  text as the red line, details a red box with code, text and HMS entries). Open: the app job card and details;
-  also in the job_failed event or the print record?'
+  text as the red line, details a red box with code, text and HMS entries). Open: the app job card and details.
+  Decided 2026-12-20 (owner-questions point 6): the app supports the bridge notice print_failed as a push to admins
+  (today answered as unsupported) and shows the print_error of a failed queue job, mirroring the panel.'
 source: Smilla, after bruno-bridge PR 111, 2026-12-19
 refs:
 - '#30'
