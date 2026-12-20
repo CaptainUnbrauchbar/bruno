@@ -4,7 +4,8 @@
 > documentation only. On 2026-12-16 the server was set up and the NFC reader tried on it, and the printer spikes
 > began (2026-12-16 to 2026-12-18); on 2026-12-17 the touch display was tried (picture, touch, brightness, scale),
 > on 2026-12-18 the kiosk's scale and standby and the bridge's NFC service, on 2026-12-19 the smart plug through
-> the server's MQTT bridge and the kiosk's off after the standby limit; the findings are in the sections below.
+> the server's MQTT bridge and the kiosk's off after the standby limit, on 2026-12-20 a printer error during a print
+> (the screen's code and texts, the refused resumes, the printer's clock); the findings are in the sections below.
 
 One place for the facts about the hardware: what each device is, how it is attached, what Debian 13 needs for it
 and what is still open. Why this hardware was chosen is in
@@ -497,6 +498,39 @@ Findings (2026-12-16/17, run 2 of spike B; the recordings are on the server, uns
   P2S catches one for a print the bridge starts is still open. The HMS catalogue names spaghetti as `hms`
   0C00-0300-0003-0008/-001B and `print_error` 0300-8003, 0C00-8042 and 0C00-C004, and a loose part as 0500-8099. The
   P2S has a 2 TOPS neural processor (published specifications).
+- **A printer error during a print (2026-12-20, a PCTG print from the queue at 63 %, layer 19 of 31; the bridge's
+  outbox and log, and 90 s of the pause recorded as `hms-extruder-overload` in `test/fixtures/printer/` of
+  `bruno-bridge`):** the P2S paused with `Warning [0300-801e 042819] The extrusion motor is overloaded, please check
+  the Assistant for details.` The right side read *The extrusion motor is overloaded. The extruder may be clogged or
+  the filament may be stuck in the tool head*, with the buttons *Troubleshooting Assistant* and *Resume / Problem
+  Solved*.
+  - **What the screen shows, and where the bridge has it:**
+
+    | On the screen | In the report | In the bridge |
+    | --- | --- | --- |
+    | The code in the title, `0300-801e` | `print_error` 50364446 (`0x0300801E`), as `fail_reason` too | `print_error` of the snapshot with its catalogue text; `print_paused` with cause `error` |
+    | The text on the right | the HMS entry `0300-0900-0002-0001` (`attr` 0x03000900, `code` 0x00020001) | `hms[]` of the snapshot with its text; `hms_error` |
+    | The number after the code, `042819` | the printer's clock, HH:MM:SS of the error (`ts_unix` of the HMS entry is 04:28:14, five seconds earlier) | not used: it is no code |
+
+  - **The sequence** (UTC, the bridge's clock): 14:04:10 the HMS entry `0300-0900-0002-0001` while the print still
+    ran (`hms_error`); 14:04:11 `PAUSE` with `print_error` `0300-801E` (`print_paused`, cause `error`, the text in
+    English and German). The tool head opened: 14:06:19 `0300-1200-0002-0001` (the front cover fell off) and
+    14:06:53 `0300-0200-0001-0009` (nozzle temperature control abnormal, the hot end unplugged), both `hms_error`.
+    From about 14:07 still `PAUSE`, now with `print_error` `0300-8008` (nozzle temperature malfunction;
+    `mc_print_error_code` "32776" = 0x8008); the hot end's HMS entry left by 14:08:22. All five codes have texts in
+    English and German in the HMS catalogue on the server.
+  - **A refused resume:** the printer goes `RUNNING` for about a second, then `PAUSE` with an error again. Resumes at
+    14:09:35 and 14:09:51 came back after 1 s with `0300-801E`; the one at 14:10:04 came back after 3 s with
+    `0300-8005` (the tool head's front cover fell off); the one at 14:10:17 held, and the print went on. Each
+    refused resume sent a `print_paused` (three in 31 s); bruno-bridge PR 165 sends none for a pause with the same
+    cause and code as the print's last one after a run of less than a minute (`BRIDGE_APP_CHANNEL.md`, 4.3).
+  - **The printer's clock is wrong:** each of the three HMS `ts_unix` values (`"20261219042814"` and so on, a local
+    time stamp, not Unix seconds) lags the bridge's time of the same event by 1 day 9 h 35 min 57 s, to within a
+    second – presumably because the printer has no time source while cloud-free. So `ts_unix` and the time on the
+    screen are never a time to use: the bridge takes its own clock (`occurred_at`).
+  - **The app's gap:** the app's schema of `print_paused` drops `message`, so the push said only *Fehler 0300-801E.
+    Der Drucker wartet auf dich.*; and it shares the tag `print-<job>` with the `hms_error` push a second before and
+    replaces it. Workshop PR 125 (open) keeps `message` and shows it in the push.
 
 ## Sources
 
