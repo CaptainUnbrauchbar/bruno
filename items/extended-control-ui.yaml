@@ -5,13 +5,12 @@ kind: task
 severity: info
 status: open
 area: queue-app
-next: 'Built by Sanna 2026-12-20, variant A app only, look approved by the owner 2026-12-20. bruno-bridge PR 163
-  merged (heat_off_at and filament_changing in the snapshot). bruno-workshop PR 134 (temperature sheets, fan tile,
-  load and unload in the slot sheet, state table) is up to date with main (PRs 125, 127, 131 and 133 merged in),
-  all review findings fixed including finding 6 (no load or unload while the AMS reads a tag), CI green, mergeable,
-  not merged. Still open after the merge: a release of the app and the bridge, the air duct switch stays off behind
-  AIRDUCT_CONTROL until its mode names are checked at the printer screen, and a first test at the printer (heat,
-  fan, load, unload).'
+next: 'Released 2026-12-20: bruno-bridge v0.7.0 (PR 163, heat_off_at and filament_changing in the snapshot, deployed)
+  and the app v1.19.0 (PR 134, temperature sheets, fan tile, load and unload in the slot sheet, state table; owner
+  look approval 2026-12-20; review by Kirsten fixed). Open: a first test at the printer with the owner (heat with
+  the auto-off time, fan during a print, load and unload of a third-party and a Bambu spool); the air duct switch
+  stays off behind AIRDUCT_CONTROL until its mode names are checked at the printer screen.'
+when: first test at the printer with the owner
 source: agent Ilka's docs pass for umbrella PR 116, 2026-12-19
 refs:
 - '#29'
