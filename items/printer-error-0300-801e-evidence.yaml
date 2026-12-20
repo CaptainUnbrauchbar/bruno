@@ -14,3 +14,6 @@ refs:
 - job-print-error-display
 - app-bridge-texts-and-spool-states
 created: '2026-12-20'
+claimed_by: Wiebke
+repo: bruno-bridge
+branch: fix/pause-repeat-notice
