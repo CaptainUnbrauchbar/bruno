@@ -5,10 +5,10 @@ kind: task
 severity: info
 status: open
 area: hardware
-next:
-  Still open after 2026-12-16 (setup.sh and the test models on the N150 done): slice the owner's own presets and
-    two real models on the server; upload and start a CLI-sliced file with spike B; tick the rest of the list "Still
-    open" in spikes/README.md
+next: 'Done at the printer 2026-12-20 (bruno-bridge PR 167): a file sliced on the server with the 2.5.4 command
+  line was accepted with an empty printer_model_id and with N7, with and without pictures; the pictures show on
+  the printer screen, panel and app, so they are decided (Xvfb and Mesa). Left: the time for two real models of
+  the owner on the N150 (optional, he has none at hand yet). The owner presets moved to slicer-profiles-sync.'
 when:
   now: spike B is done (2026-12-16/17); needs the owner's presets and real models
 source: spike D in WSL, 2026-12-15
