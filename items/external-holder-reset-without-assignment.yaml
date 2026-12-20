@@ -5,11 +5,10 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'Follow-up of external-holder-release-clears-printer (bruno-bridge PR 159, bruno-workshop PR 126): the DELETE
-  route already resets an external holder without an assignment (answers printer_reset), but panel and app offer
-  the release only when there is an assignment, so a stale filament setting (seen 2026-12-19, PLA red) can only
-  be cleared through the API. Add a small action (e.g. Halter leeren / Clear holder) on the external holder row
-  in both UIs, same refusals; visible change, so screenshots to the owner first.'
+next: 'Swantje 2026-12-20: PRs open, bruno-bridge 161 and bruno-workshop 131 (checks green, not merged). Clear holder
+  / Halter leeren in panel and app whenever the external holder reports a material, with or without an assignment
+  (same DELETE and refusals); plus the background reset of the holder after its spool moves to an AMS slot (refusals
+  logged). Screenshots for the owner before the merge. Then the same live test as for the release (bridge docs/PRINTER_TESTS.md).'
 source: agent Swantje, 2026-12-20
 refs:
 - external-holder-release-clears-printer
