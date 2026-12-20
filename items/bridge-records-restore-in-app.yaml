@@ -4,9 +4,8 @@ kind: task
 severity: info
 status: open
 area: queue-app
-next: The route POST /api/admin/bridge-records/import exists and is tested. Call it from the Import and restore
-  page after the inventory import and show its counts (imported, already there, without request). The page belongs
-  to the inventory section, which another agent was changing when the route was built
+next: Built in bruno-workshop PR 130 (the import restores the records with the same file right after the inventory,
+  preview with the job links, counts and a retry); the parked draft commit is folded in. Review and merge open
 when: parked - one unpushed commit on the local branch feat/bridge-records-restore (worktree workshop-bridge-records-restore);
   review it before it is pushed, the app repo is public
 source: built with bridge-tables-in-backup by agent Keno, 2026-12-18
