@@ -1,0 +1,15 @@
+id: app-bridge-model-file-routes
+title: App - two bridge routes to fetch a request's model files for slicing (list and stream from R2), as fixed
+  by the bridge's slicing client
+kind: task
+severity: info
+status: open
+area: queue-app
+next: 'Contract from slicer-bridge-service (Wenke, 2026-12-20): GET /api/bridge/requests/{request_id}/files and
+  GET /api/bridge/requests/{request_id}/files/{file_id}, requireBridge, stream with Content-Length, no redirect;
+  umbrella docs/BRIDGE_APP_CHANNEL.md section 12 follows with the bridge PR.'
+source: slicer-bridge-service, 2026-12-20; issue AP-60 (#47)
+refs:
+- slicer-bridge-service
+created: '2026-12-20'
+repo: bruno-workshop
