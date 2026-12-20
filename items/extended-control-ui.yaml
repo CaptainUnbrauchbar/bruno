@@ -5,12 +5,11 @@ kind: task
 severity: info
 status: open
 area: queue-app
-next: 'Owner chose variant A on 2026-12-20 (in place: the nozzle and bed tiles open a sheet, a fourth tile for fan
-  and air duct, load and unload in the slot sheet; panel: a topbar temperature button like the plug button, load
-  and unload in the slot sheet). Brief, 25 screenshots and the throwaway mockup branches by agent Sanna (design/extended-control-variants,
-  local only). Open before the build: whether the panel token may use the AP-42 routes (temperatures incl. off,
-  fan, load and unload; never G-code), the air duct switch before its mode names are checked at the printer, confirmation
-  for heating from the app; gap: off_at of the heat hold is not in the snapshot.'
+next: 'Owner 2026-12-20: variant A, app only - the panel gets no manual controls (it sits next to the printer screen,
+  which can do this already); the app gets them so a user can adjust temperature and cooling on the go. Orchestrator
+  defaults: the air duct switch stays hidden until its mode names are checked at the printer screen; heating from
+  the app is confirmed every time (the sheet shows the auto-off time). Bridge gap to close in the same work: the
+  heat hold off_at is not in the snapshot. Design by agent Sanna (scratchpad sanna, local branch design/extended-control-variants).'
 source: agent Ilka's docs pass for umbrella PR 116, 2026-12-19
 refs:
 - '#29'
