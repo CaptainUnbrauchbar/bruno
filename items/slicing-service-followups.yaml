@@ -3,7 +3,7 @@ title: Slicing service follow-ups from the review and the first server runs - pa
   slicer warnings, model.stl in texts, speed in the profile list
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'Review fixes pushed 2026-12-20, not merged: bridge PR 173 head 104fcba (main merged in; S1 bounded warnings,
   N1 whole sentences, N2 file removal logged, N3 replaces_job_id only for the job of an earlier slicing of the same
@@ -14,6 +14,9 @@ source: review of bruno-bridge PRs 170 and 171 and the first server runs, 2026-1
 refs:
 - slicer-bridge-service
 created: '2026-12-20'
-claimed_by: Wenke
-repo: bruno-bridge
-branch: fix/slicing-followups
+branch: main
+done_at: '2026-12-20T19:34:41+01:00'
+done_by: Frauke
+resolution: bruno-bridge PR 173 (review by Merle, fixes S1, N1-N3, R1 path weight) and umbrella PR 132, deployed
+  2026-12-20
+commit: b9bfe8d
