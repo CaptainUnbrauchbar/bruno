@@ -5,10 +5,11 @@ kind: task
 severity: warn
 status: open
 area: backend
-next: 'Swantje 2026-12-20: built on feat/external-holder-release in bridge and workshop (checks green). The release
+next: 'Swantje 2026-12-20: PRs open, bruno-bridge 159 and bruno-workshop 126 (checks green, not merged). The release
   of the external holder resets it at the printer (ams_filament_setting with empty values, read back; refused while
-  it feeds or during a print not feeding from an AMS slot; not_confirmed / not_sent reported, never resent). Screenshots
-  and PRs next. Needs the live test at the P2S after a print (docs/PRINTER_TESTS.md of the bridge).'
+  it feeds or during a print not feeding from an AMS slot; not_confirmed or not_sent reported, never resent). Open:
+  review and merge, then the live test at the P2S after a print (bridge docs/PRINTER_TESTS.md, last section) - curl
+  -X DELETE 127.0.0.1:8788/api/slots/255/254 via the kiosk proxy, expect printer_reset.status cleared.'
 source: owner, 2026-12-19 (PLA red stayed in the external holder as unassigned after Zuordnung entfernen)
 created: '2026-12-19'
 claimed_by: Swantje
