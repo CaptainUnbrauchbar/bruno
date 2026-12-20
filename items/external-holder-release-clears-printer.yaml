@@ -15,3 +15,6 @@ next: 'Owner decided 2026-12-19: put it on the list for 2026-12-20. Today Zuordn
   external holder.'
 source: owner, 2026-12-19 (PLA red stayed in the external holder as unassigned after Zuordnung entfernen)
 created: '2026-12-19'
+claimed_by: Swantje
+repo: bruno-bridge
+branch: feat/external-holder-release
