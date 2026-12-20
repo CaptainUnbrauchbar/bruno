@@ -12,4 +12,6 @@ source: slicer-bridge-service, 2026-12-20; issue AP-60 (#47)
 refs:
 - slicer-bridge-service
 created: '2026-12-20'
+claimed_by: Tjark
 repo: bruno-workshop
+branch: feat/bridge-model-files
