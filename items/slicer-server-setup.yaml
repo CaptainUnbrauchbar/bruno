@@ -1,0 +1,14 @@
+id: slicer-server-setup
+title: AP-60 part 1 - Ansible role for OrcaSlicer on the server (pinned 2.5.4, own user, sandbox wrapper with limits,
+  no network, Xvfb pictures) and the profile repository with the server's base presets
+kind: task
+severity: info
+status: open
+area: server
+next: 'Owner 2026-12-20: on-server slicing of STL files from queue jobs is the next feature. The printer accepts
+  files sliced on the server (bruno-bridge PR 167). Interface fixed by Frauke for parallel work (see the agent brief).'
+source: owner, 2026-12-20; issue AP-60 (#47)
+refs:
+- slicer-profiles-sync
+- slicer-spike-server
+created: '2026-12-20'
