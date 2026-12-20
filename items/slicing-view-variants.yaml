@@ -1,0 +1,13 @@
+id: slicing-view-variants
+title: AP-61 - variants of the app's slicing view (set up and check, phone first) as screenshots for the owner's
+  choice
+kind: task
+severity: info
+status: open
+area: queue-app
+next: 'Owner 2026-12-20: on-server slicing is the next feature; the slicing view is a new visible part, so variants
+  with screenshots first.'
+source: owner, 2026-12-20; issue AP-61 (#48)
+refs:
+- slicer-bridge-service
+created: '2026-12-20'
