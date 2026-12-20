@@ -5,13 +5,10 @@ kind: task
 severity: info
 status: open
 area: queue-app
-next: 'Built by Jelto, not merged: bruno-workshop PR 138 (layer preview, BLP v1 reader and view) and PR 139 (slicing
-  view, stacked on 138, merge 138 first). Screenshots for the owner in the scratchpad (slicing-view-build, phone
-  de/en and desktop). Deviations: Release in the queue instead of Start print (safety rule); real states instead
-  of a percentage; a plate row in the set-up (the bridge refuses to slice without a plate type); boot state and
-  power-on left to AP-62. Open: push when slicing is done (the bridge sends no notice for it, needs a bridge-to-app
-  notice first); AP-62 (power on at Print now, camera plate check, boot state); the bridge profiles have no explicit
-  speed field (read from the name or inherits). Owner review of the screenshots before the merge.'
+next: 'Built: bruno-workshop PR 138 (BLP reader and layer preview, head 3c577b8) and PR 139 (slicing flow, head
+  31b5880), reviewed by Merle, fixes S1, S2, N1 and N2 in, CI green. Waiting for the owner to approve the screenshots
+  (sent 2026-12-20); then merge 138, then 139, and release the app. Later: switch the re-slice to replaces_job_id
+  (slicing-service-followups), push when done (slicing-done-push), AP-62.'
 source: owner, 2026-12-20; issue AP-61 (#48)
 refs:
 - slicer-bridge-service
