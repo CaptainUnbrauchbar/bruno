@@ -5,8 +5,9 @@ kind: task
 severity: info
 status: open
 area: server
-next: 'Owner 2026-12-20: on-server slicing of STL files from queue jobs is the next feature. The printer accepts
-  files sliced on the server (bruno-bridge PR 167). Interface fixed by Frauke for parallel work (see the agent brief).'
+next: 'Built and tried on the server: bruno-bridge PR 169 (role orcaslicer; unit bruno-slicer@<id> started by bruno
+  through polkit, no sudo) and umbrella PR 130 (SETUP.md). Open: review and merge, then a bridge deploy for the
+  bridge unit''s ReadWritePaths on the work folder. Done once PR 169 is merged.'
 source: owner, 2026-12-20; issue AP-60 (#47)
 refs:
 - slicer-profiles-sync
