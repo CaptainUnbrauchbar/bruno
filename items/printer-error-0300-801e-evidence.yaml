@@ -3,7 +3,7 @@ title: Record and map the printer error of 2026-12-20 (0300-801E extrusion motor
   in HARDWARE.md, a fixture with a snapshot test, no repeated pause notice after a refused resume
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: All three done in two open PRs, waiting for review and merge (not merged, not deployed). bruno-bridge PR 165
   (fix/pause-repeat-notice) - no print_paused for a pause with the same cause and print_error as the print's last
@@ -17,6 +17,9 @@ refs:
 - job-print-error-display
 - app-bridge-texts-and-spool-states
 created: '2026-12-20'
-claimed_by: Wiebke
-repo: bruno-bridge
-branch: fix/pause-repeat-notice
+branch: main
+done_at: '2026-12-20T15:43:20+01:00'
+done_by: Frauke
+resolution: bruno-bridge PR 165 (deployed 2026-12-20 at 5c3e0c3), bruno PR 128 (HARDWARE.md finding), app pause
+  text in bruno-workshop PR 125 (merged, ships with the next app release)
+commit: 35f0680
