@@ -1,0 +1,17 @@
+id: ams-auto-refill-bookings
+title: AMS auto-refill - follow the printer when it switches to another slot with the same filament mid-print (bookings
+  per segment, panel and app)
+kind: task
+severity: warn
+status: open
+area: backend
+next: 'Owner 2026-12-20: auto-refill (the AMS loads another slot with the same filament when one runs out during
+  a print) is an important feature, never tested yet. Today the rest of the print is booked to the first slot spool
+  (bruno-bridge PR 160 follows only assignments). First a recording at the printer: a print that runs a slot empty
+  with a second slot of the same filament, to see what the printer reports (feed, tray_now, a run-out or HMS code,
+  mapping). Then the bridge closes the segment of the empty slot and opens one for the refill slot, and panel and
+  app show which slot feeds.'
+source: owner, 2026-12-20 (answer to agent Frerk question 1)
+refs:
+- print-multi-spool-runout
+created: '2026-12-20'
