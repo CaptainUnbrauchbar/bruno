@@ -15,3 +15,6 @@ source: owner, 2026-12-20
 refs:
 - slicer-spike-server
 created: '2026-12-20'
+claimed_by: Imke
+repo: bruno-bridge
+branch: feat/profile-sync
