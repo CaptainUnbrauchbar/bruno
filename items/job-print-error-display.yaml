@@ -14,3 +14,6 @@ refs:
 - '#30'
 - job-print-error-code
 created: '2026-12-19'
+claimed_by: Telse
+repo: bruno-workshop
+branch: feat/job-errors
