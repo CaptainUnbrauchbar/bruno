@@ -409,12 +409,25 @@ Findings (2026-12-16/17, run 2 of spike B; the recordings are on the server, uns
     `tray.state` in `{1, 5, 21, 27}`), the P2S temporarily sets `device.extruder.info[0].snow` and `ams.tray_now` to
     that slot index before returning to `65535` / `"255"`. Readers must not mistake this transient state for an
     active print feed.
-- **AMS drying (read-only recording of a whole drying run, 2026-12-19, PETG at 65 °C for 12 h, started on the
-  printer's screen):** each AMS unit in `print.ams.ams[]` carries `dry_setting` (`dry_duration` in hours,
-  `dry_filament`, `dry_temperature` in °C), `dry_time` (minutes left, `685` some 35 minutes in), `dry_sf_reason`
-  (`[6]` while drying; meaning not yet known), `temp` (`"59.2"`), `humidity` (a level, `"2"`) and `humidity_raw`
-  (percent, `"18"`); `info` was `"10402023"`. The plug read about 91 W instead of the idle 13 W. Parsing these and
-  showing the AMS states is to-do `ams-drying-ap46`; the end of the run is in the same recording.
+- **AMS drying (read-only recording, 2026-12-19, PETG at 65 °C for 12 h, started on the printer's screen):** the
+  recording holds only 27 minutes of the run (00:44:45–01:11:11 UTC; gaps 01:11–01:24 and 01:54–09:01), neither its
+  start (about 00:10) nor its end; at 01:24 the unit is idle at 42 °C. Each AMS unit in `print.ams.ams[]` carries:
+  - `dry_time`: minutes left, counting down one a minute (`685` → `659`); `0` outside a run. After the run
+    `dry_setting` is back to `{-1, "", -1}`, never kept.
+  - `dry_setting`: `dry_duration` in hours, `dry_filament`, `dry_temperature` in °C.
+  - `dry_sf_reason`: `[6]` in all 1403 drying reports; `[2]` and `[3]` flicker for 1–2 s in an idle unit after a
+    print or a run. Not decoded.
+  - `info`: `"10402023"` while drying, `"10002003"` in all 13284 idle reports: bits `0x400000` and `0x20` are set
+    exactly while `dry_time > 0` (probably a drying flag). The first report after a gap shows `"20002003"` for a moment.
+  - `temp`: climbs from 59.2 to 63.2 °C during the run (setting 65 °C), falls to 42 °C within 13 minutes after it.
+  - `humidity` (a level 1–5) follows the temperature, not the percent: 1–2 at 55–63 °C and 18–19 %, 3 at about
+    40 °C, 4 at 30–38 °C, 5 at 25 °C and below at 20 %; probably an absolute humidity, so no use as a humidity limit.
+    `humidity_raw` is the percent.
+  - Per tray, `drying_temp` and `drying_time` look like the filament's recommended drying settings (PETG `"65"`, `"8"`).
+
+  The plug read about 91 W instead of the idle 13 W. bruno-bridge (PR 131) reports `humidity_level` and `drying` on
+  each unit, with `active` from the countdown; starting and stopping a run waits for a recording of both
+  (to-do `ams-drying-ap46`).
 - **Plate check (spike B run 2 + plate-detection spike on 2026-12-17/18, three original Bambu plates):**
   `xcam.buildplate_marker_detector` is a plain on/off checkbox on the screen (`true` here). The camera reads a
   front-left edge marker and compares it with the plate in the sliced G-code (not `project_file.bed_type`, which
@@ -451,6 +464,30 @@ Findings (2026-12-16/17, run 2 of spike B; the recordings are on the server, uns
   worked.
 - **Air purification:** with "purify air at print end" on, the state stays `RUNNING` at 64 % for about 3 min
   (`stg_cur` 66) after the heaters are off, and only then turns `FINISH` at 100 %.
+- **Print stages (`stg_cur`, from the 26 recordings of 2026-12-16/17 in `test/fixtures/printer/` of `bruno-bridge`):**
+  exactly 14 values occur; the bridge reports each as `stage` with a stable `name` and a coarse `phase` (its
+  `docs/ARCHITECTURE.md`, "Printer stages"). A whole print from the AMS runs -1, 13, 11, 4, 8, 14, 3, 54, 1, 13, 7,
+  51, 0, -1; the printer's own plan list `p.stg` varies per print and is not used.
+
+  | `stg_cur` | Name | Phase | Seen |
+  |---|---|---|---|
+  | -1 | none | idle | Every report outside a print; about 1 s with `RUNNING` at a stop (`mc_print_stage` 1, sub 5) |
+  | 13 | homing_toolhead | preparing | First stage at a start while the bed heats; again after the levelling |
+  | 2 | heatbed_preheating | preparing | About 1 s at the start, bed target just set |
+  | 11 | identifying_build_plate_type | preparing | Plate marker check, about 6 s; a mismatch pauses here (above) |
+  | 4 | changing_filament | changing_filament | Loading the slot at a start (`ams_status` 261–263), about 2 min; never seen mid-print |
+  | 8 | calibrating_extrusion | preparing | About 10 s, only when the print's plan has it |
+  | 14 | cleaning_nozzle_tip | preparing | Nozzle cooling from 180 to 140 °C, about 200 s |
+  | 3 | sweeping_xy_mech_mode | preparing | About 8 s |
+  | 54 | waiting_for_heatbed_temperature | preparing | About 6 s |
+  | 1 | auto_bed_leveling | preparing | About 40 s, only when the print's plan has it |
+  | 7 | heating_hotend | preparing | Nozzle heating to print temperature |
+  | 51 | print_calibration_lines | preparing | Right before the first layer |
+  | 0 | printing | printing | The layers; stays 0 while paused (`PAUSE`, `mc_print_stage` "3") |
+  | 66 | purifying_chamber_air | finishing | `RUNNING` at 64 %, heaters off, chamber fan 100 %, about 3 min, then `FINISH` |
+
+  Not recorded yet: a filament change in the middle of a multi-colour print, the cooling after a print, and a pause
+  in any stage other than 11 and 0.
 - **Failure detection in LAN-only mode (2026-12-18, from the 25 recordings; the tests are `docs/DETECTION_TESTS.md`
   of `bruno-bridge`):** every report carries `xcam` with `spaghetti_detector`, `printing_monitor`, `print_halt`,
   `first_layer_inspector` and `buildplate_marker_detector` `true`, `halt_print_sensitivity` `"medium"`,

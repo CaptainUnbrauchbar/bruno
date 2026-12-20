@@ -21,6 +21,12 @@ request (`request_id`), a request can have several jobs.
 - **Not part of this contract:** the spools (the bridge reads and writes them through the app's inventory API, see
   [section 9](#9-the-token-of-the-bridge)), the model files the bridge fetches for slicing (AP-60), and everything
   the admin's browser asks the bridge directly.
+- **The other way, only as a hint from the admin's browser:** the app never calls the bridge. After a filament
+  spool changed in the app (a weighing, an edit, a delete, a booking by hand, an import), the admin's browser asks
+  the bridge set up on that device to refresh its copy of the spools now (`POST /api/app-access/refresh` of the
+  bridge, its admin token; from app v1.16.0 – a bridge with `bruno-bridge` PR #110 follows a refresh under way
+  with one more, an older one joins it). It is never awaited and fails silently; without it the bridge's periodic
+  refresh (`APP_SYNC_MINUTES`) brings the change, as before. To-do `spool-copy-stale-weight`; the details are in each repo's `docs/ARCHITECTURE.md`.
 
 | Call | What for | Through the outbox |
 | --- | --- | --- |

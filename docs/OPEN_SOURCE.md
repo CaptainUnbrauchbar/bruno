@@ -30,6 +30,9 @@ The bridge is MIT, like the apps. From that follows:
 - **Behaviour only, no code:** AGPL, GPL (Bambuddy, OctoPrint-BambuPrinter, bambu-printer-mcp,
   open-bamboo-networking), Apache with Commons Clause (SpoolEase), no licence (bambu-sprout).
 - **Using something as a program** works regardless of its licence.
+- **A project's licence covers its code, not data it copies from a third party.** Bambu Lab's HMS texts are Bambu
+  Lab's, without a licence, even in an MIT project's copy: they are fetched at deploy and never committed to any
+  repo (AP-43).
 
 ## Work packages
 
@@ -91,7 +94,7 @@ The bridge is MIT, like the apps. From that follows:
 | AP-40 | Events → Web Push | Web Push of the printing queue (exists) | Own code, small |
 | AP-41 | Skip objects | Command from OpenBambuAPI | Own code |
 | AP-42 | Extended control, in the bridge since bruno-bridge v0.5.0 (admin only): temperatures set back to 0 after 30 minutes, the part cooling fan, the air duct mode, loading and unloading an AMS slot, one `gcode_line` from an allowlist; axis moves and homing wait for to-do `extended-control-moves-after-recording` | Commands from OpenBambuAPI; command strings and fields as in ha-bambulab (MIT) | Own code |
-| AP-43 | HMS messages in plain text, English and German | Error catalogue from ha-bambulab (MIT) | Template (data) |
+| AP-43 | HMS messages in plain text, English and German – the catalogue in the bridge since v0.6.0; actions and a history wait | Bambu Lab's own texts, as ha-bambulab (MIT) keeps a built copy of them: **fetched at every deploy** from ha-bambulab's repository at a pinned commit into the server's data folder, **never committed** (the texts are Bambu Lab's, without a licence; ha-bambulab's MIT covers its code only). Format and code are our own; the tests use made-up texts. See [DECISIONS.md](DECISIONS.md#hms-texts-fetched-never-committed-2026-12-19) | Template (source of the data), own code |
 | AP-46 | AMS drying: start, stop, state, humidity warning | Recordings of AP-01 and the protocol references; an existing MIT implementation first | Template, own code |
 | AP-44 | Smart plug Voltcraft SEM6000: switch the printer, energy per print – done in bruno-bridge v0.6.0 and the app v1.14.0: switching on a hold in the app and on the panel, the energy and its cost per print, "Power off after the print" per job | The MQTT bridge that already runs on the server for the plug (Home Assistant uses it too), read and switched over the local broker with `mqtt` (MQTT.js); no Bluetooth from bruno (decided 2026-12-18) | Own code |
 | AP-48 | Print failure detection (start ASAP, 2026-12-19): camera- and G-code-based checks without AI (optional AI review as a second opinion), expanded to the P2S (and future printers) via a fork and possible upstream PR; integrated behind the bridge (bridge owns MQTT, `.gcode.3mf`, `go2rtc` stills, alerts and pause) and shown in the app and panel | [`3d-print-monitor`](https://github.com/kdmukAI-bot/3d-print-monitor) (MIT), Python 3.11+ (`numpy`, `Pillow`, `scipy`) | Fork + own code |
@@ -155,7 +158,7 @@ the backend (Git URL in `package.json`), not as another submodule in the main fo
 | Project | Licence | For us |
 | --- | --- | --- |
 | [OpenBambuAPI](https://github.com/Doridian/OpenBambuAPI) | GFDL-1.3 | Best command reference (`mqtt.md`). |
-| [ha-bambulab](https://github.com/greghesp/ha-bambulab) | MIT | Best-maintained state model (Python), plus the HMS catalogue and `filaments.json` (Bambu filament IDs). Template for AP-11 and AP-43; source the app's filament-ID defaults were checked against (AP-32). |
+| [ha-bambulab](https://github.com/greghesp/ha-bambulab) | MIT | Best-maintained state model (Python), plus a built copy of Bambu Lab's HMS texts (fetched at deploy, never committed: AP-43) and `filaments.json` (Bambu filament IDs). Template for AP-11 and AP-43; source the app's filament-ID defaults were checked against (AP-32). |
 | [open-bamboo-networking](https://github.com/ClusterM/open-bamboo-networking) | AGPL-3.0 | Tested by its author on a P2S; also documents port 6000. Read only. |
 | [bambu-printer-mcp](https://github.com/DMontgomery40/bambu-printer-mcp) | GPL-2.0 | TypeScript, FTPS and print start. Read only. |
 

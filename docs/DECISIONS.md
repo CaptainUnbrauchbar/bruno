@@ -615,3 +615,20 @@ The owner decided on one kind of number for the inventory (the app v1.13.0):
 The installed app does not pinch-zoom or double-tap-zoom the page, so it does not feel like a web page; a browser
 tab keeps its zoom, for accessibility (the app v1.10.1). Zoom inside the camera picture is to-do
 `camera-pinch-zoom`.
+
+## HMS texts: fetched, never committed (2026-12-19)
+
+The texts that explain the printer's HMS and error codes (AP-43) are Bambu Lab's, and Bambu Lab claims its content
+and data without a licence. ha-bambulab's MIT licence covers its code, not these texts. So:
+
+- **No repo holds them**; the tests use made-up texts. The bridge's format and code are our own.
+- **The deploy fetches them** at every run, as a built copy from ha-bambulab's repository at a pinned commit, into
+  the bridge's data folder (`/var/lib/bruno-bridge/hms-catalogue.json`). The same commit gives the same file, so the
+  bridge restarts only when the texts change. A refresh is a new pinned commit in the bridge.
+- **A failed fetch is tried three times**, keeps the file there was, and says so; a run that leaves the bridge with
+  no file ends with an ignored failure the Ansible recap counts, so it is not missed. Without texts the panel and the
+  app show the codes alone. `GET /api/health` shows `hms_texts` (loaded, source commit, counts).
+- **Source (chosen 2026-12-19, by use):** ha-bambulab's built copy. It names the P2S's text for each code, or
+  the one most models share; for about a quarter of the HMS codes Bambu Lab's current P2S list words it otherwise.
+- **Open option for the owner:** Bambu Lab's own list endpoint gives the current P2S texts, but it is a Bambu Lab web
+  service, so the scope's rule against Bambu Lab's cloud APIs is why it is not used yet.
