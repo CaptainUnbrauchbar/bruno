@@ -5,9 +5,9 @@ kind: task
 severity: info
 status: open
 area: queue-app
-next: 'PR 141 open, head f2856f1, CI green, not merged: waits for the review and for the bridge side (slicing-nozzle-profiles).
-  Done: number-only layer buttons, variant facets with disabled combinations, the summary built from layer height
-  and variant, the nozzle row (HF, unknown state with an empty list), 409 refusals shown as the bridge message.'
+next: PR 141 open, head 35f7d6a, CI green, not merged. Review fixes S3 and N4 to N6 done (the unknown-nozzle set-up
+  despite machine null, the diameter of an unreadable kind, result names without the server file name, Supports
+  for normal supports). Merge after the bridge PRs 175 to 177.
 source: owner, 2026-12-20; issue AP-61 (#48)
 refs:
 - slicing-nozzle-profiles
