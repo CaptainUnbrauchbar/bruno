@@ -8,9 +8,9 @@ area: backend
 evidence: 'Report of 2026-12-19 01:44 during drying, print.ams.ams[0]: dry_setting {dry_duration: 12, dry_filament:
   PETG, dry_temperature: 65}, dry_time: 685 (minutes left), dry_sf_reason: [6], humidity: "2" (level), humidity_raw:
   "18" (percent), temp: "59.2", info: "10402023"; the plug read about 91 W instead of 13 W idle'
-next: 'Step 1 bridge in bruno-bridge PR 131, panel in PR 138; app display by agent Tade in bruno-workshop branch
-  feat/printer-states (code and tests done, screenshots next, then PR). Open: step 2 (commands, after a recording
-  of a start and a stop); the full 12 h recording for the end of a run.'
+next: 'Step 1 bridge in bruno-bridge PR 131, panel in PR 138; app display in bruno-workshop PR 125 (agent Tade,
+  awaiting the owner look at the screenshots and the merge). Open: step 2 (commands, after a recording of a start
+  and a stop); the full 12 h recording for the end of a run.'
 when: step 1 now (the recording exists); step 2 after the owner records a start and a stop
 source: gap analysis by agent Birte, 2026-12-18 (owner's goal - feature-complete)
 refs:
