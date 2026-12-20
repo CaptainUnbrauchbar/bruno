@@ -668,3 +668,15 @@ and data without a licence. ha-bambulab's MIT licence covers its code, not these
 - **The slicing view is variant A** (AP-61): the model full screen with floating turn tools, a dock with spool,
   profile and plate, bottom sheets on the phone. The check shows a layer preview built from the slice data the bridge
   exports (BLP v1), not a G-code viewer or a virtual display; the look was approved on 2026-12-20 (the app v1.21.0).
+- **Only OrcaSlicer's own profiles and the owner's** (correction the same day): the server mirrors OrcaSlicer's P2S
+  process presets under their own names, per nozzle (0.4: 0.16 mm High Quality and Standard, 0.20 mm High Quality and
+  Standard, 0.24 mm Standard; 0.2, 0.6 and 0.8: all of OrcaSlicer's), each with and without tree supports; no
+  made-up Fine or Draft presets and no 0.24 mm High Quality. The app shows the layer height without words and the
+  full name, e.g. "0,16 mm High Quality" (bruno-bridge v0.9.0, the app v1.22.0).
+- **The nozzle comes from the printer:** the bridge slices with the profiles for the nozzle the printer reports
+  (diameter and standard or high flow); there is no nozzle choice in the app. A sliced file for another diameter or
+  flow type must never start, because of the risk of hardware damage: it is refused at release and right before the
+  start. The owner's nozzles: 0.2, 0.4, 0.6 and 0.8 HF.
+- **Filament presets:** the preset with the nozzle in its name, then without, then the generic one of the material;
+  the generic fallback is always acceptable. Special settings are sliced on the desktop, which is out of scope for the
+  app.
