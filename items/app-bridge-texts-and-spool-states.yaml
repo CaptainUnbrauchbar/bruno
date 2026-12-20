@@ -13,3 +13,6 @@ source: owner-questions-2026-12-20 points 7 and 8, decided by the orchestrator 2
 refs:
 - owner-questions-2026-12-20
 created: '2026-12-20'
+claimed_by: Tade
+repo: bruno-workshop
+branch: feat/printer-states
