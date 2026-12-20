@@ -2,13 +2,15 @@ id: app-start-watchdog
 title: A start watchdog in index.html repairs a page that cannot start, without waiting for a new release
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: bruno-workshop PR 73 updated on 2026-12-20 (main merged in, re-reviewed, push kept after a repair, checks
   green, checked in the production preview); review and merge open
 when: after the review of bruno-workshop PR 73
 source: Kalle, 2026-12-18
 created: '2026-12-18'
-claimed_by: Inke
-repo: bruno-workshop
-branch: feat/start-watchdog
+branch: main
+done_at: '2026-12-20T15:15:20+01:00'
+done_by: Frauke
+resolution: bruno-workshop PR 73 (merged 2026-12-20; ships with the next app release)
+commit: 56648fe
