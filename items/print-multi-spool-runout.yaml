@@ -20,6 +20,8 @@ next: 'Owner decisions 2026-12-19: (1) book per segment - yes (spool and progres
   reads the pause right, push print_paused with cause run-out, panel and app show only the code. Needs the printer
   first: the real run-out code, whether the slot reports empty, whether it still counts as feeding while paused,
   whether a slot write is accepted while paused.'
+when: 'Bookings are on since 2026-12-20 12:09 UTC (APP_SEND_BOOKINGS=true on the server): until this is built a
+  spool swapped mid-print gets nothing and the first spool everything.'
 source: owner, 2026-12-19 (scenario 200 g in the inventory, 170 g real, print of 180 g, run-out, new spool in the
   same slot)
 created: '2026-12-19'
