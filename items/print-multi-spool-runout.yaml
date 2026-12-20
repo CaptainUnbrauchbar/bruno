@@ -5,21 +5,24 @@ kind: task
 severity: warn
 status: open
 area: backend
-next: 'Owner decisions 2026-12-19: (1) book per segment - yes (spool and progress share per slot, closed at a spool
-  change or run-out). (2) A run-out can also come from broken filament or other problems: the old spool goes to
-  0 g only after a question to the user, roughly Was the spool empty? Yes/No (Yes books 0 g with a correction; No
-  books the segment normally). (3) assign without writing to the printer during a print when material and filament
-  ID match, a clear refusal otherwise - yes. (4) text roughly Filament runout A2, check spool <name> / Filament
-  in A2 ausgegangen, Spule <name> ueberpruefen - only rough: the exact flow (pause, question, scan, push in, resume)
-  is still to be worked out with the owner, variants first. (5) a 20 g buffer for the run-out warning at release
-  and the low-filament warning, with its own adapted text for the buffer case (tight, not short). Analysis 2026-12-19
-  (agent Talea, read-only): grams are booked once at the end to the spool the slot had at the start (bridge services/channel/bookings.ts
-  planUsage, history/service.ts); the app deducts max(0, qty - grams), no empty state; a scan during a print opens
-  the load window but the feeding slot is refused (control.ts requireWritableSlot slotInUse), a slot write or K
-  profile into a paused print was never tested, a Bambu spool in an unverified slot fails as not_read; the queue
-  reads the pause right, push print_paused with cause run-out, panel and app show only the code. Needs the printer
-  first: the real run-out code, whether the slot reports empty, whether it still counts as feeding while paused,
-  whether a slot write is accepted while paused.'
+next: 'Built 2026-12-20 (Frerk), open for review, not merged: bruno-bridge PR 160 (decisions 1, 3 and 5), bruno-workshop
+  PR 128 (bookings test and wording) and PR 129 (tight text in the run-out prompt), bruno PR 127 (contract section
+  5). Decision 1: a print record keeps segments per slot (migration 0020, spool and progress span), closed when
+  another spool is assigned or the printer pauses for a run-out; a slot the AMS merely reports empty keeps feeding
+  from its spool; the bookings split a filament by those spans, a print without a change books as before. Decision
+  3: a slot the running print feeds from is never written, a spool with the slot material and filament ID is assigned
+  without a write (API and load window), any other is refused with a clear text. Decision 5: 20 g reserve in low_filament
+  and the run-out forecast, tight texts in API, panel and app. STILL OPEN: decision 2 (the question Was the spool
+  empty? Yes books 0 g left with a correction, No books normally): the record marks the run-out segment and its
+  booking (segment.runout) and nothing more; it needs the flow from the owner, an answer stored on the segment,
+  a correction in the bookings contract and in the app (set a spool to 0 g), and a rule for an unanswered question
+  at the end of the print. Decision 4 (run-out text and flow on panel and app: pause, question, scan, push in, resume):
+  variants first, with the owner. Needs the printer: the real run-out code and whether the HMS entry names the slot,
+  whether the emptied slot still counts as feeding while paused, what a refilled slot reports during the pause,
+  whether the AMS switches to another slot by itself (auto refill: then the rest is booked to the first spool, not
+  the one that took over). Not built: writing the slot colour of a spool assigned without a write once the print
+  is over. Earlier owner decisions and the analysis of 2026-12-19 are in the history of this item and in bridge
+  docs/ARCHITECTURE.md (Print records, Usage bookings, AMS slots).'
 when: 'Bookings are on since 2026-12-20 12:09 UTC (APP_SEND_BOOKINGS=true on the server): until this is built a
   spool swapped mid-print gets nothing and the first spool everything.'
 source: owner, 2026-12-19 (scenario 200 g in the inventory, 170 g real, print of 180 g, run-out, new spool in the
