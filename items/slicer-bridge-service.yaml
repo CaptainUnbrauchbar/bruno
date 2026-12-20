@@ -12,3 +12,6 @@ refs:
 - slicer-server-setup
 - slicer-profiles-sync
 created: '2026-12-20'
+claimed_by: Wenke
+repo: bruno-bridge
+branch: feat/slicing
