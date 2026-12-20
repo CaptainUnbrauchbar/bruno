@@ -5,11 +5,12 @@ kind: task
 severity: info
 status: open
 area: queue-app
-next: 'Owner 2026-12-20: variant A, app only - the panel gets no manual controls (it sits next to the printer screen,
-  which can do this already); the app gets them so a user can adjust temperature and cooling on the go. Orchestrator
-  defaults: the air duct switch stays hidden until its mode names are checked at the printer screen; heating from
-  the app is confirmed every time (the sheet shows the auto-off time). Bridge gap to close in the same work: the
-  heat hold off_at is not in the snapshot. Design by agent Sanna (scratchpad sanna, local branch design/extended-control-variants).'
+next: 'Built by Sanna 2026-12-20, variant A app only: bruno-bridge PR 163 (heat_off_at in the snapshot) and bruno-workshop
+  PR 134 (temperature sheets, fan tile, load and unload in the slot sheet, state table), both open, checks green,
+  not merged. Merge order: bridge 163 first (the app works without it, just shows no auto-off time). Expected conflicts
+  in the workshop with PRs 125 (PrinterView.tsx), 131 (SlotSheet.tsx) and maybe 133 (catalogs). Still open after
+  the merge: the air duct switch stays off behind AIRDUCT_CONTROL until its mode names are checked at the printer
+  screen; a first test at the printer (heat, fan, load, unload).'
 source: agent Ilka's docs pass for umbrella PR 116, 2026-12-19
 refs:
 - '#29'
