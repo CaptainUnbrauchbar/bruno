@@ -5,12 +5,8 @@ kind: task
 severity: info
 status: open
 area: backend
-next: '(1) Panel (bruno-bridge PR 158): the plate check after a release is decided on the old queue with the released
-  job merged in and never again; when it did not open, call plateCheckOpens once more after the refresh (a stale
-  decision such as printer_busy right after a print). (2) App (bruno-workshop PR 124): the W2 guard does not count
-  the plate-detect confirm dialog inside the plate card (PlateDetectControl), so the plate sheet can open over it.
-  (3) DONE in bruno-bridge PR 161 (agent Swantje, not merged yet): spools_stale and spools_synced_at declared on
-  the live slots message and in freshnessKey.'
+next: 'Hella: items 1 and 2 in bridge PR 162 and workshop PR 132, checks green; item 3 done elsewhere. Open: review
+  and merge, then done.'
 source: reviews by agent Liv, 2026-12-20
 refs:
 - release-plate-clearance-prompt
