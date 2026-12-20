@@ -1,0 +1,17 @@
+id: slicer-profiles-sync
+title: Server slicing profiles - keep all P2S print profiles (system and custom) on the server, synced from the
+  desktop OrcaSlicer whenever a profile is saved or changed; for now offer 12 system variants
+kind: task
+severity: info
+status: open
+area: backend
+next: 'Owner 2026-12-20: all printing profiles for the P2S, standard and custom, are stored on the server and kept
+  in sync with the desktop OrcaSlicer - saving or changing a profile on the PC synchronises it to the server for
+  remote slicing. For now the server offers 0.20 mm standard, 0.16 mm fine and 0.24 mm draft, each with and without
+  tree supports, each in the High Quality and the Standard speed of the current OrcaSlicer system presets (P2S 0.4
+  nozzle). Desktop and server both run OrcaSlicer 2.5.4. Builds on the decision Slicing on the server (2026-12-15,
+  profiles kept in a git repository on the server) and AP-60.'
+source: owner, 2026-12-20
+refs:
+- slicer-spike-server
+created: '2026-12-20'
