@@ -1,0 +1,16 @@
+id: nozzle-swap-printer-test
+title: Test at the printer with the 0.2, 0.6 and 0.8 HF nozzles - what the printer reports, one print each, and
+  a 0.4 job refused with another nozzle
+kind: task
+severity: warn
+status: open
+area: hardware
+next: 'With the owner. Per nozzle: read nozzle_type and nozzle_flow in GET /api/printer (0.8 HF expected HH01 and
+  high_flow; if nozzle_flow is null, add the code in decodeNozzleFlow in src/services/printer/model.ts); slice and
+  print once each (0.8 once with tree supports, tip 0.82 mm); with another nozzle mounted, a held 0.4 job must show
+  nozzle_mismatch (plus nozzle_flow_mismatch on the HF one) and not release.'
+source: slicing-nozzle-profiles, 2026-12-20; issue AP-60 (#47)
+refs:
+- slicing-nozzle-profiles
+created: '2026-12-20'
+repo: bruno-bridge
