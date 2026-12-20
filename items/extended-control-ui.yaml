@@ -5,10 +5,12 @@ kind: task
 severity: info
 status: open
 area: queue-app
-next: 'design brief with three variants ready for the owner (agent Sanna, 2026-12-20): A in place (temperature tiles
-  and slot sheet), B one card, C tasks; recommendation A. Brief, README and screenshots in Sanna''s scratchpad folder
-  (path in Frauke''s report). Owner decides the variant and the panel scope (panel token gets none of these routes
-  yet); then build app and panel. Gap for the build: the snapshot lacks off_at of the 30 min heat hold.'
+next: 'Owner chose variant A on 2026-12-20 (in place: the nozzle and bed tiles open a sheet, a fourth tile for fan
+  and air duct, load and unload in the slot sheet; panel: a topbar temperature button like the plug button, load
+  and unload in the slot sheet). Brief, 25 screenshots and the throwaway mockup branches by agent Sanna (design/extended-control-variants,
+  local only). Open before the build: whether the panel token may use the AP-42 routes (temperatures incl. off,
+  fan, load and unload; never G-code), the air duct switch before its mode names are checked at the printer, confirmation
+  for heating from the app; gap: off_at of the heat hold is not in the snapshot.'
 source: agent Ilka's docs pass for umbrella PR 116, 2026-12-19
 refs:
 - '#29'
