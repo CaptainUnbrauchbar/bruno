@@ -41,7 +41,7 @@ Ansible playbook in `bridge/deploy/ansible/`. Work packages (the roadmap) are th
 <!-- agentkit:begin (written by `kit init` from .agentkit.yaml; edit those, not this block) -->
 ## Agent workflow (agent-kit)
 
-- **Name:** pick a short first name no running session or recent `todo log` entry uses, say it in your first reply, record it (`mkdir -p ~/.claude/agent-names && echo <name> > ~/.claude/agent-names/$CLAUDE_CODE_SESSION_ID`) and pass `--by <name>` to every `todo`/`workshop` change.
+- **Name:** pick a short first name no running session or recent `todo log` entry uses, say it in your first reply, record it (`mkdir -p ~/.claude/agent-names && echo <name> > ~/.claude/agent-names/$CLAUDE_CODE_SESSION_ID`) and pass `--by <name>` to every `todo` change.
 - **One to-do list** for all branches and worktrees (git ref `todo`): `todo list|show|add|claim|release|done|reopen|log`: every open point goes there, docs name only ids. Areas: `backend`, `queue-app`, `docs`, `server`, `hardware`, `tools`.
 - **One topic = one branch = one worktree:** umbrella `git worktree add .work/<slug> -b <prefix>/<slug> origin/main`; a submodule (`bridge` or `workshop`) `git -C <submodule> worktree add ../.work/<submodule>-<slug> -b <prefix>/<slug> origin/main` (prefixes `feat/` `fix/` `docs/` `chore/`; `.work/` keeps a submodule's CLAUDE.md from loading twice); never work in the owner's main working tree. Claim from the worktree (`todo claim <id> --by <name>`); claimed by someone else: take another item or ask. Release what you drop. Merge to `main` once the checks pass; never commit changes you did not make.
 - **Done** after the finishing commit: `todo done <id> --resolution "PR #n" --by <name>`; add what stays open.

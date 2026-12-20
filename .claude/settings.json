@@ -82,5 +82,9 @@
   },
   "enabledPlugins": {
     "workon@agent-kit": true
-  }
+  },
+  "claudeMdExcludes": [
+    "**/.claude/worktrees/*/CLAUDE.md",
+    "**\\\\.claude\\\\worktrees\\\\*\\\\CLAUDE.md"
+  ]
 }
