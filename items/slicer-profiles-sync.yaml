@@ -3,7 +3,7 @@ title: Server slicing profiles - keep all P2S print profiles (system and custom)
   desktop OrcaSlicer whenever a profile is saved or changed; for now offer 12 system variants
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'Desktop side merged (bruno-bridge PR 168); server repository deployed 2026-12-20 (PR 169). Open: the owner
   installs the tool once (tools/profile-sync/README.md) and the first sync is checked on the server (profiles/ mirror,
@@ -12,6 +12,9 @@ source: owner, 2026-12-20
 refs:
 - slicer-spike-server
 created: '2026-12-20'
-claimed_by: Frauke
-repo: bruno-bridge
-branch: feat/profile-sync
+branch: main
+done_at: '2026-12-20T17:33:48+01:00'
+done_by: Frauke
+resolution: bruno-bridge PRs 168 and 169; installed on the desktop 2026-12-20, first sync checked on the server
+  (1 machine preset, no print-host fields); listing in the app is slicer-bridge-service
+commit: 55f69fe186214a47cf20c93da0fc25976d10cf2c
