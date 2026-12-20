@@ -5,9 +5,8 @@ kind: task
 severity: info
 status: open
 area: server
-next: 'Review fixes pushed to bruno-bridge PR 169 (head 6c0687a1): STL only and copied in the kernel, hook refuses
-  only unsafe pushes and leaves unusable names out with a line, exit code on every path, polkit refuses transient
-  units. Umbrella PR 130 merged. Open: merge PR 169, then a bridge deploy for the bridge unit''s ReadWritePaths
+next: 'Re-review fixes pushed to bruno-bridge PR 169 (head e50dc416): polkit rule fails closed on the exact start/stop
+  messages, size refused at the tip only. Open: merge PR 169, then a bridge deploy for the bridge unit''s ReadWritePaths
   on the work folder. Done once PR 169 is merged.'
 source: owner, 2026-12-20; issue AP-60 (#47)
 refs:
