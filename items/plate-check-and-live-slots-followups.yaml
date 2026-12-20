@@ -3,7 +3,7 @@ title: Small follow-ups from the reviews of 2026-12-20 - plate check re-decided 
   dialog guard in the app, the spools fields on the live slots message
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'Hella: items 1 and 2 in bridge PR 162 and workshop PR 132, checks green; item 3 done elsewhere. Open: review
   and merge, then done.'
@@ -12,6 +12,9 @@ refs:
 - release-plate-clearance-prompt
 - app-bridge-texts-and-spool-states
 created: '2026-12-20'
-claimed_by: Hella
-repo: bruno-bridge
-branch: fix/plate-check-followups
+branch: main
+done_at: '2026-12-20T14:50:33+01:00'
+done_by: Frauke
+resolution: items (1) and (2) in bruno-bridge PR 162 and bruno-workshop PR 132 (merged); item (3) in bruno-bridge
+  PR 161 (open, waiting for the owner look approval)
+commit: 109c00a
