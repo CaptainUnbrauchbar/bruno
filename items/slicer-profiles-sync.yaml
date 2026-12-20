@@ -5,13 +5,13 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'Desktop side merged 2026-12-20 (bruno-bridge PR 168, tools/profile-sync, reviewed twice by Rike). Open: the
-  server repository from slicer-server-setup deployed, then the owner installs the tool once (tools/profile-sync/README.md)
-  and the first sync is checked; the bridge lists the synced profiles (slicer-bridge-service).'
+next: 'Desktop side merged (bruno-bridge PR 168); server repository deployed 2026-12-20 (PR 169). Open: the owner
+  installs the tool once (tools/profile-sync/README.md) and the first sync is checked on the server (profiles/ mirror,
+  "left out:" lines); the bridge lists the synced profiles (slicer-bridge-service).'
 source: owner, 2026-12-20
 refs:
 - slicer-spike-server
 created: '2026-12-20'
-claimed_by: Imke
+claimed_by: Frauke
 repo: bruno-bridge
 branch: feat/profile-sync
