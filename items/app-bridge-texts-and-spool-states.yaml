@@ -3,7 +3,7 @@ title: App printer view - the bridge's own error texts instead of a generic text
   and tray reading
 kind: task
 severity: warn
-status: open
+status: done
 area: queue-app
 next: 'Done in bruno-workshop PR 125 (agent Tade): bridge texts on the job card and in the pause push, spools-stale
   marker in the AMS head, reading slot. Awaiting the owner look at the screenshots and the merge.'
@@ -11,6 +11,9 @@ source: owner-questions-2026-12-20 points 7 and 8, decided by the orchestrator 2
 refs:
 - owner-questions-2026-12-20
 created: '2026-12-20'
-claimed_by: Tade
-repo: bruno-workshop
-branch: feat/printer-states
+branch: main
+done_at: '2026-12-20T15:39:17+01:00'
+done_by: Frauke
+resolution: bruno-workshop PR 125 (merged 2026-12-20; open points decided by Frauke per DESIGN.md on the owner's
+  delegation)
+commit: 35f0680
