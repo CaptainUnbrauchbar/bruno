@@ -874,6 +874,9 @@ transaction that adds the new job:
 | Of another request, or of none | It stays | `replaced_job_kept`, `other_request` |
 | Deleted meanwhile | Nothing to replace | Nothing |
 
-A start that is refused and a slicing that fails or is cancelled never touch the earlier job. An id that names no
-job when the slicing starts is ignored. The slicing echoes what it will replace as `replaces_job_id` (`null` for
-none or ignored); a warning carries a `message` in the reader's language beside its `code` and `detail`.
+A start that is refused and a slicing that fails or is cancelled never touch the earlier job. **Only the job an
+earlier slicing of the same `request_id` and `file_id` became can be named** (one of the slicings the bridge still
+lists): any other id – a `.gcode.3mf` somebody uploaded for the request, the result of another model, a job that
+is not there – is ignored when the slicing starts, so a wrong id never deletes somebody's upload. The slicing
+echoes what it will replace as `replaces_job_id` (`null` for none or ignored); a warning carries a `message` in
+the reader's language beside its `code` and `detail`.
