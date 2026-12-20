@@ -5,10 +5,13 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'Owner request 2026-12-20. The bridge mapped it correctly (codes, job, texts in EN and DE); the app dropped
-  the pause message, fixed by workshop PR 125 (open). Open: (1) HARDWARE.md finding with the sequence and the printer
-  clock offset, (2) a scrubbed fixture from the recording with a snapshot test, (3) one pause notice instead of
-  one per refused resume (three in 31 s), contract row.'
+next: All three done in two open PRs, waiting for review and merge (not merged, not deployed). bruno-bridge PR 165
+  (fix/pause-repeat-notice) - no print_paused for a pause with the same cause and print_error as the print's last
+  one after a run under 60 s (PAUSE_REPEAT_RUN_MS), kept across a restart; the scrubbed fixture hms-extruder-overload
+  with state, snapshot and notice tests. bruno PR 128 (docs/printer-error-evidence) - HARDWARE.md finding (screen
+  to bridge mapping, sequence, printer clock offset, refused resume, app gap) and the BRIDGE_APP_CHANNEL.md print_paused
+  row. Open after merge - deploy the bridge, move the bridge pointer in bruno; workshop PR 125 (pause message in
+  the push, the shared tag print-<job> with the hms_error push) still open.
 source: owner, photo of the printer screen 2026-12-20 15:05 local
 refs:
 - job-print-error-display
