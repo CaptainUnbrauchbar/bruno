@@ -5,12 +5,15 @@ kind: task
 severity: info
 status: open
 area: queue-app
-next: 'Built by Sanna 2026-12-20, variant A app only: bruno-bridge PR 163 (heat_off_at in the snapshot) and bruno-workshop
-  PR 134 (temperature sheets, fan tile, load and unload in the slot sheet, state table), both open, checks green,
-  not merged. Merge order: bridge 163 first (the app works without it, just shows no auto-off time). Expected conflicts
-  in the workshop with PRs 125 (PrinterView.tsx), 131 (SlotSheet.tsx) and maybe 133 (catalogs). Still open after
-  the merge: the air duct switch stays off behind AIRDUCT_CONTROL until its mode names are checked at the printer
-  screen; a first test at the printer (heat, fan, load, unload).'
+next: 'Built by Sanna 2026-12-20, variant A app only, look approved by the owner 2026-12-20. bruno-bridge PR 163
+  (heat_off_at and filament_changing in the snapshot; review fixes in 0da4deb) and bruno-workshop PR 134 (temperature
+  sheets, fan tile, load and unload in the slot sheet, state table; review fixes in 3b36128), both open, checks
+  green, not merged. Merge order: bridge 163 first (the app works without it: no auto-off time, the change gate
+  falls back to the stage). Expected conflicts in the workshop with PRs 125 (PrinterView.tsx), 131 (SlotSheet.tsx)
+  and maybe 133 (catalogs). Waiting for PR 125: review finding 6, an AMS that reads a spool (reading true) should
+  block loading in the app too (the bridge refuses it already). Still open after the merge: the air duct switch
+  stays off behind AIRDUCT_CONTROL until its mode names are checked at the printer screen; a first test at the printer
+  (heat, fan, load, unload).'
 source: agent Ilka's docs pass for umbrella PR 116, 2026-12-19
 refs:
 - '#29'
