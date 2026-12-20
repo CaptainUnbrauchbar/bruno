@@ -848,8 +848,8 @@ OpenAPI document (`GET /api/openapi.json`, tag "Slicing") and its `docs/ARCHITEC
 | Call of the bridge | What for |
 | --- | --- |
 | `GET /api/health` | `slicing: true` when this bridge can slice |
-| `GET /api/slicing/profiles` | The process profiles that fit the printer (`id`, `name`, `source` `server` or `desktop`, `layer_height_mm`, `supports`), the limit for a model and the formats (`stl`) |
-| `POST /api/slicings` | Starts one: `request_id`, `file_id`, `profile_id`, `target` (the slot whose filament is used, as in a job's `filament_overrides`: `{ "kind": "ams", "unit", "slot" }` or `{ "kind": "external" }`), `rotate` (`x`, `y`, `z` in degrees, optional), `orient` (OrcaSlicer lays the model down itself). `202` with the slicing; one at a time (`409`) |
+| `GET /api/slicing/profiles` | The process profiles that fit the printer (`id`, `name`, `source` `server` or `desktop`, `layer_height_mm`, `supports`), the limit for a model and the formats (`stl`). To choose by facets instead of names (`bruno-bridge` PR 173): `speed` (`standard`, `high_quality`), `tree_supports` (`true`, `false`) and `quality`, the word for the layer height (`extra_fine`, `fine`, `optimal`, `standard`, `draft`, `extra_draft`); each is `null` where the preset does not say it, and the server's twelve presets say all of them |
+| `POST /api/slicings` | Starts one: `request_id`, `file_id`, `profile_id`, `target` (the slot whose filament is used, as in a job's `filament_overrides`: `{ "kind": "ams", "unit", "slot" }` or `{ "kind": "external" }`), `rotate` (`x`, `y`, `z` in degrees, optional), `orient` (OrcaSlicer lays the model down itself), `replaces_job_id` (optional, below). `202` with the slicing; one at a time (`409`) |
 | `GET /api/slicings/{id}`, `GET /api/slicings?request_id=` | Its state (`fetching`, `slicing`, `importing`, `done`, `failed`, `cancelled`), the error or the warnings in the reader's language, and when `done`: `job_id`, print time, grams, layers |
 | `POST /api/slicings/{id}/cancel` | Stops it while it fetches or slices |
 | `GET /api/slicings/{id}/preview` | The layers of the result for a layer slider, a binary file in the format BLP v1 (described in the OpenAPI document) |
@@ -857,3 +857,23 @@ OpenAPI document (`GET /api/openapi.json`, tag "Slicing") and its `docs/ARCHITEC
 
 The job a slicing ends in is on hold and is released like every other: the pre-flight, the upload and the
 confirmation of the plate at the printer stay as they are.
+
+**Slicing a model again** (`bruno-bridge` PR 173): the view names the job of the earlier result as
+`replaces_job_id` in the start and **never deletes that job itself**. Between a look at a job and a
+`DELETE /api/jobs/{id}` a person may release it at the panel, and the bridge's delete refuses only a job that is
+on its way or printing – so the two steps could delete a job somebody had just released, and the earlier result
+would be gone even when the new start is refused or the new slicing fails. The bridge decides instead, in the
+transaction that adds the new job:
+
+| The earlier job at that moment | What happens | The slicing says |
+| --- | --- | --- |
+| Waits on hold, of the same `request_id` | It is deleted, the new job takes its place in the queue | Nothing: `done`, no warning |
+| Released meanwhile | It stays; the new job joins the queue beside it | Warning `replaced_job_kept`, `detail` `released` |
+| On its way to the printer or printing | It stays | `replaced_job_kept`, `started` |
+| Ended | It stays | `replaced_job_kept`, `ended` |
+| Of another request, or of none | It stays | `replaced_job_kept`, `other_request` |
+| Deleted meanwhile | Nothing to replace | Nothing |
+
+A start that is refused and a slicing that fails or is cancelled never touch the earlier job. An id that names no
+job when the slicing starts is ignored. The slicing echoes what it will replace as `replaces_job_id` (`null` for
+none or ignored); a warning carries a `message` in the reader's language beside its `code` and `detail`.
