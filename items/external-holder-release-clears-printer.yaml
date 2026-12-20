@@ -3,7 +3,7 @@ title: Touch panel and app - removing the assignment of the external holder also
   of the external holder to empty
 kind: task
 severity: warn
-status: open
+status: done
 area: backend
 next: 'Swantje 2026-12-20: PRs open, bruno-bridge 159 and bruno-workshop 126 (checks green, not merged). The release
   of the external holder resets it at the printer (ams_filament_setting with empty values, read back; refused while
@@ -12,6 +12,10 @@ next: 'Swantje 2026-12-20: PRs open, bruno-bridge 159 and bruno-workshop 126 (ch
   -X DELETE 127.0.0.1:8788/api/slots/255/254 via the kiosk proxy, expect printer_reset.status cleared.'
 source: owner, 2026-12-19 (PLA red stayed in the external holder as unassigned after Zuordnung entfernen)
 created: '2026-12-19'
-claimed_by: Swantje
-repo: bruno-bridge
-branch: feat/external-holder-release
+branch: main
+done_at: '2026-12-20T14:04:31+01:00'
+done_by: Frauke
+resolution: 'bruno-bridge PR 159 and bruno-workshop PR 126, deployed 2026-12-20; live test on the idle P2S passed
+  (DELETE answered cleared, the holder reports empty, a second DELETE already_empty, AMS slots unchanged); the stale
+  PLA red is cleared. Follow-up: external-holder-reset-without-assignment'
+commit: 109c00a
