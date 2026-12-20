@@ -5,9 +5,9 @@ runtime code. Submodules, each with its own `CLAUDE.md` that applies there and t
 `bridge/` (repo `bruno-bridge`, bridge on the home server at the printer) and `workshop/` (repo `bruno-workshop`, the
 PWA on Cloudflare: print requests, workshop inventory for admins).
 
-> **Status (2026-12-19):** v0.5.1 – the bridge v0.6.1 and the app v1.15.0 are live; phases 1 (read) and 2 (print)
+> **Status (2026-12-20):** v0.6.0 – the bridge v0.7.0 and the app v1.19.0 are live; phases 1 (read) and 2 (print)
 > are in (the queue is run from the touch panel), with the smart plug (AP-44) and the extended printer control
-> (AP-42, API); phase 3 (filament) is under way. Versions: tags `v0.x.y` with GitHub releases here and in
+> (AP-42, in the app); phase 3 (filament) is under way, with usage bookings per spool segment switched on. Versions: tags `v0.x.y` with GitHub releases here and in
 > `bruno-bridge`, in sensible minor steps (owner, 2026-12-18); a release here pins both submodules at their released
 > tags.
 
