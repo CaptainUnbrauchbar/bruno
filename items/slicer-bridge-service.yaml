@@ -5,11 +5,12 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'Built and pushed 2026-12-20, not merged: bridge PR 170 (building blocks) and PR 171 (service, API, live feed,
-  deploy switch, docs; stacked on 170), umbrella PR 131 (BRIDGE_APP_CHANNEL section 12). Next: review, merge 170
-  then 171 (retarget 171 to main), deploy (the role bridge then keeps SLICER_ENABLED=true), first run through the
-  bridge with OrcaSlicer on the server; a model of a request needs the app routes (app-bridge-model-file-routes).
-  To check on the server: how a kill at the memory limit and a crash arrive (run.log summary read by the bridge).'
+next: 'Review fixes pushed 2026-12-20 (not merged): bridge PR 170 head 0065562, PR 171 head 8bc7507 (stacked on
+  170), umbrella PR 131 head 9e49b2b. Next: merge 170, then 171 (retarget to main), deploy, one real slicing on
+  the server. To check there: the work folder with mode 2750 (the wrapper must still make out/), a restart of the
+  bridge during a slicing (the row ends interrupted, the unit is stopped), how a kill at the memory limit and a
+  crash arrive (run.log summary), and that the orcaslicer role restarts the bridge only when the group or the work
+  folder changes.'
 source: owner, 2026-12-20; issue AP-60 (#47)
 refs:
 - slicer-server-setup
