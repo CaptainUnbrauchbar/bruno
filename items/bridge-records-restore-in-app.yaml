@@ -2,7 +2,7 @@ id: bridge-records-restore-in-app
 title: App - the page Import and restore also restores the bridge's records of a backup (events, machine jobs, bookings)
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: Built in bruno-workshop PR 130 (the import restores the records with the same file right after the inventory,
   preview with the job links, counts and a retry); the parked draft commit is folded in. Review and merge open
@@ -13,6 +13,8 @@ refs:
 - '#24'
 - bridge-tables-in-backup
 created: '2026-12-18'
-claimed_by: Inke
-repo: bruno-workshop
-branch: feat/records-restore
+branch: main
+done_at: '2026-12-20T14:50:01+01:00'
+done_by: Frauke
+resolution: bruno-workshop PR 130 (restore folded into the inventory import; reviewed by Lasse, fixes verified)
+commit: 109c00a
