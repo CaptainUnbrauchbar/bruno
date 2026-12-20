@@ -5,11 +5,11 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'Pushed 2026-12-20, not merged: bridge PR 173 (head 7876285) with replaces_job_id (warning replaced_job_kept:
-  released, started, ended, other_request), the profile facets speed, tree_supports and quality, warnings told once
-  with the uploaded file name, the packed preview paths (R1) and joined pieces (R2), fetched_bytes kept; umbrella
-  PR 132 (head 64616e2) for BRIDGE_APP_CHANNEL 12.3, to merge together with 173. Next: review, merge, deploy; the
-  app switches to replaces_job_id and may read the facets.'
+next: 'Review fixes pushed 2026-12-20, not merged: bridge PR 173 head 104fcba (main merged in; S1 bounded warnings,
+  N1 whole sentences, N2 file removal logged, N3 replaces_job_id only for the job of an earlier slicing of the same
+  request and file, R1 a path weighs at least two segments), umbrella PR 132 head 2fc7281. Next: merge both, deploy,
+  the app switches to replaces_job_id (warning replaced_job_kept: released, started, ended, other_request) and may
+  read speed, tree_supports, quality.'
 source: review of bruno-bridge PRs 170 and 171 and the first server runs, 2026-12-20; issue AP-60 (#47)
 refs:
 - slicer-bridge-service
