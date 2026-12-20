@@ -1,0 +1,19 @@
+id: plate-check-and-live-slots-followups
+title: Small follow-ups from the reviews of 2026-12-20 - plate check re-decided after the refresh, a plate-detect
+  dialog guard in the app, the spools fields on the live slots message
+kind: task
+severity: info
+status: open
+area: backend
+next: '(1) Panel (bruno-bridge PR 158): the plate check after a release is decided on the old queue with the released
+  job merged in and never again; when it did not open, call plateCheckOpens once more after the refresh (a stale
+  decision such as printer_busy right after a print). (2) App (bruno-workshop PR 124): the W2 guard does not count
+  the plate-detect confirm dialog inside the plate card (PlateDetectControl), so the plate sheet can open over it.
+  (3) Bridge live feed: spools_stale and spools_synced_at reach the app only because slotsText spreads the whole
+  list; declare them in PrinterLiveSlotsMessageSchema (src/shared/live.ts) and add them to freshnessKey in services/printer/live.ts,
+  so a change of spools_stale alone sends a slots message (bruno-workshop PR 125 relies on it).'
+source: reviews by agent Liv, 2026-12-20
+refs:
+- release-plate-clearance-prompt
+- app-bridge-texts-and-spool-states
+created: '2026-12-20'
