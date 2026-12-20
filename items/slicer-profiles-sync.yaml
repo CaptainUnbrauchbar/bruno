@@ -5,12 +5,12 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'Owner 2026-12-20: all printing profiles for the P2S, standard and custom, are stored on the server and kept
-  in sync with the desktop OrcaSlicer - saving or changing a profile on the PC synchronises it to the server for
-  remote slicing. For now the server offers 0.20 mm standard, 0.16 mm fine and 0.24 mm draft, each with and without
-  tree supports, each in the High Quality and the Standard speed of the current OrcaSlicer system presets (P2S 0.4
-  nozzle). Desktop and server both run OrcaSlicer 2.5.4. Builds on the decision Slicing on the server (2026-12-15,
-  profiles kept in a git repository on the server) and AP-60.'
+next: 'Desktop side in bruno-bridge PR 168 (tools/profile-sync, open, not merged): watcher and git mirror, push
+  over SSH to /var/lib/bruno-slicer/profiles.git branch main, never forced; .info files and the print_host/printhost_
+  keys stripped; all user presets go (the bridge filters by compatibility); subfolders like filament/base possible.
+  Open: merge PR 168; the server repo and hook (Hauke) must accept branch main, apply deletions (checkout -f) and
+  the wrapper copy profiles/ recursively; then the owner runs install per tools/profile-sync/README.md (scheduled
+  task) and checks status.'
 source: owner, 2026-12-20
 refs:
 - slicer-spike-server
