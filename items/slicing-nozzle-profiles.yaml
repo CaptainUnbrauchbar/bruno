@@ -3,7 +3,7 @@ title: Slicing per nozzle - OrcaSlicer's own P2S profiles for the nozzle the pri
   HF), filament presets with the nozzle in the name, and a file for another nozzle never started
 kind: task
 severity: warn
-status: open
+status: done
 area: backend
 next: 'Built by Gesche on 2026-12-20 as three stacked pull requests in bruno-bridge, none merged or deployed: PR
   175 (feat/nozzle-profiles to main; the role''s presets per nozzle - 8 printer and 28 process presets, the variant
@@ -23,6 +23,10 @@ source: owner, 2026-12-20; issue AP-60 (#47)
 refs:
 - slicing-view-profile-labels
 created: '2026-12-20'
-claimed_by: Gesche
-repo: bruno-bridge
-branch: feat/nozzle-profiles
+branch: main
+done_at: '2026-12-20T23:55:00+01:00'
+done_by: Frauke
+resolution: 'bruno-bridge PRs 175-177 (review and fixes by Merle), released in v0.9.0 and deployed 2026-12-20; on
+  the server all 56 preset slicings pass and the bridge reads 174 filament presets. Open: the test at the printer
+  with the 0.2, 0.6 and 0.8 HF nozzles (HF code expected HH01)'
+commit: cf83991
