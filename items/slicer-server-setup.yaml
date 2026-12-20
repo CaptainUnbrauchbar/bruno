@@ -3,7 +3,7 @@ title: AP-60 part 1 - Ansible role for OrcaSlicer on the server (pinned 2.5.4, o
   no network, Xvfb pictures) and the profile repository with the server's base presets
 kind: task
 severity: info
-status: open
+status: done
 area: server
 next: 'Re-review fixes pushed to bruno-bridge PR 169 (head e50dc416): polkit rule fails closed on the exact start/stop
   messages, size refused at the tip only. Open: merge PR 169, then a bridge deploy for the bridge unit''s ReadWritePaths
@@ -13,6 +13,8 @@ refs:
 - slicer-profiles-sync
 - slicer-spike-server
 created: '2026-12-20'
-claimed_by: Hauke
-repo: bruno-bridge
-branch: feat/slicer-server
+branch: main
+done_at: '2026-12-20T17:32:32+01:00'
+done_by: Frauke
+resolution: bruno-bridge PR 169, deployed 2026-12-20 (orcaslicer and bridge roles)
+commit: 55f69fe186214a47cf20c93da0fc25976d10cf2c
