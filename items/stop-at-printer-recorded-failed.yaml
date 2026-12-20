@@ -1,0 +1,21 @@
+id: stop-at-printer-recorded-failed
+title: Bug - a print stopped on the printer's own screen ends as FAILED (print_failed) instead of CANCELLED, and
+  the app gets job_failed
+kind: finding
+severity: warn
+status: open
+area: backend
+evidence: 'Bridge log 2026-12-20: job 26 PRINTING at 23:17:55Z, at 23:18:11Z "Print record ended" result failed
+  reason print_failed and "Job changed" PRINTING to FAILED; the owner had stopped it on the printer screen. Outbox
+  seq 31 job_failed for request 4. Code: src/services/queue/machine.ts failedOrCancelled (only cancelRequested),
+  src/services/history/service.ts endByPrinter (reads print_error at that moment).'
+next: The queue machine (failedOrCancelled) and the print record (endByPrinter) decide at the first FAILED report,
+  but after a stop the printer sends the stop code 50348044 only about 19 s later (docs/HARDWARE.md, run 2 of spike
+  B). Wait for the code like the notices do (FAIL_CODE_WAIT_MS) before ending the job and the record; the stop code
+  means CANCELLED, another code FAILED with it, none FAILED print_failed. Seen 2026-12-20 with job 26 (stopped by
+  the owner after 16 s, recorded failed, job_failed sent for its request).
+source: nozzle-swap-printer-test, 2026-12-20
+refs:
+- nozzle-swap-printer-test
+created: '2026-12-21'
+repo: bruno-bridge
