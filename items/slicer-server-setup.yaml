@@ -12,3 +12,6 @@ refs:
 - slicer-profiles-sync
 - slicer-spike-server
 created: '2026-12-20'
+claimed_by: Hauke
+repo: bruno-bridge
+branch: feat/slicer-server
