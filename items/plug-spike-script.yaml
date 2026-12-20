@@ -3,7 +3,7 @@ title: Spike script for the SEM6000 - scan, sign in, read power and energy, swit
   with the plug in place
 kind: task
 severity: info
-status: open
+status: done
 area: hardware
 next:
   On hold (owner, 2026-12-18): the plug is controlled by an existing MQTT bridge on the server, and bruno talks
@@ -17,3 +17,9 @@ refs:
 - '#39'
 - smart-plug-sem6000
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-20T14:59:51+01:00'
+done_by: Frauke
+resolution: 'Not needed (owner decision 2026-12-18: the plug runs over MQTT through the server''s plug bridge, never
+  Bluetooth from bruno); draft bruno-bridge PRs 74 and 75 closed unmerged on the owner''s confirmation 2026-12-20'
+commit: 109c00a
