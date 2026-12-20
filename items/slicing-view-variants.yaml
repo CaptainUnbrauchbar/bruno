@@ -5,8 +5,14 @@ kind: task
 severity: info
 status: open
 area: queue-app
-next: 'Variants ready: A full screen with dock and sheets, B one scrolling page with sticky bar, C four-step wizard;
-  30 screenshots handed to Frauke. Waiting for the owner''s choice; the throwaway prototype is deleted.'
+next: 'Owner 2026-12-20 chose variant A (full-screen model, floating turn tools, dock with spool and profile, bottom
+  sheets; profile facets layer height x speed x tree supports, own profiles below, a searchable list of all profiles
+  once the own ones grow past about 8; face picking by tap plus the largest flat faces as candidates). Defaults
+  set by Frauke (owner may correct): Print now as a button on the STL row of a job with exactly one STL; a short
+  spool only warns, Other spool re-slices; slicing keeps running on the bridge when the app is left, push when done;
+  auto-orient only on tap; profile names in plain words with the OrcaSlicer name small; boot timeout 4 min. The
+  owner also wants a layer preview in the check step from exported slice data (agent Nele explores). Screenshots
+  of the three variants in the scratchpad (slicing-variants). Build after the bridge API (slicer-bridge-service).'
 source: owner, 2026-12-20; issue AP-61 (#48)
 refs:
 - slicer-bridge-service
