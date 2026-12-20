@@ -9,9 +9,8 @@ next: '(1) Panel (bruno-bridge PR 158): the plate check after a release is decid
   job merged in and never again; when it did not open, call plateCheckOpens once more after the refresh (a stale
   decision such as printer_busy right after a print). (2) App (bruno-workshop PR 124): the W2 guard does not count
   the plate-detect confirm dialog inside the plate card (PlateDetectControl), so the plate sheet can open over it.
-  (3) Bridge live feed: spools_stale and spools_synced_at reach the app only because slotsText spreads the whole
-  list; declare them in PrinterLiveSlotsMessageSchema (src/shared/live.ts) and add them to freshnessKey in services/printer/live.ts,
-  so a change of spools_stale alone sends a slots message (bruno-workshop PR 125 relies on it).'
+  (3) DONE in bruno-bridge PR 161 (agent Swantje, not merged yet): spools_stale and spools_synced_at declared on
+  the live slots message and in freshnessKey.'
 source: reviews by agent Liv, 2026-12-20
 refs:
 - release-plate-clearance-prompt
