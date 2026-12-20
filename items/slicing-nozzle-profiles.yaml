@@ -1,0 +1,19 @@
+id: slicing-nozzle-profiles
+title: Slicing per nozzle - OrcaSlicer's own P2S profiles for the nozzle the printer reports (0.2, 0.4, 0.6, 0.8
+  HF), filament presets with the nozzle in the name, and a file for another nozzle never started
+kind: task
+severity: warn
+status: open
+area: backend
+next: 'Owner 2026-12-20: only OrcaSlicer profiles and the owner''s own; the server mirrors OrcaSlicer''s P2S process
+  presets per nozzle (0.4: 0.16 High Quality and Standard, 0.20 High Quality and Standard, 0.24 Standard; 0.2, 0.6,
+  0.8: all of OrcaSlicer''s), each with and without tree supports, named like OrcaSlicer; no Fine, Draft or 0.24
+  High Quality. The bridge takes the nozzle from the printer and lists and slices only profiles for it. Filament
+  preset: first <name> @BBL P2S <d> nozzle, then without the suffix, then generic (always fine). A sliced file for
+  another nozzle (diameter or flow) must be refused at release and at start (hardware damage). The owner has 0.2,
+  0.6 and 0.8 HF nozzles for a test at the printer.'
+source: owner, 2026-12-20; issue AP-60 (#47)
+refs:
+- slicing-view-profile-labels
+created: '2026-12-20'
+repo: bruno-bridge
