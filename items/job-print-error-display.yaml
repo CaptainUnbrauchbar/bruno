@@ -3,7 +3,7 @@ title: 'Panel and app - show the print_error a FAILED job keeps (bridge PR 111: 
   hex, message, hms)'
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: Panel part in bruno-bridge PR 138 (owner variant C). App part by Telse on bruno-workshop branch feat/job-errors
   (PR open, not merged) - the failed queue card shows the code beside the state word, the printer text as the red
@@ -16,6 +16,9 @@ refs:
 - '#30'
 - job-print-error-code
 created: '2026-12-19'
-claimed_by: Telse
-repo: bruno-workshop
-branch: feat/job-errors
+branch: main
+done_at: '2026-12-20T15:39:27+01:00'
+done_by: Frauke
+resolution: 'panel: bruno-bridge PR 138; app: bruno-workshop PR 133 (merged 2026-12-20, details collapsed, admins
+  only, print_failed push on by default)'
+commit: 35f0680
