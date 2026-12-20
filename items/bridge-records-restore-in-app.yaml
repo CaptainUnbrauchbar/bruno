@@ -6,8 +6,7 @@ status: open
 area: queue-app
 next: Built in bruno-workshop PR 130 (the import restores the records with the same file right after the inventory,
   preview with the job links, counts and a retry); the parked draft commit is folded in. Review and merge open
-when: parked - one unpushed commit on the local branch feat/bridge-records-restore (worktree workshop-bridge-records-restore);
-  review it before it is pushed, the app repo is public
+when: after the review of bruno-workshop PR 130
 source: built with bridge-tables-in-backup by agent Keno, 2026-12-18
 refs:
 - '#19'
