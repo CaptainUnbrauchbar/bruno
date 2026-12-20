@@ -5,7 +5,10 @@ kind: task
 severity: info
 status: open
 area: queue-app
-next: a design brief with variants for the owner first (visible change), then the app and the panel
+next: 'design brief with three variants ready for the owner (agent Sanna, 2026-12-20): A in place (temperature tiles
+  and slot sheet), B one card, C tasks; recommendation A. Brief, README and screenshots in Sanna''s scratchpad folder
+  (path in Frauke''s report). Owner decides the variant and the panel scope (panel token gets none of these routes
+  yet); then build app and panel. Gap for the build: the snapshot lacks off_at of the 30 min heat hold.'
 source: agent Ilka's docs pass for umbrella PR 116, 2026-12-19
 refs:
 - '#29'
