@@ -1,0 +1,16 @@
+id: printer-error-0300-801e-evidence
+title: Record and map the printer error of 2026-12-20 (0300-801E extrusion motor overloaded, job 14) - evidence
+  in HARDWARE.md, a fixture with a snapshot test, no repeated pause notice after a refused resume
+kind: task
+severity: info
+status: open
+area: backend
+next: 'Owner request 2026-12-20. The bridge mapped it correctly (codes, job, texts in EN and DE); the app dropped
+  the pause message, fixed by workshop PR 125 (open). Open: (1) HARDWARE.md finding with the sequence and the printer
+  clock offset, (2) a scrubbed fixture from the recording with a snapshot test, (3) one pause notice instead of
+  one per refused resume (three in 31 s), contract row.'
+source: owner, photo of the printer screen 2026-12-20 15:05 local
+refs:
+- job-print-error-display
+- app-bridge-texts-and-spool-states
+created: '2026-12-20'
