@@ -1,0 +1,17 @@
+id: app-slot-sheet-bambu-id-guard
+title: App slot sheet - link a Bambu ID only to a spool without one (remove first, then link anew), as the panel
+  does
+kind: task
+severity: warn
+status: open
+area: queue-app
+next: Today the slot sheet in the app printer view can link a Bambu ID to a spool through the bridge and overwrite
+  one the spool already has (found in the review of bruno-workshop PR 116). Offer only spools without a Bambu ID;
+  a spool that has one needs NFC-Tag entfernen first. Check the bridge refuses an overwrite as well (409 or similar)
+  and show its refusal.
+source: owner-questions-2026-12-20 point 4, decided by the orchestrator 2026-12-20 (the safe variant, same rule
+  as the panel)
+refs:
+- owner-questions-2026-12-20
+- panel-spool-dialogs
+created: '2026-12-20'
