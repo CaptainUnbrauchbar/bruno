@@ -3,7 +3,7 @@ title: AP-60 part 2 - the bridge slices an STL of a request (fetch from the app,
   preview, result as an ordinary queue job), API and contract, mock
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'Review fixes pushed 2026-12-20 (not merged): bridge PR 170 head 0065562, PR 171 head 8bc7507 (stacked on
   170), umbrella PR 131 head 9e49b2b. Next: merge 170, then 171 (retarget to main), deploy, one real slicing on
@@ -16,6 +16,9 @@ refs:
 - slicer-server-setup
 - slicer-profiles-sync
 created: '2026-12-20'
-claimed_by: Wenke
-repo: bruno-bridge
-branch: feat/slicing
+branch: main
+done_at: '2026-12-20T18:53:19+01:00'
+done_by: Frauke
+resolution: 'bruno-bridge PRs 170 and 171 (review by Merle, fixes), deployed 2026-12-20; on the server: real slicings
+  of app STLs (1.5 s and 2.6 s), restart mid-slicing ends interrupted with the unit stopped, a crash maps to slicing_failed'
+commit: 090582ccb0c326029cbb3ebdbf3599bcd2751c69
