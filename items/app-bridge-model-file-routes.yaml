@@ -3,7 +3,7 @@ title: App - two bridge routes to fetch a request's model files for slicing (lis
   by the bridge's slicing client
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: 'bruno-workshop PR 136 (branch feat/bridge-model-files, head 3545161) is open with green CI: GET /api/bridge/requests/{id}/files
   and /files/{file_id}. Frauke reviews and merges, then a workshop release deploys it; after that the bridge''s
@@ -12,6 +12,8 @@ source: slicer-bridge-service, 2026-12-20; issue AP-60 (#47)
 refs:
 - slicer-bridge-service
 created: '2026-12-20'
-claimed_by: Tjark
-repo: bruno-workshop
-branch: feat/bridge-model-files
+branch: main
+done_at: '2026-12-20T17:45:29+01:00'
+done_by: Frauke
+resolution: bruno-workshop PR 136; goes live with the next app release, together with the bridge's slicing (slicer-bridge-service)
+commit: a9089b1fe93e217588e1573c35b838df9f5c3029
