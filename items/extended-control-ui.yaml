@@ -10,3 +10,5 @@ source: agent Ilka's docs pass for umbrella PR 116, 2026-12-19
 refs:
 - '#29'
 created: '2026-12-19'
+claimed_by: Sanna
+branch: design/extended-control-variants
