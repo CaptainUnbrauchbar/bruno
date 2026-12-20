@@ -5,10 +5,9 @@ kind: task
 severity: info
 status: open
 area: queue-app
-next: 'The owner chose variant A on 2026-12-19: on both tabs a wide "+ Neues Teil" / "+ Neuer Ort" button at the
-  top of the list (phone and desktop alike); the floating "+" on the locations tab and the "+" in the parts tab''s
-  bottom panel go away (the bottom panel keeps the search and the filters; the toast offset and the list''s bottom
-  padding follow). Screenshots of phone and desktop to the owner before the merge'
+next: Variant A built in bruno-workshop PR 127 (wide create button heading both lists, phone and desktop; the floating
+  plus and the panel plus are gone). Screenshots of both tabs, phone and desktop, DE and EN, lie with the orchestrator
+  for the owner; merge after his look
 when: 2026-12-20 (the owner - not before)
 source: the owner, 2026-12-19, after app v1.15.0
 created: '2026-12-19'
