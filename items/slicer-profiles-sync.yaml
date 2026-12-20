@@ -5,12 +5,9 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'Desktop side in bruno-bridge PR 168 (tools/profile-sync, open, not merged): watcher and git mirror, push
-  over SSH to /var/lib/bruno-slicer/profiles.git branch main, never forced; .info files and the print_host/printhost_
-  keys stripped; all user presets go (the bridge filters by compatibility); subfolders like filament/base possible.
-  Open: merge PR 168; the server repo and hook (Hauke) must accept branch main, apply deletions (checkout -f) and
-  the wrapper copy profiles/ recursively; then the owner runs install per tools/profile-sync/README.md (scheduled
-  task) and checks status.'
+next: 'Desktop side merged 2026-12-20 (bruno-bridge PR 168, tools/profile-sync, reviewed twice by Rike). Open: the
+  server repository from slicer-server-setup deployed, then the owner installs the tool once (tools/profile-sync/README.md)
+  and the first sync is checked; the bridge lists the synced profiles (slicer-bridge-service).'
 source: owner, 2026-12-20
 refs:
 - slicer-spike-server
