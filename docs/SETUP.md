@@ -224,7 +224,10 @@ ansible-playbook site.yml --tags base,nfc  # only the roles named
 - If the playbook needs root rights and does not ask for the password itself, add `-K`
   (`--ask-become-pass`): Ansible then asks for the `sudo` password of `<user>`.
 - The roles: `base`, `nfc`, `node` (Node.js 24 from NodeSource's package source), `bridge` (the bridge as a
-  systemd service), `tailscale_serve`, `backup`, `go2rtc` (the camera) and `kiosk` (the touch display: `cage`, Chromium and a loopback proxy that holds
+  systemd service), `orcaslicer` (slicing on the server, AP-60: OrcaSlicer at the desktop's version, the base
+  presets, the profile repository the desktop's OrcaSlicer profiles are pushed to, and the sandboxed slicing unit
+  the bridge starts; `--tags orcaslicer`. **When the desktop's OrcaSlicer is updated, update the server's with it**:
+  version and checksum in the role's defaults, as its section in `deploy/ansible/README.md` says), `tailscale_serve`, `backup`, `go2rtc` (the camera) and `kiosk` (the touch display: `cage`, Chromium and a loopback proxy that holds
   the panel token; scale, console and details in the role's section of `deploy/ansible/README.md`; findings in
   [HARDWARE.md](HARDWARE.md#touch-display)); it shows the bridge's panel page (`/panel`, AP-45). The documentation in `deploy/ansible/README.md` is authoritative for options, variables, what each role
   changes and how to undo it.
