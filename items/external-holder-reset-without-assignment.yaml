@@ -1,0 +1,16 @@
+id: external-holder-reset-without-assignment
+title: Panel and app - offer a reset of the external holder when it has no assignment but the printer still shows
+  a filament
+kind: task
+severity: info
+status: open
+area: backend
+next: 'Follow-up of external-holder-release-clears-printer (bruno-bridge PR 159, bruno-workshop PR 126): the DELETE
+  route already resets an external holder without an assignment (answers printer_reset), but panel and app offer
+  the release only when there is an assignment, so a stale filament setting (seen 2026-12-19, PLA red) can only
+  be cleared through the API. Add a small action (e.g. Halter leeren / Clear holder) on the external holder row
+  in both UIs, same refusals; visible change, so screenshots to the owner first.'
+source: agent Swantje, 2026-12-20
+refs:
+- external-holder-release-clears-printer
+created: '2026-12-20'
