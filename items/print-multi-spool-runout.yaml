@@ -25,3 +25,6 @@ when: 'Bookings are on since 2026-12-20 12:09 UTC (APP_SEND_BOOKINGS=true on the
 source: owner, 2026-12-19 (scenario 200 g in the inventory, 170 g real, print of 180 g, run-out, new spool in the
   same slot)
 created: '2026-12-19'
+claimed_by: Frerk
+repo: bruno-bridge
+branch: feat/segment-bookings
