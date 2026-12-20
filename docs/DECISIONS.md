@@ -658,3 +658,13 @@ and data without a licence. ha-bambulab's MIT licence covers its code, not these
   server's MQTT bridge.
 - **AP-48 (a public 3D print monitor fork) is postponed** until the current tasks are done; the owner discusses it
   then.
+- **Slicing on the server** (AP-60): an STL attached to a 3D request is sliced on the home server with OrcaSlicer's
+  command line, started from the app by an admin. The result is a job on hold in the queue; releasing it and the plate
+  check stay the queue's own steps (bruno-bridge v0.8.0).
+- **All P2S profiles live on the server:** the system ones and the owner's own, which are synced from the desktop
+  OrcaSlicer a few seconds after every save (`tools/profile-sync` in bruno-bridge). For now the server offers 0.16 mm
+  Fine, 0.20 mm Standard and 0.24 mm Draft, each with and without tree supports and at High Quality and Standard
+  speed (12 variants; OrcaSlicer 2.5.4 has no P2S Draft preset, so the Draft ones build on 0.24 mm Standard).
+- **The slicing view is variant A** (AP-61): the model full screen with floating turn tools, a dock with spool,
+  profile and plate, bottom sheets on the phone. The check shows a layer preview built from the slice data the bridge
+  exports (BLP v1), not a G-code viewer or a virtual display; the look was approved on 2026-12-20 (the app v1.21.0).
