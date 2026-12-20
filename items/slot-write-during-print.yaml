@@ -1,0 +1,20 @@
+id: slot-write-during-print
+title: Write the AMS slot from the inventory when a spool is inserted during a print (also the slot the print feeds
+  from, after a run-out) - a printer test first
+kind: task
+severity: warn
+status: open
+area: backend
+next: 'Owner 2026-12-20: inserting a spool (especially a non-Bambu one) into an AMS slot during a print must write
+  the slot settings from the inventory (material, filament ID, colour, temperatures, K profile) - nobody enters
+  them by hand. For a slot the print does not feed from this works today. For the slot the print feeds from (a swap
+  after a run-out) bruno-bridge PR 160 assigns without writing when material and filament ID match (decision 3 of
+  2026-12-19) and refuses otherwise. Plan: (1) a test at the printer with the owner present - pause a print (or
+  a real run-out), write the paused feeding slot with the same material, check the P2S accepts it and the print
+  resumes normally; (2) then write instead of assign-without-write when the material matches (a different material
+  stays refused: it would ruin the print); (3) if the printer refuses writes while paused, write the slot automatically
+  right after the print. Replaces the open question of writing the slot after a print.'
+source: owner, 2026-12-20
+refs:
+- print-multi-spool-runout
+created: '2026-12-20'
