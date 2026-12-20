@@ -3,7 +3,7 @@ title: Release flow (app and panel) - show when the plate is not marked clear wh
   open the plate clearance dialog with the camera view right after confirming
 kind: task
 severity: warn
-status: open
+status: done
 area: queue-app
 next: 'Hella built A plus the waiting mark of C: bridge PR 158 (panel) and workshop PR 124 (app), checks green,
   screenshots in her scratchpad folder hella. Open: review and merge by Frauke, then mark done.'
@@ -12,6 +12,9 @@ refs:
 - '#15'
 - queue-prints-at-the-printer
 created: '2026-12-19'
-claimed_by: Hella
-repo: bruno-bridge
-branch: feat/release-plate-a
+branch: main
+done_at: '2026-12-20T14:10:00+01:00'
+done_by: Frauke
+resolution: bruno-bridge PR 158 and bruno-workshop PR 124 (owner variant A with the waiting mark of C), reviewed
+  by Liv, fixes verified; follow-ups in plate-check-and-live-slots-followups
+commit: 109c00a
