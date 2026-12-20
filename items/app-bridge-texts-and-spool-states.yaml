@@ -1,0 +1,15 @@
+id: app-bridge-texts-and-spool-states
+title: App printer view - the bridge's own error texts instead of a generic text plus code, and the states spools_stale
+  and tray reading
+kind: task
+severity: warn
+status: open
+area: queue-app
+next: 'From the app bug hunt of 2026-12-19 (agent Imke): show the print_paused message and the snapshot print_error_message
+  the bridge sends (in the user language where the bridge gives both), the code stays as a detail; show a spool-data-stale
+  state (spools_stale) and a reading-tag state (tray reading) on the slots. Mirror what the panel already shows;
+  visible change: screenshots before the merge.'
+source: owner-questions-2026-12-20 points 7 and 8, decided by the orchestrator 2026-12-20 (yes, mirror the panel)
+refs:
+- owner-questions-2026-12-20
+created: '2026-12-20'
