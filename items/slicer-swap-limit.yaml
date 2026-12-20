@@ -3,7 +3,7 @@ title: Slicer sandbox - the memory limit only pushes OrcaSlicer into swap; add M
   too large model is stopped (too_complex) instead of thrashing the server
 kind: task
 severity: warn
-status: open
+status: done
 area: server
 next: 'Pushed 2026-12-20, not merged: bridge PR 172 (head 9e326c5): the wrapper sets MemorySwapMax=0 beside MemoryMax
   for bruno-slicer-orca-<id>, a constant; tests of the role pass on Linux and Windows. Next: merge, deploy (--tags
@@ -13,6 +13,9 @@ source: Frauke, first slicing runs on the server, 2026-12-20; issue AP-60 (#47)
 refs:
 - slicer-bridge-service
 created: '2026-12-20'
-claimed_by: Wenke
-repo: bruno-bridge
-branch: fix/slicer-swap-limit
+branch: main
+done_at: '2026-12-20T19:18:54+01:00'
+done_by: Frauke
+resolution: bruno-bridge PR 172, deployed 2026-12-20; on the server with a temporary 48M limit the slicing now ends
+  after 0.3 s as too_complex (was 13.5 s in swap)
+commit: 6cb1858
