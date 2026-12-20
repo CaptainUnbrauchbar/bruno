@@ -5,10 +5,13 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'Swantje 2026-12-20: PRs open, bruno-bridge 161 and bruno-workshop 131 (checks green, not merged). Clear holder
-  / Halter leeren in panel and app whenever the external holder reports a material, with or without an assignment
-  (same DELETE and refusals); plus the background reset of the holder after its spool moves to an AMS slot (refusals
-  logged). Screenshots for the owner before the merge. Then the same live test as for the release (bridge docs/PRINTER_TESTS.md).'
+next: 'Swantje 2026-12-20: PRs open, bruno-bridge 161 and bruno-workshop 131 (review fixes pushed, checks green,
+  not merged). Clear holder / Halter leeren in panel and app whenever the external holder reports a material or
+  a filament ID, with or without an assignment (same DELETE and refusals). The holder is reset in the background
+  after its spool moves to an AMS slot; refusals are logged, and the reset is skipped when the watcher takes the
+  spool back within 10 s of a write. The live slots message follows the holder''s reported values. Open: the owner''s
+  answer on the label with an assignment (labels unchanged for now); then the same live test as for the release
+  (bridge docs/PRINTER_TESTS.md).'
 source: agent Swantje, 2026-12-20
 refs:
 - external-holder-release-clears-printer
