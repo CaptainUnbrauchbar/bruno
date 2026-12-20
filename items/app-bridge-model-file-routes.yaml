@@ -5,9 +5,9 @@ kind: task
 severity: info
 status: open
 area: queue-app
-next: 'Contract from slicer-bridge-service (Wenke, 2026-12-20): GET /api/bridge/requests/{request_id}/files and
-  GET /api/bridge/requests/{request_id}/files/{file_id}, requireBridge, stream with Content-Length, no redirect;
-  umbrella docs/BRIDGE_APP_CHANNEL.md section 12 follows with the bridge PR.'
+next: 'bruno-workshop PR 136 (branch feat/bridge-model-files, head 3545161) is open with green CI: GET /api/bridge/requests/{id}/files
+  and /files/{file_id}. Frauke reviews and merges, then a workshop release deploys it; after that the bridge''s
+  slicing client can be tried against the live app.'
 source: slicer-bridge-service, 2026-12-20; issue AP-60 (#47)
 refs:
 - slicer-bridge-service
