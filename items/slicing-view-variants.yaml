@@ -17,3 +17,6 @@ source: owner, 2026-12-20; issue AP-61 (#48)
 refs:
 - slicer-bridge-service
 created: '2026-12-20'
+claimed_by: Jelto
+repo: bruno-workshop
+branch: feat/slicing-view
