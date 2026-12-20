@@ -12,3 +12,6 @@ next: 'The owner chose variant A on 2026-12-19: on both tabs a wide "+ Neues Tei
 when: 2026-12-20 (the owner - not before)
 source: the owner, 2026-12-19, after app v1.15.0
 created: '2026-12-19'
+claimed_by: Inke
+repo: bruno-workshop
+branch: feat/create-buttons-a
