@@ -3,7 +3,7 @@ title: Priority 1 for 2026-12-20 - the owner's open decisions (bookings switch o
   scan banner variant, Bambu IDs in the app slot sheet, the release plate check variant)
 kind: question
 severity: blocker
-status: open
+status: done
 area: backend
 next: 'Take these to the owner first thing: (1) Bookings: APP_SEND_BOOKINGS is not set in the bridge env file on
   the server, so no print deducts filament from the inventory at all, while the app has had no manual deduction
@@ -29,3 +29,11 @@ refs:
 - release-plate-clearance-prompt
 - spool-link-race-conditional-write
 created: '2026-12-19'
+branch: main
+done_at: '2026-12-20T13:11:14+01:00'
+done_by: Frauke
+resolution: 2026-12-20 - (1) APP_SEND_BOOKINGS=true set on the server (no repo change), bridge restarted 12:09 UTC
+  during job 13 (it gets booked); (2) and (3) done before; (4) app-slot-sheet-bambu-id-guard; (5) owner chose variant
+  A with the waiting mark of C (release-plate-clearance-prompt); (6) yes, in job-print-error-display; (7) and (8)
+  yes, app-bridge-texts-and-spool-states
+commit: ebdf2d5
