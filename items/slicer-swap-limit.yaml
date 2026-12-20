@@ -13,4 +13,6 @@ source: Frauke, first slicing runs on the server, 2026-12-20; issue AP-60 (#47)
 refs:
 - slicer-bridge-service
 created: '2026-12-20'
+claimed_by: Wenke
 repo: bruno-bridge
+branch: fix/slicer-swap-limit
