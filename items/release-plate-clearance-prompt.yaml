@@ -17,3 +17,6 @@ refs:
 - '#15'
 - queue-prints-at-the-printer
 created: '2026-12-19'
+claimed_by: Hella
+repo: bruno-bridge
+branch: feat/release-plate-a
