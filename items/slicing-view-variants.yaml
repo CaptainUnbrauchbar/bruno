@@ -5,14 +5,13 @@ kind: task
 severity: info
 status: open
 area: queue-app
-next: 'Owner 2026-12-20 chose variant A (full-screen model, floating turn tools, dock with spool and profile, bottom
-  sheets; profile facets layer height x speed x tree supports, own profiles below, a searchable list of all profiles
-  once the own ones grow past about 8; face picking by tap plus the largest flat faces as candidates). Defaults
-  set by Frauke (owner may correct): Print now as a button on the STL row of a job with exactly one STL; a short
-  spool only warns, Other spool re-slices; slicing keeps running on the bridge when the app is left, push when done;
-  auto-orient only on tap; profile names in plain words with the OrcaSlicer name small; boot timeout 4 min. The
-  owner also wants a layer preview in the check step from exported slice data (agent Nele explores). Screenshots
-  of the three variants in the scratchpad (slicing-variants). Build after the bridge API (slicer-bridge-service).'
+next: 'Built by Jelto, not merged: bruno-workshop PR 138 (layer preview, BLP v1 reader and view) and PR 139 (slicing
+  view, stacked on 138, merge 138 first). Screenshots for the owner in the scratchpad (slicing-view-build, phone
+  de/en and desktop). Deviations: Release in the queue instead of Start print (safety rule); real states instead
+  of a percentage; a plate row in the set-up (the bridge refuses to slice without a plate type); boot state and
+  power-on left to AP-62. Open: push when slicing is done (the bridge sends no notice for it, needs a bridge-to-app
+  notice first); AP-62 (power on at Print now, camera plate check, boot state); the bridge profiles have no explicit
+  speed field (read from the name or inherits). Owner review of the screenshots before the merge.'
 source: owner, 2026-12-20; issue AP-61 (#48)
 refs:
 - slicer-bridge-service
