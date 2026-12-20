@@ -361,9 +361,9 @@ a fresh one into a push to the admins whose switch for it is on ([4.5](#45-pushe
 - `unknown`: none of these.
 - `user` is still a value the app accepts for `cause`; the bridge does not send it.
 
-**`print_failed` is a new type in contract 1** (a new type keeps the number, section 2). Until the app lists it in
-`event_types` of `hello`, it answers `unsupported` and the bridge is done with the event; the request learns of
-the failure from `job_failed` anyway. A text in `message` is at most 500 characters in each language.
+**`print_failed` is a new type in contract 1** (a new type keeps the number, section 2). The app lists it in
+`event_types` of `hello` since v1.19.0; an older app answers `unsupported` and the bridge is done with the event; the
+request learns of the failure from `job_failed` anyway. A text in `message` is at most 500 characters in each language.
 
 The other events of AP-40 (cancelled, a job that cannot start, a slot without a spool, started, first layer, bed
 cooled down, AMS humidity and drying, the printer out of reach) get their `type` when they are built; until an app

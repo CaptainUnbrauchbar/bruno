@@ -632,3 +632,29 @@ and data without a licence. ha-bambulab's MIT licence covers its code, not these
   the one most models share; for about a quarter of the HMS codes Bambu Lab's current P2S list words it otherwise.
 - **Open option for the owner:** Bambu Lab's own list endpoint gives the current P2S texts, but it is a Bambu Lab web
   service, so the scope's rule against Bambu Lab's cloud APIs is why it is not used yet.
+
+## Owner decisions of 2026-12-20
+
+- **The plate check right after a release** (variant A with C's waiting mark): after a release the touch panel asks
+  for the plate check at once and shows a waiting mark until it is done; the app's printer view shows the plate sheet
+  the same way (bruno-bridge v0.7.0, the app v1.19.0). The plate still becomes clear only by a person's deliberate act.
+- **Usage bookings are on** (`APP_SEND_BOOKINGS=true` on the home server since 2026-12-20): the bridge books what a
+  print used to the spools in the app. Several spools in one print are booked per segment (a spool swapped in
+  mid-print gets its share; bruno-bridge v0.7.0).
+- **Spools and filament IDs:** every spool has its own inventory ID (and a Bambu spool its own tag UUID); the
+  filament ID (`tray_info_idx`, e.g. `GFA00`) names only the type, so two spools may share it.
+- **Writing the AMS slot during a print is required:** a third-party spool put into a slot during a print gets its
+  material, colour and K profile written by the bridge, so nobody enters them by hand. Until a test at the printer
+  shows that a slot the print feeds from can be written safely, the bridge assigns such a spool without a write (to-do
+  `slot-write-during-print`).
+- **AMS auto refill is wanted:** when a spool runs out mid-print the AMS may switch to another slot with the same
+  filament; the bookings must then follow the slot that took over (to-do `ams-auto-refill-bookings`, needs a
+  recording first).
+- **Extended printer control in the app only** (AP-42, variant A): admins may heat, cool, set the part cooling fan
+  and load or unload a slot from the app's printer view. The touch panel gets no such controls, because it sits next
+  to the printer's own screen. Heating is confirmed every time and names its automatic switch-off; the air duct
+  control stays hidden until its modes are checked at the printer; G-code stays out of the UI (the app v1.19.0).
+- **The Bluetooth plug work is closed** (bruno-bridge PRs 74 and 75 closed unmerged): the smart plug stays on the
+  server's MQTT bridge.
+- **AP-48 (a public 3D print monitor fork) is postponed** until the current tasks are done; the owner discusses it
+  then.
