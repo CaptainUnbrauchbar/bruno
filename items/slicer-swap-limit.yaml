@@ -1,0 +1,16 @@
+id: slicer-swap-limit
+title: Slicer sandbox - the memory limit only pushes OrcaSlicer into swap; add MemorySwapMax=0 to its unit so a
+  too large model is stopped (too_complex) instead of thrashing the server
+kind: task
+severity: warn
+status: open
+area: server
+next: 'Found 2026-12-20 on the server: with SLICER_MEMORY_MAX=48M (temporary drop-in) OrcaSlicer finished in 13.5
+  s instead of 1.5 s; the server has 16 GB swap and the wrapper sets only MemoryMax for bruno-slicer-orca-<id>.
+  Add MemorySwapMax=0 (role orcaslicer, files/slice), then check once with a low limit that the slicing fails as
+  too_complex.'
+source: Frauke, first slicing runs on the server, 2026-12-20; issue AP-60 (#47)
+refs:
+- slicer-bridge-service
+created: '2026-12-20'
+repo: bruno-bridge
