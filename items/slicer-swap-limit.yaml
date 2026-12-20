@@ -5,10 +5,10 @@ kind: task
 severity: warn
 status: open
 area: server
-next: 'Found 2026-12-20 on the server: with SLICER_MEMORY_MAX=48M (temporary drop-in) OrcaSlicer finished in 13.5
-  s instead of 1.5 s; the server has 16 GB swap and the wrapper sets only MemoryMax for bruno-slicer-orca-<id>.
-  Add MemorySwapMax=0 (role orcaslicer, files/slice), then check once with a low limit that the slicing fails as
-  too_complex.'
+next: 'Pushed 2026-12-20, not merged: bridge PR 172 (head 9e326c5): the wrapper sets MemorySwapMax=0 beside MemoryMax
+  for bruno-slicer-orca-<id>, a constant; tests of the role pass on Linux and Windows. Next: merge, deploy (--tags
+  orcaslicer replaces the wrapper file only), then the 48M test from the deploy README (Try the memory limit): exit_code
+  1, run.log with Finished with result oom-kill, the slicing fails as too_complex.'
 source: Frauke, first slicing runs on the server, 2026-12-20; issue AP-60 (#47)
 refs:
 - slicer-bridge-service
