@@ -5,10 +5,12 @@ kind: task
 severity: info
 status: open
 area: queue-app
-next: 'Panel part in bruno-bridge PR 138 (owner variant C: code beside the state word on a failed history row, printer
-  text as the red line, details a red box with code, text and HMS entries). Open: the app job card and details.
-  Decided 2026-12-20 (owner-questions point 6): the app supports the bridge notice print_failed as a push to admins
-  (today answered as unsupported) and shows the print_error of a failed queue job, mirroring the panel.'
+next: Panel part in bruno-bridge PR 138 (owner variant C). App part by Telse on bruno-workshop branch feat/job-errors
+  (PR open, not merged) - the failed queue card shows the code beside the state word, the printer text as the red
+  line and an Error details red box with code, text and HMS entries; the Worker takes the bridge notice print_failed
+  (switch print_failed for admins, twin of job_failed) and pushes it in the recipient language; machine.jobs of
+  a request carry print_error from that notice, shown on the request page. Open after the merge - a view for the
+  requester (owner decision) and the umbrella contract line on print_failed support.
 source: Smilla, after bruno-bridge PR 111, 2026-12-19
 refs:
 - '#30'
