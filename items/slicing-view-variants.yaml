@@ -3,7 +3,7 @@ title: AP-61 - variants of the app's slicing view (set up and check, phone first
   choice
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: 'Ready to merge, waiting only for the owner to approve the screenshots (sent 2026-12-20): bruno-workshop PR
   138 (BLP reader and layer preview, head 3c577b8) and PR 139 (slicing flow, head b62bbc8, uses replaces_job_id
@@ -13,6 +13,9 @@ source: owner, 2026-12-20; issue AP-61 (#48)
 refs:
 - slicer-bridge-service
 created: '2026-12-20'
-claimed_by: Jelto
-repo: bruno-workshop
-branch: feat/slicing-view
+branch: main
+done_at: '2026-12-20T20:57:45+01:00'
+done_by: Frauke
+resolution: bruno-workshop PRs 138 and 139 (review by Merle, fixes), look approved by the owner 2026-12-20, released
+  in the app v1.21.0 (project release v0.7.0)
+commit: 0897050
