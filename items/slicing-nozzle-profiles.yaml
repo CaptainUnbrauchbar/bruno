@@ -5,13 +5,20 @@ kind: task
 severity: warn
 status: open
 area: backend
-next: 'Owner 2026-12-20: only OrcaSlicer profiles and the owner''s own; the server mirrors OrcaSlicer''s P2S process
-  presets per nozzle (0.4: 0.16 High Quality and Standard, 0.20 High Quality and Standard, 0.24 Standard; 0.2, 0.6,
-  0.8: all of OrcaSlicer''s), each with and without tree supports, named like OrcaSlicer; no Fine, Draft or 0.24
-  High Quality. The bridge takes the nozzle from the printer and lists and slices only profiles for it. Filament
-  preset: first <name> @BBL P2S <d> nozzle, then without the suffix, then generic (always fine). A sliced file for
-  another nozzle (diameter or flow) must be refused at release and at start (hardware damage). The owner has 0.2,
-  0.6 and 0.8 HF nozzles for a test at the printer.'
+next: 'Built by Gesche on 2026-12-20 as three stacked pull requests in bruno-bridge, none merged or deployed: PR
+  175 (feat/nozzle-profiles to main; the role''s presets per nozzle - 8 printer and 28 process presets, the variant
+  facet), PR 176 (feat/nozzle-slicing on 175; the nozzle from the printer with its kind read from the code HS01,
+  the last one kept in printer_nozzle, the list and the slicing per nozzle, slicing.nozzle_unknown and slicing.profile_wrong_nozzle,
+  filament presets per nozzle read from OrcaSlicer''s BBL.opc), PR 177 (feat/nozzle-flow-safety on 176; nozzle_flow
+  of the file and the job, blockers nozzle_flow_mismatch and the two unknown ones at release and start, backfill
+  of open jobs). Frauke: review, merge in that order (retarget 176 and 177 to main), deploy with the tag orcaslicer,
+  then on the server run the README block Slice with every base preset (56 runs, each line must begin with 0) and
+  one slicing through the bridge whose log line must say filament_presets_known 174 (the Linux bundle is unverified,
+  only the Windows one was read). At the printer with the owner: read nozzle_type in GET /api/printer with the 0.8
+  HF nozzle mounted (HH01 expected, anything read as null refuses slicing and starts), slice and print once each
+  with 0.2, 0.6 and 0.8 HF, check that a 0.4 job is blocked while another nozzle is mounted, and look at a tree-support
+  print on 0.8 (tree_support_tip_diameter 0.82 was needed, OrcaSlicer refuses its default there). Open for the owner:
+  the 0.8 tree tip value, and whether unknown-kind blocking is wanted as built.'
 source: owner, 2026-12-20; issue AP-60 (#47)
 refs:
 - slicing-view-profile-labels
