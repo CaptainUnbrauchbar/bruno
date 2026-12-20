@@ -1,11 +1,11 @@
 # The bridge → app channel
 
-As of 2026-12-18. **Contract 1.** How the bridge tells the app what happens on the machine: job events (AP-27),
+As of 2026-12-20. **Contract 1.** How the bridge tells the app what happens on the machine: job events (AP-27),
 usage bookings per spool (AP-34), the live progress of a request (AP-47) and the events that become push messages
 (AP-40). Since 2026-12-20 also the one thing the bridge fetches from the app over it: the model files of a request,
 for slicing on the server (AP-60, [section 12](#12-model-files-for-slicing); two new `GET` calls, which an older
-side survives – the contract stays 1). The two sides are built against this page and need nothing else from each other. Where it and a repo's
-own notes disagree, this page is right and the notes get corrected.
+side survives – the contract stays 1). The two sides are built against this page and need nothing else from each
+other. Where it and a repo's own notes disagree, this page is right and the notes get corrected.
 
 Terms as in [PROJECT_SCOPE.md](PROJECT_SCOPE.md), module 2: a **request** is a friend's wish in the app (the app's
 table `jobs`); a **job** is one plate of a `.gcode.3mf` on the machine, owned by the bridge. A job can point to a
@@ -735,9 +735,10 @@ request detail are built with contract 1; its `docs/API.md` describes the same c
 
 As of 2026-12-20, for slicing on the server (AP-60): the bridge turns one STL of a request into a job of its queue.
 The model stays the app's; the bridge fetches a copy when an admin starts a slicing, and deletes it when the slicing
-has ended. **The bridge's side is built** (`bruno-bridge`, to-do `slicer-bridge-service`: `AppModels` in
-`src/adapters/app/client.ts`, and its fake app answers both calls by this section). **The app's side is open**
-(to-do `app-bridge-model-file-routes`). Two calls, both `GET`, both under the rules of
+has ended. **Both sides are built:** the app's in `bruno-workshop` PR 136 (`src/worker/routes/bridge.ts`,
+`src/worker/services/bridge/files.ts`, the schema `BridgeRequestFile` in `src/shared/bridgeChannel.ts`), the
+bridge's in `bruno-bridge` PRs 170 and 171 (`AppModels` in `src/adapters/app/client.ts`; its fake app answers both
+calls by this section). Two calls, both `GET`, both under the rules of
 [section 2](#2-rules-for-every-call) – the address, the token, `X-Bridge-Time`, the error body – and
 [section 9](#9-the-token-of-the-bridge): a `bridge` token or an admin's `personal` token, everybody else `403`,
 never a session.
@@ -753,27 +754,45 @@ before these calls – and fails that one slicing.
 
 ### 12.1 `GET /api/bridge/requests/{request_id}/files`
 
-The model files of a request: its files of the kind `model` that are not deleted. `Accept: application/json`.
+The model files of a request: its files of the kind `model` that are not deleted; photos and documents are not
+listed. `Accept: application/json`.
 
 ```json
 {
   "files": [
-    { "id": 12, "filename": "bracket.stl", "size": 184684 },
-    { "id": 13, "filename": "lid.3mf", "size": 912344 }
+    {
+      "id": 12,
+      "kind": "model",
+      "filename": "bracket.stl",
+      "content_type": "model/stl",
+      "size": 184684,
+      "created_at": "2026-12-18T14:03:00Z"
+    },
+    {
+      "id": 13,
+      "kind": "model",
+      "filename": "lid.3mf",
+      "content_type": "model/3mf",
+      "size": 912344,
+      "created_at": "2026-12-18T14:05:00Z"
+    }
   ]
 }
 ```
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `id` | integer ≥ 1 | The file's id in the app; the `file_id` of the next call |
-| `filename` | string | The name the person uploaded it under, with its extension. The bridge decides by the extension what the file is (it slices `.stl` only, without regard to case), and checks the content after the download |
-| `size` | integer ≥ 0 | Bytes, as stored |
+| Field | Type | Meaning | The bridge |
+| --- | --- | --- | --- |
+| `id` | integer ≥ 1 | The file's id in the app; the `file_id` of the next call | Needs it |
+| `kind` | `model` | Always `model`: nothing else is listed | Ignores it |
+| `filename` | string | The name the person uploaded it under, with its extension | Needs it: it decides by the extension what the file is (it slices `.stl` only, without regard to case), and checks the content after the download |
+| `content_type` | string | The type stored with the upload | Ignores it |
+| `size` | integer ≥ 0 | Bytes, as stored; the `Content-Length` of the download | Needs it: the limit before the download, and the total of the progress it shows |
+| `created_at` | timestamp | When the file was uploaded | Ignores it |
 
-- Every model file of the request is listed, whatever its format: the bridge says which ones it can slice. The
-  order is the app's. A request without model files answers `200` with an empty list.
-- The app may add fields (a content type, the model's measures); the bridge ignores them. An entry without one of
-  the three fields is left out by the bridge.
+- Every model file of the request is listed, whatever its format: the bridge says which ones it can slice.
+  **Oldest first** (by `id`). A request without model files answers `200` with an empty list.
+- The app sends these six fields and may add more; the bridge reads `id`, `filename` and `size` and ignores the
+  rest. An entry without one of those three is left out by the bridge.
 - **Answers:** `200`; `404` `not_found` when the request does not exist or is not a 3D request.
 - The bridge reads at most 8 MiB of the answer, allows 10 s for an attempt, and tries twice more after no answer,
   a time-out or a `5xx` (half a second and a second later). Nothing else is repeated.
@@ -784,13 +803,19 @@ The bytes of one model file, as they were uploaded. `Accept: */*`.
 
 - **`200`** with the file as the body, streamed from the app's storage by the Worker itself: **no redirect** (the
   bridge follows none, so no signed address of the storage), no `Content-Encoding`.
-- **`Content-Length`** is the stored size. The bridge refuses a file over its limit by it before it reads a byte,
-  and shows from it how far the download is. `Content-Type` is the stored type or `application/octet-stream`; the
-  bridge does not look at it. `Cache-Control: private, no-store`. No range requests, no `ETag`, no hash: the
-  bridge checks what arrived itself (a binary STL has exactly the size its triangle count says; an ASCII one
-  starts with `solid`).
-- **`404` `not_found`** when the request or the file does not exist, the file is deleted, is not of the kind
-  `model`, or **belongs to another request**: the pair has to fit, so that an id alone never reaches a file.
+- **`Content-Length`** is the stored size. The bridge refuses a file over its limit by it before it reads a byte.
+  (How far the download is, the bridge shows against the `size` of the list.)
+- **`Cache-Control: private, no-store, no-transform`.** `no-transform` is there for the `Content-Length`: without
+  it Cloudflare's edge may compress the body on its way and then sends it without a length, and the bridge's check
+  before the first byte would have nothing to check.
+- `Content-Type` is the stored type or `application/octet-stream`; the app also sends `Content-Disposition:
+  attachment` with the file's name and `X-Content-Type-Options: nosniff`. The bridge looks at none of them. No range
+  requests, no `ETag`, no hash: the bridge checks what arrived itself (a binary STL has exactly the size its
+  triangle count says; an ASCII one starts with `solid`).
+- **`404` `not_found`** when the request does not exist or is not a 3D request, and when the file does not exist,
+  is deleted, is not of the kind `model`, or **belongs to another request**: the pair has to fit, so that an id
+  alone never reaches a file. A deleted file carries its own `message` (the app's `fileDeleted`) under the same
+  `404` `not_found`; the bridge reads only the status.
 - The bridge allows 120 s for an attempt with the whole file, tries twice more in the same cases, and ends the
   download when the person cancels the slicing.
 
