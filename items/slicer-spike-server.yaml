@@ -3,7 +3,7 @@ title: Spike D on the server and at the printer (AP-05, second half) - time on t
   CLI-sliced file started on the P2S
 kind: task
 severity: info
-status: open
+status: done
 area: hardware
 next: 'Done at the printer 2026-12-20 (bruno-bridge PR 167): a file sliced on the server with the 2.5.4 command
   line was accepted with an empty printer_model_id and with N7, with and without pictures; the pictures show on
@@ -16,3 +16,9 @@ refs:
 - '#46'
 - bonzai-backend PR 17
 created: '2026-12-15'
+branch: main
+done_at: '2026-12-20T18:53:22+01:00'
+done_by: Frauke
+resolution: 'Times on the N150 with real models from app requests: 10 KB STL 1.5 s, 2.6 MB STL 2.6 s (0.20mm Standard);
+  bridge PR 167 for the acceptance at the printer'
+commit: 090582ccb0c326029cbb3ebdbf3599bcd2751c69
