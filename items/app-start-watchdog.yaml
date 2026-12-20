@@ -12,3 +12,6 @@ when: parked - draft bruno-workshop PR 73; the owner said on 2026-12-18 to finis
   new
 source: Kalle, 2026-12-18
 created: '2026-12-18'
+claimed_by: Inke
+repo: bruno-workshop
+branch: feat/start-watchdog
