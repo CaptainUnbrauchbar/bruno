@@ -14,3 +14,6 @@ source: agent Swantje, 2026-12-20
 refs:
 - external-holder-release-clears-printer
 created: '2026-12-20'
+claimed_by: Swantje
+repo: bruno-bridge
+branch: feat/external-holder-clear
