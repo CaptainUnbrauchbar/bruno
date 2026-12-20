@@ -2,7 +2,9 @@
 
 As of 2026-12-18. **Contract 1.** How the bridge tells the app what happens on the machine: job events (AP-27),
 usage bookings per spool (AP-34), the live progress of a request (AP-47) and the events that become push messages
-(AP-40). The two sides are built against this page and need nothing else from each other. Where it and a repo's
+(AP-40). Since 2026-12-20 also the one thing the bridge fetches from the app over it: the model files of a request,
+for slicing on the server (AP-60, [section 12](#12-model-files-for-slicing); two new `GET` calls, which an older
+side survives – the contract stays 1). The two sides are built against this page and need nothing else from each other. Where it and a repo's
 own notes disagree, this page is right and the notes get corrected.
 
 Terms as in [PROJECT_SCOPE.md](PROJECT_SCOPE.md), module 2: a **request** is a friend's wish in the app (the app's
@@ -19,8 +21,9 @@ request (`request_id`), a request can have several jobs.
 - **Fed from the bridge's outbox** (`bruno-bridge`, choice B15): events and bookings wait there while the internet is
   down and are delivered later, exactly once in effect. Progress snapshots are never queued.
 - **Not part of this contract:** the spools (the bridge reads and writes them through the app's inventory API, see
-  [section 9](#9-the-token-of-the-bridge)), the model files the bridge fetches for slicing (AP-60), and everything
-  the admin's browser asks the bridge directly.
+  [section 9](#9-the-token-of-the-bridge)) and everything the admin's browser asks the bridge directly. **The model
+  files the bridge fetches for slicing** (AP-60) are two further calls under the same rules, beside the gate and
+  the outbox: [section 12](#12-model-files-for-slicing).
 - **The other way, only as a hint from the admin's browser:** the app never calls the bridge. After a filament
   spool changed in the app (a weighing, an edit, a delete, a booking by hand, an import), the admin's browser asks
   the bridge set up on that device to refresh its copy of the spools now (`POST /api/app-access/refresh` of the
@@ -34,6 +37,7 @@ request (`request_id`), a request can have several jobs.
 | `POST /api/bridge/events` | What happened to a job, and notices for push messages | Yes, in order |
 | `POST /api/bridge/bookings` | Filament used, per spool | Yes |
 | `PUT /api/bridge/requests/{request_id}/progress` | The latest progress of a request's running job | Never |
+| `GET /api/bridge/requests/{request_id}/files`, `…/files/{file_id}` | The model files of a request, for slicing ([section 12](#12-model-files-for-slicing)) | Never |
 
 ## 2. Rules for every call
 
@@ -607,7 +611,7 @@ nothing (4.1). Whatever else it changes, the admin who sends it checks the reque
 | `415` | `validation_error` | The `Content-Type` is not `application/json` | – |
 | `401` | `unauthorized` | No token, or one the app does not know: revoked, or its account is deactivated or no longer an admin (pauses) | – |
 | `403` | `forbidden` | The token may not call this path (pauses) | – |
-| `404` | `not_found` | On `progress` only: the request does not exist or is not a 3D request. On `events`, `bookings` and `hello` this app never answers it; there it is the answer of an app without these endpoints (does not park, see above) | – |
+| `404` | `not_found` | On `progress` and on the model files ([section 12](#12-model-files-for-slicing)) only: the request does not exist or is not a 3D request, or it has no such model file. On `events`, `bookings` and `hello` this app never answers it; there it is the answer of an app without these endpoints (does not park, see above) | – |
 
 Everything that depends on a state is a `200` with a `result`, never a `4xx`: a spool that does not exist, was
 deleted or is no filament (`spool_missing`), a slot without a spool (`unassigned`), a spool with nothing left
@@ -726,3 +730,105 @@ settled.
 
 **The app** (`app-bridge-inbox`): the four calls, the token kind, the tables behind them and `machine` in the
 request detail are built with contract 1; its `docs/API.md` describes the same calls from the app's side.
+
+## 12. Model files for slicing
+
+As of 2026-12-20, for slicing on the server (AP-60): the bridge turns one STL of a request into a job of its queue.
+The model stays the app's; the bridge fetches a copy when an admin starts a slicing, and deletes it when the slicing
+has ended. **The bridge's side is built** (`bruno-bridge`, to-do `slicer-bridge-service`: `AppModels` in
+`src/adapters/app/client.ts`, and its fake app answers both calls by this section). **The app's side is open**
+(to-do `app-bridge-model-file-routes`). Two calls, both `GET`, both under the rules of
+[section 2](#2-rules-for-every-call) – the address, the token, `X-Bridge-Time`, the error body – and
+[section 9](#9-the-token-of-the-bridge): a `bridge` token or an admin's `personal` token, everybody else `403`,
+never a session.
+
+**Who names the file.** The admin's browser starts a slicing at the bridge (below) with the `request_id` – the
+app's request, as in `…/requests/{request_id}/progress` – and the `file_id` of one of its model files (the app's
+`job_files.id`). The bridge never picks a file itself; it checks the pair against the app and fetches that file.
+
+**They stand beside the gate and the outbox.** `hello` is not asked for them, nothing is queued, and a call is
+made only while a person waits for a slicing. So a `404` here does not close the gate of
+[section 3](#3-get-apibridgehello): it means "the app has no such model for the bridge" – also for an app from
+before these calls – and fails that one slicing.
+
+### 12.1 `GET /api/bridge/requests/{request_id}/files`
+
+The model files of a request: its files of the kind `model` that are not deleted. `Accept: application/json`.
+
+```json
+{
+  "files": [
+    { "id": 12, "filename": "bracket.stl", "size": 184684 },
+    { "id": 13, "filename": "lid.3mf", "size": 912344 }
+  ]
+}
+```
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `id` | integer ≥ 1 | The file's id in the app; the `file_id` of the next call |
+| `filename` | string | The name the person uploaded it under, with its extension. The bridge decides by the extension what the file is (it slices `.stl` only, without regard to case), and checks the content after the download |
+| `size` | integer ≥ 0 | Bytes, as stored |
+
+- Every model file of the request is listed, whatever its format: the bridge says which ones it can slice. The
+  order is the app's. A request without model files answers `200` with an empty list.
+- The app may add fields (a content type, the model's measures); the bridge ignores them. An entry without one of
+  the three fields is left out by the bridge.
+- **Answers:** `200`; `404` `not_found` when the request does not exist or is not a 3D request.
+- The bridge reads at most 8 MiB of the answer, allows 10 s for an attempt, and tries twice more after no answer,
+  a time-out or a `5xx` (half a second and a second later). Nothing else is repeated.
+
+### 12.2 `GET /api/bridge/requests/{request_id}/files/{file_id}`
+
+The bytes of one model file, as they were uploaded. `Accept: */*`.
+
+- **`200`** with the file as the body, streamed from the app's storage by the Worker itself: **no redirect** (the
+  bridge follows none, so no signed address of the storage), no `Content-Encoding`.
+- **`Content-Length`** is the stored size. The bridge refuses a file over its limit by it before it reads a byte,
+  and shows from it how far the download is. `Content-Type` is the stored type or `application/octet-stream`; the
+  bridge does not look at it. `Cache-Control: private, no-store`. No range requests, no `ETag`, no hash: the
+  bridge checks what arrived itself (a binary STL has exactly the size its triangle count says; an ASCII one
+  starts with `solid`).
+- **`404` `not_found`** when the request or the file does not exist, the file is deleted, is not of the kind
+  `model`, or **belongs to another request**: the pair has to fit, so that an id alone never reaches a file.
+- The bridge allows 120 s for an attempt with the whole file, tries twice more in the same cases, and ends the
+  download when the person cancels the slicing.
+
+**Size.** The bridge takes a model of at most **64 MiB**: by `size` of the list, by `Content-Length`, and while
+the bytes arrive. The app's own limit for an upload (50 MB) is below that and stays the one that counts; the app
+needs no further limit here. The call streams a stored object and computes nothing, which keeps it within the
+Worker's CPU time.
+
+**What the bridge makes of an answer** (the failure of the slicing, shown to the admin in English or German; the
+app only answers in its usual format):
+
+| The app answers | The slicing fails with |
+| --- | --- |
+| `404` on either call; the `file_id` is not in the list | `model_not_found` |
+| `401`, `403`, another `4xx`, `5xx` after the repeats, no answer | `app_unreachable`, with the app's `message` as its detail when there is one |
+| A file whose name does not end in `.stl` | `model_not_stl` (nothing is downloaded) |
+| A file over the limit | `model_too_large` |
+| Bytes that are no STL | `model_invalid` |
+
+**Nothing comes back by a call of its own.** The sliced file becomes an ordinary job of the bridge that points to
+the request (`request_id`), on hold; from there the job events, the progress and the bookings of this contract
+tell the app about it, as for an uploaded file.
+
+### 12.3 What the admin's browser asks the bridge
+
+Not part of the channel – the browser reaches the bridge over the VPN with the bridge's admin token, as for the
+printer tab – and listed here only so that the slicing view (AP-61) finds it. The reference is the bridge's
+OpenAPI document (`GET /api/openapi.json`, tag "Slicing") and its `docs/ARCHITECTURE.md`, "Slicing service".
+
+| Call of the bridge | What for |
+| --- | --- |
+| `GET /api/health` | `slicing: true` when this bridge can slice |
+| `GET /api/slicing/profiles` | The process profiles that fit the printer (`id`, `name`, `source` `server` or `desktop`, `layer_height_mm`, `supports`), the limit for a model and the formats (`stl`) |
+| `POST /api/slicings` | Starts one: `request_id`, `file_id`, `profile_id`, `target` (the slot whose filament is used, as in a job's `filament_overrides`: `{ "kind": "ams", "unit", "slot" }` or `{ "kind": "external" }`), `rotate` (`x`, `y`, `z` in degrees, optional), `orient` (OrcaSlicer lays the model down itself). `202` with the slicing; one at a time (`409`) |
+| `GET /api/slicings/{id}`, `GET /api/slicings?request_id=` | Its state (`fetching`, `slicing`, `importing`, `done`, `failed`, `cancelled`), the error or the warnings in the reader's language, and when `done`: `job_id`, print time, grams, layers |
+| `POST /api/slicings/{id}/cancel` | Stops it while it fetches or slices |
+| `GET /api/slicings/{id}/preview` | The layers of the result for a layer slider, a binary file in the format BLP v1 (described in the OpenAPI document) |
+| The live WebSocket, message `slicing` | Every change of a slicing, so that the view need not poll |
+
+The job a slicing ends in is on hold and is released like every other: the pre-flight, the upload and the
+confirmation of the plate at the printer stay as they are.
