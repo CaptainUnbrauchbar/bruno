@@ -1,0 +1,15 @@
+id: stop-final-progress-zero
+title: Progress - the final snapshot of a print stopped at the printer's screen can show 0 percent (the printer
+  drops mc_percent with the stop code); keep the highest percent seen
+kind: task
+severity: info
+status: open
+area: backend
+next: In the progress reporter (src/services/channel/progress.ts) keep the highest percent and layer of the print
+  for the final cancelled or failed snapshot, as the print record and printed_share already do. Found in the review
+  of bruno-bridge PR 179.
+source: stop-at-printer-recorded-failed, 2026-12-21
+refs:
+- stop-at-printer-recorded-failed
+created: '2026-12-21'
+repo: bruno-bridge
