@@ -1,0 +1,11 @@
+id: panel-sliced-by-requester-mark
+title: Touch panel - mark a held job that a requester sliced in the app ("sliced by requester"); today only the
+  app shows it
+kind: task
+severity: info
+status: open
+area: queue-app
+next: 'The bridge stores origin app and requested_by on the slicing; the panel queue does not show it yet. Also
+  open from that work: slicing CPU on the N150 during a running print is not measured.'
+source: Gesa, 2026-12-21 (slicing for users, bruno-bridge PR 184)
+created: '2026-12-21'
