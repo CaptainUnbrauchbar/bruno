@@ -84,7 +84,7 @@ set up); the app offers slicing to friends only while such a bridge is connected
 
 | `type` | When | Fields |
 | --- | --- | --- |
-| `slicing.catalog` | After `hello`, and whenever it changes (looked at every 30 s and at every nozzle or plate change) | below |
+| `slicing.catalog` | After `hello`, and whenever it changes (looked at every 30 s, so a new nozzle or plate shows within 30 s) | below |
 | `slicing.state` | At every change of an app slicing (the bytes fetched at most once a second), and as the answer to `slicing.sync` and to a repeated `slicing.start` | below |
 
 `slicing.catalog`: what a friend may choose now.
