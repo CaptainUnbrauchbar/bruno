@@ -9,3 +9,5 @@ next: 'Phase 3 of the permission overhaul (app-permissions-overhaul), after the 
   Needs a way from the app to the bridge (the bridge is not reachable from the app): the camera control channel.'
 source: owner, 2026-12-21
 created: '2026-12-21'
+claimed_by: Gesa
+branch: docs/slicing-contract
