@@ -3,11 +3,13 @@ title: 'App - permission overhaul: grouped single permissions (requests 3D and p
   and always, slicing own requests) with defaults for new users'
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: Approved by the owner 2026-12-21 as proposed. Printer control stays admin-only (no permission for it).
 source: owner, 2026-12-21
 created: '2026-12-21'
-claimed_by: Wiebke
-repo: bruno-workshop
-branch: feat/permissions-overhaul
+branch: main
+done_at: '2026-12-21T19:20:18+01:00'
+done_by: Okke
+resolution: 'bruno-workshop PR #152'
+commit: b960e681e9b21d7ab9e0b46299c28d525898e554
