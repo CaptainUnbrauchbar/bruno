@@ -1,0 +1,12 @@
+id: multi-stl-print-now
+title: Bug - a request with several STLs shows Print now on none of them
+kind: finding
+severity: warn
+status: open
+area: queue-app
+evidence: src/client/components/FileList.tsx printableStl returns null unless a request has exactly one live STL;
+  the live requests 29 (5 STLs) and 17 (2 STLs) show no Print now.
+next: The slicing view and the bridge take any one STL of a request by its file id, so every live STL of a 3D request
+  gets the button.
+source: owner, 2026-12-21
+created: '2026-12-21'
