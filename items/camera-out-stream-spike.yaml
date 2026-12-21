@@ -3,7 +3,7 @@ title: Spike - the bridge sends the camera stream out to a Durable Object of the
   use at Cloudflare
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'Measured 2026-12-21 (Hilko): the way works. Frame to screen 0.5-0.6 s through Cloudflare with a tight player
   (bundling 225 ms, Cloudflare 40-80 ms, player 0.4 s; the vendored go2rtc player rule 1.15 s). Per hour of video
@@ -19,5 +19,8 @@ refs:
 - AP-27
 - '#11'
 created: '2026-12-18'
-claimed_by: Hilko
-branch: docs/camera-out-spike-result
+branch: main
+done_at: '2026-12-21T15:39:03+01:00'
+done_by: Okke
+resolution: 'bruno-bridge PR 180, bruno PR 135: the way works (DECISIONS.md, measured 2026-12-21)'
+commit: 2a00d4ad5284bb26111a597466fccde89325e2ad
