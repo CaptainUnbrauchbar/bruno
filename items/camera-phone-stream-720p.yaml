@@ -3,7 +3,7 @@ title: 720p camera stream for the phone layout of the app - re-encoded on the se
   someone watches it
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'Bridge part merged and deployed 2026-12-19 (bruno-bridge PR 133). 2026-12-21 (Jorna): measured during a print,
   into docs/HARDWARE.md (bruno PR 136, open): an hour of 720p costs about 0.2 W package power and 3 % of the cores,
@@ -17,3 +17,9 @@ refs:
 - AP-15
 - '#11'
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-21T15:58:25+01:00'
+done_by: Okke
+resolution: 'bruno PR 136 (HARDWARE.md: +0.2 W, +70 ms), bruno-workshop PR 145 released in v1.23.0; a look on a
+  real phone stays with app-camera-follow-ups'
+commit: 1a865af
