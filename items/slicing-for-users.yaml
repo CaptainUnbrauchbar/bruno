@@ -3,11 +3,14 @@ title: Slicing for users - people with the permission slice their own 3D request
   the admin only presses print
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'Phase 3 of the permission overhaul (app-permissions-overhaul), after the camera for friends is deployed.
   Needs a way from the app to the bridge (the bridge is not reachable from the app): the camera control channel.'
 source: owner, 2026-12-21
 created: '2026-12-21'
-claimed_by: Gesa
-branch: docs/slicing-contract
+branch: main
+done_at: '2026-12-21T21:46:17+01:00'
+done_by: Okke
+resolution: 'bruno PR #140, bruno-bridge PR #184 (v0.11.0), bruno-workshop PR #155 (v1.26.0); deployed 2026-12-21'
+commit: 974f354d42fa0e10ad17c675470859cfaedafcfe
