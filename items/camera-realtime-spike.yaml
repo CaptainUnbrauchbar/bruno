@@ -1,0 +1,18 @@
+id: camera-realtime-spike
+title: 'Spike - the camera through Cloudflare Realtime (SFU): the home server publishes over WebRTC, viewers subscribe'
+kind: task
+severity: info
+status: open
+area: backend
+next: 'Proposed by the owner on 2026-12-21 instead of the Durable Object relay (the terms of Realtime name video,
+  WebRTC without the MSE buffer, the home IP hidden, 1,000 GB a month free). Realtime app bruno-camera created by
+  the owner (App ID and secret in the owner''s agent-kit .env, checked with sessions/new). Part 2: find the publisher
+  on the home server (go2rtc itself, werift in Node with RTP from go2rtc, ffmpeg 8 WHIP behind an adapter, or Pion)
+  and a viewer page; part 3, the measurement (delay, iPhone, use), the owner does himself. Then the result into
+  docs/DECISIONS.md next to the DO figures.'
+source: owner, 2026-12-21
+refs:
+- AP-15
+- '#11'
+- camera-for-friends
+created: '2026-12-21'
