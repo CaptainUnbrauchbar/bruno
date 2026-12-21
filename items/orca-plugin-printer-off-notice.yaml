@@ -1,0 +1,17 @@
+id: orca-plugin-printer-off-notice
+title: OrcaSlicer plug-in - say so when the bridge answers but the printer is off (today the AMS list just turns
+  empty)
+kind: finding
+severity: info
+status: open
+area: backend
+evidence: OrcaSlicer's Python log of 2026-12-21 13:33 - the agent connected to the bridge while the printer was
+  off (the smart plug went on at 13:34:40, the printer connected at 13:34:58); the status was only "Ext empty" and
+  the AMS sync button did nothing visible, with no notice. The snapshot carries connection.reachable, which neither
+  the spike plug-in nor bruno_filament_sync.py reads.
+next: When connection.reachable is false, show one notification ("the printer is off or not connected to the bridge")
+  and keep the last AMS list instead of an empty one; clear it when the printer is back. Fixture and test in orca-plugin/.
+source: owner report 2026-12-21 (plug-in "stopped working"; the main cause was a printer preset without the agent)
+refs:
+- orca-plugin-live-check
+created: '2026-12-21'
