@@ -196,6 +196,7 @@ MQTT (AP-44). They stay references for the protocol.
 | Project | Licence | For us |
 | --- | --- | --- |
 | [go2rtc](https://github.com/AlexxIT/go2rtc) | MIT | Camera proxy, finished program (AP-15). |
+| [werift](https://github.com/shinyoshiaki/werift-webrtc) | MIT | WebRTC in TypeScript: the bridge's camera publisher to Cloudflare Realtime ([CAMERA_CHANNEL.md](CAMERA_CHANNEL.md)), as a dependency. It pulls in `mediabunny` (MPL-2.0, a file-level copyleft, not one of the licences the rule excludes; used unchanged as a package). |
 | [MQTT.js](https://github.com/mqttjs/MQTT.js) | MIT | MQTT client (AP-11). |
 | [basic-ftp](https://github.com/patrickjuchli/basic-ftp) | MIT | FTPS client (AP-21). |
 | [nfc-pcsc](https://github.com/pokusew/nfc-pcsc) | MIT | NFC over PC/SC (AP-30), barely maintained; used unchanged, with `@pokusew/pcsclite` (ISC). |
