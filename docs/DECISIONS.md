@@ -235,6 +235,18 @@ the publisher pulls go2rtc's stream like any viewer.
 Decided by the owner on 2026-12-21: the camera for friends goes through Cloudflare Realtime. The Durable Object
 relay stays the documented fallback.
 
+Built on 2026-12-21 ([CAMERA_CHANNEL.md](CAMERA_CHANNEL.md), camera contract 1): **on demand** – viewers hold
+leases in a Durable Object of the app, which tells the bridge over its control channel (a WebSocket the bridge
+opens) which feeds to publish, so the bridge learns of a viewer at once instead of by polling; the publisher stops
+60 s after the last viewer. **The publisher is werift** in a child process of the bridge, so a crash cannot take the
+bridge down; it always publishes both tracks but feeds only those asked for, so go2rtc's 720p encoder runs only
+while a phone watches. go2rtc's 720p stream got a key frame every second. Measured end to end the same day against
+a throw-away app (headless viewer at home): first key frame 4.5 s after the first ask from a cold start at 1080p,
+6.5 s at 720p, 2.5 s while the publisher ran; 30 frames a second, no gap between frames above 90 ms (also at 720p,
+so the freezes of the spike did not show at the packet level); a revoked permission ended the stream at the next
+heartbeat (8 s later, nothing arrived after it); the publisher stopped 62 s after the last viewer left. Still open
+below: TURN (`camera-turn`) and the phones' decoding (`camera-ios-profile`).
+
 Open for the build (`camera-for-friends`):
 
 - **TURN:** a network that blocks UDP needs Cloudflare's TURN service (its own key, the same free 1,000 GB). Not
