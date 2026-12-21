@@ -1,0 +1,15 @@
+id: camera-turn
+title: Camera for viewers - TURN for networks that block UDP
+kind: task
+severity: info
+status: open
+area: queue-app
+next: 'A viewer reaches Cloudflare Realtime over UDP with stun.cloudflare.com only (docs/CAMERA_CHANNEL.md, section
+  3). A network that blocks UDP (some corporate or hotel Wi-Fi, some mobile carriers) gets no picture and the viewer
+  stays in waiting/error. Add Cloudflare TURN: a TURN key as a Worker secret, short-lived ICE server credentials
+  from the Worker (generate-ice-servers) per viewer session, passed to startRealtimeCamera. Same free 1,000 GB egress.
+  Test from a phone on mobile data and on a network that blocks UDP.'
+source: camera-for-friends build (Hauke, 2026-12-21)
+refs:
+- camera-for-friends
+created: '2026-12-21'
