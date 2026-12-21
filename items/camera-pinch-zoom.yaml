@@ -12,4 +12,6 @@ source: Lotta, 2026-12-18, while building pwa-no-pinch-zoom
 refs:
 - '#18'
 created: '2026-12-18'
+claimed_by: Etta
 repo: bruno-workshop
+branch: feat/camera-pinch-zoom
