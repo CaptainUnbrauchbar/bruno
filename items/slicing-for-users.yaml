@@ -1,0 +1,11 @@
+id: slicing-for-users
+title: Slicing for users - people with the permission slice their own 3D requests through the app; the bridge slices,
+  the admin only presses print
+kind: task
+severity: info
+status: open
+area: backend
+next: 'Phase 3 of the permission overhaul (app-permissions-overhaul), after the camera for friends is deployed.
+  Needs a way from the app to the bridge (the bridge is not reachable from the app): the camera control channel.'
+source: owner, 2026-12-21
+created: '2026-12-21'
