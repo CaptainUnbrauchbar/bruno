@@ -5,12 +5,13 @@ kind: task
 severity: info
 status: open
 area: backend
-next: 'Repo part merged and deployed 2026-12-19 (bruno-bridge PR 133): go2rtc stream printer_720p (exec ffmpeg,
-  h264_vaapi, no software fallback), GET /api/camera/live?quality=720p. Checked on the server: go2rtc in group render,
-  vainfo lists H.264 EncSliceLP, a 20 s pull gave h264 1280x720 30/1 with the encoder at about 8 % of one core.
-  Open: an hour of 720p during a print for the heat, the added delay (stopwatch method in deploy/ansible/README.md),
-  both into docs/HARDWARE.md; the app choosing 720p in the phone layout (camera-in-app-printer-view, after the printer
-  page overhaul)'
+next: 'Bridge part merged and deployed 2026-12-19 (bruno-bridge PR 133). 2026-12-21 (Jorna): measured during a print,
+  into docs/HARDWARE.md (bruno PR 136, open): an hour of 720p costs about 0.2 W package power and 3 % of the cores,
+  +1.5 °C steady, the encoder ends within 10 s of the last viewer; the transcode adds about 70 ms against 1080p
+  (frames matched by picture on the server; no stopwatch needed). App: bruno-workshop PR 145 (open) asks for 720p
+  below the lg breakpoint (phone layout, also the plate sheet), 1080p on the desktop, one debounced reconnect when
+  the layout changes. Left: review and merge both PRs (145 merges with the pinch-zoom PR 148 in either order), an
+  app release, and a look at the 720p picture on a real phone once 145 is live (not checked in a browser yet)'
 source: owner, 2026-12-18
 refs:
 - AP-15
