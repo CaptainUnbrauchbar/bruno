@@ -4,10 +4,10 @@ kind: task
 severity: info
 status: open
 area: queue-app
-next: Since pwa-no-pinch-zoom the installed app blocks page zoom, so the printer camera can no longer be enlarged
-  by pinching; Android keeps the fullscreen button, an iPhone has no element fullscreen. Decide with the owner whether
-  the camera frame gets its own pinch and pan (touch-none on the frame, pointer events, a transform on the video),
-  or whether fullscreen is enough.
+next: 'Etta 2026-12-21: PR https://github.com/CaptainUnbrauchbar/bruno-workshop/pull/148 open, not merged. Zoom
+  (pinch, pan, double tap, wheel, keys) only in full screen; on the iPhone the frame''s own CSS full screen (button
+  now shows there). Screenshots for the owner in Etta''s report. Untested: a real iPhone or Android, and the own
+  full screen inside the plate sheet. Okke reviews and merges after the owner''s OK.'
 source: Lotta, 2026-12-18, while building pwa-no-pinch-zoom
 refs:
 - '#18'
