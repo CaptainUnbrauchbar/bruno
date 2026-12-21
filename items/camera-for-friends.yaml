@@ -27,3 +27,5 @@ refs:
 - '#19'
 - '#42'
 created: '2026-12-18'
+claimed_by: Hauke
+branch: docs/camera-control-channel
