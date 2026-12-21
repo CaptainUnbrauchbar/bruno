@@ -17,8 +17,9 @@ request (`request_id`), a request can have several jobs.
   open from outside ([DECISIONS.md](DECISIONS.md), E3).
 - **No WebSocket and no Durable Object.** The bridge's control channel, a WebSocket from the bridge to a Durable
   Object of the app over which the app asks the bridge for things – first the camera for viewers through Cloudflare
-  Realtime – is a page of its own ([CAMERA_CHANNEL.md](CAMERA_CHANNEL.md), camera contract 1, since 2026-12-21);
-  events, bookings and progress never go over it.
+  Realtime, then slicing for users ([SLICING_CHANNEL.md](SLICING_CHANNEL.md)) – is a page of its own
+  ([CAMERA_CHANNEL.md](CAMERA_CHANNEL.md), camera contract 1, since 2026-12-21); events, bookings and progress never
+  go over it.
 - **Fed from the bridge's outbox** (`bruno-bridge`, choice B15): events and bookings wait there while the internet is
   down and are delivered later, exactly once in effect. Progress snapshots are never queued.
 - **Not part of this contract:** the spools (the bridge reads and writes them through the app's inventory API, see
@@ -39,6 +40,7 @@ request (`request_id`), a request can have several jobs.
 | `POST /api/bridge/bookings` | Filament used, per spool | Yes |
 | `PUT /api/bridge/requests/{request_id}/progress` | The latest progress of a request's running job | Never |
 | `GET /api/bridge/requests/{request_id}/files`, `…/files/{file_id}` | The model files of a request, for slicing ([section 12](#12-model-files-for-slicing)) | Never |
+| `PUT /api/bridge/slicings/{app_slicing_id}/preview` | The layer preview of a person's slicing ([section 13](#13-slicing-previews)) | Never |
 
 ## 2. Rules for every call
 
@@ -416,6 +418,38 @@ A fresh notice (4.3) sends one push to the admins whose switch for its type is o
 request as such, with a time to live up to its `expires_at`. An admin who owns the request and has the switch of
 `print_finished` on hears the end of their own print once: of `job_completed` and its twin `print_finished`,
 whichever reaches the app first sends the push. A job event sends no push besides the status push.
+
+### 4.6 Slicing results
+
+Since 2026-12-21 (slicing for users, [SLICING_CHANNEL.md](SLICING_CHANNEL.md)): **`slicing_ended`**, an event that
+changes no request's status and tells the app how a slicing on the server ended – one a person started through the
+app (`origin: "app"`), and one an admin started in the slicing view (`origin: "admin"`, to-do `slicing-done-push`).
+It goes through the outbox in order like every event, after the preview of an app slicing was uploaded
+([section 13](#13-slicing-previews)). `expires_at`: `occurred_at` + 7 days (a result nobody saw for a week is worth
+nothing). `job`: `null`; the job the result became is in `data.job_id`.
+
+| Field of `data` | Type | Meaning |
+| --- | --- | --- |
+| `slicing_id` | UUID \| null | The bridge's id; `null` for an app slicing the bridge refused before it began |
+| `app_slicing_id` | UUID \| null | The app's id (`slicing.start`); `null` for an admin's |
+| `origin` | `app` \| `admin` | Who started it |
+| `request_id`, `file_id` | integer ≥ 1 | The request and its model file |
+| `filename` | string \| null | The model's name |
+| `status` | `done` \| `failed` \| `cancelled` | How it ended |
+| `error` | object \| null | When `failed`: `code` (the bridge's failure codes, and those of [SLICING_CHANNEL.md section 3](SLICING_CHANNEL.md#3-what-the-bridge-does)), `message` `{ "en", "de" }` (at most 500 characters each), `detail` (OrcaSlicer's text or the reason, English, at most 2000 characters, or `null`) |
+| `warnings` | array | `{ code, message: { en, de }, detail }`, at most 20 |
+| `result` | object \| null | When `done`: `print_time_seconds`, `filament_grams` (model and supports), `support_grams`, `filament_meters`, `layer_count` (each a number or `null`), `preview` (boolean: the app has the preview) |
+| `profile` | `{ id, name }` \| null | The profile it was sliced with |
+| `filament` | object \| null | `preset` (the filament preset used), `material`, `color_hex`, `spool_id` (each or `null`) |
+| `nozzle` | `{ diameter_mm, flow }` \| null | The nozzle it was sliced for |
+| `plate_type` | string \| null | The plate type it was sliced for |
+| `job_id` | integer ≥ 1 \| null | The job the result became, on hold |
+
+The app answers `recorded` (stored; a fresh one may push), or `ignored` with `reason: "slicing_not_found"` for an
+app slicing it does not have (deleted with its request). An app from before the type answers `unsupported`, and the
+bridge is done with it. Pushes: an app slicing's end goes to its person (push type `slicing_ended`) and, when
+`done`, to the admins (`request_sliced`); an admin's slicing goes to the admins (`slicing_ended`). The texts of
+`message` are the bridge's, so that the app needs no catalogue of the bridge's codes.
 
 ## 5. `POST /api/bridge/bookings`
 
@@ -881,3 +915,21 @@ lists): any other id – a `.gcode.3mf` somebody uploaded for the request, the r
 is not there – is ignored when the slicing starts, so a wrong id never deletes somebody's upload. The slicing
 echoes what it will replace as `replaces_job_id` (`null` for none or ignored); a warning carries a `message` in
 the reader's language beside its `code` and `detail`.
+
+## 13. Slicing previews
+
+Since 2026-12-21 (slicing for users, [SLICING_CHANNEL.md](SLICING_CHANNEL.md)): the layer preview of a slicing a
+person started through the app, uploaded by the bridge before it writes the slicing's `slicing_ended`
+([4.6](#46-slicing-results)), so that the person's browser reads it from the app.
+
+`PUT /api/bridge/slicings/{app_slicing_id}/preview` – the rules of [section 2](#2-rules-for-every-call) except the
+body:
+
+- **Body:** the preview file in the format "bruno layer preview" (BLP v1, `bruno-bridge` `src/shared/slicing.ts`),
+  **gzipped**, as the bridge stores it; `Content-Type: application/octet-stream`, no `Content-Encoding`, with
+  `Content-Length`. At most **8 MiB** (`413` `too_large` above; the bridge's largest previews are about 1.5 MB).
+- **Answers:** `204` (stored; a repeat replaces it), `404` `not_found` when the app has no such slicing (its request
+  was deleted, or it is no app slicing), `400` a body that is no gzip.
+- **Repeats:** like a `GET` – after no answer, a time-out or a `5xx`, twice more. A preview that could not be
+  uploaded is no failure of the slicing: its event says `result.preview: false`.
+- The app stores it in R2 and serves it to the person with `Content-Encoding: gzip`.

@@ -5,8 +5,8 @@ Object of the app, over which the app can ask the bridge for things. It is gener
 `<area>.<name>`, and either side ignores what it does not know – and its **first area is the camera**: how the
 printer's camera reaches people outside the VPN through Cloudflare Realtime, as the owner decided on 2026-12-21
 ([DECISIONS.md](DECISIONS.md#camera-for-friends-outside-the-vpn)), with the bridge's publication to Realtime and the
-endpoints of the app that viewers use. The next area is planned to be slicing requests of users (phase 3,
-`slicing.*`), which will extend this page. The two sides are built against this page. It is separate from the
+endpoints of the app that viewers use. The second area is slicing for users (`slicing.*`, since 2026-12-21),
+on a page of its own: [SLICING_CHANNEL.md](SLICING_CHANNEL.md). The two sides are built against this page. It is separate from the
 [bridge → app channel](BRIDGE_APP_CHANNEL.md) (contract 1 there), which stays plain HTTPS; this page adds the one
 WebSocket that page names, and two HTTPS calls of the bridge under the same token.
 
@@ -46,14 +46,14 @@ browser (app session) ──HTTPS──▶ app Worker ──RPC──▶ Durable
   (as the outbox). `404` (an app without the channel): 10 minutes. The print never waits for it.
 - **Messages:** JSON text frames, at most 16 KiB, each an object with a `type` of the form `<area>.<name>` and
   fields in snake_case. **A side ignores every type it does not know** and every field it does not know, so either
-  side can add messages later without a new contract (planned: slicing requests of users in phase 3, under
-  `slicing.*`; the bridge then lists `"slicing"` in `features` of its `hello`). A binary frame, a frame that is no JSON object or one larger than 16 KiB is ignored and logged once.
+  side can add messages later without a new contract (slicing for users under `slicing.*`,
+  [SLICING_CHANNEL.md](SLICING_CHANNEL.md); the bridge then lists `"slicing"` in `features` of its `hello`). A binary frame, a frame that is no JSON object or one larger than 16 KiB is ignored and logged once.
 
 ### 2.1 From the bridge
 
 | `type` | When | Fields |
 | --- | --- | --- |
-| `hello` | First message of every connection | `contract` (`1`), `bridge_version` (string), `features`: the areas it speaks (`["camera"]` today) |
+| `hello` | First message of every connection | `contract` (`1`), `bridge_version` (string), `features`: the areas it speaks (`"camera"`, `"slicing"`) |
 | `printer.status` | After `hello`, every 30 s, and at once when `state`, `job_id`, `request_id` or `filament_hex` changes | `status`, the object below |
 | `camera.state` | After `hello` and at every change of the publisher | `publishing` (bool: the publication is up at the SFU), `feeds` (the qualities with packets flowing, `["1080p","720p"]`, a subset of what was asked), `error` (`null` or a short code: `go2rtc_unreachable`, `sfu_failed`, `app_refused`, `crashed`) |
 
