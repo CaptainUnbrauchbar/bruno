@@ -94,9 +94,10 @@ is the next section.
 
 ### Camera for friends outside the VPN
 
-The requirements and the way are set; nothing of it is built. Tried so far: the encoder for the 720p stream, and
-on 2026-12-21 the way out to a Durable Object with a simulated camera, which works (below; to-dos
-`camera-out-stream-spike`, `camera-for-friends`, `camera-phone-stream-720p`).
+The requirements and the way are set; nothing of it is built. Tried so far: the encoder for the 720p stream, on
+2026-12-21 the way out to a Durable Object with a simulated camera, which works, and the same day the way through
+Cloudflare Realtime with the printer's camera, which the owner chose (below; to-dos `camera-out-stream-spike`,
+`camera-for-friends`, `camera-phone-stream-720p`).
 
 Set by the owner on 2026-12-18:
 
@@ -111,20 +112,25 @@ Set by the owner on 2026-12-18:
 - **"Printing" comes from the bridge:** the requests are to follow their jobs by themselves (AP-27), so that the
   camera opens and closes with the print. Until AP-27 is built an admin sets the status of a request by hand.
 
+Who may see the camera is being reworked since 2026-12-21, in a permission overhaul that is not decided yet
+(`camera-for-friends`).
+
 This changes one sentence of the feature target below for these users: the camera no longer stays behind the VPN
 for everyone.
 
-Weighed on 2026-12-18. Terms and prices were read on that day. The third way was measured on 2026-12-21 (below).
+Weighed on 2026-12-18. Terms and prices were read on that day. The third way was measured on 2026-12-21, the
+fourth was added and measured the same day (below).
 
-| | Tailscale Funnel | Cloudflare Tunnel | The bridge sends the stream out to the app |
-|---|---|---|---|
-| Listener at home that the internet reaches | Yes, for the camera only | Yes | None |
-| Key on a friend's device | A ticket signed by the app | A ticket signed by the app | None, the sign-in of the app |
-| Cost | None | None | None inside the free limits |
-| Limit | A bandwidth limit that is not published; Funnel is a beta | Video is not allowed on the free plan | 100,000 requests and 13,000 GB-s a day |
-| Upload at home | 1.8 Mbit/s per viewer | 1.8 Mbit/s per viewer | 1.8 Mbit/s once |
-| Depends on | Tailscale | Cloudflare | Cloudflare, where the app runs |
-| Effort (estimate) | 3 to 4 days | – | 5 to 7 days, about 2 of them the channel of AP-27 |
+| | Tailscale Funnel | Cloudflare Tunnel | The bridge sends the stream out to the app | Cloudflare Realtime |
+|---|---|---|---|---|
+| Listener at home that the internet reaches | Yes, for the camera only | Yes | None | None |
+| Key on a friend's device | A ticket signed by the app | A ticket signed by the app | None, the sign-in of the app | None, the sign-in of the app |
+| Cost | None | None | None inside the free limits | None up to 1,000 GB egress a month, then $0.05 per GB |
+| Limit | A bandwidth limit that is not published; Funnel is a beta | Video is not allowed on the free plan | 100,000 requests and 13,000 GB-s a day | None besides the bill |
+| Upload at home | 1.8 Mbit/s per viewer | 1.8 Mbit/s per viewer | 1.8 Mbit/s once | 1.9 Mbit/s once, 1.0 more with the 720p track |
+| Delay (measured 2026-12-21) | – | – | 0.5 to 0.6 s plus the camera's encoder | Under 200 ms, as the owner saw it |
+| Depends on | Tailscale | Cloudflare | Cloudflare, where the app runs | Cloudflare, where the app runs, and its Realtime service |
+| Effort (estimate) | 3 to 4 days | – | 5 to 7 days, about 2 of them the channel of AP-27 | Not estimated yet |
 
 - **Tailscale Funnel.** Funnel publishes a port of the server (443, 8443 or 10000 only, TLS only) at its `ts.net`
   name. It would lead to a listener of the bridge that serves the camera and nothing else. Funnel carries no UDP,
@@ -153,10 +159,15 @@ Weighed on 2026-12-18. Terms and prices were read on that day. The third way was
   fine either. The volume is small, about 0.8 GB per viewer and hour. If Cloudflare objects, the same channel can
   carry the WebRTC signalling instead, with Cloudflare Realtime as the relay (1,000 GB a month free, then $0.05
   per GB). Cloudflare handles the video unencrypted inside the app, as it does every other data of the app.
+- **Cloudflare Realtime** (proposed by the owner on 2026-12-21). The home server publishes the camera once over
+  WebRTC to Realtime, Cloudflare's SFU, and every viewer subscribes there. The connection starts at home, the
+  home address stays hidden, and the video plays as WebRTC without an MSE buffer. The app's Worker holds the
+  Realtime app's secret and makes the sessions; it checks the viewer like the relay would. Realtime's terms are
+  made for video. Measured below.
 - **Still images pushed to the app** were the first idea of this question. Set aside: the owner wants video.
 
-For both ways with video an iPhone needs Safari 17 or newer (`ManagedMediaSource`, as the header of go2rtc's
-player says).
+For the two ways with MSE video (Funnel and the relay) an iPhone needs Safari 17 or newer (`ManagedMediaSource`,
+as the header of go2rtc's player says). Realtime uses WebRTC and no MSE.
 
 Decided by the owner on 2026-12-18: the bridge sends the stream out to the app. Before it is built, half a day
 with the simulated camera to measure the delay and what it uses at Cloudflare.
@@ -185,7 +196,7 @@ home connection to Cloudflare and back. The Worker was deleted afterwards. The w
   than one of them behind until it caught up, then goes on at the next key frame. The slow viewer stayed 2 to 6 s
   behind and saw mostly key frames; the object stayed idle.
 
-What the build needs from this, for `camera-for-friends`:
+What the relay needs from this, should the fallback be built:
 
 - The object accepts its sockets with the Hibernation API and has no timers. The bridge keeps its connection with
   protocol pings, which wake nothing and cost nothing.
@@ -198,6 +209,46 @@ What the build needs from this, for `camera-for-friends`:
   hour per viewer.
 - Per day: about 730 requests an hour for the stream and 180 per viewer, so with two viewers about 90 hours of
   video before the 100,000 requests; the duration stays near 1 GB-s an hour. The limits reset at 00:00 UTC.
+
+Measured the same day: the camera through Cloudflare Realtime (spike G in the bridge,
+`spikes/camera-realtime/README.md`, with every number; bruno-bridge #181). The printer's real camera, read-only:
+the publisher pulls go2rtc's stream like any viewer.
+
+- **Publisher:** go2rtc cannot publish to the SFU. It only answers a viewer's WebRTC offer, and the SFU needs the
+  publisher's offer. werift (MIT) in Node works: ffmpeg passes go2rtc's 1080p and 720p streams on without
+  transcoding, as two tracks of one connection. Both together take about 16 % of one core (most of it werift's
+  encryption in JavaScript) and about 100 MB of memory.
+- **Viewer, desktop Chrome at home** (through a Worker, so out to Cloudflare and back): UDP, no TURN; 10 to 13 ms
+  round trip to the SFU; a jitter buffer of 17 ms at 1080p and 30 ms at 720p; 30 frames a second at 1.9 and 1.0
+  Mbit/s; no loss. The 720p track froze three times in 36 s (0.7 s together) without loss.
+- **First picture:** 1.7 to 3.1 s after the page asks, most of it the wait for the next key frame: the publisher
+  passes the camera's stream through and cannot answer the SFU's requests for one. From a stopped publisher to
+  the first picture 3.3 s.
+- **The owner's test on 2026-12-21:** it runs without a noticeable delay (under 200 ms) after the first 2 s to
+  connect. The iPhone is still untested.
+- **Profile:** the SFU announces H.264 to viewers as Constrained Baseline (`42e01f`), but the bytes are the
+  camera's High profile, level 4.1. Desktop Chrome decodes them.
+- **Cost:** counted by Cloudflare, about 0.9 GB egress per viewer hour at 1080p and 0.4 GB at 720p; ingress is
+  free, and a publication nobody watches costs nothing there. 1,000 GB a month are about 1,100 viewer hours at
+  1080p.
+
+Decided by the owner on 2026-12-21: the camera for friends goes through Cloudflare Realtime. The Durable Object
+relay stays the documented fallback.
+
+Open for the build (`camera-for-friends`):
+
+- **TURN:** a network that blocks UDP needs Cloudflare's TURN service (its own key, the same free 1,000 GB). Not
+  tried.
+- **The profile on phones:** whether iOS Safari and Chrome on Android decode the High profile announced as
+  Constrained Baseline. If one refuses, go2rtc encodes the phone track as Constrained Baseline.
+- **The 720p freezes:** they look like the burstiness of go2rtc's on-demand encoder, not the path. A key frame
+  every 30 frames instead of 60 would also bring the phone's first picture 1 s sooner, for about 0.1 Mbit/s.
+- **When to publish:** on demand (the app tells the bridge someone watches; nothing runs at home meanwhile, but the
+  bridge learns of a viewer by polling, which adds to the 3.3 s cold start) or for the whole print of a friend's
+  request (a picture in about 2 s and no signal from the app, but the publisher's load and the 720p encoder run the
+  whole print). A middle way: 1080p for the whole print, the 720p track added when a phone asks.
+- **The final publisher:** Pion (MIT, Go), a small binary of the bridge next to go2rtc, or werift in the bridge's
+  Node process. ffmpeg 8's WHIP output is a third choice, not tried either.
 
 The 720p stream for the phone layout needs re-encoding on the server, which section 4 of
 [PROJECT_SCOPE.md](PROJECT_SCOPE.md#4-binding-hardware-and-protocol-constraints-must-read) ruled out until
