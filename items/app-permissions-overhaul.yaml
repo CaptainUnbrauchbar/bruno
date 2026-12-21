@@ -8,3 +8,6 @@ area: queue-app
 next: Approved by the owner 2026-12-21 as proposed. Printer control stays admin-only (no permission for it).
 source: owner, 2026-12-21
 created: '2026-12-21'
+claimed_by: Wiebke
+repo: bruno-workshop
+branch: feat/permissions-overhaul
