@@ -1,0 +1,18 @@
+id: app-bridge-local-network-permission
+title: App - tell Chrome's local network permission apart from an unreachable bridge (today both show "unreachable")
+kind: finding
+severity: warn
+status: open
+area: queue-app
+evidence: 2026-12-21, Chrome 159 on the development machine, the live app with the bridge's tailnet address - every
+  call to the bridge waited for Chrome's local network access prompt and ran into the app's 8 s time-out; reloads
+  dismissed the prompt, after a few dismissals Chrome set the permission to denied by itself and every call failed
+  at once ("Failed to fetch" after 5 ms). The bridge's log shows none of these calls. The owner sees "unreachable"
+  now and then after frequent reloads.
+next: Read navigator.permissions.query({name 'local-network-access'}) (and the older 'local-network') when a bridge
+  call fails with network or timeout; for prompt say "allow access to the local network in the browser's prompt",
+  for denied "Chrome blocks the local network for this app - allow it in the site settings" (en and de), in the
+  status light, the printer view and the bridge settings. Check whether fetch needs targetAddressSpace 'local' for
+  the tailnet address. Then confirm on the owner's devices.
+source: owner question 2026-12-21
+created: '2026-12-21'
