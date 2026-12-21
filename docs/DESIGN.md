@@ -245,7 +245,11 @@ The reference implementation of each is in [orca.css](design/canvas/assets/orca.
   phone a dark tab bar, text only; the current tab has a 3 px rail-mark bar above it. Counts sit in a small accent
   badge.
 - **Camera frame:** 16:9 (4:3 for the plate check), radius 8, `[live]` at the top left on a dark chip, full screen
-  and snapshot buttons at the bottom right, on a dark ground.
+  and snapshot buttons at the bottom right, on a dark ground. Full screen fills the screen on the frame's dark
+  ground with the picture contained, the chip and the button keeping their corners inside the safe-area insets;
+  where the browser has no element full screen (the iPhone) the frame takes the screen itself in the same look.
+  Only in full screen does the picture zoom: pinch, drag and double tap (wheel and drag on the desktop); the chip
+  and the buttons never scale (approved by the owner on 2026-12-21).
 - **Cost comparison** (job form): directly above the submit button, the same part in each material with a bar and a
   price, the chosen material highlighted; a tap on a row chooses that material. Next to the submit button the
   estimate for the chosen material and the place the request will get.
