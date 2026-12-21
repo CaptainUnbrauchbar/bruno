@@ -51,7 +51,7 @@ browser (app session) ──HTTPS──▶ app Worker ──RPC──▶ Durable
 | `type` | When | Fields |
 | --- | --- | --- |
 | `hello` | First message of every connection | `contract` (`1`), `bridge_version` (string), `features` (`["camera"]`) |
-| `printer.status` | After `hello`, every 30 s, and at once when `state`, `job_id`, `request_id` or `filament_color` changes | `status`, the object below |
+| `printer.status` | After `hello`, every 30 s, and at once when `state`, `job_id`, `request_id` or `filament_hex` changes | `status`, the object below |
 | `camera.state` | After `hello` and at every change of the publisher | `publishing` (bool: the publication is up at the SFU), `feeds` (the qualities with packets flowing, `["1080p","720p"]`, a subset of what was asked), `error` (`null` or a short code: `go2rtc_unreachable`, `sfu_failed`, `app_refused`, `crashed`) |
 
 The status (every field required; unknown values are `null`, never 0):
@@ -68,7 +68,7 @@ The status (every field required; unknown values are `null`, never 0):
     "expected_end_at": "2026-12-21T15:38:00Z",
     "job_id": 41,
     "request_id": 17,
-    "filament_color": "#FF8800",
+    "filament_hex": "#FF8800",
     "captured_at": "2026-12-21T14:03:00Z"
   }
 }
@@ -83,7 +83,7 @@ The status (every field required; unknown values are `null`, never 0):
 | `expected_end_at` | timestamp \| null | `captured_at` plus the remaining time |
 | `job_id` | integer ≥ 1 \| null | The bridge's active job (uploading, starting, printing, paused), `null` when none (also for a print started at the printer itself) |
 | `request_id` | integer ≥ 1 \| null | The app's request of that job, `null` when the job has none |
-| `filament_color` | `#RRGGBB` \| null | The colour of the spool the printer feeds from now |
+| `filament_hex` | `#RRGGBB` \| null | The colour of the spool the printer feeds from now, six hex digits in upper case (an alpha value the printer reports is dropped) |
 | `captured_at` | timestamp | When the bridge read the values (ISO 8601 UTC, to the second) |
 
 ### 2.2 From the app
@@ -169,9 +169,10 @@ From the latest `printer.status` the object holds.
   "total_layers": 300,
   "remaining_minutes": 95,
   "expected_end_at": "2026-12-21T15:38:00Z",
-  "filament_color": "#FF8800",
+  "filament_hex": "#FF8800",
   "own_request_id": 17,
   "live": true,
+  "captured_at": "2026-12-21T14:03:00Z",
   "updated_at": "2026-12-21T14:03:05Z",
   "stale": false
 }
@@ -179,10 +180,11 @@ From the latest `printer.status` the object holds.
 
 | Field | Meaning |
 | --- | --- |
-| `state` | As in 2.1; `offline` while the bridge's channel is down or its last status is older than 90 s (`stale`) |
-| `percent` … `filament_color` | As in 2.1. **For a person with `camera.own` only** (neither admin nor `camera.always`): `null` unless the running job is a request of that person |
+| `state` | `offline` \| `idle` \| `preparing` \| `printing` \| `paused`: the bridge's state of 2.1, with `finished` and `failed` as `idle` and `unknown` as `offline`; `offline` also while the bridge's channel is down or its last status is older than 90 s (`stale`) |
+| `percent` … `filament_hex` | As in 2.1. **For a person with `camera.own` only** (neither admin nor `camera.always`): `null` unless the running job is a request of that person |
 | `own_request_id` | The running job's request when it is the asker's own, else `null`. Never the id, name or files of somebody else's request |
 | `live` | The publication is up (a viewer can subscribe now) |
+| `captured_at` | The status's `captured_at` (the bridge's clock), for an honest "as of"; `null` when no status came yet |
 | `updated_at` | When the app received the last status (its own clock), `null` when it never did |
 | `stale` | The last status is older than 90 s or the channel is down: the figures are old |
 
