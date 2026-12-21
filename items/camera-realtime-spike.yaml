@@ -2,7 +2,7 @@ id: camera-realtime-spike
 title: 'Spike - the camera through Cloudflare Realtime (SFU): the home server publishes over WebRTC, viewers subscribe'
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'Part 2 done 2026-12-21 (bruno-bridge PR 181, spikes/camera-realtime, not merged): werift in Node publishes
   go2rtc p1080 and p720 to the SFU, a throw-away Worker bruno-realtime-spike holds the app secret; go2rtc itself
@@ -16,6 +16,8 @@ refs:
 - '#11'
 - camera-for-friends
 created: '2026-12-21'
-claimed_by: Talke
-repo: bruno-bridge
-branch: feat/camera-realtime-spike
+branch: main
+done_at: '2026-12-21T18:40:52+01:00'
+done_by: Okke
+resolution: 'bruno-bridge PR #181, bruno PR #138; owner measured under 200 ms after ~2 s connect, Realtime chosen'
+commit: 6775ffdb5b2cccf7f3467bb69bd09ad06e30a200
