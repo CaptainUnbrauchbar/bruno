@@ -5,13 +5,19 @@ kind: task
 severity: info
 status: waiting
 area: backend
-next: 'Build what docs/DECISIONS.md sets ("Camera for friends outside the VPN"), in small steps; split this item
-  when the work starts. In the app: the camera permission per user, set by an admin; the Durable Object that takes
-  the bridge''s stream and passes it to viewers after checking the session, the permission and a request of the
-  user in the status printing; the friend''s view with the player of camera-in-app-printer-view. In the bridge:
-  the outgoing WebSocket to the app, sending video only while someone watches. The size follows the layout (camera-phone-stream-720p).
+next: 'Build what docs/DECISIONS.md sets (Camera for friends outside the VPN), in small steps; split this item when
+  the work starts. In the app: the camera permission per user, set by an admin; the Durable Object that takes the
+  bridge stream and passes it to viewers after checking the session, the permission and a request of the user in
+  the status printing; the friend view with the player of camera-in-app-printer-view. In the bridge: the outgoing
+  WebSocket to the app, sending video only while someone watches. The size follows the layout (camera-phone-stream-720p).
   Until AP-27 is built an admin sets the status printing by hand; with AP-27 the camera opens and closes with the
-  print.'
+  print. Design facts from camera-out-stream-spike (2026-12-21, bruno-bridge spikes/camera-out): Hibernation API
+  for all sockets, no timers in the object, protocol pings from the bridge; the object sends start with the first
+  admitted viewer and stop after the last; the bridge starts a new message at every key frame (about 8 frames, 4
+  a second); the object keeps the init segment and the messages since the last key frame (max about 260 kB) for
+  joiners; every viewer acks each key frame message and the object skips a viewer more than one behind until it
+  caught up, then resumes at a key frame (bufferedAmount is no limit); the player keeps 0.3-0.5 s behind the live
+  edge (not the vendored go2rtc rule, 1-2 s); budget about 730 requests/h plus 180/h per viewer, about 1 GB-s/h.'
 when: camera-out-stream-spike is done and says the way works
 source: the owner's requirements and decision of 2026-12-18 (docs/DECISIONS.md, E3)
 refs:
