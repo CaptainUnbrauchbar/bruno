@@ -1,0 +1,15 @@
+id: camera-ios-profile
+title: Camera for viewers - does iOS Safari / Android Chrome decode the High profile announced as Constrained Baseline
+kind: question
+severity: info
+status: open
+area: queue-app
+next: Realtime announces H.264 to viewers as profile-level-id 42e01f while the bytes are the camera's High profile
+  (1080p, level 4.1) and go2rtc's 720p (High, level 3.1). Desktop Chrome and werift take it (2026-12-21). Open an
+  iPhone (Safari) and an Android phone (Chrome) on a request page with the camera; if one shows no picture although
+  packets arrive, set go2rtc's 720p encoder to -profile:v constrained_baseline in the bridge's Ansible role go2rtc
+  (phones use the 720p feed).
+source: camera-for-friends build (Hauke, 2026-12-21)
+refs:
+- camera-for-friends
+created: '2026-12-21'
