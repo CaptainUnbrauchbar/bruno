@@ -12,3 +12,5 @@ source: slicing view (Jelto), 2026-12-20; issue AP-61 (#48)
 refs:
 - slicing-view-variants
 created: '2026-12-20'
+claimed_by: Gesa
+branch: docs/slicing-contract
