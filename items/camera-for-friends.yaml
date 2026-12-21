@@ -3,7 +3,7 @@ title: Camera for friends - live video in the app for users with the camera perm
   own prints
 kind: task
 severity: info
-status: waiting
+status: open
 area: backend
 next: 'Build what docs/DECISIONS.md sets (Camera for friends outside the VPN), in small steps; split this item when
   the work starts. In the app: the camera permission per user, set by an admin; the Durable Object that takes the
@@ -18,7 +18,6 @@ next: 'Build what docs/DECISIONS.md sets (Camera for friends outside the VPN), i
   joiners; every viewer acks each key frame message and the object skips a viewer more than one behind until it
   caught up, then resumes at a key frame (bufferedAmount is no limit); the player keeps 0.3-0.5 s behind the live
   edge (not the vendored go2rtc rule, 1-2 s); budget about 730 requests/h plus 180/h per viewer, about 1 GB-s/h.'
-when: camera-out-stream-spike is done and says the way works
 source: the owner's requirements and decision of 2026-12-18 (docs/DECISIONS.md, E3)
 refs:
 - AP-15
