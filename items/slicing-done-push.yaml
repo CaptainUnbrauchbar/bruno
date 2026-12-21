@@ -3,7 +3,7 @@ title: Push to the admin when a slicing on the server has ended (done or failed)
   runs
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'Frauke default for AP-61: slicing keeps running when the app is left, push when done. The bridge sends no
   notice yet; needs a bridge event to the app (BRIDGE_APP_CHANNEL) and an app push type, or the bridge push path
@@ -12,5 +12,8 @@ source: slicing view (Jelto), 2026-12-20; issue AP-61 (#48)
 refs:
 - slicing-view-variants
 created: '2026-12-20'
-claimed_by: Gesa
-branch: docs/slicing-contract
+branch: main
+done_at: '2026-12-21T21:46:21+01:00'
+done_by: Okke
+resolution: 'bruno PR #140, bruno-bridge PR #184 (v0.11.0), bruno-workshop PR #155 (v1.26.0); deployed 2026-12-21'
+commit: 974f354d42fa0e10ad17c675470859cfaedafcfe
