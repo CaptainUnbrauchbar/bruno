@@ -94,8 +94,9 @@ is the next section.
 
 ### Camera for friends outside the VPN
 
-The requirements and the way are set; nothing of it is built. Tried so far: the encoder for the 720p stream
-(to-dos `camera-out-stream-spike`, `camera-for-friends`, `camera-phone-stream-720p`).
+The requirements and the way are set; nothing of it is built. Tried so far: the encoder for the 720p stream, and
+on 2026-12-21 the way out to a Durable Object with a simulated camera, which works (below; to-dos
+`camera-out-stream-spike`, `camera-for-friends`, `camera-phone-stream-720p`).
 
 Set by the owner on 2026-12-18:
 
@@ -113,7 +114,7 @@ Set by the owner on 2026-12-18:
 This changes one sentence of the feature target below for these users: the camera no longer stays behind the VPN
 for everyone.
 
-Weighed on 2026-12-18, nothing tried or measured. Terms and prices were read on that day.
+Weighed on 2026-12-18. Terms and prices were read on that day. The third way was measured on 2026-12-21 (below).
 
 | | Tailscale Funnel | Cloudflare Tunnel | The bridge sends the stream out to the app |
 |---|---|---|---|
@@ -146,7 +147,8 @@ Weighed on 2026-12-18, nothing tried or measured. Terms and prices were read on 
   only). Limits of the Workers Free plan: 100,000 requests and
   13,000 GB-s a day for Durable Objects, only those with SQLite storage; 20 incoming WebSocket messages count as
   one request, outgoing ones are free; over a limit the calls fail, there is no bill. With four bundled messages a
-  second one hour of video is 720 requests and about 461 GB-s, so a whole day stays below both limits. Open: the
+  second one hour of video is 720 requests and about 461 GB-s, so a whole day stays below both limits (measured
+  on 2026-12-21: about 730 requests and 0.6 GB-s, below). Open: the
   terms of the Developer Platform have no clause on video, and they do not say that relaying a live stream is
   fine either. The volume is small, about 0.8 GB per viewer and hour. If Cloudflare objects, the same channel can
   carry the WebRTC signalling instead, with Cloudflare Realtime as the relay (1,000 GB a month free, then $0.05
@@ -158,6 +160,44 @@ player says).
 
 Decided by the owner on 2026-12-18: the bridge sends the stream out to the app. Before it is built, half a day
 with the simulated camera to measure the delay and what it uses at Cloudflare.
+
+Measured on 2026-12-21 (spike F in the bridge, `spikes/camera-out/README.md`, with every number). A test pattern
+like the camera's (H.264, 1080p, 30 frames a second, a key frame every second, about 2 Mbit/s, the wall clock
+burned in) went through go2rtc 1.10.0 to a sender, from there to a Durable Object of a throw-away Worker on the
+Free plan and on to viewers. Sender and viewers ran on the development machine at home, so the video went up the
+home connection to Cloudflare and back. The Worker was deleted afterwards. The way works:
+
+- **Delay:** about 0.5 to 0.6 s from the frame to the screen, plus the camera's own encoder, which was not part of
+  the test. Of that, 225 ms are the sender's bundling (8 frames a message, 4 messages a second), 40 to 80 ms the
+  way through Cloudflare, about 0.4 s the player's buffer. The player decides most: go2rtc's player as the bridge
+  has it stays 1 to 2 s behind (1.15 s from the frame to the screen); the viewer needs a player that keeps 0.3 to
+  0.5 s. The first picture for the first viewer comes when go2rtc has the stream, 2 to 4 s with the test pattern.
+- **Use at Cloudflare,** counted by Cloudflare for ten minutes of video: 2,446 incoming messages (about 122
+  requests at 20:1) and 0.095 GB-s with one viewer, 0.097 GB-s with two. An hour is about 730 requests and 0.6
+  GB-s, not 461: with the WebSocket Hibernation API an object is billed only while it handles a message. A viewer
+  adds only outgoing messages, which are free. Ten minutes with the sender connected and nobody watching cost
+  nothing: no message, no duration, the object left memory.
+- **A slow viewer** must have a limit. Without one its delay grew without end (80 s after two minutes), the
+  object kept the backlog in memory and stayed active the whole time (11.5 GB-s in two minutes, the rate of the
+  461 GB-s an hour). Other viewers were not affected. The bytes a socket has queued (`bufferedAmount`) rise only
+  after Cloudflare's own buffers hold some 30 s of video, so they are no limit. What worked: the viewer
+  acknowledges every bundle that starts with a key frame, and the object sends nothing to a viewer that is more
+  than one of them behind until it caught up, then goes on at the next key frame. The slow viewer stayed 2 to 6 s
+  behind and saw mostly key frames; the object stayed idle.
+
+What the build needs from this, for `camera-for-friends`:
+
+- The object accepts its sockets with the Hibernation API and has no timers. The bridge keeps its connection with
+  protocol pings, which wake nothing and cost nothing.
+- The object tells the bridge `start` with the first viewer it admits and `stop` after the last one left; the
+  bridge opens go2rtc's stream on `start` and closes it on `stop`. No video while nobody watches.
+- The bridge starts a new message at every key frame. The object keeps go2rtc's init segment and the messages
+  since the last key frame (at most about 260 kB) and sends them to a viewer who joins: a picture 0.3 s after
+  joining, then the player moves to the live edge.
+- Every viewer acknowledges each key frame message; that is one incoming message a second, about 180 requests an
+  hour per viewer.
+- Per day: about 730 requests an hour for the stream and 180 per viewer, so with two viewers about 90 hours of
+  video before the 100,000 requests; the duration stays near 1 GB-s an hour. The limits reset at 00:00 UTC.
 
 The 720p stream for the phone layout needs re-encoding on the server, which section 4 of
 [PROJECT_SCOPE.md](PROJECT_SCOPE.md#4-binding-hardware-and-protocol-constraints-must-read) ruled out until
@@ -178,7 +218,10 @@ Sources: [Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel
 [the measurement of Funnel](https://github.com/ericmasiello/skills/issues/107),
 [Delivering videos with Cloudflare](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/delivering-videos-with-cloudflare/),
 [the terms of the Developer Platform](https://www.cloudflare.com/service-specific-terms-developer-platform/),
-[Durable Objects pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/),
+[Durable Objects pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/) (billing example 4
+for the Hibernation API, read on 2026-12-21),
+[Durable Objects and WebSockets](https://developers.cloudflare.com/durable-objects/best-practices/websockets/),
+[Durable Objects metrics](https://developers.cloudflare.com/durable-objects/observability/metrics-and-analytics/),
 [Cloudflare Realtime pricing](https://developers.cloudflare.com/realtime/pricing/).
 
 ## E4 – one app, and who owns which data
