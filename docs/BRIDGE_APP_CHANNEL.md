@@ -15,10 +15,10 @@ request (`request_id`), a request can have several jobs.
 
 - **Plain HTTPS requests that the bridge starts**, to the app's origin, with an API token of the app. Nothing is
   open from outside ([DECISIONS.md](DECISIONS.md), E3).
-- **No WebSocket and no Durable Object.** The camera has a channel of its own, a WebSocket from the bridge to a
-  Durable Object of the app that tells the bridge when to publish the camera to Cloudflare Realtime
-  ([CAMERA_CHANNEL.md](CAMERA_CHANNEL.md), camera contract 1, since 2026-12-21); events, bookings and progress
-  never go over it.
+- **No WebSocket and no Durable Object.** The bridge's control channel, a WebSocket from the bridge to a Durable
+  Object of the app over which the app asks the bridge for things – first the camera for viewers through Cloudflare
+  Realtime – is a page of its own ([CAMERA_CHANNEL.md](CAMERA_CHANNEL.md), camera contract 1, since 2026-12-21);
+  events, bookings and progress never go over it.
 - **Fed from the bridge's outbox** (`bruno-bridge`, choice B15): events and bookings wait there while the internet is
   down and are delivered later, exactly once in effect. Progress snapshots are never queued.
 - **Not part of this contract:** the spools (the bridge reads and writes them through the app's inventory API, see

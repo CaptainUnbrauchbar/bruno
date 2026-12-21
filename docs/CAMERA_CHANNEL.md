@@ -1,14 +1,17 @@
-# The camera channel: app ↔ bridge, and the camera for viewers
+# The bridge's control channel, and the camera for viewers
 
-As of 2026-12-21. **Camera contract 1.** How the printer's camera reaches people outside the VPN through Cloudflare
-Realtime, as the owner decided on 2026-12-21 ([DECISIONS.md](DECISIONS.md#camera-for-friends-outside-the-vpn)):
-the control channel between the app's Durable Object and the bridge, the bridge's publication to Realtime, and
-the endpoints of the app that viewers use. The two sides are built against this page. It is separate from the
+As of 2026-12-21. **Camera contract 1.** The bridge's control channel: a WebSocket the bridge opens to a Durable
+Object of the app, over which the app can ask the bridge for things. It is general – messages are named
+`<area>.<name>`, and either side ignores what it does not know – and its **first area is the camera**: how the
+printer's camera reaches people outside the VPN through Cloudflare Realtime, as the owner decided on 2026-12-21
+([DECISIONS.md](DECISIONS.md#camera-for-friends-outside-the-vpn)), with the bridge's publication to Realtime and the
+endpoints of the app that viewers use. The next area is planned to be slicing requests of users (phase 3,
+`slicing.*`), which will extend this page. The two sides are built against this page. It is separate from the
 [bridge → app channel](BRIDGE_APP_CHANNEL.md) (contract 1 there), which stays plain HTTPS; this page adds the one
 WebSocket that page names, and two HTTPS calls of the bridge under the same token.
 
 ```
-browser (app session) ──HTTPS──▶ app Worker ──RPC──▶ Durable Object CameraHub ◀──WebSocket── bridge
+browser (app session) ──HTTPS──▶ app Worker ──RPC──▶ Durable Object BridgeHub ◀──WebSocket── bridge
         │                          │  (holds the Realtime secret)                        │ (opens it)
         │                          └──HTTPS──▶ Cloudflare Realtime (SFU) ◀──WebRTC───────┘ publisher
         └─────────────WebRTC (UDP)───────────────────▲
@@ -28,11 +31,11 @@ browser (app session) ──HTTPS──▶ app Worker ──RPC──▶ Durable
 
 ## 2. The control channel
 
-`GET /api/bridge/camera/channel`, a WebSocket upgrade, to the app's origin (the bridge's `APP_URL`) with
+`GET /api/bridge/channel`, a WebSocket upgrade, to the app's origin (the bridge's `APP_URL`) with
 `Authorization: Bearer pq_…`: the bridge token of [BRIDGE_APP_CHANNEL.md section 9](BRIDGE_APP_CHANNEL.md#9-the-token-of-the-bridge)
 (or an admin's personal token, the same rule as `/api/bridge/*`). A session cookie is refused (`403`).
 
-- **One object, one bridge.** The Worker hands the upgrade to the one Durable Object `CameraHub` of the app (SQLite
+- **One object, one bridge.** The Worker hands the upgrade to the one Durable Object `BridgeHub` of the app (SQLite
   storage class, so it runs on the Workers Free plan), which accepts it with the WebSocket Hibernation API: an idle
   channel costs nothing. A new connection of the bridge replaces an older one, which is closed with `4001`
   (`replaced`).
@@ -44,13 +47,13 @@ browser (app session) ──HTTPS──▶ app Worker ──RPC──▶ Durable
 - **Messages:** JSON text frames, at most 16 KiB, each an object with a `type` of the form `<area>.<name>` and
   fields in snake_case. **A side ignores every type it does not know** and every field it does not know, so either
   side can add messages later without a new contract (planned: slicing requests of users in phase 3, under
-  `slicing.*`). A binary frame, a frame that is no JSON object or one larger than 16 KiB is ignored and logged once.
+  `slicing.*`; the bridge then lists `"slicing"` in `features` of its `hello`). A binary frame, a frame that is no JSON object or one larger than 16 KiB is ignored and logged once.
 
 ### 2.1 From the bridge
 
 | `type` | When | Fields |
 | --- | --- | --- |
-| `hello` | First message of every connection | `contract` (`1`), `bridge_version` (string), `features` (`["camera"]`) |
+| `hello` | First message of every connection | `contract` (`1`), `bridge_version` (string), `features`: the areas it speaks (`["camera"]` today) |
 | `printer.status` | After `hello`, every 30 s, and at once when `state`, `job_id`, `request_id` or `filament_hex` changes | `status`, the object below |
 | `camera.state` | After `hello` and at every change of the publisher | `publishing` (bool: the publication is up at the SFU), `feeds` (the qualities with packets flowing, `["1080p","720p"]`, a subset of what was asked), `error` (`null` or a short code: `go2rtc_unreachable`, `sfu_failed`, `app_refused`, `crashed`) |
 
@@ -224,8 +227,8 @@ down at the end. The request's status set by hand plays no part.
 
 ## 7. Checklists
 
-**The app** (`bruno-workshop`): the Durable Object `CameraHub` (binding `CAMERA_HUB`, SQLite class, migration tag in
-`wrangler.jsonc`), the two Worker secrets, the routes of sections 2 to 4, the rule of section 5, the client module
+**The app** (`bruno-workshop`): the Durable Object `BridgeHub` (binding `BRIDGE_HUB`, SQLite class, migration tag
+`v1-bridge-hub` in `wrangler.jsonc`), the two Worker secrets, the routes of sections 2 to 4, the rule of section 5, the client module
 `src/client/lib/realtimeCamera.ts` for the pages.
 
 **The bridge** (`bruno-bridge`): the channel client with keepalive and reconnect, the status of 2.1, the publisher
