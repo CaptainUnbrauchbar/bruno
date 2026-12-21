@@ -16,3 +16,6 @@ refs:
 - '#11'
 - camera-for-friends
 created: '2026-12-21'
+claimed_by: Talke
+repo: bruno-bridge
+branch: feat/camera-realtime-spike
