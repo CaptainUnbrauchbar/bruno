@@ -1,0 +1,20 @@
+id: app-bridge-first-call-retry
+title: App - one failed first call to the bridge shows "unreachable" for 15 s (Firefox, quick reloads); retry a
+  network error at once
+kind: finding
+severity: warn
+status: open
+area: queue-app
+evidence: Owner's screenshot 2026-12-21 14:18 (Firefox, printer view, queue tab) - "The bridge is not reachable"
+  while the same page shows live and connected; about every third or fourth of several quick reloads, a reload fixes
+  it. Bridge log 13:18:33-13:18:38 UTC - for every page load a CORS preflight per call (OPTIONS 204) and for many
+  no request after it; no error on the bridge. Firefox preflights every call although the bridge sends Access-Control-Max-Age
+  600 (also the 3 s polls), likely because the app fetches with cache no-store. Without data the queue view shows
+  the full error and polls again only after QUEUE_POLL_MS.error (15 s); retry is false.
+next: Retry a BridgeError of kind network once or twice after a short pause (not timeout, not 4xx) in the bridge
+  queries (queue, printer, health, plug, camera); check whether cache no-cache instead of no-store lets Firefox
+  keep the preflight. Confirm with quick reloads in Firefox.
+source: owner question 2026-12-21
+refs:
+- app-bridge-local-network-permission
+created: '2026-12-21'
