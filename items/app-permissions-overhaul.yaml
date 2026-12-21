@@ -1,0 +1,10 @@
+id: app-permissions-overhaul
+title: 'App - permission overhaul: grouped single permissions (requests 3D and paper, queue place, camera own prints
+  and always, slicing own requests) with defaults for new users'
+kind: task
+severity: info
+status: open
+area: queue-app
+next: Approved by the owner 2026-12-21 as proposed. Printer control stays admin-only (no permission for it).
+source: owner, 2026-12-21
+created: '2026-12-21'
