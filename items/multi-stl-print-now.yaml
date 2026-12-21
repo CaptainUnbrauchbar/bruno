@@ -10,3 +10,6 @@ next: The slicing view and the bridge take any one STL of a request by its file 
   gets the button.
 source: owner, 2026-12-21
 created: '2026-12-21'
+claimed_by: Hiske
+repo: bruno-workshop
+branch: fix/multi-stl-print-now
