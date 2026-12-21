@@ -139,9 +139,31 @@ Findings (2026-12-16, Debian 13.8, kernel 6.12):
 
   The result of the hardware encoder: 1280 × 720, 30.00 frames a second, High level 3.1, 1.17 Mbit/s; a frame
   taken from it is clean (sharp lettering, no artefacts). The processor stayed at 40 °C over the three minutes
-  (42 °C at most). RAPL counts the processor with its graphics, not the machine at the wall. Not tried: go2rtc
-  starting `ffmpeg` itself, a run of an hour (heat in the fanless case), the delay the encoder adds. The account
-  of go2rtc is not in the group `render` yet.
+  (42 °C at most). RAPL counts the processor with its graphics, not the machine at the wall. Since then go2rtc
+  starts `ffmpeg` itself (the stream `printer_720p`, with its first viewer; its account is in the group `render`).
+
+  **An hour of 720p during a print** (2026-12-21, the stream as deployed, started by go2rtc for one viewer on the
+  server that copies it without decoding; sampled every 10 s): 10 minutes before, 60 minutes with the viewer, 10
+  minutes after. Package power from RAPL, temperatures from `coretemp`, the graphics' busy share from its RC6 residency:
+
+  | | Power of the processor (RAPL, package) | All four cores busy | Graphics busy | Package temperature |
+  | --- | --- | --- | --- | --- |
+  | Without a viewer, the 10 minutes after | 0.29 W | 2.2 % | 0 % | 43 °C |
+  | One 720p viewer, 60 min | 0.51 W mean, 0.63 W at most | 5.6 % | 17 % | 42 °C at the start, 43.6 °C in the last 30 min, 48 °C at most |
+
+  The transcode costs about 0.2 W and 3 % of the four cores: the encoding `ffmpeg` 7.4 % of one core, go2rtc
+  3.8 % (with pulling the camera's stream, which no one else watched in that hour). The temperature rose by
+  about 1.5 °C and stayed there; the peaks of 47–48 °C were single samples (the 10 minutes before reached 46 °C
+  as well). The fanless case needs nothing for it. The `ffmpeg` ended within 10 s of the last viewer, and go2rtc
+  let go of the camera with it.
+
+  **The delay the transcode adds** (2026-12-21, 3 minutes during the same print): both streams pulled from go2rtc
+  at once on the server, both decoded on the graphics to 64 × 36 grey thumbnails, each frame stamped on arrival;
+  for every 720p frame with movement in it the matching 1080p frame was found by its picture. The 720p picture
+  comes **about 70 ms later** than the 1080p one (median of 1,987 matched frames; 65–73 ms for 80 % of them); the
+  movement of the two streams correlated over time gives the same 70 ms. The first 720p picture came 2.1 s after
+  the first 1080p one (go2rtc starting `ffmpeg`, which waits for the camera's next key frame). What the browser
+  adds is the same for both.
 - **Memory and disk:** 16 GB RAM; about 452 GB for the root file system.
 - **Network: Wi-Fi, not a cable** (the owner's choice). At the final place next to the router: 5 GHz (5200 MHz),
   Wi-Fi 6, link 490 Mbit/s, signal −36 dBm. 5 GHz keeps the 2.4 GHz band free for Bluetooth (the smart plug).
