@@ -1,13 +1,15 @@
 id: file-viewer-cut-outs
-title: File viewer of a request draws the cut-outs of a 3MF project as solid parts
+title: File viewer of a request - a hostile 3MF freezes the page, and cut-outs of a project are drawn as solid parts
 kind: task
-severity: info
+severity: warn
 status: open
 area: queue-app
-next: The viewer (src/client/lib/three.ts, ModelViewer.tsx) reads a 3MF with three's ThreeMFLoader, which knows
-  no part kinds, so cut-outs look like material and the volume counts them. The slicing pages read projects with
-  src/client/lib/project/ and draw cut-outs see-through; use that reader in the viewer and in FilePicker's figures
-  too.
+next: The viewer (src/client/lib/three.ts, ModelViewer.tsx) reads a 3MF with three's ThreeMFLoader on the page's
+  own thread. A made-up project of 79 KB (one large mesh placed 4,000 times) kept the page silent for more than
+  75 s when its 3D preview was opened (measured 2026-12-22; the viewer is live like this since before the 3MF slicing).
+  It also knows no part kinds, so cut-outs look like material and the volume counts them. The slicing pages read
+  projects in a worker with limits (src/client/lib/project/, openProject) and draw cut-outs see-through; use that
+  reader in the viewer and for FilePicker's figures too. The changed look needs the owner's OK.
 source: slicing-3mf-projects, app half (Runa, 2026-12-22)
 refs:
 - slicing-3mf-projects
