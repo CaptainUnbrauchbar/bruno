@@ -1,6 +1,6 @@
 # The bridge's control channel, and the camera for viewers
 
-As of 2026-12-21. **Camera contract 1.** The bridge's control channel: a WebSocket the bridge opens to a Durable
+As of 2026-12-22. **Camera contract 1.** The bridge's control channel: a WebSocket the bridge opens to a Durable
 Object of the app, over which the app can ask the bridge for things. It is general – messages are named
 `<area>.<name>`, and either side ignores what it does not know – and its **first area is the camera**: how the
 printer's camera reaches people outside the VPN through Cloudflare Realtime, as the owner decided on 2026-12-21
@@ -95,10 +95,47 @@ The status (every field required; unknown values are `null`, never 0):
 | --- | --- | --- |
 | `camera.start` | After the bridge's `hello` while there is demand, and at every change of it | `feeds`: the qualities wanted, a non-empty subset of `["1080p","720p"]` |
 | `camera.stop` | After `hello` while there is none, and when the last demand ended | – |
+| `camera.viewers` | After `hello`, and whenever somebody starts or stops watching (since 2026-12-22) | `viewers`: everybody who watches through the app now, empty when nobody does ([section 2.3](#23-who-watches)) |
 
 Each message states the whole wish, never a difference: the bridge sets its publisher to the last one it got. **When
 the channel is gone for 60 s the bridge stops publishing by itself**, so a lost app never leaves the camera
 running at home.
+
+### 2.3 Who watches
+
+The touch panel at the printer shows who watches the camera, and its display behaves by it (the owner's wish of
+2026-12-22): whoever stands at the printer sees that they are being watched, and by whom. `camera.stop` cannot say
+that, as it comes 60 s after the last viewer left.
+
+```json
+{
+  "type": "camera.viewers",
+  "viewers": [{ "id": "user:12", "name": "Mara", "admin": false, "since": "2026-12-22T14:03:00Z" }]
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `id` | Names the person, opaque to the bridge; an admin who watches directly from the bridge gives the same one there, so one person is one entry |
+| `name` | The person's name in the app as it is when the message is sent; `null` when it is not known |
+| `admin` | Whether the person is an admin |
+| `since` | When they started watching (ISO 8601 UTC, to the second) |
+
+- **The whole list, never a difference,** the longest first. One entry per person, however many devices or tabs they
+  watch on; they are in it from their first lease ([section 4](#4-the-viewers-endpoints)) to the end of their last. A
+  heartbeat or another quality sends nothing.
+- **Back within 60 s is no new start:** the person keeps their `since` (a reload, a reconnect). A later `since` for
+  the same `id` is a new start, which wakes the display at the printer.
+- **The channel is gone:** the bridge keeps the last list for 60 s, as it keeps publishing, then empties it.
+- **An older side:** a bridge from before this message ignores it; from an app that never sends it the bridge takes no
+  viewers and changes nothing. An entry the bridge cannot read is left out, the rest counts; without `admin` a person
+  counts as no admin.
+- **Privacy:** the names go to the touch panel and to admins only, never to another viewer or to OrcaSlicer's token,
+  and into no log. Nobody keeps who watched when: the object holds ids and start times while somebody watches and 60 s
+  longer, reads the names from the database only for the message, and the bridge holds the list in memory.
+
+Admins who watch directly from the bridge, in the VPN or at home, are no part of this message: the bridge knows them
+itself (`bruno-bridge` `docs/ARCHITECTURE.md`, "Who watches the camera").
 
 ## 3. The publication
 
@@ -229,8 +266,8 @@ down at the end. The request's status set by hand plays no part.
 
 **The app** (`bruno-workshop`): the Durable Object `BridgeHub` (binding `BRIDGE_HUB`, SQLite class, migration tag
 `v1-bridge-hub` in `wrangler.jsonc`), the two Worker secrets, the routes of sections 2 to 4, the rule of section 5, the client module
-`src/client/lib/realtimeCamera.ts` for the pages.
+`src/client/lib/realtimeCamera.ts` for the pages; who watches (2.3) in `src/worker/services/camera/viewers.ts`.
 
 **The bridge** (`bruno-bridge`): the channel client with keepalive and reconnect, the status of 2.1, the publisher
 as a child process (werift, MIT; ffmpeg passes go2rtc's RTSP on without transcoding), the stop after 60 s without
-the channel; on when the app access and the camera are both configured.
+the channel; who watches (2.3) in `src/services/camera/viewers.ts`; on when the app access and the camera are both configured.
