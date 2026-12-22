@@ -3,7 +3,7 @@ title: AMS auto-refill - follow the printer when it switches to another slot wit
   per segment, panel and app)
 kind: task
 severity: warn
-status: open
+status: done
 area: backend
 next: 'Built 2026-12-22 without a recording (bruno-bridge PR 192): the segments and bookings follow the slot that
   feeds, panel and app say A2 leer, weiter aus A4. Only the printer can confirm it: runout-printer-session, part
@@ -13,6 +13,8 @@ source: owner, 2026-12-20 (answer to agent Frerk question 1)
 refs:
 - print-multi-spool-runout
 created: '2026-12-20'
-claimed_by: Elin
-repo: bruno-bridge
-branch: feat/spool-runout
+branch: main
+done_at: '2026-12-22T22:02:30+01:00'
+done_by: Okke
+resolution: bruno-bridge PR 192 and 194 (v0.13.0); the test at the printer is runout-printer-session
+commit: 9ea3af1987b84825736cf6a2fd9bad3605bbea8c
