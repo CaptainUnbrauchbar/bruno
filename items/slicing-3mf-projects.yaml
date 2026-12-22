@@ -18,5 +18,7 @@ next: 'Waiting for the owner''s OK to the proposal of 2026-12-22; it replaces th
   part types, matrices and plates; no settings, scripts, G-code or pictures), the wrapper takes model.3mf beside
   model.stl, the app lets a person choose the plate and shows cut-outs translucent. Never convert to STL: that loses
   the cut-outs.'
+when: Next work package (owner, 2026-12-22, priority). Design in docs/SLICING_3MF.md; starts once the slicing review
+  fixes are merged; 3MF and several colours are released together.
 source: owner, 2026-12-22 (priority)
 created: '2026-12-22'
