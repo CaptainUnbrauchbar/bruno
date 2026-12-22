@@ -75,9 +75,16 @@ never trusted. Both follow these rules, and both are tested against the same sel
 
 - **Plates** are `<plate>` of `Metadata/model_settings.config`, by `plater_id`, with the objects its
   `model_instance` entries name. Without that file there is one plate with every item of `<build>`. Items with
-  `printable="0"` are left out. A plate without objects is not offered.
+  `printable="0"` are left out. A plate without objects is not offered. The settings file is found whatever the case
+  of its name. An object without a triangle is left out; a plate with nothing else is refused.
+- **Bodies on each other in a plain 3MF** (no `model_settings.config`; CAD programs and Blender write one item per
+  body): when an item floats above the lowest one, or is tilted so that its height cannot be told, all items become
+  **one object with several parts**, as the desktop slicers offer. Items that all stand at one height stay objects of
+  their own. In a project with settings every object stays its own; OrcaSlicer prints none in the air, so one above or
+  below the bed is set onto it, and the slicing says so (warning `objects_set_down`).
 - **Parts** are `<part subtype=…>`: `normal_part`, `negative_part`, `modifier_part`, `support_blocker`,
   `support_enforcer`. An unknown kind is refused (`project_unsupported`), not guessed.
+  An entry that matches no part of the model makes the project invalid: a cut-out would be printed filled.
   A mesh used several times in an object has an entry per use with the same id, in the order of the components; a
   single entry speaks for every use.
 - **PrusaSlicer** says in its own `Metadata/*slic*_model.config` what the volumes of a mesh are. A project of it is read
@@ -90,13 +97,16 @@ never trusted. Both follow these rules, and both are tested against the same sel
 - **The author's settings**, for a hint only: layer height, walls, infill, supports, brim and the printer, from the
   same file.
 - **Not taken, and said so:** settings per object, part or height range; a colour change or a pause by layer
-  (`custom_gcode_per_layer.xml`).
+  (`custom_gcode_per_layer.xml`); colours in the general 3MF form (`colorgroup`, `basematerials`).
 - **A sliced file** (`Metadata/plate_N.gcode`) is refused with its own message: it is made for one printer and one
   filament, and belongs in the queue's upload.
 
 **Limits** at the bridge, checked while reading, before anything is held in memory: the archive as today
-(`max_model_bytes`), 2000 entries, 400 MB unpacked in all, 4 MB for `model_settings.config` and
-`project_settings.config` each, no encrypted entry, no path outside the archive, no `DOCTYPE` in any XML.
+(`max_model_bytes`), 2000 entries with names of at most 255 characters, 400 MB unpacked in all, 4 MB for
+`model_settings.config` and `project_settings.config` each, no encrypted entry, no path outside the archive, no
+`DOCTYPE` in any XML, 256 KiB per XML element, and over the whole project 5000 parts, 20,000 components and 50,000
+parts times their places. The bridge reads and writes in a process of its own (192 MB of heap, three minutes, one at a
+time), so that no file can hold up or end it; what goes beyond is `project_too_large`.
 
 ## 5. The clean copy
 
@@ -106,8 +116,11 @@ their parts (id, kind, matrix, filament number) and that one plate. `paint_suppo
 `paint_color` is rewritten (section 6) or removed. The wrapper on the server takes `model.3mf` beside `model.stl`
 and passes `--allow-newer-file`.
 
-The author's arrangement on the plate is kept when it fits the bed; otherwise OrcaSlicer arranges the objects.
-Turning and laying down are offered only for a plate with a single object.
+The author's arrangement on the plate is kept when it fits the bed and the prime tower; otherwise OrcaSlicer arranges
+the objects, and the slicing says so (warning `objects_arranged`).
+Turning and laying down are offered only for a plate with a single object. **The person's turn comes after the
+author's**, about x, then y, then z, as the app shows it. The copy holds both in its vertices and OrcaSlicer is given
+no angles: it would apply them before the author's turn, or add them to the angles of a part.
 
 ## 6. Colours
 
@@ -143,7 +156,9 @@ offers slicing for STL only.
 colour, `spool_id`, `grams`, `purged_grams`), `filament_changes`, and keeps `filament` with the first one for older
 readers. New failure codes: `project_invalid`, `project_unsupported`, `project_sliced`, `project_too_large`,
 `plate_missing`, `plate_unknown_in_project`, `colours_missing`, `materials_mixed`, `too_many_filaments`,
-and `colours_lost`: the result does not use exactly the filaments given to visible colours.
+and `colours_lost`: the result does not use exactly the filaments given to visible colours; its detail names the
+project's colours (`"2, 3"`), and the way out for a speck of paint or a hidden part is the filament of the colour
+beside it. New warnings: `objects_set_down`, `objects_arranged`.
 
 One slicing per request and file, as today – with several plates: **per request, file and plate**. So a friend can
 have every plate of a project sliced, one after the other, and slicing plate 2 never replaces the job of plate 1.
