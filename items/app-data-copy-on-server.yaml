@@ -1,0 +1,11 @@
+id: app-data-copy-on-server
+title: A nightly copy of the app data on the home server, and a restore of requests and users
+kind: task
+severity: info
+status: open
+area: server
+next: 'The database stays on Cloudflare. Two cheap safeguards from the evaluation: the server pulls the export of
+  the app every night (a copy outside Cloudflare), and the app can restore requests and users from an export, which
+  does not exist yet.'
+source: docs/EVALUATION_DB_LOCATION.md (recommendation), decided with the database location by the owner on 2026-12-22
+created: '2026-12-22'
