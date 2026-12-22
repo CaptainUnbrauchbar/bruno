@@ -5,15 +5,14 @@ kind: task
 severity: warn
 status: open
 area: backend
-next: 'Deferred until 2026-12-20: fork https://github.com/kdmukAI-bot/3d-print-monitor (MIT) under the owner''s
-  GitHub account as a separate repo (not a submodule); abstract printer/camera/source/alert interfaces so P2S (go2rtc
-  /api/frame.jpeg 1920x1080, bridge state & .gcode.3mf, cameras/p2s.json calibration & toolhead library) and future
-  printers work alongside standalone P1S support for a clean upstream PR. Run as a Python 3.11+ systemd service
-  via Ansible in bruno-bridge (measure N150 CPU/RAM/thermals). Keep the bridge as owner of MQTT, Web Push alerts
-  (AP-40) and pause (never stop); surface status, settings, optional live composite and alert images in app and
-  panel (EN/DE). Keep --no-ai working offline; compare with built-in P2S checks (spaghetti-and-print-error-detection).
-
-  '
+next: 'Plan of 2026-12-22 (agent Ubbo, study only), waiting for the owner: (1) bridge: push the two possible-spaghetti
+  warnings 0C00-0300-0003-0008 and -001B (severity common, so notices.ts HMS_ERROR_SEVERITIES never pushes them
+  today), read xcam (not read anywhere in src), show the switches and warn when one is off; (2) tests 1 and 2 of
+  bridge docs/DETECTION_TESTS.md with the owner, a still every 2 s; (3) stills of normal prints for 2 to 4 weeks,
+  local, deleted after 30 days; (4) only if the built-in detection misses failures: score the stills offline with
+  PrintGuard and Obico, run the better one unmodified as a separate alert-only service; (5) 3d-print-monitor only
+  if fallen parts stay a problem: about 4 h calibration at the printer, unproven on the P2S, needs an adapter; a
+  fork only for a concrete pull request. Notify first, never stop a print.'
 when: Next work package (owner, 2026-12-22). A plan first; the fork under the owner account only after the owner
   agreed to it.
 source: the owner, 2026-12-19
