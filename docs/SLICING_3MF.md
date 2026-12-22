@@ -47,11 +47,23 @@ detail the model's own weight as well. Found on the way, and handled by the brid
 "3MF projects"): OrcaSlicer leaves out an object beside the bed without a word, takes the colour of an object with one
 part from the object only, and stops when the prime tower meets the author's arrangement.
 
-**Purge volumes (measured, OrcaSlicer 2.5.4):** the command line computes the matrix from the filaments' colours as the
-desktop version does; only the multiplier differs, 0.3 on the command line and 1 in the real projects looked at.
-`--flush-multiplier 1` gives their numbers. White to black 57 mm³ with 0.3 and 190 with 1, black to white 201 and 670,
-white to red 112 and 372, red to white 209 and 696, yellow to blue 113 and 376, blue to yellow 229 and 763. Whether 0.3
-is enough on the P2S is not known.
+**Purge volumes (measured, OrcaSlicer 2.5.4):** the command line works them out of the filaments' colours as the desktop
+version does, but takes only 0.3 of them (`flush_multiplier`), where the real projects looked at have 1. The server
+slices a job with several filaments with `--flush-multiplier 1` (`FLUSH_MULTIPLIER` in the wrapper `slice`, role
+`orcaslicer`), because too little leaves the old colour in the new one. mm³ per change:
+
+| Change | 0.3 | 1 (used) |
+|---|---|---|
+| white to black | 57 | 190 |
+| black to white | 201 | 670 |
+| white to red | 112 | 372 |
+| red to white | 209 | 696 |
+| yellow to blue | 113 | 376 |
+| blue to yellow | 229 | 763 |
+
+With 1, a change from white to black and back takes about 0.76 g more, and each change about 18 s more. Nobody has
+tested 0.3 on the P2S; a lower value may be tried once the first print in two colours is clean (to-do
+`slicing-first-two-colour-print`).
 
 A cube painted in three colours took 196 changes, 58 g and 5 h instead of 11 g and 28 min in one colour.
 
