@@ -22,3 +22,5 @@ when: Next work package (owner, 2026-12-22, priority). Design in docs/SLICING_3M
   fixes are merged; 3MF and several colours are released together.
 source: owner, 2026-12-22 (priority)
 created: '2026-12-22'
+claimed_by: Gesa
+branch: docs/slicing-3mf-build
