@@ -15,3 +15,6 @@ source: owner, 2026-12-20 (answer to agent Frerk question 1)
 refs:
 - print-multi-spool-runout
 created: '2026-12-20'
+claimed_by: Elin
+repo: bruno-bridge
+branch: feat/spool-runout
