@@ -3,7 +3,7 @@ title: Camera for friends - live video in the app for users with the camera perm
   own prints
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'Deployed 2026-12-21: app v1.25.0 (BridgeHub, viewer sessions, UI) and bridge v0.10.0 (publisher, channel;
   go2rtc 720p -g 30). Waiting for the owner''s live test with a non-admin account holding camera.always or camera.own
@@ -17,3 +17,9 @@ refs:
 - '#19'
 - '#42'
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-23T00:51:03+01:00'
+done_by: Okke
+resolution: app v1.25.0, bridge v0.10.0; the owner's live test 2026-12-22 with a friend's account on an iPhone,
+  without the VPN
+commit: 8110a6c420c344d5a24e1430054c8a6e6910da80
