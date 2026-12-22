@@ -1,0 +1,11 @@
+id: slicing-review-fixes
+title: Slicing for users - fix the findings of the independent review (discard while it runs, late ends, second
+  jobs, limits, previews, rights)
+kind: task
+severity: warn
+status: open
+area: backend
+next: Findings 3 to 16 of the review at bridge v0.11.0 and app v1.26.0, a failing test first for each; docs/SLICING_CHANNEL.md
+  to the new behaviour. Findings 1 and 2 are hotfixes of their own.
+source: independent review, 2026-12-22
+created: '2026-12-22'
