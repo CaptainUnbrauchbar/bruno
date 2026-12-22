@@ -2,7 +2,7 @@ id: app-thumbnail-version
 title: The app loads a job's picture again when the bridge has drawn it
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: The bridge replaces a job's picture some seconds after the upload and says so in thumbnail_version of the
   job. BridgeThumbnail only loads by job id, so an open page keeps the old picture until it is opened again. Pass
@@ -10,6 +10,8 @@ next: The bridge replaces a job's picture some seconds after the upload and says
 when: With or after the bridge release that has job-picture-cut-outs.
 source: Gesa, bridge PR 195
 created: '2026-12-22'
-claimed_by: Runa
-repo: bruno-workshop
-branch: feat/thumbnail-version
+branch: main
+done_at: '2026-12-22T23:13:40+01:00'
+done_by: Okke
+resolution: bruno-workshop PR 166 (v1.29.1)
+commit: d9d9504e3ca3a27cd6d5f9c11dadc1a65afb5bd1
