@@ -6,7 +6,8 @@ status: open
 area: backend
 next: 'The card names the spool already (others in GET /api/runout), without a button. Build the way the printer
   session shows to work: give the other slot the same settings (ams_filament_setting) and resume, or the command
-  of the printer screen. Pictures of the button are approved in outline (variant B, 2026-12-22).'
+  of the printer screen. Pictures with the button exist (b-panel-1b, b-handy-1b of the design round 2026-12-22);
+  the owner has not approved them yet.'
 when: Step C of runout-printer-session showed a way that works.
 source: owner, 2026-12-22 (choose a spool that is already in the AMS)
 refs:
