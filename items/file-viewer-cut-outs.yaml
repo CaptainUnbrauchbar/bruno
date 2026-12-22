@@ -1,0 +1,14 @@
+id: file-viewer-cut-outs
+title: File viewer of a request draws the cut-outs of a 3MF project as solid parts
+kind: task
+severity: info
+status: open
+area: queue-app
+next: The viewer (src/client/lib/three.ts, ModelViewer.tsx) reads a 3MF with three's ThreeMFLoader, which knows
+  no part kinds, so cut-outs look like material and the volume counts them. The slicing pages read projects with
+  src/client/lib/project/ and draw cut-outs see-through; use that reader in the viewer and in FilePicker's figures
+  too.
+source: slicing-3mf-projects, app half (Runa, 2026-12-22)
+refs:
+- slicing-3mf-projects
+created: '2026-12-22'
