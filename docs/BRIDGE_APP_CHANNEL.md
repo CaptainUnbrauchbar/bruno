@@ -356,7 +356,7 @@ a fresh one into a push to the admins whose switch for it is on ([4.5](#45-pushe
 | `print_finished` | A print the bridge saw running or paused ended as finished – or one whose job the queue completed just now, so that every `job_completed` has its notice: the plate has to be cleared. For a job of the queue it goes after that job's `job_completed`, or 60 s after the finish when the queue cannot end the job | `occurred_at` + 6 h | `name`: string ≤ 255 \| null, what was printed, `null` when there is a job; `data` may be left out |
 | `print_failed` | A print the bridge saw running or paused ended failed, and no person stopped it. A stop is the printer's code `0300-400C`, a `stop` the printer confirmed at most 30 s before, or the cancel of the job in the bridge's queue: then nothing is sent. The bridge waits up to 30 s for those signs, and sends at once when another code names the failure. `occurred_at` is when the bridge saw the failure. For a job of the queue it goes after that job's `job_failed`, or 60 s after the failure when the queue cannot end the job | `occurred_at` + 6 h | `reason`: `filament_runout` \| `error` \| `unknown`; `print_error`: integer \| null, the printer's code; `message`: `{ "en": string, "de": string }` \| null, the text of the bridge's catalogue for the code or for the HMS entry behind the failure; `name`: string ≤ 255 \| null, what was printed, `null` when there is a job |
 | `print_paused` | The printer paused a print by itself: filament ran out, a filament change, an error. Never a pause a person made: the bridge leaves out a pause that follows a `pause` the printer confirmed. Sent once the cause is known – at once when the printer names a code, otherwise 20 s after the pause began, with what is known then; a pause that ends within those 20 s without a code is not sent. A resume the printer refuses is no new pause: a pause with the same `cause` and `print_error` as the print's last pause is not sent when the print ran less than 60 s since that pause ended. `occurred_at` is when the pause began | `occurred_at` + 1 h | `cause`: `filament_runout` \| `filament_change` \| `error` \| `unknown` (below); `print_error`: integer \| null, the printer's code; `message`, optional: `{ "en": string, "de": string }` \| null, the text of the bridge's catalogue for the code or for the HMS entry behind the pause |
-| `hms_error` | An HMS error of the severity fatal or serious appears, only while the printer prepares, prints or is paused: once per code while it lasts, again after it was gone for a minute. Never for a code that explains the pause just reported, while that pause lasts | `occurred_at` + 1 h | `code`: string ≤ 40, as the printer writes it (`0700-2000-0002-0001`); `message`: `{ "en": string, "de": string }` \| null, the text of the bridge's catalogue |
+| `hms_error` | An HMS error of the severity fatal or serious appears, or the warning of a possible spaghetti failure (`0C00-0300-0003-0008`, `0C00-0300-0003-001B`, severity common; since the bridge v0.12.0), only while the printer prepares, prints or is paused: once per code while it lasts, again after it was gone for a minute. Never for a code that explains the pause just reported, while that pause lasts | `occurred_at` + 1 h | `code`: string ≤ 40, as the printer writes it (`0700-2000-0002-0001`); `message`: `{ "en": string, "de": string }` \| null, the text of the bridge's catalogue |
 
 **The causes** of a pause, and the `reason` of a failure the same way:
 
@@ -437,7 +437,7 @@ nothing). `job`: `null`; the job the result became is in `data.job_id`.
 | `filename` | string \| null | The model's name |
 | `status` | `done` \| `failed` \| `cancelled` | How it ended |
 | `error` | object \| null | When `failed`: `code` (the bridge's failure codes, and those of [SLICING_CHANNEL.md section 3](SLICING_CHANNEL.md#3-what-the-bridge-does)), `message` `{ "en", "de" }` (at most 500 characters each), `detail` (OrcaSlicer's text or the reason, English, at most 2000 characters, or `null`) |
-| `warnings` | array | `{ code, message: { en, de }, detail }`, at most 20 |
+| `warnings` | array | `{ code, message: { en, de }, detail }`; the app keeps 20, the bridge sends at most 10. Texts longer than the app keeps (`message` 500, `detail` 2000) are cut by both sides, never refused |
 | `result` | object \| null | When `done`: `print_time_seconds`, `filament_grams` (model and supports), `support_grams`, `filament_meters`, `layer_count` (each a number or `null`), `preview` (boolean: the app has the preview) |
 | `profile` | `{ id, name }` \| null | The profile it was sliced with |
 | `filament` | object \| null | `preset` (the filament preset used), `material`, `color_hex`, `spool_id` (each or `null`); with several filaments the first |
@@ -447,9 +447,11 @@ nothing). `job`: `null`; the job the result became is in `data.job_id`.
 | `nozzle` | `{ diameter_mm, flow }` \| null | The nozzle it was sliced for |
 | `plate_type` | string \| null | The plate type it was sliced for |
 | `job_id` | integer ≥ 1 \| null | The job the result became, on hold |
+| `replaced_job_ids` | array of integers ≥ 1, optional | The jobs that went from the bridge's queue when this slicing's own was added, also when that one was dropped since and `status` is `cancelled`: the results they were are gone. Left out by a bridge up to v0.12.0 |
 
 The app answers `recorded` (stored; a fresh one may push), or `ignored` with `reason: "slicing_not_found"` for an
-app slicing it does not have (deleted with its request). An app from before the type answers `unsupported`, and the
+app slicing it does not have (deleted with its request). A `done` nobody wants any more – cancelled, discarded, its
+request deleted – is answered on the control channel with `slicing.discard`. An app from before the type answers `unsupported`, and the
 bridge is done with it. Pushes: an app slicing's end goes to its person (push type `slicing_ended`) and, when
 `done`, to the admins (`request_sliced`); an admin's slicing goes to the admins (`slicing_ended`). The texts of
 `message` are the bridge's, so that the app needs no catalogue of the bridge's codes.
@@ -933,7 +935,7 @@ body:
   **gzipped**, as the bridge stores it; `Content-Type: application/octet-stream`, no `Content-Encoding`, with
   `Content-Length`. At most **8 MiB** (`413` `too_large` above; the bridge's largest previews are about 1.5 MB).
 - **Answers:** `204` (stored; a repeat replaces it), `404` `not_found` when the app has no such slicing (its request
-  was deleted, or it is no app slicing), `400` a body that is no gzip.
+  was deleted, it is no app slicing, or nobody wants its result any more), `400` a body that is no gzip.
 - **Repeats:** like a `GET` – after no answer, a time-out or a `5xx`, twice more. A preview that could not be
   uploaded is no failure of the slicing: its event says `result.preview: false`.
 - The app stores it in R2 and serves it to the person with `Content-Encoding: gzip`.

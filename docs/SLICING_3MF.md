@@ -47,9 +47,11 @@ detail the model's own weight as well. Found on the way, and handled by the brid
 "3MF projects"): OrcaSlicer leaves out an object beside the bed without a word, takes the colour of an object with one
 part from the object only, and stops when the prime tower meets the author's arrangement.
 
-**Open, for the first print in two colours:** OrcaSlicer's default `flush_multiplier` is 0.3, so white after black gets
-201 mm³ purged; the real projects looked at have 1 (670 mm³) and purge about three times as much. Whether 0.3 is enough
-on the P2S is not known.
+**Purge volumes (measured, OrcaSlicer 2.5.4):** the command line computes the matrix from the filaments' colours as the
+desktop version does; only the multiplier differs, 0.3 on the command line and 1 in the real projects looked at.
+`--flush-multiplier 1` gives their numbers. White to black 57 mm³ with 0.3 and 190 with 1, black to white 201 and 670,
+white to red 112 and 372, red to white 209 and 696, yellow to blue 113 and 376, blue to yellow 229 and 763. Whether 0.3
+is enough on the P2S is not known.
 
 A cube painted in three colours took 196 changes, 58 g and 5 h instead of 11 g and 28 min in one colour.
 
