@@ -503,7 +503,9 @@ of a whole print from one spool has neither field. The bridge asks only when a b
 without a request has no page to ask on afterwards.
 
 **The app deploys first:** an older app drops both fields without a word and books normally, so an answer given at the
-panel would be lost, and the result is final. In the table, a percentage is how far the print had got by what the split goes by.
+panel would be lost, and the result is final. **Then the bridge**, right after a backup of its database (its migration
+keeps an older bridge from starting on it) and only while nothing prints: a print begun before does not tell what its
+slots were set to, so the bridge would not follow the printer to another slot. In the table, a percentage is how far the print had got by what the split goes by.
 
 | The slot during the print | Bookings of the filament |
 | --- | --- |
