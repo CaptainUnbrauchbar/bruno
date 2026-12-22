@@ -17,7 +17,12 @@ next: 'Waiting for the owner''s OK to the proposal of 2026-12-22; it replaces th
   Plan: the bridge writes a cleaned copy (3D/*.model without paint_color, a new model_settings.config with only
   part types, matrices and plates; no settings, scripts, G-code or pictures), the wrapper takes model.3mf beside
   model.stl, the app lets a person choose the plate and shows cut-outs translucent. Never convert to STL: that loses
-  the cut-outs.'
+  the cut-outs.
+
+
+  App half (Runa, 2026-12-22): built, draft PR 163 of bruno-workshop (feat/slicing-3mf, migration 0019). Run against
+  the bridge branch at 4905361 with its mock slicer: the joint run 36 of 36 and 28 scenarios of 3MF projects; against
+  v0.12.1 and v0.12.0 an STL works and a project is refused with a text. Not tried: a real OrcaSlicer, real phones.'
 when: Next work package (owner, 2026-12-22, priority). Design in docs/SLICING_3MF.md; starts once the slicing review
   fixes are merged; 3MF and several colours are released together.
 source: owner, 2026-12-22 (priority)
