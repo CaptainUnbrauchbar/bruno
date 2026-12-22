@@ -1,0 +1,22 @@
+id: slicing-3mf-projects
+title: Slicing on the server - take unsliced 3MF projects (cut-outs by negative parts, several objects and plates),
+  not only STL
+kind: task
+severity: warn
+status: open
+area: backend
+next: 'Waiting for the owner''s OK to the proposal of 2026-12-22; it replaces the limit "one STL, no 3MF projects"
+  in DECISIONS.md and PROJECT_SCOPE.md sections 6 and 8.
+
+  Spike of 2026-12-22 with OrcaSlicer''s command line on Windows and the server''s presets: negative and modifier
+  parts of a 3MF are applied, also turned; "--slice N" picks a plate; our presets win over embedded ones; a project
+  with post_process is refused (exit -19). 12 real projects as cleaned copies, 10 sliced. "--allow-newer-file" is
+  needed for files of a newer Bambu Studio (else -24); painted colours fail with one filament (-21) until paint_color
+  is taken out of the triangles; "--arrange 1 --slice 0" merges all plates onto one.
+
+  Plan: the bridge writes a cleaned copy (3D/*.model without paint_color, a new model_settings.config with only
+  part types, matrices and plates; no settings, scripts, G-code or pictures), the wrapper takes model.3mf beside
+  model.stl, the app lets a person choose the plate and shows cut-outs translucent. Never convert to STL: that loses
+  the cut-outs.'
+source: owner, 2026-12-22 (priority)
+created: '2026-12-22'
