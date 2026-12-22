@@ -1,0 +1,14 @@
+id: device-page-reload-after-update
+title: OrcaSlicer's device page keeps running its old code after an update of the bridge
+kind: task
+severity: warn
+status: open
+area: backend
+next: The page was loaded before v0.12.0 and stayed open. It has no viewing reports, so the bridge drops the viewer
+  45 s after the camera WebSocket closes (WebRTC goes on). Let the page reload itself when the bridge's build changed,
+  as the touch panel does (`panel_build` in /api/health), without losing the picture for long and never in a loop.
+  Look as well why the slicer key asks GET /api/printer every 5 s all day although the live feed is up. See also
+  device-page-camera-recovery.
+when: Together with job-picture-cut-outs, after the 3MF release.
+source: owner 2026-12-22, badge gone after 1 to 2 minutes while OrcaSlicer showed the camera
+created: '2026-12-22'
