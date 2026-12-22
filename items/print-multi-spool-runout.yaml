@@ -3,7 +3,7 @@ title: One print, several spools - a run-out mid-print and a spool swapped into 
   run-out means empty, assign without writing during a print, run-out text with slot and spool)
 kind: task
 severity: warn
-status: open
+status: done
 area: backend
 next: 'Built 2026-12-22 in the owner variant B: bruno-workshop PR 161 (app first, migration 0018), bruno-bridge
   PR 192, bruno PR 148 (docs). Open: review, merge and deploy in that order. Then this item is done; the check at
@@ -12,6 +12,8 @@ when: The three pull requests are merged and deployed.
 source: owner, 2026-12-19 (scenario 200 g in the inventory, 170 g real, print of 180 g, run-out, new spool in the
   same slot)
 created: '2026-12-19'
-claimed_by: Elin
-repo: bruno-bridge
-branch: feat/spool-runout
+branch: main
+done_at: '2026-12-22T22:02:06+01:00'
+done_by: Okke
+resolution: bruno-workshop PR 161, bruno-bridge PR 192, bruno PR 148; the test at the printer is runout-printer-session
+commit: 9ea3af1987b84825736cf6a2fd9bad3605bbea8c
