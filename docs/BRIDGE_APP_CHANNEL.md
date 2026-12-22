@@ -478,7 +478,8 @@ with `spool_id: null`; a spool assigned later takes such a span whole, as it fed
 span ran out itself (a spool pushed in without an assignment ran out too), the slot was reported empty after
 something was printed in it (a run-out with a code the bridge does not know), or the printer is paused: then the
 span ends where the slot was last seen empty, or at the pause, and stays without a spool. A slot the AMS merely
-reports empty keeps its spool, which feeds on from the path. The same spool pushed in again after a run-out stays
+reports empty keeps its spool, which feeds on from the path; a new spool pushed in before the printer stops begins
+where the old one's filament ends, not where it was pushed in. The same spool pushed in again after a run-out stays
 one booking. The bridge keeps which slot it saw empty through a restart, so a stale tag the AMS still reports after
 a run-out never takes the rest of the print; a slot that shows another tag later was read. The bookings of a filament always add up to
 what one booking would have said, to the hundredth of a gram. `share` and `cause` are the print's in every one of
@@ -486,7 +487,8 @@ them. The app stores each booking by its `id`, takes it off its own spool and su
 
 **When the printer goes on from another slot by itself** (AMS auto refill; bridge to-do `ams-auto-refill-bookings`), the
 part printed from there is a booking for the spool in that slot, and its `slot` is the one that fed it, not the one the
-file's filament was mapped to.
+file's filament was mapped to. That needs the same filament and colour in the other slot and the print's slot run out; what
+a person loads at the printer beside that is a booking with `spool_id: null`.
 
 **The part and its run-out** (2026-12-22, two optional fields, an addition to contract 1): a booking of a part of a print
 says which part in `span`, and in `runout` that the filament ran out at its end, how long the print waited, where it
@@ -494,7 +496,11 @@ went on, and what a person answered to "was the spool empty?" while it ran. **`e
 the grams, in the same transaction, the app takes off what is left, so that the spool has 0 g. The correction is kept
 with the booking (`corrected_g`) and never counts as used: `grams`, the cost and the request's sums stay what the print
 took. `false` is a normal booking, and so is `null`; then the app asks its admins on the request's page, once, and the
-same correction runs there. A booking of a whole print from one spool has neither field.
+same correction runs there. **It never takes more than what was left at the run-out:** when a person set the spool's
+weight after `runout.occurred_at` (weighed, filled again under its number), that weight is newer than the answer. Then only
+the grams come off, also for a booking that arrives late or an answer given days later, and the page says so. A booking
+of a whole print from one spool has neither field. The bridge asks only when a booking will carry the answer; a print
+without a request has no page to ask on afterwards.
 
 **The app deploys first:** an older app drops both fields without a word and books normally, so an answer given at the
 panel would be lost, and the result is final. In the table, a percentage is how far the print had got by what the split goes by.
@@ -545,7 +551,7 @@ panel would be lost, and the result is final. In the table, a percentage is how 
 | `filament` | object \| null, optional | Which filament of the file: `index` (integer ≥ 1), `material` (string ≤ 50 \| null), `color_hex` (`#RRGGBB` \| null). Shown where there is no spool |
 | `slot` | object \| null, optional | `ams_id`, `tray_id` (integers ≥ 0; the external spool is 255 / 254): the slot that fed it |
 | `span` | object \| null, optional | The part of the print it covers: `from_percent`, `to_percent` (0–100), `from_layer`, `to_layer` (integers ≥ 0, or `null` when the split went by the progress) |
-| `runout` | object \| null, optional | The run-out at the end of that part: `occurred_at` (timestamp), `percent`, `layer` (or `null`), `waited_seconds` (integer ≥ 0; 0 when the printer went on by itself, `null` when the print never went on), `went_on_from` (`{ ams_id, tray_id }` of another slot, or `null`), `empty` (boolean, or `null`: nobody answered) |
+| `runout` | object \| null, optional | The run-out at the end of that part: `occurred_at` (timestamp), `percent`, `layer` (or `null`), `waited_seconds` (integer ≥ 0; 0 when it never stopped – the printer went on by itself, or a new spool was in the slot in time –, `null` when the print never went on), `went_on_from` (`{ ams_id, tray_id }` of another slot, or `null`), `empty` (boolean, or `null`: nobody answered) |
 
 **What the app does, in one database transaction per booking:** it stores the booking, takes the grams off the
 spool by the inventory's own rule (never below 0; the gross weight of the spool follows), and writes the sums of
@@ -694,7 +700,7 @@ and every repeat.
 | --- | --- |
 | `machine.progress` | The stored snapshot with `received_at` and `stale`, or `null` |
 | `machine.jobs` | The jobs the app heard of for this request: `job_id`, `filename`, `plate`, `state` (`printing`, `completed`, `failed`, `cancelled`), `failure_reason`, `outcome`, `started_at`, `ended_at`, `print_seconds`, `energy_wh`, `energy_cost_eur` |
-| `machine.usage` | The bookings of this request: `id`, `job_id`, `spool_id`, `spool_name`, `material`, `color_hex`, `grams`, `cost_eur`, `status` (`booked`, `unassigned`, `spool_missing`), `booked_at`, `spool_code`, `slot`, `span`, `runout` (as sent, with `corrected_g`, `answered` and, while the question is open, `left_g`) |
+| `machine.usage` | The bookings of this request: `id`, `job_id`, `spool_id`, `spool_name`, `material`, `color_hex`, `grams`, `cost_eur`, `status` (`booked`, `unassigned`, `spool_missing`), `booked_at`, `spool_code`, `slot`, `span`, `runout` (as sent, with `corrected_g`, `answered`, `weight_changed` and, while the question is open, `left_g`). What is on a spool, its code and who answered are for admins: the owner of the request gets `null` for `spool_code`, `corrected_g`, `answered` and `left_g` |
 | `machine.totals` | `grams`, `filament_cost_eur`, `energy_wh`, `energy_cost_eur` over the above |
 
 Nothing of it names the bridge's address or a token of it. The lists of requests do not carry it. How the pages

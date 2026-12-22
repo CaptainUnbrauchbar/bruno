@@ -221,7 +221,8 @@ The reference implementation of each is in [orca.css](design/canvas/assets/orca.
   active one ink 600 with a 2 px mark underline (OrcaSlicer's selected-tab stroke).
 - **Question in a card** (2026-12-22, the run-out of a print): a box inside the card it belongs to, radius 6, hairline
   and soft tint of its state (warning while something waits, ok once it fits, sunken when nothing is to do). The fact
-  first with its icon, then the question as a semibold line with what *yes* does below it in 12 px, and the two answers
+  first with its icon, then the question as a semibold line that names what it is about ("War PLA Schwarz (F004) leer?")
+  with what hangs on the answer below it in 12 px, and the two answers
   as equal secondary buttons, *no* on the left: neither is the primary, since the question may stay unanswered. Parts
   are divided by a hairline of the tint. Answered, it shrinks to one line with *Ändern*. It never covers the controls
   and never opens by itself as a sheet.

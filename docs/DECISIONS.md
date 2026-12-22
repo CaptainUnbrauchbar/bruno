@@ -832,10 +832,12 @@ server for admins and for people with `slicing.own`; the design is [SLICING_3MF.
 The owner chose variant B of three: the print card itself says it and asks, on the touch panel and in the app.
 Variants A (a sheet over the whole panel) and C (only the AMS block) are dropped.
 
-- **Asked at once, blocking nothing:** "War die Spule leer?" with *Nein* and *Ja, leer*. The answer can be changed until
+- **Asked at once, blocking nothing:** "War PLA Schwarz (F004) leer?" with *Nein* and *Ja, leer*, always with the name and
+  the code of the spool that ran out and what the inventory has of it. The answer can be changed until
   the print ends and is booked with it: the grams the print took, then the rest of that spool to 0 g. *Nein* is a normal
   booking. Without an answer it is booked normally too, and the question stays open on the request's page in the app,
-  for admins, once. The same spool pushed in again ends the question.
+  for admins, once. The same spool pushed in again ends the question. A weight a person set after the run-out is newer
+  than the answer and stays.
 - **Who answers:** whoever stands at the panel; in the app the admins.
 - **Nothing resumes by itself.** *Fortsetzen* is off only while the bridge knows that the slot is empty and no other
   slot stands in for it; when it does not know, it stays on. The printer's own screen always works.
