@@ -9,3 +9,5 @@ next: Findings 3 to 16 of the review at bridge v0.11.0 and app v1.26.0, a failin
   to the new behaviour. Findings 1 and 2 are hotfixes of their own.
 source: independent review, 2026-12-22
 created: '2026-12-22'
+claimed_by: Gesa
+branch: docs/slicing-review-fixes
