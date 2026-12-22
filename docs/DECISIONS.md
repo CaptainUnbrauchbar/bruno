@@ -804,6 +804,12 @@ and data without a licence. ha-bambulab's MIT licence covers its code, not these
   not see the AMS. One slicing at a time and 20 a day per person; admins go first.
 - **The app's database stays on Cloudflare** (2026-12-22), as [EVALUATION_DB_LOCATION.md](EVALUATION_DB_LOCATION.md)
   recommends: friends reach the app when the home is not reachable, and nothing at home listens to the internet.
-- **AP-48, print failure detection, is the next work package** (2026-12-22; it was postponed on 2026-12-20).
+- **AP-48, print failure detection, is the next work package** (2026-12-22; it was postponed on 2026-12-20):
+  - **The printer's built-in detection comes first;** other software at most later, if real prints show that the
+    built-in one misses failures. No fork of `3d-print-monitor` for now.
+  - **The bridge only reports:** it never pauses or stops a print by itself. The printer may pause by itself, by its own
+    setting; whether it does is tested at the printer (`docs/DETECTION_TESTS.md` in bruno-bridge, tests 1, 2 and 4).
+  - **Stills of prints may be kept on the server for 30 days,** also of friends' prints, to judge a detection on real
+    prints. They stay on the server: nothing sends or serves them.
 - **The plate check shows the camera in 16:9** (2026-12-22), the camera's own format, as the app does already; the
   4:3 of the design document is dropped.
