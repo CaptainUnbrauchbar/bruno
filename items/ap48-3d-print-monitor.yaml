@@ -20,3 +20,6 @@ refs:
 - '#119'
 - spaghetti-and-print-error-detection
 created: '2026-12-19'
+claimed_by: Ubbo
+repo: bruno-bridge
+branch: feat/print-detection
