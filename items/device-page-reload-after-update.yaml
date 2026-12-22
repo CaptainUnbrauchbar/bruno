@@ -12,3 +12,6 @@ next: The page was loaded before v0.12.0 and stayed open. It has no viewing repo
 when: Together with job-picture-cut-outs, after the 3MF release.
 source: owner 2026-12-22, badge gone after 1 to 2 minutes while OrcaSlicer showed the camera
 created: '2026-12-22'
+claimed_by: Gesa
+repo: bruno-bridge
+branch: feat/job-pictures
