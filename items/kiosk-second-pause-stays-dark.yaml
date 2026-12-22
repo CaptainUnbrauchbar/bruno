@@ -2,7 +2,7 @@ id: kiosk-second-pause-stays-dark
 title: 'Kiosk display: a second pause within 10 minutes does not wake it, also when it is a run-out'
 kind: question
 severity: info
-status: open
+status: done
 area: backend
 next: 'display-idle-lib.mjs wakes once per kind in 10 minutes. A person pauses and resumes, then the filament runs
   out within 10 minutes: the display stays dimmed, or dark. Decide whether a run-out wakes every time, for example
@@ -11,3 +11,9 @@ source: Elin, 2026-12-22 (display check for the run-out)
 refs:
 - print-multi-spool-runout
 created: '2026-12-22'
+repo: bruno-bridge
+branch: feat/spool-runout
+done_at: '2026-12-22T17:52:09+01:00'
+done_by: Elin
+resolution: 'bruno-bridge PR #192: the run-out is a wake kind of its own'
+commit: 9194a47d4d575fb7bfe0a5f64453aef0fe19038d
