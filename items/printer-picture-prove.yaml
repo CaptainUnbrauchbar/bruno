@@ -1,0 +1,13 @@
+id: printer-picture-prove
+title: Prove the drawn picture on the printer's own screen with a print
+kind: task
+severity: info
+status: open
+area: hardware
+next: Set PRINTER_PICTURE=true on the server, print a small part with a cut-out from the queue and look at the printer's
+  screen - the picture shows the cut-out, the print starts as always. If the printer refuses the file, set it back
+  to false (the bridge then sends the file as it is). When it works, make true the default.
+when: After the release with job-picture-cut-outs. The owner starts the print.
+source: Gesa, bridge PR 195
+created: '2026-12-22'
+repo: bruno-bridge
