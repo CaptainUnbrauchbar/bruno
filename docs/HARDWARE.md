@@ -533,7 +533,11 @@ Findings (2026-12-16/17, run 2 of spike B; the recordings are on the server, uns
   in LAN-only mode (the plate check above). No spaghetti or other camera alarm happened in a recording, so whether the
   P2S catches one for a print the bridge starts is still open. The HMS catalogue names spaghetti as `hms`
   0C00-0300-0003-0008/-001B and `print_error` 0300-8003, 0C00-8042 and 0C00-C004, and a loose part as 0500-8099. The
-  P2S has a 2 TOPS neural processor (published specifications).
+  P2S has a 2 TOPS neural processor (published specifications). **The printer prepares its camera checks for prints
+  started over MQTT** (2026-12-22, read again in the recordings): its own G-code lines (`gcode_line` with `source` 3072)
+  hold `M972 S26`, `S42` and `S19` before the levelling and, in all three recorded prints that reached the first layer,
+  `M981 S14` right before it. OpenBambuAPI documents `M981` as the spaghetti detector's switch (`S1` on, `S0` off);
+  what `S14` means on the P2S is not known.
 - **A printer error during a print (2026-12-20, a PCTG print from the queue at 63 %, layer 19 of 31; the bridge's
   outbox and log, and 90 s of the pause recorded as `hms-extruder-overload` in `test/fixtures/printer/` of
   `bruno-bridge`):** the P2S paused with `Warning [0300-801e 042819] The extrusion motor is overloaded, please check

@@ -312,6 +312,12 @@ Always dark: the dark tokens, Inter and JetBrains Mono as in the app, radius 8 f
 cards, targets of 60–96 px as before; the hold-to-cancel stays red (the filled danger colour). Built with the bridge
 from the same tokens.
 
+**Top bar:** the name and the bracket words on the left; on the right the plate type, the light and the plug button, all
+of one height. While somebody watches the camera, a badge in the plug button's form stands left of them – an eye, the
+number in mono, a chevron – and is gone when nobody does; the other buttons never move for it. A touch unfolds a small
+list directly under it, without a dimmed ground: the names in sans, cut with an ellipsis, beside them "seit 14:03" in
+mono. It has no close button; a touch anywhere else folds it up and does nothing else.
+
 ## Licences
 
 - **OrcaSlicer is AGPL-3.0.** Only *values and principles* are taken over: colour values, radii, density, and which
