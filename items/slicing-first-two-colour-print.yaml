@@ -1,0 +1,11 @@
+id: slicing-first-two-colour-print
+title: Check the purge between colours at the first print in two colours
+kind: task
+severity: info
+status: open
+area: hardware
+next: OrcaSlicer's default flush_multiplier is 0.3, so white after black gets 201 mm3 purged; real projects looked
+  at have 1 (670 mm3). Print a small part in black and white and look for grey in the white. If it bleeds, set flush_multiplier
+  in the server's presets (role orcaslicer). See docs/SLICING_3MF.md, section 3.
+source: docs/SLICING_3MF.md
+created: '2026-12-22'
