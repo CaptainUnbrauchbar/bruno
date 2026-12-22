@@ -1,0 +1,11 @@
+id: kiosk-viewer-badge
+title: Touch panel - a badge with who watches the camera; the display stays dimmed while a non-admin watches and
+  wakes when somebody starts
+kind: task
+severity: warn
+status: open
+area: backend
+next: The app tells the bridge its viewers (camera.viewers on the control channel), the bridge adds the direct ones,
+  the panel shows them and the display helper follows them; docs/CAMERA_CHANNEL.md
+source: owner, 2026-12-22
+created: '2026-12-22'
