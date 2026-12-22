@@ -14,3 +14,6 @@ when: 'Next after the 3MF release. Confirmed by the owner on 2026-12-22 with a p
   the .gcode.3mf, so the bridge would have to replace it in the copy it sends to the printer as well.'
 source: owner 2026-12-22, checked by Okke on an upload from OrcaSlicer 2.5.4
 created: '2026-12-22'
+claimed_by: Gesa
+repo: bruno-bridge
+branch: feat/job-pictures
