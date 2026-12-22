@@ -1,0 +1,14 @@
+id: job-picture-cut-outs
+title: The picture of a job shows cut-outs as solid
+kind: task
+severity: info
+status: open
+area: backend
+next: A job's picture is the thumbnail OrcaSlicer writes into the .gcode.3mf. OrcaSlicer draws it without the cut-outs
+  (negative parts), also when the G-code has them, so a correctly sliced job looks wrong on the panel and in the
+  app (owner, 2026-12-22). Checked on one upload from OrcaSlicer 2.5.4 - no extrusion inside either cut-out, the
+  picture shows a closed face. Idea - draw the picture from the G-code, as the layer preview of a slicing does,
+  or offer that layer preview for uploaded jobs as well.
+when: After the 3MF slicing.
+source: owner 2026-12-22, checked by Okke on an upload from OrcaSlicer 2.5.4
+created: '2026-12-22'
