@@ -5,12 +5,10 @@ kind: task
 severity: warn
 status: open
 area: backend
-next: 'Owner 2026-12-20: auto-refill (the AMS loads another slot with the same filament when one runs out during
-  a print) is an important feature, never tested yet. Today the rest of the print is booked to the first slot spool
-  (bruno-bridge PR 160 follows only assignments). First a recording at the printer: a print that runs a slot empty
-  with a second slot of the same filament, to see what the printer reports (feed, tray_now, a run-out or HMS code,
-  mapping). Then the bridge closes the segment of the empty slot and opens one for the refill slot, and panel and
-  app show which slot feeds.'
+next: 'Built 2026-12-22 without a recording (bruno-bridge PR 192): the segments and bookings follow the slot that
+  feeds, panel and app say A2 leer, weiter aus A4. Only the printer can confirm it: runout-printer-session, part
+  A.'
+when: After runout-printer-session showed a switch, or that the printer pauses instead.
 source: owner, 2026-12-20 (answer to agent Frerk question 1)
 refs:
 - print-multi-spool-runout
