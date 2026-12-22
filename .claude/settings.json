@@ -81,7 +81,11 @@
     ]
   },
   "enabledPlugins": {
-    "workon@agent-kit": true
+    "workon@agent-kit": true,
+    "briefing@agent-kit": true,
+    "recap@agent-kit": true,
+    "cleanup@agent-kit": true,
+    "web-design-guidelines@agent-kit": true
   },
   "claudeMdExcludes": [
     "**/.claude/worktrees/*/CLAUDE.md",

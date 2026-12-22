@@ -1,3 +1,4 @@
 {
-  "terminal.integrated.enablePersistentSessions": false
+  "terminal.integrated.enablePersistentSessions": false,
+  "python.terminal.useEnvFile": true
 }
