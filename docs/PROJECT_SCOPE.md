@@ -478,8 +478,9 @@ AP-05 (spike), AP-60, AP-61, AP-62. Decided by the owner on 2026-12-15
 - **Slicing:** the bridge fetches the model file from the app, slices it with OrcaSlicer's command line and makes a
   job of the result. From there it is an ordinary job – queue, pre-flight, upload, start (modules 1 and 2);
   nothing is bypassed.
-- **Limits:** one STL, one filament, one plate, the existing profiles, turning only. No painting, no editing of
-  supports, no modifiers, no 3MF projects with their own settings, no STEP.
+- **Limits:** an STL or, since 2026-12-22, an unsliced 3MF project with its cut-outs and colours
+  ([SLICING_3MF.md](SLICING_3MF.md), not built yet); one plate, the existing profiles, turning only. No painting in
+  the app, no editing of supports, none of a project's own settings, no STEP.
 - **Profiles:** the owner's OrcaSlicer profiles (the desktop runs in stealth mode, without a cloud) are kept in a
   git repository on the server; the bridge slices with a copy and never edits them. Server and desktop run the
   same OrcaSlicer version.
@@ -630,8 +631,8 @@ a phase is done when the following holds.
 
 - No Bambu Cloud APIs, no Bambu Connect, no MakerWorld.
 - No attempt to break Bambu Lab's RSA signatures or to clone original tags.
-- No slicing on the bridge beyond module 8: one STL, one filament, one plate, the existing profiles, turning only.
-  No painting, no editing of supports, no modifiers, no 3MF projects with their own settings, no STEP.
+- No slicing on the bridge beyond module 8: an STL or an unsliced 3MF project, one plate at a time, the existing
+  profiles, turning only. No painting, no editing of supports, none of a project's own settings, no STEP.
 - No video transcoding.
 - No automatic continuation of the queue without a manual confirmation of a clear plate; no automatic repeat of a
   failed print.
