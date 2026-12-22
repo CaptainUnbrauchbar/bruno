@@ -2,7 +2,7 @@ id: job-picture-cut-outs
 title: The picture of a job shows cut-outs as solid
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: A job's picture is the thumbnail OrcaSlicer writes into the .gcode.3mf. OrcaSlicer draws it without the cut-outs
   (negative parts), also when the G-code has them, so a correctly sliced job looks wrong on the panel and in the
@@ -14,6 +14,8 @@ when: 'Next after the 3MF release. Confirmed by the owner on 2026-12-22 with a p
   the .gcode.3mf, so the bridge would have to replace it in the copy it sends to the printer as well.'
 source: owner 2026-12-22, checked by Okke on an upload from OrcaSlicer 2.5.4
 created: '2026-12-22'
-claimed_by: Gesa
-repo: bruno-bridge
-branch: feat/job-pictures
+branch: main
+done_at: '2026-12-23T00:06:27+01:00'
+done_by: Okke
+resolution: bruno-bridge PR 195 (v0.14.0); the printer's own screen is printer-picture-prove
+commit: 488078e49de79c9901eaf6e5a64e0c49b634b74d
