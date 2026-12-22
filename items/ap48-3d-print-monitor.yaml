@@ -3,7 +3,7 @@ title: AP-48 - Integrate 3d-print-monitor (MIT) for print failure detection with
   upstream PR
 kind: task
 severity: warn
-status: deferred
+status: open
 area: backend
 next: 'Deferred until 2026-12-20: fork https://github.com/kdmukAI-bot/3d-print-monitor (MIT) under the owner''s
   GitHub account as a separate repo (not a submodule); abstract printer/camera/source/alert interfaces so P2S (go2rtc
@@ -14,8 +14,8 @@ next: 'Deferred until 2026-12-20: fork https://github.com/kdmukAI-bot/3d-print-m
   panel (EN/DE). Keep --no-ai working offline; compare with built-in P2S checks (spaghetti-and-print-error-detection).
 
   '
-when: After the current tasks of 2026-12-20 are finished; the owner wants to discuss it then (also the fork under
-  his account)
+when: Next work package (owner, 2026-12-22). A plan first; the fork under the owner account only after the owner
+  agreed to it.
 source: the owner, 2026-12-19
 refs:
 - '#119'
