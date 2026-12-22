@@ -5,14 +5,12 @@ kind: task
 severity: warn
 status: open
 area: backend
-next: 'Plan of 2026-12-22 (agent Ubbo, study only), waiting for the owner: (1) bridge: push the two possible-spaghetti
-  warnings 0C00-0300-0003-0008 and -001B (severity common, so notices.ts HMS_ERROR_SEVERITIES never pushes them
-  today), read xcam (not read anywhere in src), show the switches and warn when one is off; (2) tests 1 and 2 of
-  bridge docs/DETECTION_TESTS.md with the owner, a still every 2 s; (3) stills of normal prints for 2 to 4 weeks,
-  local, deleted after 30 days; (4) only if the built-in detection misses failures: score the stills offline with
-  PrintGuard and Obico, run the better one unmodified as a separate alert-only service; (5) 3d-print-monitor only
-  if fallen parts stay a problem: about 4 h calibration at the printer, unproven on the P2S, needs an adapter; a
-  fork only for a concrete pull request. Notify first, never stop a print.'
+next: '(1) Review and merge bruno-bridge PR 190, bruno-workshop PR 159 and bruno PR 146 (built 2026-12-22, not released).
+  (2) The owner tests at the printer, about 25 min: tests 1, 4 and 2 of bridge docs/DETECTION_TESTS.md; the kit
+  is on the server in ~/detection-kit, one command per test. (3) Evaluate the runs with detection/evaluate.ts, write
+  the findings to docs/HARDWARE.md, decode xcam.cfg if test 1 explains it. (4) After 2 to 4 weeks of stills look
+  at the prints that failed. Other software (PrintGuard, Obico, 3d-print-monitor) only if the built-in detection
+  misses failures. The bridge only reports, it never pauses a print.'
 when: Next work package (owner, 2026-12-22). A plan first; the fork under the owner account only after the owner
   agreed to it.
 source: the owner, 2026-12-19
