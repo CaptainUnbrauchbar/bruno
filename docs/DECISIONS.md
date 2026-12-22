@@ -227,7 +227,8 @@ the publisher pulls go2rtc's stream like any viewer.
   passes the camera's stream through and cannot answer the SFU's requests for one. From a stopped publisher to
   the first picture 3.3 s.
 - **The owner's test on 2026-12-21:** it runs without a noticeable delay (under 200 ms) after the first 2 s to
-  connect. The iPhone is still untested.
+  connect. On 2026-12-22 an iPhone showed the picture as well, for a friend's account without the VPN, in Safari and
+  in Chrome.
 - **Profile:** the SFU announces H.264 to viewers as Constrained Baseline (`42e01f`), but the bytes are the
   camera's High profile, level 4.1. Desktop Chrome decodes them.
 - **Cost:** counted by Cloudflare, about 0.9 GB egress per viewer hour at 1080p and 0.4 GB at 720p; ingress is
@@ -247,14 +248,14 @@ a throw-away app (headless viewer at home): first key frame 4.5 s after the firs
 6.5 s at 720p, 2.5 s while the publisher ran; 30 frames a second, no gap between frames above 90 ms (also at 720p,
 so the freezes of the spike did not show at the packet level); a revoked permission ended the stream at the next
 heartbeat (8 s later, nothing arrived after it); the publisher stopped 62 s after the last viewer left. Still open
-below: TURN (`camera-turn`) and the phones' decoding (`camera-ios-profile`).
+below: TURN (`camera-turn`).
 
 Open for the build (`camera-for-friends`):
 
 - **TURN:** a network that blocks UDP needs Cloudflare's TURN service (its own key, the same free 1,000 GB). Not
   tried.
-- **The profile on phones:** whether iOS Safari and Chrome on Android decode the High profile announced as
-  Constrained Baseline. If one refuses, go2rtc encodes the phone track as Constrained Baseline.
+- **The profile on phones:** an iPhone decodes the High profile announced as Constrained Baseline (owner's test,
+  2026-12-22). Should another phone refuse it, go2rtc encodes the phone track as Constrained Baseline.
 - **The 720p freezes:** they look like the burstiness of go2rtc's on-demand encoder, not the path. A key frame
   every 30 frames instead of 60 would also bring the phone's first picture 1 s sooner, for about 0.1 Mbit/s.
 - **When to publish:** on demand (the app tells the bridge someone watches; nothing runs at home meanwhile, but the
