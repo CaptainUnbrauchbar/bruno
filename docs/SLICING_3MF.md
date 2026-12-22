@@ -40,6 +40,17 @@ OrcaSlicer 2.5.4's command line on Windows with the server's presets; not yet on
 | **A part in colour 3 with only two filaments given** | **Exit 0: printed in colour 1 without a word** |
 | 12 real projects as cleaned copies | 10 sliced; one ran into the test's 50 s limit, one holds tilted objects above the bed and needs supports |
 
+**As built, with the bridge's own clean copies (2026-12-22, the same OrcaSlicer on Windows):** the examples and copies
+of about 45 real projects up to 21 MB were sliced. Three failed, and their originals fail with the same code. In the
+eleven compared with their originals the filaments and the number of changes are the same, and in the three looked at in
+detail the model's own weight as well. Found on the way, and handled by the bridge (`bruno-bridge` `docs/ARCHITECTURE.md`,
+"3MF projects"): OrcaSlicer leaves out an object beside the bed without a word, takes the colour of an object with one
+part from the object only, and stops when the prime tower meets the author's arrangement.
+
+**Open, for the first print in two colours:** OrcaSlicer's default `flush_multiplier` is 0.3, so white after black gets
+201 mm³ purged; the real projects looked at have 1 (670 mm³) and purge about three times as much. Whether 0.3 is enough
+on the P2S is not known.
+
 A cube painted in three colours took 196 changes, 58 g and 5 h instead of 11 g and 28 min in one colour.
 
 ## 4. Reading a project
@@ -52,6 +63,11 @@ never trusted. Both follow these rules, and both are tested against the same sel
   `printable="0"` are left out. A plate without objects is not offered.
 - **Parts** are `<part subtype=…>`: `normal_part`, `negative_part`, `modifier_part`, `support_blocker`,
   `support_enforcer`. An unknown kind is refused (`project_unsupported`), not guessed.
+  A mesh used several times in an object has an entry per use with the same id, in the order of the components; a
+  single entry speaks for every use.
+- **PrusaSlicer** says in its own `Metadata/*slic*_model.config` what the volumes of a mesh are. A project of it is read
+  as a plain 3MF (one plate, every item) unless a volume is a cut-out, a modifier or a support part, the volumes have
+  different extruders, or a triangle is painted (`mmu_segmentation`, `custom_supports`): then `project_unsupported`.
 - **Colours** are the project's filament numbers, from 1. A plate uses the number of every normal and modifier part
   (its own `extruder`, else its object's, else 1) and every state in `paint_color` of its triangles. A `paint_color`
   that cannot be read makes the plate use every colour of the project. Their look comes from `filament_colour` and
@@ -111,7 +127,8 @@ offers slicing for STL only.
 **The result** (`slicing_ended`, the slicing in the bridge's API) gets `plate`, `filaments` (`colours`, material,
 colour, `spool_id`, `grams`, `purged_grams`), `filament_changes`, and keeps `filament` with the first one for older
 readers. New failure codes: `project_invalid`, `project_unsupported`, `project_sliced`, `project_too_large`,
-`plate_missing`, `plate_unknown_in_project`, `colours_missing`, `materials_mixed`, `too_many_filaments`.
+`plate_missing`, `plate_unknown_in_project`, `colours_missing`, `materials_mixed`, `too_many_filaments`,
+and `colours_lost`: the result does not use exactly the filaments given to visible colours.
 
 One slicing per request and file, as today – with several plates: **per request, file and plate**. So a friend can
 have every plate of a project sliced, one after the other, and slicing plate 2 never replaces the job of plate 1.

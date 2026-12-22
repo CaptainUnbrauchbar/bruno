@@ -440,7 +440,10 @@ nothing). `job`: `null`; the job the result became is in `data.job_id`.
 | `warnings` | array | `{ code, message: { en, de }, detail }`, at most 20 |
 | `result` | object \| null | When `done`: `print_time_seconds`, `filament_grams` (model and supports), `support_grams`, `filament_meters`, `layer_count` (each a number or `null`), `preview` (boolean: the app has the preview) |
 | `profile` | `{ id, name }` \| null | The profile it was sliced with |
-| `filament` | object \| null | `preset` (the filament preset used), `material`, `color_hex`, `spool_id` (each or `null`) |
+| `filament` | object \| null | `preset` (the filament preset used), `material`, `color_hex`, `spool_id` (each or `null`); with several filaments the first |
+| `plate` | integer ≥ 1 \| null | The plate of a 3MF project; `null` for an STL. Absent from an older bridge, as the next two |
+| `filaments` | array | Every filament of the print, at most 16: `colours` (the project's filament numbers it prints; empty for an STL), `material`, `color_hex`, `spool_id`, `grams`, `purged_grams` (the part of `grams` that is purged or in the prime tower); empty when the slicing never began |
+| `filament_changes` | integer \| null | How often the filament changes |
 | `nozzle` | `{ diameter_mm, flow }` \| null | The nozzle it was sliced for |
 | `plate_type` | string \| null | The plate type it was sliced for |
 | `job_id` | integer ≥ 1 \| null | The job the result became, on hold |
@@ -768,7 +771,8 @@ request detail are built with contract 1; its `docs/API.md` describes the same c
 
 ## 12. Model files for slicing
 
-As of 2026-12-20, for slicing on the server (AP-60): the bridge turns one STL of a request into a job of its queue.
+As of 2026-12-20, for slicing on the server (AP-60): the bridge turns one STL of a request – since
+2026-12-22 also a plate of a 3MF project ([SLICING_3MF.md](SLICING_3MF.md)) – into a job of its queue.
 The model stays the app's; the bridge fetches a copy when an admin starts a slicing, and deletes it when the slicing
 has ended. **Both sides are built:** the app's in `bruno-workshop` PR 136 (`src/worker/routes/bridge.ts`,
 `src/worker/services/bridge/files.ts`, the schema `BridgeRequestFile` in `src/shared/bridgeChannel.ts`), the
@@ -883,8 +887,8 @@ OpenAPI document (`GET /api/openapi.json`, tag "Slicing") and its `docs/ARCHITEC
 | Call of the bridge | What for |
 | --- | --- |
 | `GET /api/health` | `slicing: true` when this bridge can slice |
-| `GET /api/slicing/profiles` | The process profiles that fit the printer (`id`, `name`, `source` `server` or `desktop`, `layer_height_mm`, `supports`), the limit for a model and the formats (`stl`). To choose by facets instead of names (`bruno-bridge` PR 173): `speed` (`standard`, `high_quality`), `tree_supports` (`true`, `false`) and `quality`, the word for the layer height (`extra_fine`, `fine`, `optimal`, `standard`, `draft`, `extra_draft`); each is `null` where the preset does not say it, and the server's twelve presets say all of them |
-| `POST /api/slicings` | Starts one: `request_id`, `file_id`, `profile_id`, `target` (the slot whose filament is used, as in a job's `filament_overrides`: `{ "kind": "ams", "unit", "slot" }` or `{ "kind": "external" }`), `rotate` (`x`, `y`, `z` in degrees, optional), `orient` (OrcaSlicer lays the model down itself), `replaces_job_id` (optional, below). `202` with the slicing; one at a time (`409`) |
+| `GET /api/slicing/profiles` | The process profiles that fit the printer (`id`, `name`, `source` `server` or `desktop`, `layer_height_mm`, `supports`), the limit for a model, the formats (`model_formats`: `stl`, `3mf`; the older `formats` stays `stl`) and `max_filaments`, how many filaments one print may have. To choose by facets instead of names (`bruno-bridge` PR 173): `speed` (`standard`, `high_quality`), `tree_supports` (`true`, `false`) and `quality`, the word for the layer height (`extra_fine`, `fine`, `optimal`, `standard`, `draft`, `extra_draft`); each is `null` where the preset does not say it, and the server's twelve presets say all of them |
+| `POST /api/slicings` | Starts one: `request_id`, `file_id`, `profile_id`, `target` (the slot whose filament is used, as in a job's `filament_overrides`: `{ "kind": "ams", "unit", "slot" }` or `{ "kind": "external" }`) or in its place `filaments` (`[{ "colour", "filament" }]`, a slot, a spool or a material per colour of a 3MF project), `plate` (of a project with several), `rotate` (`x`, `y`, `z` in degrees, optional), `orient` (OrcaSlicer lays the model down itself), `replaces_job_id` (optional, below). `202` with the slicing; one at a time (`409`) |
 | `GET /api/slicings/{id}`, `GET /api/slicings?request_id=` | Its state (`fetching`, `slicing`, `importing`, `done`, `failed`, `cancelled`), the error or the warnings in the reader's language, and when `done`: `job_id`, print time, grams, layers |
 | `POST /api/slicings/{id}/cancel` | Stops it while it fetches or slices |
 | `GET /api/slicings/{id}/preview` | The layers of the result for a layer slider, a binary file in the format BLP v1 (described in the OpenAPI document) |
@@ -910,7 +914,7 @@ transaction that adds the new job:
 | Deleted meanwhile | Nothing to replace | Nothing |
 
 A start that is refused and a slicing that fails or is cancelled never touch the earlier job. **Only the job an
-earlier slicing of the same `request_id` and `file_id` became can be named** (one of the slicings the bridge still
+earlier slicing of the same `request_id`, `file_id` and plate became can be named** (one of the slicings the bridge still
 lists): any other id – a `.gcode.3mf` somebody uploaded for the request, the result of another model, a job that
 is not there – is ignored when the slicing starts, so a wrong id never deletes somebody's upload. The slicing
 echoes what it will replace as `replaces_job_id` (`null` for none or ignored); a warning carries a `message` in

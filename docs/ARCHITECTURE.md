@@ -38,7 +38,7 @@ and its address redirects to the app ([MIGRATION.md](MIGRATION.md)).
 - Slot assignment: `ams_filament_setting`, K profile, automatic slot detection
 - Computing usage per spool and reporting it to the app (with a buffer in case the internet is down)
 - Upload endpoint for OrcaSlicer
-- Slicing an STL with OrcaSlicer's command line, for the slicing view of the app (phase 5)
+- Slicing an STL or a plate of a 3MF project (cut-outs, several colours) with OrcaSlicer's command line, for the slicing view of the app (phase 5)
 - Reporting events to the app
 - Configuration for go2rtc; installation and operation on the server with an Ansible playbook
 - REST and WebSocket API with an OpenAPI description – the contract for the app

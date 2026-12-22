@@ -29,7 +29,7 @@ friend's browser ──HTTPS──▶ app Worker ──RPC──▶ Durable Obje
   with no inventory, a material. No AMS slot: the job's release pre-flight maps the slot by material and colour
   (AP-23), and a spool that is not loaded keeps the job blocked until the admin loads it.
 - **The app decides who may slice** (`slicing.own` of `src/shared/permissions.ts`, the request is the person's own,
-  a 3D request, still waiting, the file an STL of it) and holds the limits (one slicing under way per person, 20
+  a 3D request, still waiting, the file an STL or a 3MF project of it) and holds the limits (one slicing under way per person, 20
   a day). The bridge trusts the app's channel for these and checks what it checks for every slicing.
 - **The bridge starts every connection**, as before. The channel carries the requests and the live state; the final
   result goes through the outbox (at least once, idempotent) and its preview by HTTPS.
@@ -61,7 +61,9 @@ set up); the app offers slicing to friends only while such a bridge is connected
   "request_id": 17,
   "file_id": 42,
   "profile_id": "server:0.20mm Standard @BBL P2S (server)",
+  "plate": null,
   "filament": { "kind": "spool", "spool_id": 7 },
+  "filaments": null,
   "rotate": { "x": 0, "y": 90, "z": 0 },
   "orient": false,
   "replaces_job_id": 51,
@@ -75,9 +77,11 @@ set up); the app offers slicing to friends only while such a bridge is connected
 | `request_id`, `file_id` | integer ≥ 1 | The request and its model file, as in [BRIDGE_APP_CHANNEL.md section 12](BRIDGE_APP_CHANNEL.md#12-model-files-for-slicing): the bridge fetches the file the same way |
 | `profile_id` | string | A profile of the latest `slicing.catalog`. The bridge refuses any other, also a desktop preset |
 | `filament` | `{ "kind": "spool", "spool_id" }` \| `{ "kind": "material", "material", "color_hex" }` | A spool of the app's inventory (the bridge reads it fresh from the app, as for a slot); or a material (`PLA`, upper or lower case) with a colour `#RRGGBB` or `null` – then OrcaSlicer's generic preset of the material |
+| `plate` | integer 1–1000 \| null | The plate of a 3MF project ([SLICING_3MF.md](SLICING_3MF.md)); `null` or absent: the only one, `plate_missing` when there are several |
+| `filaments` | array \| null | In place of `filament`, exactly one of the two: `[{ "colour", "filament" }]`, a filament (as in `filament`) for every colour the plate uses, by the project's filament number (1–64), each once. The same filament twice is printed as one. All of one material, at most `max_filaments` different ones |
 | `rotate` | `{ x, y, z }` | Degrees about the bed's axes, −360 to 360, as for the admin's slicing |
-| `orient` | boolean | OrcaSlicer lays the model down itself; `rotate` is then ignored |
-| `replaces_job_id` | integer ≥ 1 \| null | The job an earlier result of the same request and file became (from its `slicing_ended`). The bridge replaces it only while it still waits on hold; when it was released, started or ended meanwhile, the new slicing is **refused** (`already_released`) – a friend never adds a second job |
+| `orient` | boolean | OrcaSlicer lays the model down itself; `rotate` is then ignored. Turning and laying down a plate with several objects is refused (`project_unsupported`) |
+| `replaces_job_id` | integer ≥ 1 \| null | The job an earlier result of the same request, file and plate became (from its `slicing_ended`). The bridge replaces it only while it still waits on hold; when it was released, started or ended meanwhile, the new slicing is **refused** (`already_released`) – a friend never adds a second job |
 | `user_id` | integer ≥ 1 | The requester, for the bridge's log and the job's mark; never shown to others |
 
 ### 2.2 From the bridge
@@ -97,6 +101,8 @@ set up); the app offers slicing to friends only while such a bridge is connected
   "nozzle": { "diameter_mm": 0.4, "flow": "standard" },
   "plate_type": "textured_plate",
   "max_model_bytes": 67108864,
+  "model_formats": ["stl", "3mf"],
+  "max_filaments": 4,
   "mock": false,
   "profiles": [
     {
@@ -118,6 +124,8 @@ set up); the app offers slicing to friends only while such a bridge is connected
 | `nozzle` | The nozzle a slicing is for; `null` while unknown |
 | `plate_type` | The plate type the bridge slices for (`textured_plate`, `cool_plate`, …), `null` while none is set |
 | `max_model_bytes` | The largest model the bridge takes |
+| `model_formats` | The model files it takes, by their ending. Absent (an older bridge): `["stl"]` |
+| `max_filaments` | How many different filaments one print may have: the slots of the AMS, 4 while unknown. Absent (an older bridge): 1, and the app sends no `filaments` |
 | `mock` | A stand-in slices (a bridge with mock hardware): the results are made up |
 | `profiles` | **The server's presets only**, for the nozzle, in the bridge's order; the facets as in the bridge's `GET /api/slicing/profiles`. Empty while not available |
 
