@@ -444,6 +444,7 @@ nothing). `job`: `null`; the job the result became is in `data.job_id`.
 | `nozzle` | `{ diameter_mm, flow }` \| null | The nozzle it was sliced for |
 | `plate_type` | string \| null | The plate type it was sliced for |
 | `job_id` | integer ≥ 1 \| null | The job the result became, on hold |
+| `replaced_job_ids` | array of integers ≥ 1, optional | The jobs that went from the bridge's queue when this slicing's own was added, also when that one was dropped since and `status` is `cancelled`: the results they were are gone. Left out by a bridge up to v0.11.1 |
 
 The app answers `recorded` (stored; a fresh one may push), or `ignored` with `reason: "slicing_not_found"` for an
 app slicing it does not have (deleted with its request). A `done` nobody wants any more – cancelled, discarded, its

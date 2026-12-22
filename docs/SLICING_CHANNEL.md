@@ -35,8 +35,8 @@ friend's browser ──HTTPS──▶ app Worker ──RPC──▶ Durable Obje
   result goes through the outbox (at least once, idempotent) and its preview by HTTPS.
 - **Admins first:** the bridge runs one slicing at a time. App slicings wait in a short line at the bridge; an
   admin's slicing in the slicing view never waits behind them – only for the one that runs. The bridge still refuses
-  it then (409, as before), but the line holds back for it afterwards: until the admin starts again, for at most two
-  minutes after that one ended.
+  it then (409, as before), but behind an app slicing the line holds back for it afterwards: until the admin starts
+  again, for at most two minutes after that one ended. The text of the 409 says so then, and only then.
 
 ## 2. Messages
 
@@ -66,7 +66,8 @@ set up); the app offers slicing to friends only while such a bridge is connected
   "rotate": { "x": 0, "y": 90, "z": 0 },
   "orient": false,
   "replaces_job_id": 51,
-  "user_id": 4
+  "user_id": 4,
+  "by_admin": false
 }
 ```
 
@@ -80,6 +81,7 @@ set up); the app offers slicing to friends only while such a bridge is connected
 | `orient` | boolean | OrcaSlicer lays the model down itself; `rotate` is then ignored |
 | `replaces_job_id` | integer ≥ 1 \| null | The job an earlier result of the same request and file became (from its `slicing_ended`). **A hint only:** the bridge itself looks for the open jobs of this request and file ([section 3](#3-what-the-bridge-does)) – a friend never adds a second job |
 | `user_id` | integer ≥ 1 | The requester, for the bridge's log and the job's mark; never shown to others |
+| `by_admin` | boolean, optional | An admin asks, though through the app: the job counts as an admin's ([section 3](#3-what-the-bridge-does)). Left out: `false` |
 
 ### 2.2 From the bridge
 
@@ -170,23 +172,31 @@ had closed (`timeout`, `bridge_lost`) is taken as its result.
   – the profile is a server preset of the catalog for the nozzle, a plate type is set, the line has room (8
   waiting) – and puts the slicing at the end of its line (`waiting`). What fails there is a `slicing_ended` with
   `status: "failed"` and no bridge slicing id: `profile_unknown`, `profile_wrong_nozzle`, `nozzle_unknown`,
-  `no_machine_preset`, `plate_unknown`, `queue_full`, `already_released`, `spool_unknown` (no such spool in the
-  app, or none with a material).
+  `no_machine_preset`, `plate_unknown`, `queue_full`, `already_released`, `sliced_by_admin`, `spool_unknown` (no
+  such spool in the app, or none with a material).
 - **Running:** whenever no slicing runs, the first of the line starts as the admin's would: `fetching` → `slicing`
   → `importing` → `done`, with the filament of the spool or the material in place of a slot. The job it becomes is on hold with its
   release pre-flight run: blocked when no loaded slot fits, which the automatic re-check lifts once the spool is
   loaded.
-- **One job per request and file:** the bridge looks for the jobs of this request and file that have not ended, by its
-  own slicings, whoever started them and whatever `replaces_job_id` says – when the slicing begins and again in the
-  transaction that adds the new job. Those on hold are replaced; one that was released or prints refuses the slicing
-  (`already_released`), also when it was released while the slicing ran.
+- **One job per request and file:** the bridge looks for the jobs of this request and file that have not ended, by what
+  each job was sliced from, whoever sliced it and whatever `replaces_job_id` says – when the slicing leaves the line
+  and again when it adds the new job. A job that an admin queued again after its print is still one of them.
+  - **A friend's job on hold is replaced.** One that was released or prints refuses the slicing (`already_released`),
+    also when it was released while the slicing ran.
+  - **An admin's job is never replaced by a friend's slicing:** a job that came from an admin's
+    slicing refuses it with `sliced_by_admin`, on hold, released or printing alike – also when the friend's slicing
+    waited in the line behind the admin's. The text says calmly that an admin has already sliced the model, without a
+    job number. An admin's slicing may replace either kind while it waits on hold (from the slicing view the one it
+    names in `replaces_job_id`).
+  - The jobs that went are named in the slicing's end (`replaced_job_ids`).
 - **Between the line and the run** (the spools are read, up to 2.5 s) a slicing counts as `waiting`, position 1:
   cancel, discard, sync and a repeated start find it.
 - **Cancel:** a waiting one leaves the line; a running one stops as the admin's cancel does (not once importing).
   Either way `slicing_ended` with `cancelled`.
-- **Discard:** a waiting one leaves the line; a running one is stopped; one that imports loses its job the moment the
-  job is there (`slicing_ended` then says `cancelled`); the job of an ended one is deleted while it still waits on
-  hold for that request, otherwise it stays (the admin decides). Then `slicing.discarded`.
+- **Discard:** a waiting one leaves the line; a running one is stopped; one that imports never becomes a job, and the
+  job it was to replace stays; when its job is there already it is deleted at the end (`slicing_ended` says
+  `cancelled` either way). The job of an ended one is deleted while it still waits on hold for that request, otherwise
+  it stays (the admin decides), and so does one an admin queued again from it. Then `slicing.discarded`.
 - **Ended:** the bridge uploads the preview ([BRIDGE_APP_CHANNEL.md section 13](BRIDGE_APP_CHANNEL.md#13-slicing-previews)),
   then writes `slicing_ended` into its outbox. A preview that could not be uploaded is `result.preview: false`.
   The admin's own slicings end with a `slicing_ended` as well (`origin: "admin"`, no preview upload): the app
@@ -202,11 +212,14 @@ had closed (`timeout`, `bridge_lost`) is taken as its result.
 
 - **Data:** a row per slicing in `request_slicings` (D1): the request, the file, the person, the status, what was
   asked for, and from `slicing_ended` the figures, the error or warnings, the job, the preview's key in R2. The
-  latest result of a request and file is its result; an earlier one is replaced. The preview lies in R2 at
+  latest result of a request and file is its result; an earlier one is replaced. So is every result whose job is in
+  the `replaced_job_ids` of a slicing that ended, an admin's included and whatever became of that slicing itself: no
+  card says "ready to print" for a job that is gone. The preview lies in R2 at
   `slicings/<id>.blp.gz` and goes with its result: when a newer one replaces it, when it is given up, and with its
   request, also if the upload crosses the deletion.
 - **What is left to do** for a slicing nobody wants any more is in a table without a foreign key (`slicing_cleanup`),
-  so that it survives the request: the discard until the bridge has confirmed it, the preview until it is deleted.
+  so that it survives the request: the discard until the bridge has confirmed it, the preview until it is deleted. At
+  most 100 discards are under way at once; each confirmation lets the next go.
 - **Ends nobody waits for:** a `done` for a cancelled or discarded slicing, or for one whose request is gone, is
   answered with `slicing.discard`: no job without a slicing stays at the bridge.
 - **The limits:** a slicing discarded while it ran counts as under way until the bridge has ended it. The day's count
@@ -223,7 +236,9 @@ had closed (`timeout`, `bridge_lost`) is taken as its result.
 - **Changes after slicing:** a deleted file, a rejected, deleted or moved request discard the result
   (`slicing.discard`); another spool, material or colour on the request marks it as outdated (the friend may slice
   again), also a slicing under way. An edit that leaves these values as they are changes nothing.
-- **Who sees a slicing:** the request's owner and the admins, whoever started it.
+- **Who sees a slicing:** the request's owner and the admins, whoever started it. **Who cancels or discards it:** the
+  person who started it, and the admins; the owner only opens an admin's.
+- **`sliced_by_admin` is no fault:** the app shows the bridge's text under "already sliced", not as a failure.
 - **Cost:** the app shows grams × the spool's price per kg (or the material's typical price) as an estimate; the
   booking after the print stays what counts.
 
@@ -245,5 +260,5 @@ version:
 
 | App | Bridge | What is different |
 | --- | --- | --- |
-| new | v0.11.1 or older | The bridge never confirms a discard and ignores one while it slices. The app repeats it after every `hello`, sends it again when the result comes, and a discarded slicing stops counting as under way with its `slicing_ended` (at the latest after 30 minutes). Everything left is confirmed once the bridge is updated |
-| v1.26.1 or older | new | The app ignores `slicing.discarded`. All that the bridge decides by itself (one job per file, cancel and discard at any moment, the cut texts, the catalog at once) works already |
+| new | v0.11.1 or older | The bridge never confirms a discard and ignores one while it slices. The app repeats it after every `hello`, sends it again when the result comes, and a discarded slicing stops counting as under way with its `slicing_ended` (at the latest after 30 minutes). It names no `replaced_job_ids`, so a result whose job went for one that was discarded in the end is still shown, as before; it ignores `by_admin`, and a friend's slicing neither replaces a job of the slicing view nor is refused for it: a second job joins the queue. Everything left is confirmed once the bridge is updated |
+| v1.26.1 or older | new | The app ignores `slicing.discarded`. All that the bridge decides by itself (one job per file, an admin's never taken, cancel and discard at any moment, the cut texts, the catalog at once) works already; `sliced_by_admin` is shown with the bridge's text as a failure. A slicing an admin starts through the app counts as the person's |
