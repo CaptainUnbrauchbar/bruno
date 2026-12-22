@@ -1,7 +1,7 @@
 # Slicing 3MF projects on the server: cut-outs, several objects and plates, several colours
 
 As of 2026-12-22. Design, decided by the owner on 2026-12-22 ([DECISIONS.md](DECISIONS.md#slicing-3mf-projects-and-several-colours-2026-12-22));
-to-do `slicing-3mf-projects`. **Nothing of it is built yet.** It extends the slicing of an STL (AP-60, AP-61,
+to-do `slicing-3mf-projects`. Live since the app v1.28.0 and the bridge v0.13.0; nothing was printed with it before that. It extends the slicing of an STL (AP-60, AP-61,
 [SLICING_CHANNEL.md](SLICING_CHANNEL.md)) for admins and for people with `slicing.own`.
 
 ## 1. What it is for

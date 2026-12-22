@@ -207,7 +207,7 @@ found in a check is written back here.
    - **One exception,** set by the owner on 2026-12-18: the phone layout of the app gets a 720p stream at 30
      frames a second. It is re-encoded with the hardware encoder of the server's graphics, never in software, and
      only while someone watches it. The encoder was tried that day ([HARDWARE.md](HARDWARE.md#server)); the stream
-     is not built yet ([DECISIONS.md](DECISIONS.md#camera-for-friends-outside-the-vpn)).
+     is in use since 2026-12-21 ([DECISIONS.md](DECISIONS.md#camera-for-friends-outside-the-vpn)).
    - *Check: AP-01; implementation AP-15.*
 7. **Plate clearance (safety gate)**
    - The bridge keeps a **plate state per printer**: `clear`, `occupied` or `unknown`.
@@ -479,7 +479,7 @@ AP-05 (spike), AP-60, AP-61, AP-62. Decided by the owner on 2026-12-15
   job of the result. From there it is an ordinary job – queue, pre-flight, upload, start (modules 1 and 2);
   nothing is bypassed.
 - **Limits:** an STL or, since 2026-12-22, an unsliced 3MF project with its cut-outs and colours
-  ([SLICING_3MF.md](SLICING_3MF.md), not built yet); one plate, the existing profiles, turning only. No painting in
+  ([SLICING_3MF.md](SLICING_3MF.md)); one plate, the existing profiles, turning only. No painting in
   the app, no editing of supports, none of a project's own settings, no STEP.
 - **Profiles:** the owner's OrcaSlicer profiles (the desktop runs in stealth mode, without a cloud) are kept in a
   git repository on the server; the bridge slices with a copy and never edits them. Server and desktop run the

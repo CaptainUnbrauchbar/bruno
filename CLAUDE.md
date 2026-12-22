@@ -5,10 +5,11 @@ runtime code. Submodules, each with its own `CLAUDE.md` that applies there and t
 `bridge/` (repo `bruno-bridge`, bridge on the home server at the printer) and `workshop/` (repo `bruno-workshop`, the
 PWA on Cloudflare: print requests, workshop inventory for admins).
 
-> **Status (2026-12-22):** v0.9.0 – the bridge v0.12.1 and the app v1.27.1 are live; phases 1 (read) and 2 (print)
+> **Status (2026-12-22):** v0.10.0 – the bridge v0.13.0 and the app v1.28.0 are live; phases 1 (read) and 2 (print)
 > are in (the queue is run from the touch panel), with the smart plug (AP-44), the extended printer control (AP-42,
-> in the app) and slicing on the server (AP-60, AP-61: a request's STL sliced on the home server from the app with
-> OrcaSlicer's profiles for the nozzle in the printer, a layer preview, the result a job on hold); the app grants
+> in the app) and slicing on the server (AP-60, AP-61: a request's STL, or 3MF project with its cut-outs, plates and
+> colours (`docs/SLICING_3MF.md`), sliced on the home server from the app with OrcaSlicer's profiles for the nozzle in
+> the printer, a layer preview, the result a job on hold); the app grants
 > single permissions per user, friends with them watch the camera through Cloudflare Realtime
 > (`docs/CAMERA_CHANNEL.md`) and slice their own requests (`docs/SLICING_CHANNEL.md`); phase 3 (filament) is under
 > way, with usage bookings per spool segment switched on. Versions: tags `v0.x.y` with GitHub releases here and in `bruno-bridge`, in sensible minor steps
