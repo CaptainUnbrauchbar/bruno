@@ -4,8 +4,10 @@ kind: task
 severity: info
 status: open
 area: hardware
-next: OrcaSlicer's default flush_multiplier is 0.3, so white after black gets 201 mm3 purged; real projects looked
-  at have 1 (670 mm3). Print a small part in black and white and look for grey in the white. If it bleeds, set flush_multiplier
-  in the server's presets (role orcaslicer). See docs/SLICING_3MF.md, section 3.
+next: Print a small part in black and white and look for grey in the white. The server slices jobs with several
+  filaments with flush multiplier 1, as desktop projects do (black to white 670 mm3). If the first print is clean,
+  a lower value may be tried to save filament and time - constant FLUSH_MULTIPLIER in the wrapper slice of the role
+  orcaslicer. OrcaSlicer's command line would take 0.3 (201 mm3); nobody has tested 0.3 on the P2S. Table in docs/SLICING_3MF.md,
+  section 3.
 source: docs/SLICING_3MF.md
 created: '2026-12-22'
