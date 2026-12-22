@@ -97,7 +97,7 @@ The bridge is MIT, like the apps. From that follows:
 | AP-43 | HMS messages in plain text, English and German – the catalogue in the bridge since v0.6.0; actions and a history wait | Bambu Lab's own texts, as ha-bambulab (MIT) keeps a built copy of them: **fetched at every deploy** from ha-bambulab's repository at a pinned commit into the server's data folder, **never committed** (the texts are Bambu Lab's, without a licence; ha-bambulab's MIT covers its code only). Format and code are our own; the tests use made-up texts. See [DECISIONS.md](DECISIONS.md#hms-texts-fetched-never-committed-2026-12-19) | Template (source of the data), own code |
 | AP-46 | AMS drying: start, stop, state, humidity warning | Recordings of AP-01 and the protocol references; an existing MIT implementation first | Template, own code |
 | AP-44 | Smart plug Voltcraft SEM6000: switch the printer, energy per print – done in bruno-bridge v0.6.0 and the app v1.14.0: switching on a hold in the app and on the panel, the energy and its cost per print, "Power off after the print" per job | The MQTT bridge that already runs on the server for the plug (Home Assistant uses it too), read and switched over the local broker with `mqtt` (MQTT.js); no Bluetooth from bruno (decided 2026-12-18) | Own code |
-| AP-48 | Print failure detection (start ASAP, 2026-12-19): camera- and G-code-based checks without AI (optional AI review as a second opinion), expanded to the P2S (and future printers) via a fork and possible upstream PR; integrated behind the bridge (bridge owns MQTT, `.gcode.3mf`, `go2rtc` stills, alerts and pause) and shown in the app and panel | [`3d-print-monitor`](https://github.com/kdmukAI-bot/3d-print-monitor) (MIT), Python 3.11+ (`numpy`, `Pillow`, `scipy`) | Fork + own code |
+| AP-48 | Print failure detection: the P2S's built-in detection first (owner, 2026-12-22), its codes pushed, its switches shown in the app, tested at the printer; the bridge keeps stills of prints for 30 days to judge it on real prints and only reports, it never pauses. Other software at most later: PrintGuard or Obico's detector as a separate, alert-only service, or [`3d-print-monitor`](https://github.com/kdmukAI-bot/3d-print-monitor) (MIT) for parts that come loose | the printer itself; go2rtc for the stills | Own code |
 
 ### Phase 5 – slice
 
@@ -127,10 +127,10 @@ was our own code moving between our own repos; nothing to reuse from outside.
 
 ## Fork candidates
 
-- **`3d-print-monitor`** (AP-48): active fork candidate (decided 2026-12-19, start ASAP). MIT-licensed Python
-  monitor currently built and tested for the Bambu Lab P1S only (1280×720 port-6000 camera, direct MQTT/FTP, Telegram).
-  A fork under the owner's GitHub account lets us add P2S support (`go2rtc` stills, calibration, `.gcode.3mf` and state
-  from the bridge, pluggable alerts/pause) and prepare changes for an upstream PR.
+- **`3d-print-monitor`** (AP-48): not forked for now (owner, 2026-12-22: the printer's built-in detection first).
+  MIT-licensed Python monitor built and tested for the Bambu Lab P1S only (1280×720 port-6000 camera, direct MQTT/FTP,
+  Telegram). It compares the camera with the rendered G-code, so it would need a calibration at the P2S and an adapter
+  to the bridge. A fork only for a concrete pull request, if parts that come loose stay a problem.
 - **`nfc-pcsc`** (AP-30): was the only likely fork. The package depends on a native module and has not been touched
   since the end of 2024, but it builds with Node 24 on the server and runs unchanged (spike C, 2026-12-16; the
   bridge since 2026-12-18). Should that change, a small Python service with `pyscard` is an easier way out than a
