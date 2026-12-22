@@ -19,3 +19,6 @@ when: Owner picks a variant (A, B or C, sent 2026-12-22, B recommended) and answ
 source: owner, 2026-12-19 (scenario 200 g in the inventory, 170 g real, print of 180 g, run-out, new spool in the
   same slot)
 created: '2026-12-19'
+claimed_by: Elin
+repo: bruno-bridge
+branch: feat/spool-runout
