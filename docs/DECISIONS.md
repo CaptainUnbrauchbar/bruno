@@ -432,6 +432,8 @@ pre-flight, upload, start. Nothing is bypassed.
 **Limits.** One STL, one filament, one plate, the existing profiles, turning only. No painting or multi-colour, no
 editing of supports, no modifiers, no 3MF projects with their own settings, no STEP. Anything more is done in
 OrcaSlicer on the desktop, as before.
+*Changed on 2026-12-22:* unsliced 3MF projects are taken as well, with their cut-outs, plates and colours
+([below](#slicing-3mf-projects-and-several-colours-2026-12-22)); their settings still are not.
 
 **Taken with it:**
 
@@ -807,3 +809,14 @@ and data without a licence. ha-bambulab's MIT licence covers its code, not these
 - **AP-48, print failure detection, is the next work package** (2026-12-22; it was postponed on 2026-12-20).
 - **The plate check shows the camera in 16:9** (2026-12-22), the camera's own format, as the app does already; the
   4:3 of the design document is dropped.
+
+## Slicing 3MF projects and several colours (2026-12-22)
+
+Decided by the owner on 2026-12-22, as a priority. It lifts the limit "one STL, one filament" of the slicing on the
+server for admins and for people with `slicing.own`; the design is [SLICING_3MF.md](SLICING_3MF.md).
+
+- **Unsliced 3MF projects** of Bambu Studio and OrcaSlicer are sliced as they are, with their cut-outs (negative
+  parts), several objects and a choice of the plate.
+- **Several colours belong to it.** They may be developed apart, but come out together with the 3MF projects.
+- **The author's settings are a hint only;** the owner's and OrcaSlicer's profiles hold. Scripts, G-code and presets
+  of a project never reach the slicer.
