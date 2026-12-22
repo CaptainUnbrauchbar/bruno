@@ -94,10 +94,11 @@ is the next section.
 
 ### Camera for friends outside the VPN
 
-The requirements and the way are set; nothing of it is built. Tried so far: the encoder for the 720p stream, on
-2026-12-21 the way out to a Durable Object with a simulated camera, which works, and the same day the way through
-Cloudflare Realtime with the printer's camera, which the owner chose (below; to-dos `camera-out-stream-spike`,
-`camera-for-friends`, `camera-phone-stream-720p`).
+Built and live since 2026-12-21 through Cloudflare Realtime (bridge v0.10.0, the app v1.25.0;
+[CAMERA_CHANNEL.md](CAMERA_CHANNEL.md)); the live test with an account that is not an admin is still open (to-do
+`camera-for-friends`). Tried before: the encoder for the 720p stream, the way out to a Durable Object with a simulated
+camera, which works too, and the way through Cloudflare Realtime with the printer's camera, which the owner chose
+(below).
 
 Set by the owner on 2026-12-18:
 
@@ -112,8 +113,9 @@ Set by the owner on 2026-12-18:
 - **"Printing" comes from the bridge:** the requests are to follow their jobs by themselves (AP-27), so that the
   camera opens and closes with the print. Until AP-27 is built an admin sets the status of a request by hand.
 
-Who may see the camera is being reworked since 2026-12-21, in a permission overhaul that is not decided yet
-(`camera-for-friends`).
+Changed by the owner on 2026-12-21 (the permission overhaul,
+[below](#owner-decisions-of-2026-12-21-and-2026-12-22)): the picture on an own request stays until 10 minutes after its
+print ended, and a second permission shows the camera at any time in a tab of its own.
 
 This changes one sentence of the feature target below for these users: the camera no longer stays behind the VPN
 for everyone.
@@ -677,7 +679,7 @@ contract was checked on the server on 2026-12-19 ([HARDWARE.md](HARDWARE.md#smar
 
 - The energy of every print is kept on its print record in the bridge and sent in the job's end event to the app
   ([BRIDGE_APP_CHANNEL.md](BRIDGE_APP_CHANNEL.md#41-job-events)), with its cost at `PLUG_EUR_PER_KWH`.
-- The price is **0.32 €/kWh** for now (owner, 2026-12-19); the real price is to-do `plug-real-power-price`.
+- The price is **0.32 €/kWh** (owner, 2026-12-19; confirmed on 2026-12-22).
 
 ## Plate names in every language (2026-12-19)
 
@@ -786,3 +788,22 @@ and data without a licence. ha-bambulab's MIT licence covers its code, not these
 - **Filament presets:** the preset with the nozzle in its name, then without, then the generic one of the material;
   the generic fallback is always acceptable. Special settings are sliced on the desktop, which is out of scope for the
   app.
+
+## Owner decisions of 2026-12-21 and 2026-12-22
+
+- **Single permissions per user** (2026-12-21, the app v1.25.0): the roles stay admin and user; an admin grants a user
+  single permissions: requests for 3D and for paper, the place in the queue, the camera on own prints, the camera at
+  any time, slicing own requests, reading the inventory per kind, API tokens. New and existing users have the first
+  four by default (the camera on own prints among them). **Operating the printer is no permission:** it stays with the
+  admins.
+- **The camera for friends goes through Cloudflare Realtime** (2026-12-21,
+  [above](#camera-for-friends-outside-the-vpn)). Someone else's print shows neither its name nor its file.
+- **Users slice their own requests** (approved on 2026-12-22, the app v1.26.0, bridge v0.11.0;
+  [SLICING_CHANNEL.md](SLICING_CHANNEL.md)): the result is a job on hold in the queue and an admin prints it. Users
+  choose among OrcaSlicer's own profiles, not the owner's, and any spool with filament left or just a material; they do
+  not see the AMS. One slicing at a time and 20 a day per person; admins go first.
+- **The app's database stays on Cloudflare** (2026-12-22), as [EVALUATION_DB_LOCATION.md](EVALUATION_DB_LOCATION.md)
+  recommends: friends reach the app when the home is not reachable, and nothing at home listens to the internet.
+- **AP-48, print failure detection, is the next work package** (2026-12-22; it was postponed on 2026-12-20).
+- **The plate check shows the camera in 16:9** (2026-12-22), the camera's own format, as the app does already; the
+  4:3 of the design document is dropped.

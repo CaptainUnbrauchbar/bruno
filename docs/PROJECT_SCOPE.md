@@ -456,8 +456,7 @@ AP-44, done in bruno-bridge v0.6.0 and the app v1.14.0 (2026-12-19).
   power, voltage, current, frequency and today's energy are shown, stale values marked. A person's off is never
   refused; while the printer may be printing it is the emergency stop on a 10 s hold (section 4, item 9).
 - **The energy of each print** – from the plug's counter, with the summed power as a cross-check – is kept on its
-  print record and sent in the job's end event to the app, with its cost at `PLUG_EUR_PER_KWH` (0.32 €/kWh for now,
-  to-do `plug-real-power-price`). The app shows it next to the filament cost.
+  print record and sent in the job's end event to the app, with its cost at `PLUG_EUR_PER_KWH` (0.32 €/kWh). The app shows it next to the filament cost.
 - **"Power off after the print"**, a switch per job, set with the release and changeable until the job ends, in
   the app and on the panel: after a completed job the bridge waits for the nozzle to cool below 50 °C, at most 15
   minutes, and switches the plug off; not after a failed or cancelled job, and not while another released job waits.

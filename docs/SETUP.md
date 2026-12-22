@@ -330,7 +330,7 @@ simulated printer. It never overwrites the file afterwards.
    the first sync read the spools.
 5. **The smart plug** (AP-44): the role writes `PLUG_MQTT_URL`, the server's local MQTT broker, through which the
    MQTT bridge that owns the plug reports it and takes a switch. Enter the price per kWh for the energy cost of a
-   print, `PLUG_EUR_PER_KWH=0.32` for now (to-do `plug-real-power-price`); the broker takes an anonymous client, so
+   print, `PLUG_EUR_PER_KWH=0.32`; the broker takes an anonymous client, so
    no login is needed. Leave `PLUG_AUTO_OFF_MINUTES` unset: nothing switches the printer off by idle time on this
    server ([DECISIONS.md](DECISIONS.md#no-automatic-off-by-idle-time-power-off-after-the-print-2026-12-19)).
    Check after a restart: `GET /api/plug` with the admin token shows `"configured":true` and the plug's state.
