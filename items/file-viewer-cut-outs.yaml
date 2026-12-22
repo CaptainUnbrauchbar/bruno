@@ -14,3 +14,6 @@ source: slicing-3mf-projects, app half (Runa, 2026-12-22)
 refs:
 - slicing-3mf-projects
 created: '2026-12-22'
+claimed_by: Runa
+repo: bruno-workshop
+branch: feat/file-viewer-projects
