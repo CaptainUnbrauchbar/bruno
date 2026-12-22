@@ -18,6 +18,3 @@ when: Decisions 2 and 4 with the owner; the printer checks at the next real run-
 source: owner, 2026-12-19 (scenario 200 g in the inventory, 170 g real, print of 180 g, run-out, new spool in the
   same slot)
 created: '2026-12-19'
-claimed_by: Frerk
-repo: bruno-bridge
-branch: feat/segment-bookings
