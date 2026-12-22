@@ -1,0 +1,16 @@
+id: runout-two-slots-same-filament
+title: 'Run-out: a print that uses two slots with the same filament ID and colour'
+kind: task
+severity: info
+status: open
+area: backend
+next: When a print feeds from two slots with the same filament and colour and the printer goes on from the other
+  one of them, the bridge sees no switch (both are the print's own), and a slot outside the print that fits both
+  is given to neither (replacedSlot in src/services/history/segments.ts). The rest stays with the spool that ran
+  out until somebody assigns another. Decide it with a recording of a switch.
+when: runout-printer-session has recorded a switch.
+source: Okke, 2026-12-22 (independent review of the run-out)
+refs:
+- ams-auto-refill-bookings
+- runout-printer-session
+created: '2026-12-22'

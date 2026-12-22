@@ -1,0 +1,14 @@
+id: runout-question-on-spool-page
+title: 'Run-out: the question about an empty spool on the spool''s usage page, also for prints without a request'
+kind: task
+severity: info
+status: open
+area: queue-app
+next: An open "was the spool empty?" stands only on the page of the request; a print without a request has none,
+  so its question is lost when nobody answers while it prints. The booking is there with its run-out (runout_at,
+  runout_empty NULL). Show the question on the usage page of the spool (SpoolUsage) with the same answer route (PUT
+  /api/admin/inventory/bookings/:id/runout), and there too that a weight set after the run-out stays.
+source: Okke, 2026-12-22 (independent review of the run-out, point 8)
+refs:
+- print-multi-spool-runout
+created: '2026-12-22'
