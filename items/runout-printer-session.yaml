@@ -1,0 +1,18 @@
+id: runout-printer-session
+title: 'Printer session: the filament runs out with and without a slot that stands in, and the ways on from another
+  slot'
+kind: task
+severity: warn
+status: open
+area: hardware
+next: One print of 30 g or more with three cut filaments, steps in bridge docs/PRINTER_TESTS.md (The filament runs
+  out during a print), recorder detection/start.sh runout --no-stills. Afterwards compare the codes with isRunoutError
+  and isRunoutHms, the switch with switchedFeed, scrub the recording into a fixture, and put the findings into docs/HARDWARE.md.
+when: After the bridge with feat/spool-runout is deployed; the owner needs about two hours of printing, about 30
+  minutes at the printer (estimate).
+source: Okke, 2026-12-22 (variant B)
+refs:
+- print-multi-spool-runout
+- ams-auto-refill-bookings
+created: '2026-12-22'
+repo: bruno-bridge

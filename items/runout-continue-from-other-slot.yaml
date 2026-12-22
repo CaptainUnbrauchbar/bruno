@@ -1,0 +1,16 @@
+id: runout-continue-from-other-slot
+title: 'Run-out: the button that goes on from another slot (Weiter aus A4) on the print card'
+kind: task
+severity: warn
+status: open
+area: backend
+next: 'The card names the spool already (others in GET /api/runout), without a button. Build the way the printer
+  session shows to work: give the other slot the same settings (ams_filament_setting) and resume, or the command
+  of the printer screen. Pictures of the button are approved in outline (variant B, 2026-12-22).'
+when: Step C of runout-printer-session showed a way that works.
+source: owner, 2026-12-22 (choose a spool that is already in the AMS)
+refs:
+- runout-printer-session
+- print-multi-spool-runout
+created: '2026-12-22'
+repo: bruno-bridge

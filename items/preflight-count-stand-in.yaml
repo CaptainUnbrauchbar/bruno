@@ -1,0 +1,16 @@
+id: preflight-count-stand-in
+title: 'Pre-flight and run-out forecast: count the slot that stands in before warning about too little filament'
+kind: task
+severity: info
+status: open
+area: backend
+next: low_filament and forecastRunout look at one spool per slot. With a slot of the same filament ID and colour
+  that the printer backs up with (stand_in_slots) and auto refill on, count both spools, or say that A4 takes over.
+  A wrong count would hide a real run-out, so not before the switch was seen.
+when: runout-printer-session part A switched by itself.
+source: Okke, 2026-12-22 (variant B, judged as a later step)
+refs:
+- runout-printer-session
+- ams-auto-refill-bookings
+created: '2026-12-22'
+repo: bruno-bridge

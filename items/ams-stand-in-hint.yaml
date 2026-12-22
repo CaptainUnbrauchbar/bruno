@@ -1,0 +1,16 @@
+id: ams-stand-in-hint
+title: 'AMS block on panel and app: say calmly that a slot stands in for the one that prints (A4 springt für A2
+  ein)'
+kind: task
+severity: info
+status: open
+area: backend
+next: stand_in_slots of the snapshot has the groups (filam_bak). Show it only once a switch-over was seen at the
+  printer and only while auto refill is on.
+when: runout-printer-session part A switched by itself.
+source: Okke, 2026-12-22 (variant B, judged as a later step)
+refs:
+- runout-printer-session
+- ams-auto-refill-bookings
+created: '2026-12-22'
+repo: bruno-bridge
