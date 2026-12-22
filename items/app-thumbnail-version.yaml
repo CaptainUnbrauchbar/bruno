@@ -10,4 +10,6 @@ next: The bridge replaces a job's picture some seconds after the upload and says
 when: With or after the bridge release that has job-picture-cut-outs.
 source: Gesa, bridge PR 195
 created: '2026-12-22'
+claimed_by: Runa
 repo: bruno-workshop
+branch: feat/thumbnail-version
