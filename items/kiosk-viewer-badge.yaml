@@ -9,3 +9,5 @@ next: The app tells the bridge its viewers (camera.viewers on the control channe
   the panel shows them and the display helper follows them; docs/CAMERA_CHANNEL.md
 source: owner, 2026-12-22
 created: '2026-12-22'
+claimed_by: Theda
+branch: docs/kiosk-viewers
