@@ -1,6 +1,6 @@
 # Slicing for users: the `slicing` area of the control channel
 
-As of 2026-12-21. **Part of camera contract 1** (a new area of the general control channel; neither side needs a
+As of 2026-12-22 (the fixes of the independent review, to-do `slicing-review-fixes`: [section 6](#6-versions)). **Part of camera contract 1** (a new area of the general control channel; neither side needs a
 new contract number, as each ignores message types it does not know). How a person who is no admin but has the
 permission `slicing.own` slices their own 3D request through the app (phase 3 of the permission overhaul, to-do
 `slicing-for-users`, decided by the owner on 2026-12-21): the app asks the bridge over the bridge's control channel
@@ -34,8 +34,9 @@ friend's browser ──HTTPS──▶ app Worker ──RPC──▶ Durable Obje
 - **The bridge starts every connection**, as before. The channel carries the requests and the live state; the final
   result goes through the outbox (at least once, idempotent) and its preview by HTTPS.
 - **Admins first:** the bridge runs one slicing at a time. App slicings wait in a short line at the bridge; an
-  admin's slicing in the slicing view never waits behind them – it waits only for the one that runs (409 while it
-  runs, as before).
+  admin's slicing in the slicing view never waits behind them – only for the one that runs. The bridge still refuses
+  it then (409, as before), but the line holds back for it afterwards: until the admin starts again, for at most two
+  minutes after that one ended.
 
 ## 2. Messages
 
@@ -49,7 +50,7 @@ set up); the app offers slicing to friends only while such a bridge is connected
 | --- | --- | --- |
 | `slicing.start` | A person pressed "Slice"; again after a reconnect for one the bridge does not know ([2.3](#23-after-a-reconnect)) | below |
 | `slicing.cancel` | The person cancelled | `slicing_id` |
-| `slicing.discard` | The result is no longer wanted: the file was deleted, the request was rejected, deleted or moved to paper, or a newer result replaced it outside the bridge | `slicing_id` |
+| `slicing.discard` | The slicing is no longer wanted: discarded in the app, the file deleted, the request rejected, deleted or moved to paper, the person's right or account taken away, or a result came for one that was cancelled. Again after every `hello` until the bridge confirms it (`slicing.discarded`) | `slicing_id` |
 | `slicing.sync` | After every `hello` of a bridge that lists `slicing` | `open`: the ids of the app's slicings that have not ended (at most 50) |
 
 `slicing.start`:
@@ -77,15 +78,16 @@ set up); the app offers slicing to friends only while such a bridge is connected
 | `filament` | `{ "kind": "spool", "spool_id" }` \| `{ "kind": "material", "material", "color_hex" }` | A spool of the app's inventory (the bridge reads it fresh from the app, as for a slot); or a material (`PLA`, upper or lower case) with a colour `#RRGGBB` or `null` – then OrcaSlicer's generic preset of the material |
 | `rotate` | `{ x, y, z }` | Degrees about the bed's axes, −360 to 360, as for the admin's slicing |
 | `orient` | boolean | OrcaSlicer lays the model down itself; `rotate` is then ignored |
-| `replaces_job_id` | integer ≥ 1 \| null | The job an earlier result of the same request and file became (from its `slicing_ended`). The bridge replaces it only while it still waits on hold; when it was released, started or ended meanwhile, the new slicing is **refused** (`already_released`) – a friend never adds a second job |
+| `replaces_job_id` | integer ≥ 1 \| null | The job an earlier result of the same request and file became (from its `slicing_ended`). **A hint only:** the bridge itself looks for the open jobs of this request and file ([section 3](#3-what-the-bridge-does)) – a friend never adds a second job |
 | `user_id` | integer ≥ 1 | The requester, for the bridge's log and the job's mark; never shown to others |
 
 ### 2.2 From the bridge
 
 | `type` | When | Fields |
 | --- | --- | --- |
-| `slicing.catalog` | After `hello`, and whenever it changes (looked at every 30 s, so a new nozzle or plate shows within 30 s) | below |
+| `slicing.catalog` | After `hello`, and whenever it changes: the nozzle and the plate type (and everything, while no slicing can start) are looked at every second, the presets every 30 s | below |
 | `slicing.state` | At every change of an app slicing (the bytes fetched at most once a second), and as the answer to `slicing.sync` and to a repeated `slicing.start` | below |
+| `slicing.discarded` | The answer to every `slicing.discard`, once it has taken effect: nothing of the slicing runs any more and its job, if it still waited on hold, is deleted. Also for an id the bridge does not know | `slicing_id` |
 
 `slicing.catalog`: what a friend may choose now.
 
@@ -152,11 +154,15 @@ The bridge keeps its line of waiting app slicings **in memory**: a restart loses
 with its open slicings, and for an answer `unknown`:
 
 - a slicing the app still holds as `requested` or `waiting` (never begun at the bridge) is started again with the
-  same `slicing.start`;
+  same `slicing.start` – if its person may still slice; otherwise it is `cancelled`;
 - any other one has ended without a word: the app marks it `failed` (`bridge_lost`).
 
-A slicing the app holds as open for more than 30 minutes ends as `failed` (`timeout`) at the app: the bridge's own
-limit is 16 minutes.
+Before the `slicing.sync` it repeats every `slicing.discard` the bridge has not confirmed.
+
+A slicing the bridge began more than 30 minutes ago, or has not answered for as long, ends as `failed` (`timeout`)
+at the app, and the app sends `slicing.cancel`; the bridge's own limit is 16 minutes. **The time in the line does not
+count**; one that still waits after 24 hours ends as well. A `done` that comes after all for a slicing the app itself
+had closed (`timeout`, `bridge_lost`) is taken as its result.
 
 ## 3. What the bridge does
 
@@ -167,18 +173,28 @@ limit is 16 minutes.
   `no_machine_preset`, `plate_unknown`, `queue_full`, `already_released`, `spool_unknown` (no such spool in the
   app, or none with a material).
 - **Running:** whenever no slicing runs, the first of the line starts as the admin's would: `fetching` → `slicing`
-  → `importing` → `done`, with the filament of the spool or the material in place of a slot, and the replaced job
-  (only on hold, same request and file, else refused before it starts). The job it becomes is on hold with its
+  → `importing` → `done`, with the filament of the spool or the material in place of a slot. The job it becomes is on hold with its
   release pre-flight run: blocked when no loaded slot fits, which the automatic re-check lifts once the spool is
   loaded.
+- **One job per request and file:** the bridge looks for the jobs of this request and file that have not ended, by its
+  own slicings, whoever started them and whatever `replaces_job_id` says – when the slicing begins and again in the
+  transaction that adds the new job. Those on hold are replaced; one that was released or prints refuses the slicing
+  (`already_released`), also when it was released while the slicing ran.
+- **Between the line and the run** (the spools are read, up to 2.5 s) a slicing counts as `waiting`, position 1:
+  cancel, discard, sync and a repeated start find it.
 - **Cancel:** a waiting one leaves the line; a running one stops as the admin's cancel does (not once importing).
   Either way `slicing_ended` with `cancelled`.
-- **Discard:** the job the slicing became is deleted while it still waits on hold for that request; otherwise it
-  stays (the admin decides). No answer.
+- **Discard:** a waiting one leaves the line; a running one is stopped; one that imports loses its job the moment the
+  job is there (`slicing_ended` then says `cancelled`); the job of an ended one is deleted while it still waits on
+  hold for that request, otherwise it stays (the admin decides). Then `slicing.discarded`.
 - **Ended:** the bridge uploads the preview ([BRIDGE_APP_CHANNEL.md section 13](BRIDGE_APP_CHANNEL.md#13-slicing-previews)),
   then writes `slicing_ended` into its outbox. A preview that could not be uploaded is `result.preview: false`.
   The admin's own slicings end with a `slicing_ended` as well (`origin: "admin"`, no preview upload): the app
   pushes it to the admins (to-do `slicing-done-push`).
+- **A power cut during the import** leaves job and slicing together: the job's id is stored in the transaction that
+  adds the job, and the next start ends such a slicing as `done` without a preview instead of `interrupted`.
+- **Texts and size:** messages are cut to 500 characters after they are put together, an error's `detail` to 2000, a
+  warning's to 1000, and at most 10 warnings go along, so that the event stays below the app's 64 KiB per call.
 - **The channel gone:** the line and a running slicing go on; their states are told again at the next `hello`
   (by `slicing.sync`), and the results wait in the outbox as every event.
 
@@ -187,7 +203,16 @@ limit is 16 minutes.
 - **Data:** a row per slicing in `request_slicings` (D1): the request, the file, the person, the status, what was
   asked for, and from `slicing_ended` the figures, the error or warnings, the job, the preview's key in R2. The
   latest result of a request and file is its result; an earlier one is replaced. The preview lies in R2 at
-  `slicings/<id>.blp.gz` and goes with its row.
+  `slicings/<id>.blp.gz` and goes with its result: when a newer one replaces it, when it is given up, and with its
+  request, also if the upload crosses the deletion.
+- **What is left to do** for a slicing nobody wants any more is in a table without a foreign key (`slicing_cleanup`),
+  so that it survives the request: the discard until the bridge has confirmed it, the preview until it is deleted.
+- **Ends nobody waits for:** a `done` for a cancelled or discarded slicing, or for one whose request is gone, is
+  answered with `slicing.discard`: no job without a slicing stays at the bridge.
+- **The limits:** a slicing discarded while it ran counts as under way until the bridge has ended it. The day's count
+  is kept apart from the requests, so deleting one does not reset it.
+- **The rights are checked before every start**, also the one after a reconnect. Taking `slicing.own` away,
+  deactivating or deleting the account cancels what waits or runs.
 - **The friend** asks the app's own endpoints (`bruno-workshop` `docs/API.md`, "Slicing for users") with the
   session; the app answers `503` while no bridge with `slicing` is connected. The page polls the slicing every
   2 s while it is under way and may be left: a push says when it ended (push type `slicing_ended`, the person's
@@ -196,7 +221,9 @@ limit is 16 minutes.
   existing release of that job (the admin's browser and the bridge over the VPN). A push `request_sliced` tells
   the admins (on by default).
 - **Changes after slicing:** a deleted file, a rejected, deleted or moved request discard the result
-  (`slicing.discard`); another spool chosen on the request marks it as outdated (the friend may slice again).
+  (`slicing.discard`); another spool, material or colour on the request marks it as outdated (the friend may slice
+  again), also a slicing under way. An edit that leaves these values as they are changes nothing.
+- **Who sees a slicing:** the request's owner and the admins, whoever started it.
 - **Cost:** the app shows grams × the spool's price per kg (or the material's typical price) as an estimate; the
   booking after the print stays what counts.
 
@@ -210,3 +237,13 @@ limit is 16 minutes.
 | Model | the app's upload limit (50 MB) and the bridge's 64 MiB |
 | One run | the server's limits: 900 s, 3 GB, low CPU and I/O weight, nice 10 |
 | Preview | 8 MiB gzipped ([section 13](BRIDGE_APP_CHANNEL.md#13-slicing-previews)) |
+
+## 6. Versions
+
+The fixes of 2026-12-22 need no new contract; the app is deployed first, and either side works with the other's older
+version:
+
+| App | Bridge | What is different |
+| --- | --- | --- |
+| new | v0.11.1 or older | The bridge never confirms a discard and ignores one while it slices. The app repeats it after every `hello`, sends it again when the result comes, and a discarded slicing stops counting as under way with its `slicing_ended` (at the latest after 30 minutes). Everything left is confirmed once the bridge is updated |
+| v1.26.1 or older | new | The app ignores `slicing.discarded`. All that the bridge decides by itself (one job per file, cancel and discard at any moment, the cut texts, the catalog at once) works already |

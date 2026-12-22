@@ -437,7 +437,7 @@ nothing). `job`: `null`; the job the result became is in `data.job_id`.
 | `filename` | string \| null | The model's name |
 | `status` | `done` \| `failed` \| `cancelled` | How it ended |
 | `error` | object \| null | When `failed`: `code` (the bridge's failure codes, and those of [SLICING_CHANNEL.md section 3](SLICING_CHANNEL.md#3-what-the-bridge-does)), `message` `{ "en", "de" }` (at most 500 characters each), `detail` (OrcaSlicer's text or the reason, English, at most 2000 characters, or `null`) |
-| `warnings` | array | `{ code, message: { en, de }, detail }`, at most 20 |
+| `warnings` | array | `{ code, message: { en, de }, detail }`; the app keeps 20, the bridge sends at most 10. Texts longer than the app keeps (`message` 500, `detail` 2000) are cut by both sides, never refused |
 | `result` | object \| null | When `done`: `print_time_seconds`, `filament_grams` (model and supports), `support_grams`, `filament_meters`, `layer_count` (each a number or `null`), `preview` (boolean: the app has the preview) |
 | `profile` | `{ id, name }` \| null | The profile it was sliced with |
 | `filament` | object \| null | `preset` (the filament preset used), `material`, `color_hex`, `spool_id` (each or `null`) |
@@ -446,7 +446,8 @@ nothing). `job`: `null`; the job the result became is in `data.job_id`.
 | `job_id` | integer ≥ 1 \| null | The job the result became, on hold |
 
 The app answers `recorded` (stored; a fresh one may push), or `ignored` with `reason: "slicing_not_found"` for an
-app slicing it does not have (deleted with its request). An app from before the type answers `unsupported`, and the
+app slicing it does not have (deleted with its request). A `done` nobody wants any more – cancelled, discarded, its
+request deleted – is answered on the control channel with `slicing.discard`. An app from before the type answers `unsupported`, and the
 bridge is done with it. Pushes: an app slicing's end goes to its person (push type `slicing_ended`) and, when
 `done`, to the admins (`request_sliced`); an admin's slicing goes to the admins (`slicing_ended`). The texts of
 `message` are the bridge's, so that the app needs no catalogue of the bridge's codes.
@@ -929,7 +930,7 @@ body:
   **gzipped**, as the bridge stores it; `Content-Type: application/octet-stream`, no `Content-Encoding`, with
   `Content-Length`. At most **8 MiB** (`413` `too_large` above; the bridge's largest previews are about 1.5 MB).
 - **Answers:** `204` (stored; a repeat replaces it), `404` `not_found` when the app has no such slicing (its request
-  was deleted, or it is no app slicing), `400` a body that is no gzip.
+  was deleted, it is no app slicing, or nobody wants its result any more), `400` a body that is no gzip.
 - **Repeats:** like a `GET` – after no answer, a time-out or a `5xx`, twice more. A preview that could not be
   uploaded is no failure of the slicing: its event says `result.preview: false`.
 - The app stores it in R2 and serves it to the person with `Content-Encoding: gzip`.
