@@ -2,7 +2,7 @@ id: file-viewer-cut-outs
 title: File viewer of a request - a hostile 3MF freezes the page, and cut-outs of a project are drawn as solid parts
 kind: task
 severity: warn
-status: open
+status: done
 area: queue-app
 next: The viewer (src/client/lib/three.ts, ModelViewer.tsx) reads a 3MF with three's ThreeMFLoader on the page's
   own thread. A made-up project of 79 KB (one large mesh placed 4,000 times) kept the page silent for more than
@@ -14,6 +14,8 @@ source: slicing-3mf-projects, app half (Runa, 2026-12-22)
 refs:
 - slicing-3mf-projects
 created: '2026-12-22'
-claimed_by: Runa
-repo: bruno-workshop
-branch: feat/file-viewer-projects
+branch: main
+done_at: '2026-12-22T22:23:27+01:00'
+done_by: Okke
+resolution: bruno-workshop PR 165 (v1.29.0)
+commit: edd23fe90bd85bb095d58ef2263fa2e415d4ac6b
