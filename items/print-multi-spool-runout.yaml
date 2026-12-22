@@ -14,7 +14,8 @@ next: 'Decisions 1, 3 and 5 merged and deployed 2026-12-20 (bridge 5c3e0c3: brun
   (run-out text and flow on panel and app: pause, question, scan, push in, resume): variants first, with the owner.
   Needs the printer: the real run-out code and whether the HMS entry names the slot, what a refilled slot reports
   during the pause, auto refill (own item ams-auto-refill-bookings). Writing the slot during a print: own item slot-write-during-print.'
-when: Decisions 2 and 4 with the owner; the printer checks at the next real run-out.
+when: Owner picks a variant (A, B or C, sent 2026-12-22, B recommended) and answers the questions with it; the printer
+  checks at the next real run-out.
 source: owner, 2026-12-19 (scenario 200 g in the inventory, 170 g real, print of 180 g, run-out, new spool in the
   same slot)
 created: '2026-12-19'
