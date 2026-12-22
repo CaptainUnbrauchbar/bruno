@@ -826,3 +826,24 @@ server for admins and for people with `slicing.own`; the design is [SLICING_3MF.
 - **Several colours belong to it.** They may be developed apart, but come out together with the 3MF projects.
 - **The author's settings are a hint only;** the owner's and OrcaSlicer's profiles hold. Scripts, G-code and presets
   of a project never reach the slicer.
+
+## The filament runs out during a print (2026-12-22)
+
+The owner chose variant B of three: the print card itself says it and asks, on the touch panel and in the app.
+Variants A (a sheet over the whole panel) and C (only the AMS block) are dropped.
+
+- **Asked at once, blocking nothing:** "War PLA Schwarz (F004) leer?" with *Nein* and *Ja, leer*, always with the name and
+  the code of the spool that ran out and what the inventory has of it. The answer can be changed until
+  the print ends and is booked with it: the grams the print took, then the rest of that spool to 0 g. *Nein* is a normal
+  booking. Without an answer it is booked normally too, and the question stays open on the request's page in the app,
+  for admins, once. The same spool pushed in again ends the question. A weight a person set after the run-out is newer
+  than the answer and stays.
+- **Who answers:** whoever stands at the panel; in the app the admins.
+- **Nothing resumes by itself.** *Fortsetzen* is off only while the bridge knows that the slot is empty and no other
+  slot stands in for it; when it does not know, it stays on. The printer's own screen always works.
+- **A new spool** has to have the same filament ID; another colour is only a hint.
+- **A spool that is in the AMS already** (the owner's wish on top of B): when the printer goes on by itself from a slot
+  with the same filament and colour, the card says "A2 leer · weiter aus A4", nothing waits, and the bookings follow
+  the slot that feeds. When it pauses although another slot has the same filament ID (another colour), the card names
+  that spool. **"Weiter aus A4" is no button yet:** nobody has seen the printer do it; the ways to try are steps at the
+  printer (bridge `docs/PRINTER_TESTS.md`), and the button follows what works.

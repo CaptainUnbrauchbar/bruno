@@ -166,8 +166,8 @@ Texts are part of the design. They read like the output of a good command-line t
 - **No talk.** No greetings, no "bitte", no exclamation marks, no ellipsis, no questions where a label does
   (`Spätester Termin`, not "Bis wann brauchst du es spätestens?"). The app says "du" where it addresses someone.
 - **States** are one lowercase word: `wartet`, `druckt`, `abholbereit`, `abgeholt`, `abgelehnt`, `frei`, `fertig`,
-  `live`, `verbunden`, `geprüft`; in English `queued`, `printing`, `ready`, `picked up`, `rejected`, `idle`, `done`,
-  `live`, `connected`, `checked`. Further facts stand outside the brackets: `[druckt] noch 1 h 20 min`.
+  `live`, `verbunden`, `geprüft`, `filament leer`; in English `queued`, `printing`, `ready`, `picked up`, `rejected`, `idle`, `done`,
+  `live`, `connected`, `checked`, `out of filament`. Further facts stand outside the brackets: `[druckt] noch 1 h 20 min`.
 - **Labels and titles** in sentence case (`Platte und Drucker`, `USB stick`).
 - **Units** with a space: `38 g`, `245 °C`, `1 h 20 min`, `5 Stk`, `64 %`; dates short: `20.12.`, `bis heute`.
 - **Hints** say what to do in one line, not why: `Antippen wählt das Material.`
@@ -219,6 +219,13 @@ The reference implementation of each is in [orca.css](design/canvas/assets/orca.
   segment accent-filled with white text (OrcaSlicer's switch button). **Radio tiles** for the printer in the form.
 - **Toggle:** 36 × 20, track `Track` with a strong-line ring, on = mark, white thumb. **Tabs:** text tabs, the
   active one ink 600 with a 2 px mark underline (OrcaSlicer's selected-tab stroke).
+- **Question in a card** (2026-12-22, the run-out of a print): a box inside the card it belongs to, radius 6, hairline
+  and soft tint of its state (warning while something waits, ok once it fits, sunken when nothing is to do). The fact
+  first with its icon, then the question as a semibold line that names what it is about ("War PLA Schwarz (F004) leer?")
+  with what hangs on the answer below it in 12 px, and the two answers
+  as equal secondary buttons, *no* on the left: neither is the primary, since the question may stay unanswered. Parts
+  are divided by a hairline of the tint. Answered, it shrinks to one line with *Ändern*. It never covers the controls
+  and never opens by itself as a sheet.
 - **State:** the lowercase word in its colour between muted brackets, JetBrains Mono 12/500, a blinking block cursor
   behind a running state (`[druckt]`, `[live]`); the brackets get 0.45 ch of inner space. Colours: waiting = ink
   second, printing = accent text, ready = ok, picked up = muted, rejected = danger, warning = warning.

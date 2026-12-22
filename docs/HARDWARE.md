@@ -432,6 +432,20 @@ Findings (2026-12-16/17, run 2 of spike B; the recordings are on the server, uns
     `tray.state` in `{1, 5, 21, 27}`), the P2S temporarily sets `device.extruder.info[0].snow` and `ams.tray_now` to
     that slot index before returning to `65535` / `"255"`. Readers must not mistake this transient state for an
     active print feed.
+- **Slots that stand in for each other (`filam_bak`), read from the recordings on 2026-12-22:**
+  `print.device.extruder.info[].filam_bak` is a list of bit masks, one per group of slots the printer takes for
+  interchangeable. In `slot-insert` it is `[]` until slot 2 (`tray_id` 1) gets the same `tray_info_idx` (`GFG97`)
+  and `tray_color` as slot 1, then `[3]` (bits 0 and 1), goes back to `[]` for 43 s while the slot is pulled and
+  pushed in again, and is `[3]` afterwards, also while the printer prints (`plate-check`, `print-external`, there
+  with one gap of 9 s). A slot with the same colour but another filament ID (`GFU98` beside `GFG97`) was never
+  grouped. So the P2S groups slots by filament ID and colour, in LAN-only mode, whoever wrote the settings (screen,
+  AMS or `ams_filament_setting`). The bridge shows it as `stand_in_slots` of its snapshot and decides nothing by it.
+  - **The switch "AMS auto refill":** bit 10 (`0x400`) of `home_flag` and bit 18 of `cfg` are 1 in all 26 recordings.
+    pybambu (ha-bambulab, MIT) names the first one `AMS_AUTO_SWITCH`; for the second there is no source. Nobody has
+    switched it yet while recording: likely, not proven (test 1 of the bridge's `docs/DETECTION_TESTS.md`).
+  - **Never recorded:** a run-out, its `print_error` and HMS entry, and a print that goes on from another slot, by
+    itself or by a person's choice. The steps are in the bridge's `docs/PRINTER_TESTS.md`, "The filament runs out
+    during a print".
 - **AMS drying (read-only recording, 2026-12-19, PETG at 65 °C for 12 h, started on the printer's screen):** the
   recording holds only 27 minutes of the run (00:44:45–01:11:11 UTC; gaps 01:11–01:24 and 01:54–09:01), neither its
   start (about 00:10) nor its end; at 01:24 the unit is idle at 42 °C. Each AMS unit in `print.ams.ams[]` carries:

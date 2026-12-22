@@ -355,7 +355,7 @@ a fresh one into a push to the admins whose switch for it is on ([4.5](#45-pushe
 | --- | --- | --- | --- |
 | `print_finished` | A print the bridge saw running or paused ended as finished – or one whose job the queue completed just now, so that every `job_completed` has its notice: the plate has to be cleared. For a job of the queue it goes after that job's `job_completed`, or 60 s after the finish when the queue cannot end the job | `occurred_at` + 6 h | `name`: string ≤ 255 \| null, what was printed, `null` when there is a job; `data` may be left out |
 | `print_failed` | A print the bridge saw running or paused ended failed, and no person stopped it. A stop is the printer's code `0300-400C`, a `stop` the printer confirmed at most 30 s before, or the cancel of the job in the bridge's queue: then nothing is sent. The bridge waits up to 30 s for those signs, and sends at once when another code names the failure. `occurred_at` is when the bridge saw the failure. For a job of the queue it goes after that job's `job_failed`, or 60 s after the failure when the queue cannot end the job | `occurred_at` + 6 h | `reason`: `filament_runout` \| `error` \| `unknown`; `print_error`: integer \| null, the printer's code; `message`: `{ "en": string, "de": string }` \| null, the text of the bridge's catalogue for the code or for the HMS entry behind the failure; `name`: string ≤ 255 \| null, what was printed, `null` when there is a job |
-| `print_paused` | The printer paused a print by itself: filament ran out, a filament change, an error. Never a pause a person made: the bridge leaves out a pause that follows a `pause` the printer confirmed. Sent once the cause is known – at once when the printer names a code, otherwise 20 s after the pause began, with what is known then; a pause that ends within those 20 s without a code is not sent. A resume the printer refuses is no new pause: a pause with the same `cause` and `print_error` as the print's last pause is not sent when the print ran less than 60 s since that pause ended. `occurred_at` is when the pause began | `occurred_at` + 1 h | `cause`: `filament_runout` \| `filament_change` \| `error` \| `unknown` (below); `print_error`: integer \| null, the printer's code; `message`, optional: `{ "en": string, "de": string }` \| null, the text of the bridge's catalogue for the code or for the HMS entry behind the pause |
+| `print_paused` | The printer paused a print by itself: filament ran out, a filament change, an error. Never a pause a person made: the bridge leaves out a pause that follows a `pause` the printer confirmed. Sent once the cause is known – at once when the printer names a code, otherwise 20 s after the pause began, with what is known then; a pause that ends within those 20 s without a code is not sent. A resume the printer refuses is no new pause: a pause with the same `cause` and `print_error` as the print's last pause is not sent when the print ran less than 60 s since that pause ended. `occurred_at` is when the pause began | `occurred_at` + 1 h | `cause`: `filament_runout` \| `filament_change` \| `error` \| `unknown` (below); `print_error`: integer \| null, the printer's code; `message`, optional: `{ "en": string, "de": string }` \| null, the text of the bridge's catalogue for the code or for the HMS entry behind the pause; `runout`, optional: object \| null, only with `cause` `filament_runout` and when the bridge knows the slot (below) |
 | `hms_error` | An HMS error of the severity fatal or serious appears, or the warning of a possible spaghetti failure (`0C00-0300-0003-0008`, `0C00-0300-0003-001B`, severity common; since the bridge v0.12.0), only while the printer prepares, prints or is paused: once per code while it lasts, again after it was gone for a minute. Never for a code that explains the pause just reported, while that pause lasts | `occurred_at` + 1 h | `code`: string ≤ 40, as the printer writes it (`0700-2000-0002-0001`); `message`: `{ "en": string, "de": string }` \| null, the text of the bridge's catalogue |
 
 **The causes** of a pause, and the `reason` of a failure the same way:
@@ -367,6 +367,11 @@ a fresh one into a push to the admins whose switch for it is on ([4.5](#45-pushe
 - `error`: any other code; without a code, an active HMS error.
 - `unknown`: none of these.
 - `user` is still a value the app accepts for `cause`; the bridge does not send it.
+
+**`runout`** tells the push what a person needs at the printer: `slot` (`ams_id`, `tray_id`), `spool` (`{ id, name }` or
+`null`: none was assigned), `percent` (0–100) and `layer` (integer ≥ 0 or `null`). With it the push reads
+"Filament leer: A2 · PLA Schwarz" and how far the print is. It is an addition to contract 1: an app that does not know
+it ignores it, and one that cannot read it drops it and keeps the notice.
 
 **`print_failed` is a new type in contract 1** (a new type keeps the number, section 2). The app lists it in
 `event_types` of `hello` since v1.19.0; an older app answers `unsupported` and the bridge is done with the event; the
@@ -440,7 +445,10 @@ nothing). `job`: `null`; the job the result became is in `data.job_id`.
 | `warnings` | array | `{ code, message: { en, de }, detail }`; the app keeps 20, the bridge sends at most 10. Texts longer than the app keeps (`message` 500, `detail` 2000) are cut by both sides, never refused |
 | `result` | object \| null | When `done`: `print_time_seconds`, `filament_grams` (model and supports), `support_grams`, `filament_meters`, `layer_count` (each a number or `null`), `preview` (boolean: the app has the preview) |
 | `profile` | `{ id, name }` \| null | The profile it was sliced with |
-| `filament` | object \| null | `preset` (the filament preset used), `material`, `color_hex`, `spool_id` (each or `null`) |
+| `filament` | object \| null | `preset` (the filament preset used), `material`, `color_hex`, `spool_id` (each or `null`); with several filaments the first |
+| `plate` | integer ≥ 1 \| null | The plate of a 3MF project; `null` for an STL. Absent from an older bridge, as the next two |
+| `filaments` | array | Every filament of the print, at most 16: `colours` (the project's filament numbers it prints; empty for an STL), `material`, `color_hex`, `spool_id`, `grams`, `purged_grams` (the part of `grams` that is purged or in the prime tower); empty when the slicing never began |
+| `filament_changes` | integer \| null | How often the filament changes |
 | `nozzle` | `{ diameter_mm, flow }` \| null | The nozzle it was sliced for |
 | `plate_type` | string \| null | The plate type it was sliced for |
 | `job_id` | integer ≥ 1 \| null | The job the result became, on hold |
@@ -473,12 +481,34 @@ with `spool_id: null`; a spool assigned later takes such a span whole, as it fed
 span ran out itself (a spool pushed in without an assignment ran out too), the slot was reported empty after
 something was printed in it (a run-out with a code the bridge does not know), or the printer is paused: then the
 span ends where the slot was last seen empty, or at the pause, and stays without a spool. A slot the AMS merely
-reports empty keeps its spool, which feeds on from the path. The same spool pushed in again after a run-out stays
+reports empty keeps its spool, which feeds on from the path; a new spool pushed in before the printer stops begins
+where the old one's filament ends, not where it was pushed in. The same spool pushed in again after a run-out stays
 one booking. The bridge keeps which slot it saw empty through a restart, so a stale tag the AMS still reports after
 a run-out never takes the rest of the print; a slot that shows another tag later was read. The bookings of a filament always add up to
 what one booking would have said, to the hundredth of a gram. `share` and `cause` are the print's in every one of
-them. The app needs nothing new for it: it stores each booking by its `id`, takes it off its own spool and sums
-the request's bookings. In the table, a percentage is how far the print had got by what the split goes by.
+them. The app stores each booking by its `id`, takes it off its own spool and sums the request's bookings.
+
+**When the printer goes on from another slot by itself** (AMS auto refill; bridge to-do `ams-auto-refill-bookings`), the
+part printed from there is a booking for the spool in that slot, and its `slot` is the one that fed it, not the one the
+file's filament was mapped to. That needs the same filament and colour in the other slot and the print's slot run out; what
+a person loads at the printer beside that is a booking with `spool_id: null`.
+
+**The part and its run-out** (2026-12-22, two optional fields, an addition to contract 1): a booking of a part of a print
+says which part in `span`, and in `runout` that the filament ran out at its end, how long the print waited, where it
+went on, and what a person answered to "was the spool empty?" while it ran. **`empty: true` corrects the spool:** after
+the grams, in the same transaction, the app takes off what is left, so that the spool has 0 g. The correction is kept
+with the booking (`corrected_g`) and never counts as used: `grams`, the cost and the request's sums stay what the print
+took. `false` is a normal booking, and so is `null`; then the app asks its admins on the request's page, once, and the
+same correction runs there. **It never takes more than what was left at the run-out:** when a person set the spool's
+weight after `runout.occurred_at` (weighed, filled again under its number), that weight is newer than the answer. Then only
+the grams come off, also for a booking that arrives late or an answer given days later, and the page says so. A booking
+of a whole print from one spool has neither field. The bridge asks only when a booking will carry the answer; a print
+without a request has no page to ask on afterwards.
+
+**The app deploys first:** an older app drops both fields without a word and books normally, so an answer given at the
+panel would be lost, and the result is final. **Then the bridge**, right after a backup of its database (its migration
+keeps an older bridge from starting on it) and only while nothing prints: a print begun before does not tell what its
+slots were set to, so the bridge would not follow the printer to another slot. In the table, a percentage is how far the print had got by what the split goes by.
 
 | The slot during the print | Bookings of the filament |
 | --- | --- |
@@ -492,6 +522,7 @@ the request's bookings. In the table, a percentage is how far the print had got 
 | a run-out of A at 40 %, nothing assigned, the spool pushed in runs out at 55 %, then B | 40 % to A, 15 % with `spool_id: null`, the rest to B |
 | a run-out of A at 62 %, A pushed in again | one booking for A, the whole amount |
 | a run-out of A at 62 %, then B; cancelled at 80 % | 62/80 of the cancelled amount to A, 18/80 to B |
+| a run-out of A in A2 at 62 %, the printer goes on by itself from A4 with C | 62 % to A with `slot` A2, the rest to C with `slot` A4 |
 
 ```json
 {
@@ -523,7 +554,9 @@ the request's bookings. In the table, a percentage is how far the print had got 
 | `cause` | `completed` \| `failed` \| `cancelled` | How the print ended |
 | `share` | number 0–1 \| null, optional | How far the print got: the printed share the filament's grams were scaled with, `1` for a completed print. The same in every booking of a print; a booking of a print with a spool change holds only its span's part of those grams |
 | `filament` | object \| null, optional | Which filament of the file: `index` (integer ≥ 1), `material` (string ≤ 50 \| null), `color_hex` (`#RRGGBB` \| null). Shown where there is no spool |
-| `slot` | object \| null, optional | `ams_id`, `tray_id` (integers ≥ 0; the external spool is 255 / 254) |
+| `slot` | object \| null, optional | `ams_id`, `tray_id` (integers ≥ 0; the external spool is 255 / 254): the slot that fed it |
+| `span` | object \| null, optional | The part of the print it covers: `from_percent`, `to_percent` (0–100), `from_layer`, `to_layer` (integers ≥ 0, or `null` when the split went by the progress) |
+| `runout` | object \| null, optional | The run-out at the end of that part: `occurred_at` (timestamp), `percent`, `layer` (or `null`), `waited_seconds` (integer ≥ 0; 0 when it never stopped – the printer went on by itself, or a new spool was in the slot in time –, `null` when the print never went on), `went_on_from` (`{ ams_id, tray_id }` of another slot, or `null`), `empty` (boolean, or `null`: nobody answered) |
 
 **What the app does, in one database transaction per booking:** it stores the booking, takes the grams off the
 spool by the inventory's own rule (never below 0; the gross weight of the spool follows), and writes the sums of
@@ -672,7 +705,7 @@ and every repeat.
 | --- | --- |
 | `machine.progress` | The stored snapshot with `received_at` and `stale`, or `null` |
 | `machine.jobs` | The jobs the app heard of for this request: `job_id`, `filename`, `plate`, `state` (`printing`, `completed`, `failed`, `cancelled`), `failure_reason`, `outcome`, `started_at`, `ended_at`, `print_seconds`, `energy_wh`, `energy_cost_eur` |
-| `machine.usage` | The bookings of this request: `id`, `job_id`, `spool_id`, `spool_name`, `material`, `color_hex`, `grams`, `cost_eur`, `status` (`booked`, `unassigned`, `spool_missing`), `booked_at` |
+| `machine.usage` | The bookings of this request: `id`, `job_id`, `spool_id`, `spool_name`, `material`, `color_hex`, `grams`, `cost_eur`, `status` (`booked`, `unassigned`, `spool_missing`), `booked_at`, `spool_code`, `slot`, `span`, `runout` (as sent, with `corrected_g`, `answered`, `weight_changed` and, while the question is open, `left_g`). What is on a spool, its code and who answered are for admins: the owner of the request gets `null` for `spool_code`, `corrected_g`, `answered` and `left_g` |
 | `machine.totals` | `grams`, `filament_cost_eur`, `energy_wh`, `energy_cost_eur` over the above |
 
 Nothing of it names the bridge's address or a token of it. The lists of requests do not carry it. How the pages
@@ -770,7 +803,8 @@ request detail are built with contract 1; its `docs/API.md` describes the same c
 
 ## 12. Model files for slicing
 
-As of 2026-12-20, for slicing on the server (AP-60): the bridge turns one STL of a request into a job of its queue.
+As of 2026-12-20, for slicing on the server (AP-60): the bridge turns one STL of a request – since
+2026-12-22 also a plate of a 3MF project ([SLICING_3MF.md](SLICING_3MF.md)) – into a job of its queue.
 The model stays the app's; the bridge fetches a copy when an admin starts a slicing, and deletes it when the slicing
 has ended. **Both sides are built:** the app's in `bruno-workshop` PR 136 (`src/worker/routes/bridge.ts`,
 `src/worker/services/bridge/files.ts`, the schema `BridgeRequestFile` in `src/shared/bridgeChannel.ts`), the
@@ -885,8 +919,8 @@ OpenAPI document (`GET /api/openapi.json`, tag "Slicing") and its `docs/ARCHITEC
 | Call of the bridge | What for |
 | --- | --- |
 | `GET /api/health` | `slicing: true` when this bridge can slice |
-| `GET /api/slicing/profiles` | The process profiles that fit the printer (`id`, `name`, `source` `server` or `desktop`, `layer_height_mm`, `supports`), the limit for a model and the formats (`stl`). To choose by facets instead of names (`bruno-bridge` PR 173): `speed` (`standard`, `high_quality`), `tree_supports` (`true`, `false`) and `quality`, the word for the layer height (`extra_fine`, `fine`, `optimal`, `standard`, `draft`, `extra_draft`); each is `null` where the preset does not say it, and the server's twelve presets say all of them |
-| `POST /api/slicings` | Starts one: `request_id`, `file_id`, `profile_id`, `target` (the slot whose filament is used, as in a job's `filament_overrides`: `{ "kind": "ams", "unit", "slot" }` or `{ "kind": "external" }`), `rotate` (`x`, `y`, `z` in degrees, optional), `orient` (OrcaSlicer lays the model down itself), `replaces_job_id` (optional, below). `202` with the slicing; one at a time (`409`) |
+| `GET /api/slicing/profiles` | The process profiles that fit the printer (`id`, `name`, `source` `server` or `desktop`, `layer_height_mm`, `supports`), the limit for a model, the formats (`model_formats`: `stl`, `3mf`; the older `formats` stays `stl`) and `max_filaments`, how many filaments one print may have. To choose by facets instead of names (`bruno-bridge` PR 173): `speed` (`standard`, `high_quality`), `tree_supports` (`true`, `false`) and `quality`, the word for the layer height (`extra_fine`, `fine`, `optimal`, `standard`, `draft`, `extra_draft`); each is `null` where the preset does not say it, and the server's twelve presets say all of them |
+| `POST /api/slicings` | Starts one: `request_id`, `file_id`, `profile_id`, `target` (the slot whose filament is used, as in a job's `filament_overrides`: `{ "kind": "ams", "unit", "slot" }` or `{ "kind": "external" }`) or in its place `filaments` (`[{ "colour", "filament" }]`, a slot, a spool or a material per colour of a 3MF project), `plate` (of a project with several), `rotate` (`x`, `y`, `z` in degrees, optional), `orient` (OrcaSlicer lays the model down itself), `replaces_job_id` (optional, below). `202` with the slicing; one at a time (`409`) |
 | `GET /api/slicings/{id}`, `GET /api/slicings?request_id=` | Its state (`fetching`, `slicing`, `importing`, `done`, `failed`, `cancelled`), the error or the warnings in the reader's language, and when `done`: `job_id`, print time, grams, layers |
 | `POST /api/slicings/{id}/cancel` | Stops it while it fetches or slices |
 | `GET /api/slicings/{id}/preview` | The layers of the result for a layer slider, a binary file in the format BLP v1 (described in the OpenAPI document) |
@@ -912,7 +946,7 @@ transaction that adds the new job:
 | Deleted meanwhile | Nothing to replace | Nothing |
 
 A start that is refused and a slicing that fails or is cancelled never touch the earlier job. **Only the job an
-earlier slicing of the same `request_id` and `file_id` became can be named** (one of the slicings the bridge still
+earlier slicing of the same `request_id`, `file_id` and plate became can be named** (one of the slicings the bridge still
 lists): any other id – a `.gcode.3mf` somebody uploaded for the request, the result of another model, a job that
 is not there – is ignored when the slicing starts, so a wrong id never deletes somebody's upload. The slicing
 echoes what it will replace as `replaces_job_id` (`null` for none or ignored); a warning carries a `message` in

@@ -29,7 +29,7 @@ friend's browser ──HTTPS──▶ app Worker ──RPC──▶ Durable Obje
   with no inventory, a material. No AMS slot: the job's release pre-flight maps the slot by material and colour
   (AP-23), and a spool that is not loaded keeps the job blocked until the admin loads it.
 - **The app decides who may slice** (`slicing.own` of `src/shared/permissions.ts`, the request is the person's own,
-  a 3D request, still waiting, the file an STL of it) and holds the limits (one slicing under way per person, 20
+  a 3D request, still waiting, the file an STL or a 3MF project of it) and holds the limits (one slicing under way per person, 20
   a day). The bridge trusts the app's channel for these and checks what it checks for every slicing.
 - **The bridge starts every connection**, as before. The channel carries the requests and the live state; the final
   result goes through the outbox (at least once, idempotent) and its preview by HTTPS.
@@ -62,7 +62,9 @@ set up); the app offers slicing to friends only while such a bridge is connected
   "request_id": 17,
   "file_id": 42,
   "profile_id": "server:0.20mm Standard @BBL P2S (server)",
+  "plate": null,
   "filament": { "kind": "spool", "spool_id": 7 },
+  "filaments": null,
   "rotate": { "x": 0, "y": 90, "z": 0 },
   "orient": false,
   "replaces_job_id": 51,
@@ -77,9 +79,11 @@ set up); the app offers slicing to friends only while such a bridge is connected
 | `request_id`, `file_id` | integer ≥ 1 | The request and its model file, as in [BRIDGE_APP_CHANNEL.md section 12](BRIDGE_APP_CHANNEL.md#12-model-files-for-slicing): the bridge fetches the file the same way |
 | `profile_id` | string | A profile of the latest `slicing.catalog`. The bridge refuses any other, also a desktop preset |
 | `filament` | `{ "kind": "spool", "spool_id" }` \| `{ "kind": "material", "material", "color_hex" }` | A spool of the app's inventory (the bridge reads it fresh from the app, as for a slot); or a material (`PLA`, upper or lower case) with a colour `#RRGGBB` or `null` – then OrcaSlicer's generic preset of the material |
+| `plate` | integer 1–1000 \| null | The plate of a 3MF project ([SLICING_3MF.md](SLICING_3MF.md)); `null` or absent: the only one, `plate_missing` when there are several |
+| `filaments` | array \| null | In place of `filament`, exactly one of the two: `[{ "colour", "filament" }]`, a filament (as in `filament`) for every colour the plate uses, by the project's filament number (1–64), each once. The same filament twice is printed as one. All of one material, at most `max_filaments` different ones |
 | `rotate` | `{ x, y, z }` | Degrees about the bed's axes, −360 to 360, as for the admin's slicing |
-| `orient` | boolean | OrcaSlicer lays the model down itself; `rotate` is then ignored |
-| `replaces_job_id` | integer ≥ 1 \| null | The job an earlier result of the same request and file became (from its `slicing_ended`). **A hint only:** the bridge itself looks for the open jobs of this request and file ([section 3](#3-what-the-bridge-does)) – a friend never adds a second job |
+| `orient` | boolean | OrcaSlicer lays the model down itself; `rotate` is then ignored. Turning and laying down a plate with several objects is refused (`project_unsupported`) |
+| `replaces_job_id` | integer ≥ 1 \| null | The job an earlier result of the same request, file and plate became (from its `slicing_ended`). **A hint only:** the bridge itself looks for the open jobs of this request, file and plate ([section 3](#3-what-the-bridge-does)) – a friend never adds a second job |
 | `user_id` | integer ≥ 1 | The requester, for the bridge's log and the job's mark; never shown to others |
 | `by_admin` | boolean, optional | An admin asks, though through the app: the job counts as an admin's ([section 3](#3-what-the-bridge-does)). Left out: `false` |
 
@@ -101,6 +105,8 @@ set up); the app offers slicing to friends only while such a bridge is connected
   "nozzle": { "diameter_mm": 0.4, "flow": "standard" },
   "plate_type": "textured_plate",
   "max_model_bytes": 67108864,
+  "model_formats": ["stl", "3mf"],
+  "max_filaments": 4,
   "mock": false,
   "profiles": [
     {
@@ -122,6 +128,8 @@ set up); the app offers slicing to friends only while such a bridge is connected
 | `nozzle` | The nozzle a slicing is for; `null` while unknown |
 | `plate_type` | The plate type the bridge slices for (`textured_plate`, `cool_plate`, …), `null` while none is set |
 | `max_model_bytes` | The largest model the bridge takes |
+| `model_formats` | The model files it takes, by their ending. Absent (an older bridge): `["stl"]` |
+| `max_filaments` | How many different filaments one print may have: the slots of the AMS, 4 while unknown. Absent (an older bridge): 1, and the app sends no `filaments` |
 | `mock` | A stand-in slices (a bridge with mock hardware): the results are made up |
 | `profiles` | **The server's presets only**, for the nozzle, in the bridge's order; the facets as in the bridge's `GET /api/slicing/profiles`. Empty while not available |
 
@@ -178,9 +186,11 @@ had closed (`timeout`, `bridge_lost`) is taken as its result.
   → `importing` → `done`, with the filament of the spool or the material in place of a slot. The job it becomes is on hold with its
   release pre-flight run: blocked when no loaded slot fits, which the automatic re-check lifts once the spool is
   loaded.
-- **One job per request and file:** the bridge looks for the jobs of this request and file that have not ended, by what
-  each job was sliced from, whoever sliced it and whatever `replaces_job_id` says – when the slicing leaves the line
-  and again when it adds the new job. A job that an admin queued again after its print is still one of them.
+- **One job per request and file, of a 3MF project per plate:** the bridge looks for the jobs of this request, file and
+  plate that have not ended, by what each job was sliced from, whoever sliced it and whatever `replaces_job_id` says –
+  when the slicing leaves the line and again when it adds the new job. A job that an admin queued again after its print is still one of them.
+  Every rule below counts per plate: an admin's job of plate 1 refuses nothing for plate 2. A job from before the plates
+  has none and counts as the only plate of its file.
   - **A friend's job on hold is replaced.** One that was released or prints refuses the slicing (`already_released`),
     also when it was released while the slicing ran.
   - **An admin's job is never replaced by a friend's slicing:** a job that came from an admin's
@@ -212,7 +222,7 @@ had closed (`timeout`, `bridge_lost`) is taken as its result.
 
 - **Data:** a row per slicing in `request_slicings` (D1): the request, the file, the person, the status, what was
   asked for, and from `slicing_ended` the figures, the error or warnings, the job, the preview's key in R2. The
-  latest result of a request and file is its result; an earlier one is replaced. So is every result whose job is in
+  latest result of a request and file (of a project: of each plate) is its result; an earlier one is replaced. So is every result whose job is in
   the `replaced_job_ids` of a slicing that ended, an admin's included and whatever became of that slicing itself: no
   card says "ready to print" for a job that is gone. The preview lies in R2 at
   `slicings/<id>.blp.gz` and goes with its result: when a newer one replaces it, when it is given up, and with its
