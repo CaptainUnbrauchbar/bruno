@@ -3,11 +3,14 @@ title: Touch panel - a badge with who watches the camera; the display stays dimm
   wakes when somebody starts
 kind: task
 severity: warn
-status: open
+status: done
 area: backend
 next: The app tells the bridge its viewers (camera.viewers on the control channel), the bridge adds the direct ones,
   the panel shows them and the display helper follows them; docs/CAMERA_CHANNEL.md
 source: owner, 2026-12-22
 created: '2026-12-22'
-claimed_by: Theda
-branch: docs/kiosk-viewers
+branch: main
+done_at: '2026-12-22T17:33:26+01:00'
+done_by: Okke
+resolution: app v1.27.0 (PR 160), bridge v0.12.0 (PR 189)
+commit: cd9786f
