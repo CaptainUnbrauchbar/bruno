@@ -1,14 +1,12 @@
 id: app-camera-follow-ups
-title: 'App - camera follow-ups: 16:9 or 4:3 in the plate check, one word for a camera or bridge that is away'
+title: App - one word for a camera or bridge that is away
 kind: task
 severity: info
 status: open
 area: queue-app
-next: 'The design document asks for 4:3 in the plate check, the sheet shows 16:9 (the camera''s own format); settle
-  it and change the document or the sheet (a visible change - the owner approves). The chip says unreachable for
-  a camera that is away and offline for a bridge that does not answer. Checked by the owner on a phone on 2026-12-21
-  (v1.24.0): the real picture, 720p in the phone layout and the zoom in full screen work; an iPhone is tested later
-  by the owner (no to-do needed).'
+next: '16:9 in the plate check is settled (owner, 2026-12-22; DESIGN.md says so, the app does it already). Left:
+  the chip says unreachable for a camera that is away and offline for a bridge that does not answer - one word for
+  both.'
 when: after the app release with the camera
 source: review of bruno-workshop PR 74 by agent Wim, 2026-12-18
 refs:
