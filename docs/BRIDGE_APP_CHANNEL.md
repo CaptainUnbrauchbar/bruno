@@ -355,7 +355,7 @@ a fresh one into a push to the admins whose switch for it is on ([4.5](#45-pushe
 | --- | --- | --- | --- |
 | `print_finished` | A print the bridge saw running or paused ended as finished – or one whose job the queue completed just now, so that every `job_completed` has its notice: the plate has to be cleared. For a job of the queue it goes after that job's `job_completed`, or 60 s after the finish when the queue cannot end the job | `occurred_at` + 6 h | `name`: string ≤ 255 \| null, what was printed, `null` when there is a job; `data` may be left out |
 | `print_failed` | A print the bridge saw running or paused ended failed, and no person stopped it. A stop is the printer's code `0300-400C`, a `stop` the printer confirmed at most 30 s before, or the cancel of the job in the bridge's queue: then nothing is sent. The bridge waits up to 30 s for those signs, and sends at once when another code names the failure. `occurred_at` is when the bridge saw the failure. For a job of the queue it goes after that job's `job_failed`, or 60 s after the failure when the queue cannot end the job | `occurred_at` + 6 h | `reason`: `filament_runout` \| `error` \| `unknown`; `print_error`: integer \| null, the printer's code; `message`: `{ "en": string, "de": string }` \| null, the text of the bridge's catalogue for the code or for the HMS entry behind the failure; `name`: string ≤ 255 \| null, what was printed, `null` when there is a job |
-| `print_paused` | The printer paused a print by itself: filament ran out, a filament change, an error. Never a pause a person made: the bridge leaves out a pause that follows a `pause` the printer confirmed. Sent once the cause is known – at once when the printer names a code, otherwise 20 s after the pause began, with what is known then; a pause that ends within those 20 s without a code is not sent. A resume the printer refuses is no new pause: a pause with the same `cause` and `print_error` as the print's last pause is not sent when the print ran less than 60 s since that pause ended. `occurred_at` is when the pause began | `occurred_at` + 1 h | `cause`: `filament_runout` \| `filament_change` \| `error` \| `unknown` (below); `print_error`: integer \| null, the printer's code; `message`, optional: `{ "en": string, "de": string }` \| null, the text of the bridge's catalogue for the code or for the HMS entry behind the pause |
+| `print_paused` | The printer paused a print by itself: filament ran out, a filament change, an error. Never a pause a person made: the bridge leaves out a pause that follows a `pause` the printer confirmed. Sent once the cause is known – at once when the printer names a code, otherwise 20 s after the pause began, with what is known then; a pause that ends within those 20 s without a code is not sent. A resume the printer refuses is no new pause: a pause with the same `cause` and `print_error` as the print's last pause is not sent when the print ran less than 60 s since that pause ended. `occurred_at` is when the pause began | `occurred_at` + 1 h | `cause`: `filament_runout` \| `filament_change` \| `error` \| `unknown` (below); `print_error`: integer \| null, the printer's code; `message`, optional: `{ "en": string, "de": string }` \| null, the text of the bridge's catalogue for the code or for the HMS entry behind the pause; `runout`, optional: object \| null, only with `cause` `filament_runout` and when the bridge knows the slot (below) |
 | `hms_error` | An HMS error of the severity fatal or serious appears, only while the printer prepares, prints or is paused: once per code while it lasts, again after it was gone for a minute. Never for a code that explains the pause just reported, while that pause lasts | `occurred_at` + 1 h | `code`: string ≤ 40, as the printer writes it (`0700-2000-0002-0001`); `message`: `{ "en": string, "de": string }` \| null, the text of the bridge's catalogue |
 
 **The causes** of a pause, and the `reason` of a failure the same way:
@@ -367,6 +367,11 @@ a fresh one into a push to the admins whose switch for it is on ([4.5](#45-pushe
 - `error`: any other code; without a code, an active HMS error.
 - `unknown`: none of these.
 - `user` is still a value the app accepts for `cause`; the bridge does not send it.
+
+**`runout`** tells the push what a person needs at the printer: `slot` (`ams_id`, `tray_id`), `spool` (`{ id, name }` or
+`null`: none was assigned), `percent` (0–100) and `layer` (integer ≥ 0 or `null`). With it the push reads
+"Filament leer: A2 · PLA Schwarz" and how far the print is. It is an addition to contract 1: an app that does not know
+it ignores it, and one that cannot read it drops it and keeps the notice.
 
 **`print_failed` is a new type in contract 1** (a new type keeps the number, section 2). The app lists it in
 `event_types` of `hello` since v1.19.0; an older app answers `unsupported` and the bridge is done with the event; the
@@ -475,8 +480,22 @@ reports empty keeps its spool, which feeds on from the path. The same spool push
 one booking. The bridge keeps which slot it saw empty through a restart, so a stale tag the AMS still reports after
 a run-out never takes the rest of the print; a slot that shows another tag later was read. The bookings of a filament always add up to
 what one booking would have said, to the hundredth of a gram. `share` and `cause` are the print's in every one of
-them. The app needs nothing new for it: it stores each booking by its `id`, takes it off its own spool and sums
-the request's bookings. In the table, a percentage is how far the print had got by what the split goes by.
+them. The app stores each booking by its `id`, takes it off its own spool and sums the request's bookings.
+
+**When the printer goes on from another slot by itself** (AMS auto refill; bridge to-do `ams-auto-refill-bookings`), the
+part printed from there is a booking for the spool in that slot, and its `slot` is the one that fed it, not the one the
+file's filament was mapped to.
+
+**The part and its run-out** (2026-12-22, two optional fields, an addition to contract 1): a booking of a part of a print
+says which part in `span`, and in `runout` that the filament ran out at its end, how long the print waited, where it
+went on, and what a person answered to "was the spool empty?" while it ran. **`empty: true` corrects the spool:** after
+the grams, in the same transaction, the app takes off what is left, so that the spool has 0 g. The correction is kept
+with the booking (`corrected_g`) and never counts as used: `grams`, the cost and the request's sums stay what the print
+took. `false` is a normal booking, and so is `null`; then the app asks its admins on the request's page, once, and the
+same correction runs there. A booking of a whole print from one spool has neither field.
+
+**The app deploys first:** an older app drops both fields without a word and books normally, so an answer given at the
+panel would be lost, and the result is final. In the table, a percentage is how far the print had got by what the split goes by.
 
 | The slot during the print | Bookings of the filament |
 | --- | --- |
@@ -490,6 +509,7 @@ the request's bookings. In the table, a percentage is how far the print had got 
 | a run-out of A at 40 %, nothing assigned, the spool pushed in runs out at 55 %, then B | 40 % to A, 15 % with `spool_id: null`, the rest to B |
 | a run-out of A at 62 %, A pushed in again | one booking for A, the whole amount |
 | a run-out of A at 62 %, then B; cancelled at 80 % | 62/80 of the cancelled amount to A, 18/80 to B |
+| a run-out of A in A2 at 62 %, the printer goes on by itself from A4 with C | 62 % to A with `slot` A2, the rest to C with `slot` A4 |
 
 ```json
 {
@@ -521,7 +541,9 @@ the request's bookings. In the table, a percentage is how far the print had got 
 | `cause` | `completed` \| `failed` \| `cancelled` | How the print ended |
 | `share` | number 0–1 \| null, optional | How far the print got: the printed share the filament's grams were scaled with, `1` for a completed print. The same in every booking of a print; a booking of a print with a spool change holds only its span's part of those grams |
 | `filament` | object \| null, optional | Which filament of the file: `index` (integer ≥ 1), `material` (string ≤ 50 \| null), `color_hex` (`#RRGGBB` \| null). Shown where there is no spool |
-| `slot` | object \| null, optional | `ams_id`, `tray_id` (integers ≥ 0; the external spool is 255 / 254) |
+| `slot` | object \| null, optional | `ams_id`, `tray_id` (integers ≥ 0; the external spool is 255 / 254): the slot that fed it |
+| `span` | object \| null, optional | The part of the print it covers: `from_percent`, `to_percent` (0–100), `from_layer`, `to_layer` (integers ≥ 0, or `null` when the split went by the progress) |
+| `runout` | object \| null, optional | The run-out at the end of that part: `occurred_at` (timestamp), `percent`, `layer` (or `null`), `waited_seconds` (integer ≥ 0; 0 when the printer went on by itself, `null` when the print never went on), `went_on_from` (`{ ams_id, tray_id }` of another slot, or `null`), `empty` (boolean, or `null`: nobody answered) |
 
 **What the app does, in one database transaction per booking:** it stores the booking, takes the grams off the
 spool by the inventory's own rule (never below 0; the gross weight of the spool follows), and writes the sums of
@@ -670,7 +692,7 @@ and every repeat.
 | --- | --- |
 | `machine.progress` | The stored snapshot with `received_at` and `stale`, or `null` |
 | `machine.jobs` | The jobs the app heard of for this request: `job_id`, `filename`, `plate`, `state` (`printing`, `completed`, `failed`, `cancelled`), `failure_reason`, `outcome`, `started_at`, `ended_at`, `print_seconds`, `energy_wh`, `energy_cost_eur` |
-| `machine.usage` | The bookings of this request: `id`, `job_id`, `spool_id`, `spool_name`, `material`, `color_hex`, `grams`, `cost_eur`, `status` (`booked`, `unassigned`, `spool_missing`), `booked_at` |
+| `machine.usage` | The bookings of this request: `id`, `job_id`, `spool_id`, `spool_name`, `material`, `color_hex`, `grams`, `cost_eur`, `status` (`booked`, `unassigned`, `spool_missing`), `booked_at`, `spool_code`, `slot`, `span`, `runout` (as sent, with `corrected_g`, `answered` and, while the question is open, `left_g`) |
 | `machine.totals` | `grams`, `filament_cost_eur`, `energy_wh`, `energy_cost_eur` over the above |
 
 Nothing of it names the bridge's address or a token of it. The lists of requests do not carry it. How the pages
