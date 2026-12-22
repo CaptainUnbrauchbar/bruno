@@ -2,7 +2,7 @@ id: plug-real-power-price
 title: Smart plug - find the real electricity price per kWh and set PLUG_EUR_PER_KWH on the server (0.32 for now)
 kind: task
 severity: info
-status: open
+status: done
 area: server
 next: 'Owner, 2026-12-19: work with 0.32 EUR/kWh for now; find the real price (the owner''s tariff incl. base share
   if he wants it) and set it in the bridge role''s environment on the server (PLUG_EUR_PER_KWH). The cost per print
@@ -11,4 +11,8 @@ source: owner, 2026-12-19
 refs:
 - '#39'
 created: '2026-12-19'
-repo: bruno-bridge
+branch: main
+done_at: '2026-12-22T15:00:09+01:00'
+done_by: Okke
+resolution: 'Owner 2026-12-22: 0.32 EUR/kWh is right; bruno PR #142'
+commit: 1c3ed419463439b2d55c3c882609adfc621c8cde
