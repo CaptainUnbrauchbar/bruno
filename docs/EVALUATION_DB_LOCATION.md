@@ -1,7 +1,7 @@
 # Evaluation: where does the app's database live?
 
-As of 2026-12-19. To-do `evaluate-local-db-vs-cloudflare`. **An evaluation, not a decision:** nothing is recorded in
-[DECISIONS.md](DECISIONS.md); the owner decides. Facts come from the repos at the state named in
+As of 2026-12-19. **Decided by the owner on 2026-12-22: it stays on Cloudflare**, as recommended below
+([DECISIONS.md](DECISIONS.md#owner-decisions-of-2026-12-21-and-2026-12-22)). Facts come from the repos at the state named in
 [ARCHITECTURE.md](ARCHITECTURE.md) (bruno-bridge v0.6.0, the app v1.14.0); every estimate or assumption is marked.
 
 ## The question

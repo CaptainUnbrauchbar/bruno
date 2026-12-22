@@ -92,8 +92,8 @@ terms apart.
 request as done without a deduction of its own and only shows grams and cost, and the energy and its cost that the
 bridge reported.
 
-Whether the app's database should stay on Cloudflare or move to the home server is weighed in
-[EVALUATION_DB_LOCATION.md](EVALUATION_DB_LOCATION.md) (an evaluation; the owner decides).
+The app's database stays on Cloudflare (owner, 2026-12-22); the reasons are weighed in
+[EVALUATION_DB_LOCATION.md](EVALUATION_DB_LOCATION.md).
 
 ## Connections
 
