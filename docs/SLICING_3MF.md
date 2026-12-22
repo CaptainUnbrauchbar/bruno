@@ -65,7 +65,8 @@ With 1, a change from white to black and back takes about 0.76 g more, and each 
 tested 0.3 on the P2S; a lower value may be tried once the first print in two colours is clean (to-do
 `slicing-first-two-colour-print`).
 
-A cube painted in three colours took 196 changes, 58 g and 5 h instead of 11 g and 28 min in one colour.
+A cube painted in three colours took 196 changes, 58 g and 5 h instead of 11 g and 28 min in one colour. That was
+with 0.3; with 1 a painted example in four colours takes 199 changes, 116 g and 6 h (sliced on the server).
 
 ## 4. Reading a project
 
