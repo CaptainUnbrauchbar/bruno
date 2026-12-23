@@ -14,3 +14,6 @@ refs:
 - '#42'
 - app-request-follows-job
 created: '2026-12-18'
+claimed_by: Runa
+repo: bruno-workshop
+branch: feat/app-small-1
