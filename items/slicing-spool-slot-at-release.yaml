@@ -8,3 +8,6 @@ next: When a job on hold is released, find the slot of each chosen spool again i
   the import; today a spool swapped to another slot meanwhile gives only a colour warning in the pre-flight
 source: review of the 3MF slicing, 2026-12-22
 created: '2026-12-22'
+claimed_by: Gesa
+repo: bruno-bridge
+branch: feat/slot-at-release
