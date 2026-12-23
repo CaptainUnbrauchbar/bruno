@@ -15,3 +15,6 @@ refs:
 - owner-questions-2026-12-20
 - panel-spool-dialogs
 created: '2026-12-20'
+claimed_by: Runa
+repo: bruno-workshop
+branch: feat/app-small-1
