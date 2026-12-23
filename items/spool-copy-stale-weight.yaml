@@ -5,7 +5,7 @@ title: 'Bug - the panel and the app''s printer tab show an old spool weight afte
   button'
 kind: finding
 severity: warn
-status: open
+status: done
 area: backend
 evidence: 'Found on the server on 2026-12-19 (UTC): the Bambu spool (inventory item, copy id 30) was linked at 01:28:54
   with 766 g, taken out at 01:29:32, weighed in the app at 01:30:08 (427 g), put into another slot at 01:30:48 -
@@ -18,6 +18,8 @@ next: 'Bridge side done by bruno-bridge PR 142 (fresh read by tag ID on every us
   instead of the bridge copy.'
 source: the owner, 2026-12-19
 created: '2026-12-19'
-claimed_by: Runa
-repo: bruno-workshop
-branch: feat/app-small-1
+branch: main
+done_at: '2026-12-23T22:27:23+01:00'
+done_by: Okke
+resolution: bruno-workshop PR 167, live in v1.30.0
+commit: c9af4a5c1b1e7a0f97deb1d9ce821d3309f16499
