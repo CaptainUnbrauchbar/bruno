@@ -18,3 +18,6 @@ next: 'Bridge side done by bruno-bridge PR 142 (fresh read by tag ID on every us
   instead of the bridge copy.'
 source: the owner, 2026-12-19
 created: '2026-12-19'
+claimed_by: Runa
+repo: bruno-workshop
+branch: feat/app-small-1
