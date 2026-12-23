@@ -1,0 +1,10 @@
+id: load-window-no-retry-on-slot-emptied
+title: Load window - do not try the assignment again when the slot was emptied during the write
+kind: task
+severity: info
+status: open
+area: backend
+next: src/services/spool-load/service.ts, setUp, the last catch tries again on any 409 while another printer command
+  runs; leave out slotEmptied, with a test.
+source: Merle, review of bruno-bridge PR 197, 2026-12-23
+created: '2026-12-23'

@@ -1,0 +1,10 @@
+id: holder-spool-hint-at-release
+title: Queue - show external_spool_unverified at the release too, not only at the start
+kind: task
+severity: info
+status: open
+area: backend
+next: The external holder has no sensor; a spool assigned to it and moved into an AMS slot during a print without
+  an assignment there leaves its job mapped to the holder. Say at the release that nobody can check the holder.
+source: Merle, review of bruno-bridge PR 197, 2026-12-23
+created: '2026-12-23'
