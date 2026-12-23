@@ -10,4 +10,6 @@ next: 'With bruno-bridge PR 197 a job has filament_spools, preflight_result.note
   first'
 source: slicing-spool-slot-at-release, 2026-12-23
 created: '2026-12-23'
+claimed_by: Runa
 repo: bruno-workshop
+branch: feat/job-chosen-spools
