@@ -5,7 +5,7 @@ runtime code. Submodules, each with its own `CLAUDE.md` that applies there and t
 `bridge/` (repo `bruno-bridge`, bridge on the home server at the printer) and `workshop/` (repo `bruno-workshop`, the
 PWA on Cloudflare: print requests, workshop inventory for admins).
 
-> **Status (2026-12-23):** v0.10.0 – the bridge v0.14.0 and the app v1.29.1 are live; phases 1 (read) and 2 (print)
+> **Status (2026-12-23):** v0.10.0 – the bridge v0.14.1 and the app v1.30.0 are live; phases 1 (read) and 2 (print)
 > are in (the queue is run from the touch panel), with the smart plug (AP-44), the extended printer control (AP-42,
 > in the app) and slicing on the server (AP-60, AP-61: a request's STL, or 3MF project with its cut-outs, plates and
 > colours (`docs/SLICING_3MF.md`), sliced on the home server from the app with OrcaSlicer's profiles for the nozzle in

@@ -530,8 +530,10 @@ Findings (2026-12-16/17, run 2 of spike B; the recordings are on the server, uns
   `first_layer_inspector` and `buildplate_marker_detector` `true`, `halt_print_sensitivity` `"medium"`,
   `allow_skip_parts` `false`, `xcam.cfg` 8089015 and `xcam_status` `"0"`, unchanged when a print is started over
   MQTT. Of these, `project_file` sends only `layer_inspect: true` and `timelapse: false`. The camera's own vision works
-  in LAN-only mode (the plate check above). No spaghetti or other camera alarm happened in a recording, so whether the
-  P2S catches one for a print the bridge starts is still open. The HMS catalogue names spaghetti as `hms`
+  in LAN-only mode (the plate check above). **The P2S catches
+  spaghetti in a print the bridge started and pauses by itself (2026-12-23, a real failure at layer 27 of 152):** `hms`
+  0C00-0300-0003-0008, `PAUSE` about a second later, `print_error` 0300-8003 within 3 s. How long the spaghetti had
+  been there was not recorded; no other camera alarm was seen yet. The HMS catalogue names spaghetti as `hms`
   0C00-0300-0003-0008/-001B and `print_error` 0300-8003, 0C00-8042 and 0C00-C004, and a loose part as 0500-8099. The
   P2S has a 2 TOPS neural processor (published specifications). **The printer prepares its camera checks for prints
   started over MQTT** (2026-12-22, read again in the recordings): its own G-code lines (`gcode_line` with `source` 3072)

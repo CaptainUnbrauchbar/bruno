@@ -237,7 +237,7 @@ The reference implementation of each is in [orca.css](design/canvas/assets/orca.
   body shows the state, the title, the facts of the request and, for admins, the quick action; the live card gets a
   mark border and an accent-soft stub. Archived requests are plain rows.
 - **Build plate and progress bar:** the plate fills with layer lines in the mark colour while a request prints
-  (without a figure for friends, who do not see the printer). The bar is round, 6–8 px, on the track colour; the
+  (with the percent below it on a card, for friends as well: their request's page shows it too). The bar is round, 6–8 px, on the track colour; the
   fill is the mark colour (printing), warning (paused), ok (done) or danger (failed). The block segments of
   "Konsole" are gone. Large versions of both are on the printer view and the panel.
 - **Spool and fill bar:** a spool is a ring in the filament's colour with a hub; an empty slot is a sunken ring with a
