@@ -3,7 +3,7 @@ title: App slot sheet - link a Bambu ID only to a spool without one (remove firs
   does
 kind: task
 severity: warn
-status: open
+status: done
 area: queue-app
 next: Today the slot sheet in the app printer view can link a Bambu ID to a spool through the bridge and overwrite
   one the spool already has (found in the review of bruno-workshop PR 116). Offer only spools without a Bambu ID;
@@ -15,6 +15,8 @@ refs:
 - owner-questions-2026-12-20
 - panel-spool-dialogs
 created: '2026-12-20'
-claimed_by: Runa
-repo: bruno-workshop
-branch: feat/app-small-1
+branch: main
+done_at: '2026-12-23T22:27:16+01:00'
+done_by: Okke
+resolution: bruno-workshop PR 167, live in v1.30.0
+commit: c9af4a5c1b1e7a0f97deb1d9ce821d3309f16499
