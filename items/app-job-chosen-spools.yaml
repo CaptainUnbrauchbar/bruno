@@ -1,0 +1,13 @@
+id: app-job-chosen-spools
+title: App - show the chosen spools of a job, that one moved, and take another one for a missing one
+kind: task
+severity: info
+status: open
+area: queue-app
+next: 'With bruno-bridge PR 197 a job has filament_spools, preflight_result.notes[].message (calm, no warning) and,
+  on the blocker spool_not_loaded, substitutes; taking one is PATCH /api/jobs/{id} with filament_spools. The app
+  works without it (it prints the blocker''s message), but shows no note and no button. A new visible part: pictures
+  first'
+source: slicing-spool-slot-at-release, 2026-12-23
+created: '2026-12-23'
+repo: bruno-workshop
