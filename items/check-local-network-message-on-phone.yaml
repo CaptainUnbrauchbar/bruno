@@ -1,0 +1,10 @@
+id: check-local-network-message-on-phone
+title: App - see on a real phone whether the new message for a blocked local network appears
+kind: task
+severity: info
+status: open
+area: queue-app
+next: The owner opens the printer view on the phone with the browser's permission for the local network refused,
+  then allowed.
+source: Okke, 2026-12-23 (v1.30.0, tested only with headless Chrome)
+created: '2026-12-23'
