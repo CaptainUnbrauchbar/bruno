@@ -2,7 +2,7 @@ id: spaghetti-and-print-error-detection
 title: Verify P2S spaghetti and print-error detection with the bridge, or evaluate alternatives
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: Test on the P2S in LAN Only / developer mode whether built-in spaghetti detection and general print-error
   detection still work when prints are started through the bridge (check xcam flags, MQTT reports, print_error /
@@ -12,3 +12,9 @@ next: Test on the P2S in LAN Only / developer mode whether built-in spaghetti de
   feed).
 source: owner, 2026-12-18
 created: '2026-12-18'
+branch: main
+done_at: '2026-12-23T22:27:36+01:00'
+done_by: Okke
+resolution: The P2S detects spaghetti by itself in a print the bridge started and pauses (real failure, 2026-12-23;
+  HARDWARE.md); speed and reliability stay in ap48-3d-print-monitor
+commit: c9af4a5c1b1e7a0f97deb1d9ce821d3309f16499
