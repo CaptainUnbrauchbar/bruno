@@ -7,3 +7,6 @@ Fields: id, title, kind (finding | task | question), severity (blocker | warn | 
 deferred | done), area, next, source (required); when (required for waiting and deferred); parts, target, evidence
 (required for findings), physics, refs, created; claimed_by and branch (who works on it, where); done_at, done_by,
 resolution, commit (required when done).
+
+`agents/` is the register of the project's agents (`kit agent`), one file per identifier: id, task, branch, session, parent
+(who started it), started, ended. An identifier is given out once and never again, so no file is removed here.
