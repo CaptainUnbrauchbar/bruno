@@ -2,7 +2,7 @@ id: request-progress-in-lists
 title: App - the cards of a printing request in My jobs and in the admin queue show its live progress
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: Only the request page shows the live progress. The cards in the lists still show the build plate filling in
   a loop. To show percent and time left there without one call per card, the lists would carry the latest snapshot
@@ -14,6 +14,8 @@ refs:
 - '#42'
 - app-request-follows-job
 created: '2026-12-18'
-claimed_by: Runa
-repo: bruno-workshop
-branch: feat/app-small-1
+branch: main
+done_at: '2026-12-23T22:27:28+01:00'
+done_by: Okke
+resolution: bruno-workshop PR 167, live in v1.30.0
+commit: c9af4a5c1b1e7a0f97deb1d9ce821d3309f16499
