@@ -1,0 +1,11 @@
+id: job-page-says-why-no-print-now
+title: The request page says why "Print now" is missing
+kind: task
+severity: info
+status: open
+area: queue-app
+next: JobDetailPage shows the button only when the bridge's health answers with slicing true; without settings on
+  the device, with a blocked local network or no answer it is silently absent. Show an admin a short line with the
+  reason and the way to the connection settings (screenshots to the owner first).
+source: owner 2026-12-24, no button in Chrome while Firefox on the same computer had it
+created: '2026-12-24'
