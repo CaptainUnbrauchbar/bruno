@@ -632,7 +632,7 @@ a phase is done when the following holds.
 - No Bambu Cloud APIs, no Bambu Connect, no MakerWorld.
 - No attempt to break Bambu Lab's RSA signatures or to clone original tags.
 - No slicing on the bridge beyond module 8: an STL or an unsliced 3MF project, one plate at a time, the existing
-  profiles, turning only. No painting, no editing of supports, none of a project's own settings, no STEP.
+  profiles, turning and the number of copies only. No painting, no editing of supports, none of a project's own settings, no STEP.
 - No video transcoding.
 - No automatic continuation of the queue without a manual confirmation of a clear plate; no automatic repeat of a
   failed print.
