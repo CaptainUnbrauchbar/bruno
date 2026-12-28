@@ -1,0 +1,9 @@
+id: app-model-tap-opens-preview
+title: App - a tap on a 3D model of a request opens the 3D preview, downloading only by the button
+kind: task
+severity: info
+status: open
+area: queue-app
+next: 'FileList.tsx: the row of a model with a preview opens it; the download stays as a button of its own'
+source: owner, 2026-12-28
+created: '2026-12-28'
