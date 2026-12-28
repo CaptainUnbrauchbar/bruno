@@ -120,6 +120,7 @@ The author's arrangement on the plate is kept when it fits the bed and the prime
 the objects, and the slicing says so (warning `objects_arranged`). **Several copies** (`copies` of a start) are the whole
 plate several times, always arranged by OrcaSlicer, without that warning. The copy then holds an object the plate has
 in several places once for each of them: 2.5.4 would otherwise make too many (docs/ARCHITECTURE.md of the bridge).
+Several files on one plate (`others`) are for STLs only; a project is sliced by itself.
 Turning and laying down are offered only for a plate with a single object. **The person's turn comes after the
 author's**, about x, then y, then z, as the app shows it. The copy holds both in its vertices and OrcaSlicer is given
 no angles: it would apply them before the author's turn, or add them to the angles of a part.

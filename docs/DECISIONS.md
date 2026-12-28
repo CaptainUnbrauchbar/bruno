@@ -862,3 +862,16 @@ Asked for by the owner: the slicing view takes the number of copies, and OrcaSli
 - **One job.** The copies are one print, released, booked and counted as one.
 - **In the same package:** a tap on a model of a request opens its 3D preview instead of downloading it; the download has
   its own button.
+
+### Several models in one slicing (2026-12-28)
+
+Asked for by the owner right after: a request often holds several single STLs, and two of each should be one print.
+
+- **Further STLs of the same request, each with its own number,** beside the model the slicing view is open for; none
+  unless chosen. At most 16 models and 100 pieces.
+- **One filament and one profile for all, one job.** The slicing stays that of the model it was started from: "slice
+  again" replaces its job, and jobs of the other models' own slicings stay where they are.
+- **Only the first is turned.** The others lie as in their files, or OrcaSlicer lays all of them down. A 3D view of the
+  whole plate would come before turning each of them; the result's layer preview shows how they lie.
+- **All or none,** as with the copies: every model has to be there as often as asked for.
+- **STLs only.** A project has filaments and a plate of its own.
