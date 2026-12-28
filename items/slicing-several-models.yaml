@@ -2,7 +2,7 @@ id: slicing-several-models
 title: Slicing - several models of one request in one print, each with its own number of copies
 kind: idea
 severity: info
-status: open
+status: done
 area: backend
 next: Owner decides whether to build it. Proposal - the slicing view of an STL gets a row for the other STLs of
   the request with a number each (0 = not in it), one profile and filament for all, arranged by OrcaSlicer; a start
@@ -13,6 +13,8 @@ source: owner's question, 2026-12-28
 refs:
 - slicing-copies
 created: '2026-12-28'
-claimed_by: Birte
-repo: bruno-bridge
-branch: feat/slicing-several
+branch: docs/slicing-several
+done_at: '2026-12-28T16:29:04+01:00'
+done_by: Birte
+resolution: bruno-bridge PR 202 (v0.17.0), bruno-workshop PR 172 (v1.33.0), bruno PR 158
+commit: f2f64c797d681d8aa1dddd6bdb3f48692acf0c73
