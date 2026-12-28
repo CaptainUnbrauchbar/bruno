@@ -2,13 +2,15 @@ id: slicing-copies
 title: Slicing - choose how many copies of a model lie on the plate, arranged by OrcaSlicer
 kind: task
 severity: info
-status: open
+status: done
 area: backend
 next: 'Wrapper key copies (STL through --clone-objects with --slice 1), the clean copy of a 3MF project with the
   objects several times, start and slicing.start with copies, does_not_fit names how many fit; the app: a stepper
   in both slicing views, preset from the number of the request'
 source: owner, 2026-12-28
 created: '2026-12-28'
-claimed_by: Birte
-repo: bruno-bridge
-branch: feat/slicing-copies
+branch: docs/slicing-copies
+done_at: '2026-12-28T14:53:39+01:00'
+done_by: Birte
+resolution: bridge PR 200 (v0.16.0), app PR 171 (v1.32.0), umbrella PR 157; live
+commit: c9f2bf6bbbd6c6ff5653d5ae9d09219c3fbcb435
