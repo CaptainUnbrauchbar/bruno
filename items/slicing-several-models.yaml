@@ -1,0 +1,16 @@
+id: slicing-several-models
+title: Slicing - several models of one request in one print, each with its own number of copies
+kind: idea
+severity: info
+status: open
+area: backend
+next: Owner decides whether to build it. Proposal - the slicing view of an STL gets a row for the other STLs of
+  the request with a number each (0 = not in it), one profile and filament for all, arranged by OrcaSlicer; a start
+  takes them beside copies. Tried on the server with 2.5.4 - several STLs with --clone-objects 2,2 --slice 1 work,
+  too many end with exit code 0 and fewer objects, a turn or --orient counts for all models (a turn per model has
+  to go into the mesh), no 3MF beside STLs
+source: owner's question, 2026-12-28
+refs:
+- slicing-copies
+created: '2026-12-28'
+repo: bruno-bridge
