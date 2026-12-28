@@ -2,11 +2,13 @@ id: app-model-tap-opens-preview
 title: App - a tap on a 3D model of a request opens the 3D preview, downloading only by the button
 kind: task
 severity: info
-status: open
+status: done
 area: queue-app
 next: 'FileList.tsx: the row of a model with a preview opens it; the download stays as a button of its own'
 source: owner, 2026-12-28
 created: '2026-12-28'
-claimed_by: Birte
-repo: bruno-workshop
-branch: feat/slicing-copies
+branch: docs/slicing-copies
+done_at: '2026-12-28T14:53:44+01:00'
+done_by: Birte
+resolution: app PR 171 (v1.32.0), live
+commit: c9f2bf6bbbd6c6ff5653d5ae9d09219c3fbcb435
