@@ -68,6 +68,7 @@ set up); the app offers slicing to friends only while such a bridge is connected
   "rotate": { "x": 0, "y": 90, "z": 0 },
   "orient": false,
   "copies": 4,
+  "others": [{ "file_id": 43, "copies": 2 }],
   "replaces_job_id": 51,
   "user_id": 4,
   "by_admin": false
@@ -85,6 +86,7 @@ set up); the app offers slicing to friends only while such a bridge is connected
 | `rotate` | `{ x, y, z }` | Degrees about the bed's axes, −360 to 360, as for the admin's slicing |
 | `orient` | boolean | OrcaSlicer lays the model down itself; `rotate` is then ignored. Turning and laying down a plate with several objects is refused (`project_unsupported`) |
 | `copies` | integer 1–100, optional | How often the model, or the whole plate of a project, lies on the bed; OrcaSlicer arranges the copies. When not all of them fit, the slicing fails with `copies_do_not_fit` and becomes no job; its `detail` says how many do (`16 of 40`), `null` where nobody knows. Left out or `null`: 1. An older bridge ignores it: the app sends more than 1 only up to the catalog's `max_copies` |
+| `others` | array of up to 15 `{ "file_id", "copies" }`, optional | Further STLs of the same request on the same plate, each file once and with its own number (1–100): one slicing of `file_id` and one job, in one filament and profile, arranged by OrcaSlicer. At most 100 pieces and `max_model_bytes` in all. `rotate` turns the model of `file_id` alone, the others lie as in their files; `orient` lays all of them down. When not all fit, `copies_do_not_fit` counts the pieces (`16 of 50 pieces`). Beside a project, or with a project in it: `project_unsupported`. Left out or `null`: none. An older bridge ignores it: the app sends it only up to the catalog's `max_models` |
 | `replaces_job_id` | integer ≥ 1 \| null | The job an earlier result of the same request, file and plate became (from its `slicing_ended`). **A hint only:** the bridge itself looks for the open jobs of this request, file and plate ([section 3](#3-what-the-bridge-does)) – a friend never adds a second job |
 | `user_id` | integer ≥ 1 | The requester, for the bridge's log and the job's mark; never shown to others |
 | `by_admin` | boolean, optional | An admin asks, though through the app: the job counts as an admin's ([section 3](#3-what-the-bridge-does)). Left out: `false` |
@@ -110,6 +112,7 @@ set up); the app offers slicing to friends only while such a bridge is connected
   "model_formats": ["stl", "3mf"],
   "max_filaments": 4,
   "max_copies": 100,
+  "max_models": 16,
   "mock": false,
   "profiles": [
     {
@@ -134,6 +137,7 @@ set up); the app offers slicing to friends only while such a bridge is connected
 | `model_formats` | The model files it takes, by their ending. Absent (an older bridge): `["stl"]` |
 | `max_filaments` | How many different filaments one print may have: the slots of the AMS, 4 while unknown. Absent (an older bridge): 1, and the app sends no `filaments` |
 | `max_copies` | How many copies one slicing takes at most, whether they fit or not. Absent (an older bridge): 1, and the app offers no copies |
+| `max_models` | How many different STLs one slicing takes at most, with that of `file_id`. Absent (an older bridge): 1, and the app offers no further ones |
 | `mock` | A stand-in slices (a bridge with mock hardware): the results are made up |
 | `profiles` | **The server's presets only**, for the nozzle, in the bridge's order; the facets as in the bridge's `GET /api/slicing/profiles`. Empty while not available |
 
@@ -271,6 +275,9 @@ had closed (`timeout`, `bridge_lost`) is taken as its result.
 
 **Copies (2026-12-28, bridge v0.16.0, app v1.32.0):** additive, in either order. Without `max_copies` in the catalog the
 app offers no copies and refuses more than 1; an older app sends no `copies` and gets one.
+
+**Several STLs (2026-12-28, bridge v0.17.0, app v1.33.0):** additive, in either order. Without `max_models` in the
+catalog the app offers no further models and refuses them; an older app sends no `others`.
 
 The fixes of 2026-12-22 need no new contract; the app is deployed first, and either side works with the other's older
 version:
