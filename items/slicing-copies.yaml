@@ -9,3 +9,6 @@ next: 'Wrapper key copies (STL through --clone-objects with --slice 1), the clea
   in both slicing views, preset from the number of the request'
 source: owner, 2026-12-28
 created: '2026-12-28'
+claimed_by: Birte
+repo: bruno-bridge
+branch: feat/slicing-copies
