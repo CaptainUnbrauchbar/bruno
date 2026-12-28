@@ -435,6 +435,7 @@ editing of supports, no modifiers, no 3MF projects with their own settings, no S
 OrcaSlicer on the desktop, as before.
 *Changed on 2026-12-22:* unsliced 3MF projects are taken as well, with their cut-outs, plates and colours
 ([below](#slicing-3mf-projects-and-several-colours-2026-12-22)); their settings still are not.
+*Changed on 2026-12-28:* one slicing prints a model several times ([below](#several-copies-in-one-slicing-2026-12-28)).
 
 **Taken with it:**
 
@@ -848,3 +849,16 @@ Variants A (a sheet over the whole panel) and C (only the AMS block) are dropped
   the slot that feeds. When it pauses although another slot has the same filament ID (another colour), the card names
   that spool. **"Weiter aus A4" is no button yet:** nobody has seen the printer do it; the ways to try are steps at the
   printer (bridge `docs/PRINTER_TESTS.md`), and the button follows what works.
+
+## Several copies in one slicing (2026-12-28)
+
+Asked for by the owner: the slicing view takes the number of copies, and OrcaSlicer arranges them.
+
+- **The number starts at the request's quantity,** for an STL and for a plate with a single object. A plate with several
+  objects starts at 1: the quantity does not say how often the whole plate is meant, and the copies are of the whole plate.
+- **All or none.** OrcaSlicer 2.5.4 leaves out without a word what finds no room. The bridge counts the objects of the
+  result and fails the slicing instead of printing fewer; the text names the number that fits, and the way back to the
+  set-up puts it in. Nothing is spread over a second plate.
+- **One job.** The copies are one print, released, booked and counted as one.
+- **In the same package:** a tap on a model of a request opens its 3D preview instead of downloading it; the download has
+  its own button.
