@@ -1,0 +1,10 @@
+id: load-window-slot-without-filament
+title: Load window and slot sheets - a spool in a slot the printer shows "?" for (tray state 9) stayed at reading
+kind: task
+severity: warn
+status: open
+area: backend
+next: merge and deploy bruno-bridge PR 203 (v0.17.1), then scan the spool in A2 again and see it assigned at the
+  printer; the app's part is branch fix/slot-unset in bruno-workshop
+source: owner at the printer, 2026-12-30
+created: '2026-12-30'
