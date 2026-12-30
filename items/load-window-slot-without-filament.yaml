@@ -8,3 +8,6 @@ next: merge and deploy bruno-bridge PR 203 (v0.17.1), then scan the spool in A2 
   printer; the app's part is branch fix/slot-unset in bruno-workshop
 source: owner at the printer, 2026-12-30
 created: '2026-12-30'
+claimed_by: Eike
+repo: bruno-bridge
+branch: fix/load-unread-slot
