@@ -1,0 +1,13 @@
+id: panel-holds-dead-after-lost-lift
+title: Touch panel - no hold worked (plate, plug, stop) while taps did, once Chromium had missed the lift of a finger
+kind: finding
+severity: warn
+status: open
+area: backend
+evidence: 'The owner at the kiosk, 2027-01-02. Kiosk: a press reached the button and started no fill. Headless Chrome:
+  after a missed lift and a scroll Chromium sends no pointer events for later touches until a reload; the holds
+  listened to those only'
+next: 'bruno-bridge PR 204 (v0.17.2) merged and deployed 2027-01-02, the kiosk page reloaded. Left: the owner confirms
+  a hold at the panel, then done. Open: why Chromium missed the lift at the kiosk'
+source: the owner, 2027-01-02
+created: '2027-01-02'
